@@ -32,15 +32,15 @@ All errors share one envelope: `{"error": {"code", "message", "details"}}`.
 
 | API concept | Database object |
 |---|---|
-| product (`product_id`) | `pricematch.products` (`id`, `name`, `brand` text, `model`, `variant`, `category_id`) |
+| product (`product_id`) | `pricematch.v_canonical_products` (`id`, `name`, `brand` text, `model`, `variant`, `category_id`); a superseded id is resolved through `pricematch.product_canonical_map` |
 | offer (`offer_id`, `listing_id`) | `pricematch.listings` (`id`, `listing_key`) through the view `pricematch.v_combined_latest_prices`, which adds the retailer, the specs (`listing_specs`) and the latest recorded price with its date |
 | price history | `pricematch.v_combined_price_history` (shared inflation prices + separately imported prices) |
 | category | `pricematch.categories` (`parent_id` hierarchy, any depth) |
 | retailer (`retailer_id` text) | shared `public.retailers` via the view |
 | favorites, alerts | `pricematch.favorites`, `price_alerts`, `alert_events`; `user_id` references `public.users` |
 
-The ORM in `app/models.py` mirrors the tables the API touches; `app/views.py`
-declares the two views. The API never reads `public.raw_prices` directly and never
+The ORM in `app/models.py` mirrors the tables the API writes or joins; `app/views.py`
+declares the views and the canonical map. The API never reads `public.raw_prices` directly and never
 merges products across retailers (that is the matching team's integration).
 
 ## Run it locally
@@ -69,7 +69,7 @@ in `.env`, which is git-ignored.
 ## Tests
 
 ```bash
-pytest                       # 35 tests on an in-memory SQLite copy of the schema, < 1 s
+pytest                       # 36 tests on an in-memory SQLite copy of the schema, < 1 s
 TEST_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/pricematch_test pytest   # same tests on PostgreSQL
 ```
 
@@ -112,4 +112,4 @@ backend/
 | Recursive categories, text retailer ids, nullable brand / category / price | done |
 | Favorites and alerts on the database team's tables | done; the `user_id` has to come from a login that is still being coordinated |
 | Live test against server 195 | waiting for read access |
-| Canonical cross-retailer grouping | matching team's integration, not done in the API |
+| Canonical cross-retailer grouping | read from `v_canonical_products` / `product_canonical_map` (first integration, 49 smartphone groups); the API merges nothing itself |

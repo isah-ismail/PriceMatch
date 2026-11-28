@@ -26,6 +26,15 @@ def test_favorites_flow(client, ids, clean_user_tables):
     assert client.delete(f"{API}/{ids['p_bare']}?user_id={ids['other_user']}").status_code == 404
 
 
+def test_favorite_of_superseded_product_is_stored_as_canonical(client, ids, clean_user_tables):
+    user = ids["user"]
+    r = client.post(API, json={"user_id": user, "product_id": ids["p_old"]})
+    assert r.status_code == 201 and r.json()["product"]["product_id"] == ids["p_multi"]
+    assert client.post(API, json={"user_id": user, "product_id": ids["p_multi"]}).status_code == 200
+    assert client.delete(f"{API}/{ids['p_old']}?user_id={user}").status_code == 204
+    assert client.get(f"{API}?user_id={user}").json() == []
+
+
 def test_favorites_validation(client, ids):
     assert client.get(API).status_code == 422
     assert client.get(f"{API}?user_id=not-a-uuid").status_code == 422

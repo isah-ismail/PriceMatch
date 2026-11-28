@@ -1,9 +1,9 @@
 """Test fixtures: a small, known dataset in the shape of the ``pricematch`` schema.
 
-Tables are created from the ORM models. The two database views the API reads
-(``v_combined_latest_prices``, ``v_combined_price_history``) are stand-ins with
-the same column names: the history view is a plain table the fixture fills, the
-latest-price view is created with portable SQL on top of it.
+Tables are created from the ORM models. The database views the API reads are
+stand-ins with the same column names: ``v_combined_price_history`` and
+``product_canonical_map`` are plain tables the fixture fills, ``v_combined_latest_prices``
+and ``v_canonical_products`` are created with portable SQL on top of them.
 
 Set ``TEST_DATABASE_URL`` to run on PostgreSQL, e.g.
 ``TEST_DATABASE_URL=postgresql+psycopg://postgres:pw@localhost:5432/pricematch_test``.
@@ -24,7 +24,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.database import Base, get_db, make_engine
 from app.main import app
 from app.models import AlertEvent, Category, Favorite, Listing, ListingSpec, PriceAlert, Product
-from app.views import price_history
+from app.views import price_history, product_canonical_map
 
 TEST_URL = os.environ.get("TEST_DATABASE_URL", "sqlite://")
 
@@ -49,6 +49,12 @@ LEFT JOIN v_combined_price_history p ON p.listing_id = l.id
    AND p.price_date = (SELECT MAX(h.price_date) FROM v_combined_price_history h WHERE h.listing_id = l.id)
 """
 
+CANONICAL_PRODUCTS_VIEW = """
+CREATE VIEW v_canonical_products AS
+SELECT p.* FROM products p
+WHERE NOT EXISTS (SELECT 1 FROM product_canonical_map m WHERE m.product_id = p.id)
+"""
+
 TODAY = date.today()
 
 
@@ -57,14 +63,19 @@ def engine():
     eng = make_engine(TEST_URL, echo=False)
     with eng.begin() as conn:
         conn.execute(text("DROP VIEW IF EXISTS v_combined_latest_prices"))
+        conn.execute(text("DROP VIEW IF EXISTS v_canonical_products"))
     Base.metadata.create_all(eng)
     shared.create_all(eng)
     price_history.create(eng, checkfirst=True)
+    product_canonical_map.create(eng, checkfirst=True)
     with eng.begin() as conn:
         conn.execute(text(LATEST_PRICES_VIEW))
+        conn.execute(text(CANONICAL_PRODUCTS_VIEW))
     yield eng
     with eng.begin() as conn:
         conn.execute(text("DROP VIEW IF EXISTS v_combined_latest_prices"))
+        conn.execute(text("DROP VIEW IF EXISTS v_canonical_products"))
+    product_canonical_map.drop(eng)
     price_history.drop(eng)
     shared.drop_all(eng)
     Base.metadata.drop_all(eng)
@@ -113,8 +124,11 @@ def seeded(engine) -> dict:
         p4 = Product(name="USB-C Kablo", brand="Apple", category=accessories, model="MW2Q3ZM/A")
         # No category, no brand, one listing without any recorded price.
         p5 = Product(name="Kategorisiz Ürün")
-        db.add_all([p1, p2, p3, p4, p5])
+        # Superseded by p1 after matching: hidden from the catalog, its id resolves to p1.
+        p6 = Product(name="Apple iPhone 17 Pro 256GB (Beymen)", brand="Apple", category=iphone_pro)
+        db.add_all([p1, p2, p3, p4, p5, p6])
         db.flush()
+        db.execute(product_canonical_map.insert(), [{"product_id": p6.id, "canonical_product_id": p1.id}])
 
         l1 = Listing(product=p1, source_id="pozitifteknoloji", listing_key="POZITIF-367283", retailer_product_id="367283",
                      title="iPhone 17 Pro 256GB Kozmik Turuncu", product_url="https://www.pt.com.tr/iphone-17-pro",
@@ -132,7 +146,10 @@ def seeded(engine) -> dict:
                      in_stock=True, last_seen_at=now)
         l6 = Listing(product=p5, source_id="pozitifteknoloji", listing_key="POZITIF-NOPRICE", title="Kategorisiz Ürün",
                      image_url="https://img/6.webp", in_stock=None, last_seen_at=now)
-        db.add_all([l1, l2, l3, l4, l5, l6])
+        # Second Pozitif listing of the same product (colour variant sharing the store page).
+        l7 = Listing(product=p4, source_id="pozitifteknoloji", listing_key="POZITIF-9-BLACK", retailer_product_id="9",
+                     title="USB-C Kablo Siyah", product_url="https://www.pt.com.tr/usb-c", in_stock=True, last_seen_at=now)
+        db.add_all([l1, l2, l3, l4, l5, l6, l7])
         db.flush()
 
         db.execute(
@@ -143,12 +160,13 @@ def seeded(engine) -> dict:
                 _price(l3, 5, "122679.38", "recorded_sample"),
                 _price(l4, 0, "17999.00"),
                 _price(l5, 0, "399.00"),
+                _price(l7, 0, "449.00"),
             ],
         )
         db.commit()
 
         return {
-            "p_multi": p1.id, "p_single": p2.id, "p_no_offers": p3.id, "p_cheap": p4.id, "p_bare": p5.id,
+            "p_multi": p1.id, "p_single": p2.id, "p_no_offers": p3.id, "p_cheap": p4.id, "p_bare": p5.id, "p_old": p6.id,
             "l_pozitif": l1.id, "l_beymen": l2.id, "l_samsung": l3.id, "l_bare": l6.id,
             "c_phones": phones.id, "c_iphone": iphone.id, "c_iphone_pro": iphone_pro.id, "c_acc": accessories.id,
             "user": str(uuid4()), "other_user": str(uuid4()),

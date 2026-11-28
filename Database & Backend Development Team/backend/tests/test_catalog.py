@@ -17,6 +17,7 @@ def test_categories_parents_first_with_subtree_counts(client, ids):
 
 
 def test_brands_are_names_with_counts(client):
+    # p6 (Apple) is superseded and not counted
     assert client.get(f"{API}/brands").json() == [
         {"name": "Apple", "product_count": 2},
         {"name": "Samsung", "product_count": 1},
@@ -25,7 +26,7 @@ def test_brands_are_names_with_counts(client):
 
 def test_retailers(client):
     retailers = {r["name"]: r for r in client.get(f"{API}/retailers").json()}
-    assert retailers["Pozitif Teknoloji"]["offer_count"] == 3
+    assert retailers["Pozitif Teknoloji"]["offer_count"] == 4
     assert retailers["Samsung"]["offer_count"] == 2
     assert retailers["Beymen"] == {
         "retailer_id": "beymen", "name": "Beymen", "website_url": "https://www.beymen.com", "offer_count": 1,

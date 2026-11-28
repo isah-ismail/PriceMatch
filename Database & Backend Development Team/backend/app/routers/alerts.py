@@ -43,10 +43,11 @@ def list_alerts(
     summary="Create a price alert for a product or one of its offers",
 )
 def create_alert(body: PriceAlertIn, db: Session = Depends(get_db)) -> PriceAlertOut:
-    if product_svc.get_product(db, body.product_id) is None:
+    product = product_svc.get_product(db, body.product_id)
+    if product is None:
         raise NotFoundError(f"Product {body.product_id} not found")
     if body.listing_id is not None:
-        offers = {o.listing_id for o in product_svc.product_offers(db, body.product_id)}
+        offers = {o.listing_id for o in product_svc.product_offers(db, product.product_id)}
         if body.listing_id not in offers:
             raise ApiError(
                 f"Offer {body.listing_id} does not belong to product {body.product_id}",
@@ -55,7 +56,7 @@ def create_alert(body: PriceAlertIn, db: Session = Depends(get_db)) -> PriceAler
                 details=[{"field": "listing_id", "in": "body", "message": "not an offer of this product"}],
             )
     alert = svc.create_alert(
-        db, body.user_id, body.product_id, body.target_price, listing_id=body.listing_id, currency=body.currency
+        db, body.user_id, product.product_id, body.target_price, listing_id=body.listing_id, currency=body.currency
     )
     return PriceAlertOut.model_validate(alert)
 

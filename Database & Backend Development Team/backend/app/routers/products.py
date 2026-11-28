@@ -30,7 +30,7 @@ def _load_product(db: Session, product_id: int):
     product = svc.get_product(db, product_id)
     if product is None:
         raise NotFoundError(f"Product {product_id} not found")
-    return product, svc.product_offers(db, product_id)
+    return product, svc.product_offers(db, product.product_id)
 
 
 @router.get(
@@ -99,6 +99,7 @@ def search_products(
     response_model=ProductDetail,
     responses={**NOT_FOUND, **VALIDATION},
     summary="Product with all offers (cheapest first, unpriced last)",
+    description="A superseded product id resolves to its canonical product; the response carries the canonical `product_id`.",
 )
 def get_product(product_id: Annotated[int, Path(ge=1)], db: Session = Depends(get_db)) -> ProductDetail:
     product, offers = _load_product(db, product_id)
@@ -133,6 +134,6 @@ def get_history(
     retailer_id: Annotated[str | None, Query(min_length=1, max_length=64)] = None,
     db: Session = Depends(get_db),
 ) -> ProductHistory:
-    _, offers = _load_product(db, product_id)
+    product, offers = _load_product(db, product_id)
     series = svc.price_history(db, offers, days=days, retailer_id=retailer_id)
-    return ProductHistory.model_validate({"product_id": product_id, "days": days, "series": series})
+    return ProductHistory.model_validate({"product_id": product.product_id, "days": days, "series": series})

@@ -11,7 +11,8 @@ The standalone `pricematch_db` and migrations 000–002 are gone from the backen
 
 | Backend reads / writes | Database object |
 |---|---|
-| products, search, brands | `products` (`id`, `name`, `brand`, `model`, `variant`, `barcode`, `image_url`, `category_id`) |
+| products, search, brands | `v_canonical_products` (`id`, `name`, `brand`, `model`, `variant`, `barcode`, `image_url`, `category_id`) |
+| superseded product ids | `product_canonical_map` (`product_id` → `canonical_product_id`); favorites and alerts are stored on the canonical id |
 | categories, recursive filter, counts | `categories` (`id`, `parent_id`, `name`, `slug`, `is_active`, `sort_order`) |
 | offers, retailer, specs, latest price | `v_combined_latest_prices` (one row per listing) |
 | price history | `v_combined_price_history` |
@@ -30,6 +31,10 @@ The API never reads `raw_prices` directly, never runs migrations or importers, a
 nullable prices, missing categories, favorites and alert events).
 
 **Open with you:**
+
+0. **Canonical map columns.** I read `product_canonical_map` as `(product_id, canonical_product_id)` and
+   `v_canonical_products` with the same columns as `products`. If the names differ, it is a one-line change
+   in `app/views.py`; please confirm when the export in PR #16 is updated.
 
 1. **User identity.** `favorites.user_id` / `price_alerts.user_id` reference `public.users`. The API takes a
    `user_id` UUID and answers `404` for an unknown one; how the frontend gets that UUID (login) is yours to

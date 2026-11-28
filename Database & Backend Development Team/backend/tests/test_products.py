@@ -105,6 +105,9 @@ def test_search_by_retailer_uses_only_that_store(client, ids):
     assert client.get(f"{API}/products?retailer_id=beymen&in_stock=true").json()["items"] == []
     assert client.get(f"{API}/products?retailer_id=samsung&max_price=20000").json()["meta"]["total_items"] == 1
 
+    cheap = client.get(f"{API}/products?q=kablo&retailer_id=pozitifteknoloji").json()["items"][0]
+    assert cheap["offer_count"] == 2 and cheap["retailer_count"] == 1 and cheap["lowest_price"] == "399.00"
+
 
 def test_search_pagination(client):
     r1 = client.get(f"{API}/products?sort=name_asc&page=1&page_size=3").json()
@@ -179,28 +182,21 @@ def test_offer_without_recorded_price(client, ids):
     assert offer["stock_status"] == "unknown" and offer["is_lowest"] is False
 
 
-def test_display_condition_is_returned(client, ids):
+def test_two_listings_of_the_same_retailer(client, ids):
     cheap = client.get(f"{API}/products/{ids['p_cheap']}").json()
-    assert cheap["offers"][0]["condition"] == "display"
-    assert cheap["offers"][0]["listing_id"] == "POZITIF-9"
+    assert cheap["offer_count"] == 2 and cheap["retailer_count"] == 1
+    assert [o["price"] for o in cheap["offers"]] == ["399.00", "449.00"]
+    assert [o["is_lowest"] for o in cheap["offers"]] == [True, False]
+    assert {o["product_url"] for o in cheap["offers"]} == {"https://www.pt.com.tr/usb-c"}
+    assert cheap["offers"][0]["condition"] == "display" and cheap["offers"][0]["listing_id"] == "POZITIF-9"
 
 
-def test_two_listings_may_share_a_store_url(engine, ids):
-    from sqlalchemy.orm import Session
-
-    from app.models import Listing
-
-    url = "https://www.pt.com.tr/usb-c"  # already used by the seeded Pozitif listing
-    with Session(engine) as db:
-        extra = Listing(product_id=ids["p_cheap"], source_id="pozitifteknoloji", listing_key="POZITIF-9-BLACK",
-                        retailer_product_id="9", title="USB-C Kablo Siyah", product_url=url, in_stock=True)
-        db.add(extra)
-        db.commit()
-        try:
-            assert db.query(Listing).filter(Listing.source_id == "pozitifteknoloji", Listing.product_url == url).count() == 2
-        finally:
-            db.delete(extra)
-            db.commit()
+def test_superseded_product_resolves_to_canonical(client, ids):
+    assert ids["p_old"] not in {i["product_id"] for i in client.get(f"{API}/products").json()["items"]}
+    body = client.get(f"{API}/products/{ids['p_old']}").json()
+    assert body["product_id"] == ids["p_multi"] and body["offer_count"] == 3
+    assert client.get(f"{API}/products/{ids['p_old']}/history").json()["product_id"] == ids["p_multi"]
+    assert len(client.get(f"{API}/products/{ids['p_old']}/offers").json()) == 3
 
 
 def test_product_detail_without_offers(client, ids):

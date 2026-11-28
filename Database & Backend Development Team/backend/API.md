@@ -119,7 +119,11 @@ Examples:
 
 ## `GET /api/v1/products/{product_id}` — product + offers
 
-`404` if unknown; `422` if the id is not a positive integer.
+`404` if unknown; `422` if the id is not a positive integer. When the matching team
+has merged this product into another one, the id resolves to the **canonical**
+product: the response (and `/offers`, `/history`) carries the canonical `product_id`,
+so the frontend should use the id it gets back. Superseded products do not appear
+in search.
 
 ```json
 {
@@ -320,4 +324,4 @@ Another user's alert or favorite answers `404`, never someone else's data.
 * CORS: configured by `CORS_ORIGINS` (default allow all during development).
 * Versioned under `/api/v1`; breaking changes go to `/api/v2`.
 * IDs in responses are database ids (`products.id`, `listings.id`, `categories.id`) and shared retailer ids; treat them as opaque.
-* Cross-retailer grouping of listings into one product is the matching team's work; the API shows products as stored and never merges them itself.
+* Cross-retailer grouping of listings into one product is the matching team's work. The API reads the catalog from `v_canonical_products` and resolves superseded ids through `product_canonical_map`; it never merges products itself.

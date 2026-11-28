@@ -1,14 +1,37 @@
-"""Read-only database views owned by the database team (``database/handover/view_definitions.csv``).
+"""Read-only database objects owned by the database team (``database/handover``).
 
-``v_combined_latest_prices`` is one row per listing with the retailer, the
-specifications and the most recent recorded price. ``v_combined_price_history``
-is one row per listing per observation date. Both merge the shared inflation
-prices with separately imported prices, so the API never reads ``raw_prices``.
+``v_canonical_products`` is the catalog: products that were not superseded by a
+cross-retailer match. ``product_canonical_map`` resolves a superseded product id
+to its canonical id. ``v_combined_latest_prices`` is one row per listing with
+the retailer, the specifications and the most recent recorded price;
+``v_combined_price_history`` is one row per listing per observation date. Both
+merge the shared inflation prices with separately imported prices, so the API
+never reads ``raw_prices``.
 """
 
 from sqlalchemy import JSON, BigInteger, Boolean, Column, Date, DateTime, MetaData, Numeric, String, Table, Text
 
 views = MetaData()
+
+canonical_products = Table(
+    "v_canonical_products",
+    views,
+    Column("id", BigInteger),
+    Column("name", Text),
+    Column("brand", Text),
+    Column("model", Text),
+    Column("variant", Text),
+    Column("barcode", Text),
+    Column("image_url", Text),
+    Column("category_id", BigInteger),
+)
+
+product_canonical_map = Table(
+    "product_canonical_map",
+    views,
+    Column("product_id", BigInteger),
+    Column("canonical_product_id", BigInteger),
+)
 
 latest_prices = Table(
     "v_combined_latest_prices",
