@@ -7,7 +7,8 @@
 - Database: enf
 - Application schema: pricematch
 - Schema snapshot: November 28, 2026
-- Database migrations: 001-012
+- Server-based schema extensions: 003-012
+- Original standalone migrations 000-002: deprecated
 
 The live database currently contains:
 
