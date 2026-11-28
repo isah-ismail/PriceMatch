@@ -1,4 +1,20 @@
 viewname,definition
+v_canonical_products," SELECT id,
+    name,
+    brand,
+    model,
+    variant,
+    barcode,
+    category_code,
+    specifications,
+    image_url,
+    created_at,
+    updated_at,
+    category_id
+   FROM pricematch.products p
+  WHERE (NOT (EXISTS ( SELECT 1
+           FROM pricematch.product_canonical_map m
+          WHERE (m.original_product_id = p.id))));"
 v_category_descendants," WITH RECURSIVE hierarchy AS (
          SELECT categories.id AS ancestor_id,
             categories.id AS descendant_id,

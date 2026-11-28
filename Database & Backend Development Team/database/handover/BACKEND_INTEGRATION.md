@@ -266,3 +266,52 @@ The database team manages their execution.
 
 The live database migration tracking history
 has not yet been reconciled with the repository.
+
+## Canonical product integration - 2026-11-28
+
+The live database now includes:
+
+- pricematch.product_canonical_map
+- pricematch.canonical_listing_audit
+- pricematch.v_canonical_products
+
+Catalog endpoints should query v_canonical_products instead
+of the unfiltered products table.
+
+Resolve historical product IDs before product-detail,
+favorites and price-alert operations:
+
+SELECT COALESCE(
+    (
+        SELECT canonical_product_id
+        FROM pricematch.product_canonical_map
+        WHERE original_product_id = :product_id
+    ),
+    :product_id
+) AS resolved_product_id;
+
+Here :product_id represents a bound application parameter.
+
+The latest-price and history views already reflect the
+updated listing-to-product relationships.
+
+Backend requirements:
+
+- Handle NULL latest_price values.
+- Exclude missing prices from minimum-price calculations.
+- Distinguish listing count from distinct retailer count.
+- Preserve multiple legitimate offers from one retailer.
+- Display price observation dates and price sources.
+- Do not treat unknown stock status as confirmed availability.
+- Resolve superseded proposed_product_id values when displaying
+  historical matching reviews.
+
+Current verified totals:
+
+- Stored products: 35,343
+- Visible products: 35,287
+- Listings: 35,349
+- Canonical groups: 49
+- Canonical mappings: 56
+- Matching reviews: 155
+- Matching predictions: 766

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict uttin9xczAYsEGd9507RiQDyYT6txegYuOExtvHIgiTOQlOA4THReIeyeXVz9Sl
+\restrict Oyomuy5ehk5N40NE1yZytbtB5CHFzj7i72r9CsiNzYZwS6eYjmyDq0t9NpzFzy0
 
 -- Dumped from database version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
 -- Dumped by pg_dump version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
@@ -122,6 +122,21 @@ ALTER TABLE pricematch.alert_events ALTER COLUMN id ADD GENERATED ALWAYS AS IDEN
     NO MINVALUE
     NO MAXVALUE
     CACHE 1
+);
+
+
+--
+-- Name: canonical_listing_audit; Type: TABLE; Schema: pricematch; Owner: -
+--
+
+CREATE TABLE pricematch.canonical_listing_audit (
+    listing_id bigint NOT NULL,
+    original_product_id bigint NOT NULL,
+    original_category_id bigint,
+    matching_run_id bigint NOT NULL,
+    original_product_updated_at timestamp with time zone NOT NULL,
+    original_listing_specs jsonb NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
 );
 
 
@@ -541,6 +556,23 @@ ALTER TABLE pricematch.price_alerts ALTER COLUMN id ADD GENERATED ALWAYS AS IDEN
 
 
 --
+-- Name: product_canonical_map; Type: TABLE; Schema: pricematch; Owner: -
+--
+
+CREATE TABLE pricematch.product_canonical_map (
+    original_product_id bigint NOT NULL,
+    canonical_product_id bigint NOT NULL,
+    matching_run_id bigint NOT NULL,
+    identity_key text NOT NULL,
+    method text NOT NULL,
+    original_category_id bigint,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT product_canonical_map_check CHECK ((original_product_id <> canonical_product_id)),
+    CONSTRAINT product_canonical_map_identity_key_check CHECK ((length(TRIM(BOTH FROM identity_key)) > 0))
+);
+
+
+--
 -- Name: products; Type: TABLE; Schema: pricematch; Owner: -
 --
 
@@ -643,6 +675,29 @@ ALTER TABLE pricematch.service_comparison_staging ALTER COLUMN id ADD GENERATED 
     NO MAXVALUE
     CACHE 1
 );
+
+
+--
+-- Name: v_canonical_products; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_canonical_products AS
+ SELECT id,
+    name,
+    brand,
+    model,
+    variant,
+    barcode,
+    category_code,
+    specifications,
+    image_url,
+    created_at,
+    updated_at,
+    category_id
+   FROM pricematch.products p
+  WHERE (NOT (EXISTS ( SELECT 1
+           FROM pricematch.product_canonical_map m
+          WHERE (m.original_product_id = p.id))));
 
 
 --
@@ -892,6 +947,14 @@ ALTER TABLE ONLY pricematch.alert_events
 
 
 --
+-- Name: canonical_listing_audit canonical_listing_audit_pkey; Type: CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.canonical_listing_audit
+    ADD CONSTRAINT canonical_listing_audit_pkey PRIMARY KEY (listing_id);
+
+
+--
 -- Name: catalog_staging catalog_staging_dataset_version_source_file_record_key_key; Type: CONSTRAINT; Schema: pricematch; Owner: -
 --
 
@@ -1060,6 +1123,14 @@ ALTER TABLE ONLY pricematch.price_alerts
 
 
 --
+-- Name: product_canonical_map product_canonical_map_pkey; Type: CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.product_canonical_map
+    ADD CONSTRAINT product_canonical_map_pkey PRIMARY KEY (original_product_id);
+
+
+--
 -- Name: products products_barcode_key; Type: CONSTRAINT; Schema: pricematch; Owner: -
 --
 
@@ -1161,6 +1232,13 @@ CREATE INDEX comparison_pairs_b_idx ON pricematch.comparison_pairs USING btree (
 --
 
 CREATE INDEX favorites_product_idx ON pricematch.favorites USING btree (product_id);
+
+
+--
+-- Name: idx_canonical_map_target; Type: INDEX; Schema: pricematch; Owner: -
+--
+
+CREATE INDEX idx_canonical_map_target ON pricematch.product_canonical_map USING btree (canonical_product_id);
 
 
 --
@@ -1323,6 +1401,38 @@ CREATE TRIGGER matching_predictions_pair_check BEFORE INSERT OR UPDATE ON pricem
 
 ALTER TABLE ONLY pricematch.alert_events
     ADD CONSTRAINT alert_events_alert_id_fkey FOREIGN KEY (alert_id) REFERENCES pricematch.price_alerts(id) ON DELETE CASCADE;
+
+
+--
+-- Name: canonical_listing_audit canonical_listing_audit_listing_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.canonical_listing_audit
+    ADD CONSTRAINT canonical_listing_audit_listing_id_fkey FOREIGN KEY (listing_id) REFERENCES pricematch.listings(id);
+
+
+--
+-- Name: canonical_listing_audit canonical_listing_audit_matching_run_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.canonical_listing_audit
+    ADD CONSTRAINT canonical_listing_audit_matching_run_id_fkey FOREIGN KEY (matching_run_id) REFERENCES pricematch.matching_runs(id);
+
+
+--
+-- Name: canonical_listing_audit canonical_listing_audit_original_category_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.canonical_listing_audit
+    ADD CONSTRAINT canonical_listing_audit_original_category_id_fkey FOREIGN KEY (original_category_id) REFERENCES pricematch.categories(id);
+
+
+--
+-- Name: canonical_listing_audit canonical_listing_audit_original_product_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.canonical_listing_audit
+    ADD CONSTRAINT canonical_listing_audit_original_product_id_fkey FOREIGN KEY (original_product_id) REFERENCES pricematch.products(id);
 
 
 --
@@ -1494,6 +1604,38 @@ ALTER TABLE ONLY pricematch.price_alerts
 
 
 --
+-- Name: product_canonical_map product_canonical_map_canonical_product_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.product_canonical_map
+    ADD CONSTRAINT product_canonical_map_canonical_product_id_fkey FOREIGN KEY (canonical_product_id) REFERENCES pricematch.products(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: product_canonical_map product_canonical_map_matching_run_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.product_canonical_map
+    ADD CONSTRAINT product_canonical_map_matching_run_id_fkey FOREIGN KEY (matching_run_id) REFERENCES pricematch.matching_runs(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: product_canonical_map product_canonical_map_original_category_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.product_canonical_map
+    ADD CONSTRAINT product_canonical_map_original_category_id_fkey FOREIGN KEY (original_category_id) REFERENCES pricematch.categories(id);
+
+
+--
+-- Name: product_canonical_map product_canonical_map_original_product_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.product_canonical_map
+    ADD CONSTRAINT product_canonical_map_original_product_id_fkey FOREIGN KEY (original_product_id) REFERENCES pricematch.products(id) ON DELETE RESTRICT;
+
+
+--
 -- Name: products products_category_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
 --
 
@@ -1513,4 +1655,4 @@ ALTER TABLE ONLY pricematch.sample_prices
 -- PostgreSQL database dump complete
 --
 
-\unrestrict uttin9xczAYsEGd9507RiQDyYT6txegYuOExtvHIgiTOQlOA4THReIeyeXVz9Sl
+\unrestrict Oyomuy5ehk5N40NE1yZytbtB5CHFzj7i72r9CsiNzYZwS6eYjmyDq0t9NpzFzy0
