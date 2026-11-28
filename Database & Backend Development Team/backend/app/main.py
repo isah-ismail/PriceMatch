@@ -12,11 +12,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import __version__
 from .config import get_settings
 from .errors import install_error_handlers
-from .routers import catalog, health, products
+from .routers import alerts, catalog, favorites, health, products
 
 DESCRIPTION = """
 PriceMatch backend (Team 03). Search products, list every store's offer for a
-product sorted by price, and read price history.
+product sorted by price, read price history, keep favorites and price alerts.
 
 All errors share one shape:
 
@@ -38,7 +38,7 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
-        allow_methods=["GET"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["*"],
     )
     install_error_handlers(app)
@@ -46,6 +46,8 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(products.router, prefix=settings.api_prefix)
     app.include_router(catalog.router, prefix=settings.api_prefix)
+    app.include_router(favorites.router, prefix=settings.api_prefix)
+    app.include_router(alerts.router, prefix=settings.api_prefix)
     return app
 
 

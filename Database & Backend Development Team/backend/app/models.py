@@ -1,5 +1,6 @@
 """ORM models mirroring ``database/migrations/001_initial_schema.sql`` and
-``002_listing_identity.sql``.
+``002_listing_identity.sql``. ``favorites`` and ``price_alerts`` are proposed in
+``sql/favorites_price_alerts.sql`` until they land in a migration.
 
 Keep these in sync with the migrations. If the database team adds a migration,
 update the matching model here.
@@ -22,6 +23,7 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    UniqueConstraint,
     func,
     text,
 )
@@ -79,6 +81,8 @@ class Product(Base):
     category: Mapped[Category] = relationship(back_populates="products")
     brand: Mapped[Brand | None] = relationship(back_populates="products")
     offers: Mapped[list[Offer]] = relationship(back_populates="product")
+    favorites: Mapped[list[Favorite]] = relationship(back_populates="product")
+    alerts: Mapped[list[PriceAlert]] = relationship(back_populates="product")
 
 
 class Retailer(Base):
@@ -144,3 +148,36 @@ class PriceHistory(Base):
     )
 
     offer: Mapped[Offer] = relationship(back_populates="history")
+
+
+class Favorite(Base):
+    __tablename__ = "favorites"
+    __table_args__ = (UniqueConstraint("user_key", "product_id", name="uq_favorites_user_product"),)
+
+    favorite_id: Mapped[int] = mapped_column(PK, Identity(always=True), primary_key=True)
+    user_key: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    product_id: Mapped[int] = mapped_column(ForeignKey("products.product_id"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.current_timestamp()
+    )
+
+    product: Mapped[Product] = relationship(back_populates="favorites")
+
+
+class PriceAlert(Base):
+    __tablename__ = "price_alerts"
+    __table_args__ = (
+        CheckConstraint("target_price > 0", name="price_alerts_target_price_positive"),
+        Index("idx_price_alerts_user", "user_key"),
+    )
+
+    alert_id: Mapped[int] = mapped_column(PK, Identity(always=True), primary_key=True)
+    user_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    product_id: Mapped[int] = mapped_column(ForeignKey("products.product_id"), nullable=False)
+    target_price: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default=text("true"))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.current_timestamp()
+    )
+
+    product: Mapped[Product] = relationship(back_populates="alerts")

@@ -25,6 +25,18 @@ class OfferSortOption(str, Enum):
     price_desc = "price_desc"
 
 
+class StockStatus(str, Enum):
+    in_stock = "in_stock"
+    out_of_stock = "out_of_stock"
+    unknown = "unknown"
+
+    @classmethod
+    def from_flag(cls, in_stock: bool | None) -> StockStatus:
+        if in_stock is None:
+            return cls.unknown
+        return cls.in_stock if in_stock else cls.out_of_stock
+
+
 # ---------------------------------------------------------------- shared bits
 
 
@@ -119,8 +131,9 @@ class OfferOut(BaseModel):
     price: Decimal = Field(description="Current price, 2 decimals")
     currency: str
     in_stock: bool | None = Field(None, description="true/false, or null when the store does not say")
+    stock_status: StockStatus = Field(StockStatus.unknown, description="in_stock | out_of_stock | unknown")
     last_updated: datetime
-    is_lowest: bool = Field(False, description="True for the cheapest in-stock offer of the product")
+    is_lowest: bool = Field(False, description="True for the cheapest offer that is not out of stock")
 
 
 class ProductSummary(BaseModel):
@@ -135,7 +148,8 @@ class ProductSummary(BaseModel):
     model: str | None = None
     variant: str | None = None
     image_url: str | None = None
-    lowest_price: Decimal | None = Field(None, description="Cheapest in-stock offer; null if no offer")
+    lowest_price: Decimal | None = Field(None, description="Cheapest offer not reported out of stock; null if no offer")
+    stock_status: StockStatus | None = Field(None, description="Stock of the lowest-price offer: in_stock | unknown")
     currency: str = "TRY"
     offer_count: int = 0
     retailer_count: int = 0
@@ -162,6 +176,37 @@ class ProductHistory(BaseModel):
     product_id: int
     days: int
     series: list[OfferHistory]
+
+
+# -------------------------------------------------------- favorites & alerts
+
+
+class UserKey(BaseModel):
+    user_key: str = Field(min_length=1, max_length=64, description="Anonymous id kept by the browser (localStorage)")
+
+
+class FavoriteIn(UserKey):
+    product_id: int = Field(ge=1)
+
+
+class FavoriteOut(BaseModel):
+    favorite_id: int
+    created_at: datetime
+    product: ProductSummary
+
+
+class PriceAlertIn(UserKey):
+    product_id: int = Field(ge=1)
+    target_price: Decimal = Field(gt=0, description="Notify when the lowest price is at or below this")
+
+
+class PriceAlertOut(BaseModel):
+    alert_id: int
+    target_price: Decimal
+    is_active: bool
+    triggered: bool = Field(description="lowest_price is at or below target_price right now")
+    created_at: datetime
+    product: ProductSummary
 
 
 # ------------------------------------------------------------------- health

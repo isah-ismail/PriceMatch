@@ -1,7 +1,7 @@
 # Backend ↔ other teams
 
 What the backend consumes, what it produces, and what is still open.
-Owner: Yake (Backend & API). Updated 2026‑10‑30.
+Owner: Yake (Backend & API). Updated 2026‑11‑28.
 
 ## Fatima — database (Team 03)
 
@@ -18,6 +18,15 @@ Owner: Yake (Backend & API). Updated 2026‑10‑30.
 * `scripts/seed_demo_data.py` writes `listing_id` and `condition` from Team 01's spec files and no longer
   drops rows without a URL. Fatima's `scripts/import_week3.py` is the primary loader; the seed script stays
   for local demo data.
+
+**Favorites and price alerts (28 Nov):** the endpoints need two small tables of our own,
+`favorites` and `price_alerts`, proposed in `backend/sql/favorites_price_alerts.sql`. They only reference
+`products.product_id`, so they fit the new `pricematch` schema unchanged. Please fold them into the next migration.
+
+**Shared inflation database (server 195):** waiting for the final schema. Planned mapping, so nothing is
+rewritten twice: `pricematch.products` → `Product`, `pricematch.listings` → `Offer`, latest price and history
+from the shared `raw_prices` by `raw_product_id`, store names via `sources` → `retailers`. Response shapes in
+`API.md` stay the same.
 
 **Original requests for migration `002`** (kept for the record; the first three are done):
 
@@ -68,7 +77,8 @@ Give me that file and the backend will import it into `products` / `offers` (a s
 * Search page → `GET /api/v1/products?q=…&page=…`; filter menus → `/categories`, `/brands`, `/retailers`.
 * Product page → `GET /api/v1/products/{id}` (offers already sorted, `is_lowest` flagged, `product_url` is the "go to store" link).
 * Price chart → `GET /api/v1/products/{id}/history?days=30`.
-* `image_url` can be `null` (Beymen) — show a placeholder. `in_stock` can be `null` — show nothing rather than "in stock".
+* `image_url` can be `null` (Beymen) — show a placeholder. Use `stock_status` (`in_stock` / `out_of_stock` / `unknown`) for the stock badge; `unknown` must not be shown as "stokta".
+* Favorites and alerts: generate a `user_key` once with `crypto.randomUUID()`, keep it in `localStorage`, send it on every `/favorites` and `/alerts` call. Details in `API.md`.
 * Errors always have `error.code`; switch on it, show `error.message`.
 * CORS is open in dev. Tell me the deployed origin and I will put it in `CORS_ORIGINS`.
 

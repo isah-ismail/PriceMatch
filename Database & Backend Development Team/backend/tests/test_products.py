@@ -34,8 +34,16 @@ def test_search_lowest_price_ignores_out_of_stock(client, ids):
     # Beymen (119999) is out of stock; Samsung (122679.38, stock unknown) counts.
     assert Decimal(item["lowest_price"]) == Decimal("122679.38")
     assert item["offer_count"] == 3 and item["retailer_count"] == 3
+    assert item["stock_status"] == "unknown"
     assert item["brand"] == {"brand_id": ids["b_apple"], "name": "Apple"}
-    assert item["category"]["category_id"] == ids["c_iphone"]
+    assert item["category"]["category_id"] == ids["c_iphone_pro"]
+
+
+def test_search_stock_status_of_lowest_offer(client, ids):
+    items = {i["product_id"]: i for i in client.get(f"{API}/products").json()["items"]}
+    assert items[ids["p_single"]]["stock_status"] == "in_stock"
+    assert items[ids["p_multi"]]["stock_status"] == "unknown"
+    assert items[ids["p_no_offers"]]["stock_status"] is None
 
 
 def test_search_product_without_offers_has_null_price(client, ids):
@@ -61,8 +69,9 @@ def test_search_filters(client, ids):
     def total(qs):
         return client.get(f"{API}/products?{qs}").json()["meta"]["total_items"]
 
+    assert total(f"category_id={ids['c_iphone_pro']}") == 1
     assert total(f"category_id={ids['c_iphone']}") == 1
-    assert total(f"category_id={ids['c_phones']}") == 2  # parent includes sub-category
+    assert total(f"category_id={ids['c_phones']}") == 2  # three levels deep
     assert total(f"category_id={ids['c_acc']}") == 2
     assert total(f"brand_id={ids['b_apple']}") == 2
     assert total(f"retailer_id={ids['r_beymen']}") == 1
@@ -71,6 +80,17 @@ def test_search_filters(client, ids):
     assert total("max_price=500") == 1
     assert total("in_stock=true") == 3
     assert total("in_stock=false") == 1
+
+
+def test_search_by_retailer_uses_only_that_store(client, ids):
+    item = client.get(f"{API}/products?q=iphone 17 pro 256&retailer_id={ids['r_pozitif']}").json()["items"][0]
+    assert item["lowest_price"] == "125999.00" and item["stock_status"] == "in_stock"
+    assert item["offer_count"] == 1 and item["retailer_count"] == 1
+
+    beymen = client.get(f"{API}/products?retailer_id={ids['r_beymen']}").json()["items"]
+    assert [i["lowest_price"] for i in beymen] == [None]
+    assert client.get(f"{API}/products?retailer_id={ids['r_beymen']}&in_stock=true").json()["items"] == []
+    assert client.get(f"{API}/products?retailer_id={ids['r_samsung']}&max_price=20000").json()["meta"]["total_items"] == 1
 
 
 def test_search_pagination(client):
@@ -117,6 +137,8 @@ def test_product_detail_offers_sorted_and_lowest_flagged(client, ids):
     assert [o["retailer"]["name"] for o in offers] == ["Beymen", "Samsung", "Pozitif Teknoloji"]
     assert [o["is_lowest"] for o in offers] == [False, True, False]
     assert offers[0]["in_stock"] is False and offers[1]["in_stock"] is None
+    assert [o["stock_status"] for o in offers] == ["out_of_stock", "unknown", "in_stock"]
+    assert body["stock_status"] == "unknown"
     assert offers[0]["product_url"].startswith("https://www.beymen.com/")
     assert offers[0]["retailer_product_id"] == "1865304"
     assert offers[0]["currency"] == "TRY" and offers[0]["last_updated"]
@@ -188,8 +210,8 @@ def test_offers_endpoint(client, ids):
     assert [o["price"] for o in desc] == ["125999.00", "122679.38", "119999.00"]
 
     in_stock = client.get(f"{API}/products/{ids['p_multi']}/offers?in_stock_only=true").json()
-    assert [o["retailer"]["name"] for o in in_stock] == ["Samsung", "Pozitif Teknoloji"]
-    assert in_stock[0]["is_lowest"] is True
+    assert [o["retailer"]["name"] for o in in_stock] == ["Pozitif Teknoloji"]
+    assert in_stock[0]["is_lowest"] is False
 
     assert client.get(f"{API}/products/{ids['p_no_offers']}/offers").json() == []
     assert client.get(f"{API}/products/424242/offers").status_code == 404

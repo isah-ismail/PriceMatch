@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.database import Base, get_db, make_engine
 from app.main import app
-from app.models import Brand, Category, Offer, PriceHistory, Product, Retailer
+from app.models import Brand, Category, Favorite, Offer, PriceAlert, PriceHistory, Product, Retailer
 
 TEST_URL = os.environ.get("TEST_DATABASE_URL", "sqlite://")
 
@@ -43,12 +43,13 @@ def seeded(engine) -> dict:
         sams = Brand(name="Samsung")
         phones = Category(name="Telefon")
         iphone = Category(name="iPhone", parent=phones)
+        iphone_pro = Category(name="iPhone 17 Pro", parent=iphone)
         accessories = Category(name="Aksesuar")
-        db.add_all([pozitif, samsung, beymen, apple, sams, phones, iphone, accessories])
+        db.add_all([pozitif, samsung, beymen, apple, sams, phones, iphone, iphone_pro, accessories])
         db.flush()
 
         # Product sold by 3 stores; Beymen is cheapest but out of stock.
-        p1 = Product(name="iPhone 17 Pro 256GB Kozmik Turuncu", brand=apple, category=iphone,
+        p1 = Product(name="iPhone 17 Pro 256GB Kozmik Turuncu", brand=apple, category=iphone_pro,
                      model="MG8Q4TU/A", variant="256 GB · Kozmik Turuncu", image_url="https://img/1.webp")
         # Product sold by one store.
         p2 = Product(name="Galaxy A18 128GB Açık Mavi", brand=sams, category=phones, model="SM-A185FLBDTUR")
@@ -87,7 +88,7 @@ def seeded(engine) -> dict:
             "p_multi": p1.product_id, "p_single": p2.product_id, "p_no_offers": p3.product_id, "p_cheap": p4.product_id,
             "r_pozitif": pozitif.retailer_id, "r_samsung": samsung.retailer_id, "r_beymen": beymen.retailer_id,
             "b_apple": apple.brand_id, "c_phones": phones.category_id, "c_iphone": iphone.category_id,
-            "c_acc": accessories.category_id, "o_pozitif": o1.offer_id, "o_beymen": o2.offer_id,
+            "c_iphone_pro": iphone_pro.category_id, "c_acc": accessories.category_id, "o_pozitif": o1.offer_id, "o_beymen": o2.offer_id,
         }
 
 
@@ -111,3 +112,12 @@ def client(engine, seeded) -> TestClient:
 @pytest.fixture
 def ids(seeded) -> dict:
     return seeded
+
+
+@pytest.fixture
+def clean_user_tables(engine):
+    yield
+    with Session(engine) as db:
+        db.query(Favorite).delete()
+        db.query(PriceAlert).delete()
+        db.commit()

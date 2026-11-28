@@ -2,7 +2,8 @@
 
 FastAPI service that sits between Fatima's PostgreSQL schema and Isah's frontend.
 It answers three questions: *which products match my search?*, *who sells this
-product and for how much?*, *how did its price change?*
+product and for how much?*, *how did its price change?* It also keeps each
+browser's favorites and price alerts.
 
 | | |
 |---|---|
@@ -22,6 +23,8 @@ product and for how much?*, *how did its price change?*
 | GET | `/api/v1/products/{id}/offers` | Offers only (sort, in-stock filter) |
 | GET | `/api/v1/products/{id}/history` | Price history per offer |
 | GET | `/api/v1/categories` · `/brands` · `/retailers` | Filter lists with counts |
+| GET / POST / DELETE | `/api/v1/favorites` | Favorite products per anonymous `user_key` |
+| GET / POST / PATCH / DELETE | `/api/v1/alerts` | Price alerts; `triggered` when the lowest price reaches the target |
 
 All errors share one envelope: `{"error": {"code", "message", "details"}}`.
 
@@ -54,7 +57,12 @@ No local PostgreSQL? Run one in Docker:
 docker run -d --name pricematch-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=pricematch_db -p 5432:5432 postgres:17-alpine
 docker exec -i pricematch-pg psql -U postgres -d pricematch_db < ../database/migrations/000_migration_tracking.sql
 docker exec -i pricematch-pg psql -U postgres -d pricematch_db < ../database/migrations/001_initial_schema.sql
+docker exec -i pricematch-pg psql -U postgres -d pricematch_db < ../database/migrations/002_listing_identity.sql
+docker exec -i pricematch-pg psql -U postgres -d pricematch_db < sql/favorites_price_alerts.sql
 ```
+
+`sql/favorites_price_alerts.sql` creates the two tables behind `/favorites` and `/alerts`. It is a
+proposal for the database team's next migration; the ORM in `app/models.py` matches it.
 
 ### Environment variables
 
@@ -88,7 +96,7 @@ touch a non-empty database.
 ## Tests
 
 ```bash
-pytest                       # 23 tests on an in-memory SQLite copy of the schema, < 1 s
+pytest                       # 31 tests on an in-memory SQLite copy of the schema, < 1 s
 TEST_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/pricematch_test pytest   # same tests on PostgreSQL
 ```
 
@@ -102,12 +110,13 @@ backend/
     main.py            FastAPI app factory, CORS, routers
     config.py          Settings from .env / environment
     database.py        engine + session dependency
-    models.py          ORM mirror of database/migrations/001_initial_schema.sql
-    schemas.py         Pydantic response models (= JSON contract)
+    models.py          ORM mirror of database/migrations/001 + 002 and sql/favorites_price_alerts.sql
+    schemas.py         Pydantic request/response models (= JSON contract)
     errors.py          one error envelope for 404 / 422 / 500 / 503
-    routers/           health, products, catalog (thin HTTP layer)
-    services/          SQL queries (search, offers, history, catalog lists)
+    routers/           health, products, catalog, favorites, alerts (thin HTTP layer)
+    services/          SQL queries (search, offers, history, catalog lists, favorites, alerts)
   scripts/seed_demo_data.py
+  sql/favorites_price_alerts.sql
   tests/               pytest + FastAPI TestClient
   API.md  INTEGRATION.md  requests.http  .env.example  requirements.txt
 ```
@@ -124,6 +133,20 @@ backend/
 | 6 | Integrate Team 02 matching output, response times | **waiting on Team 02** (format agreed in `INTEGRATION.md`) |
 | 7 | Edge-case tests, response times, defects | partial: tests exist; perf work (pg_trgm, indexes) not started |
 | 8 | Final docs + demo | — |
+
+Changes on 28 Nov (review notes from Fatima, Ayşe's INT-10):
+
+* Stock is three-valued everywhere: `stock_status` = `in_stock` / `out_of_stock` / `unknown` on offers and on
+  search cards. `in_stock=true` and `in_stock_only=true` now require a confirmed `true`; unknown stock no longer
+  passes as in stock. `lowest_price` still skips only offers reported out of stock.
+* `retailer_id` filter: price, offer and store counts come from that store only, so a Beymen filter can no longer
+  show Pozitif's cheaper price.
+* `category_id` filters and `product_count` roll up the whole category subtree (three-level hierarchy ready).
+* New `/favorites` and `/alerts` endpoints (tables in `sql/favorites_price_alerts.sql`).
+
+Next: move the ORM and queries to the shared inflation database on server 195 (`pricematch` schema,
+`listings`, shared `raw_prices` / `sources` / `retailers`) once the final schema arrives. The response
+shapes above stay as they are.
 
 Known gaps / next steps:
 

@@ -7,8 +7,10 @@ def test_categories_parents_first_with_counts(client, ids):
     cats = {c["category_id"]: c for c in r.json()}
     assert cats[ids["c_phones"]]["parent_category_id"] is None
     assert cats[ids["c_iphone"]]["parent_category_id"] == ids["c_phones"]
-    assert cats[ids["c_iphone"]]["product_count"] == 1
-    assert cats[ids["c_phones"]]["product_count"] == 2  # own + sub-category
+    assert cats[ids["c_iphone_pro"]]["parent_category_id"] == ids["c_iphone"]
+    assert cats[ids["c_iphone_pro"]]["product_count"] == 1
+    assert cats[ids["c_iphone"]]["product_count"] == 1  # only via the sub-category
+    assert cats[ids["c_phones"]]["product_count"] == 2  # all descendants
     assert cats[ids["c_acc"]]["product_count"] == 2
     assert r.json()[0]["parent_category_id"] is None
 
