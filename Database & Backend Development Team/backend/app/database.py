@@ -25,6 +25,8 @@ def make_engine(url: str | None = None, echo: bool | None = None):
         from sqlalchemy.pool import StaticPool
 
         kwargs.update(connect_args={"check_same_thread": False}, poolclass=StaticPool)
+    elif settings.db_schema:
+        kwargs["connect_args"] = {"options": f"-c search_path={settings.db_schema},public"}
     return create_engine(url, **kwargs)
 
 
