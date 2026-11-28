@@ -1,8 +1,9 @@
 """SQLAlchemy engine / session wiring.
 
-The schema itself is owned by the database team and lives in
-``../database/migrations``. The ORM models in ``models.py`` mirror it; they do
-not create tables in production. Tests create tables from the models on SQLite.
+The schema is owned by the database team (``../database/handover``). The ORM
+models in ``models.py`` mirror it and never create tables in production; the
+``DB_SCHEMA`` setting puts the ``pricematch`` schema on the connection's
+search path. Tests create the tables from the models on SQLite or PostgreSQL.
 """
 
 from collections.abc import Generator

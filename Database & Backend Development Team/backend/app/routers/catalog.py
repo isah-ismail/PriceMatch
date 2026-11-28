@@ -8,12 +8,12 @@ from ..services import products as svc
 router = APIRouter(tags=["catalog"])
 
 
-@router.get("/categories", response_model=list[CategoryOut], summary="All categories (parents first)")
+@router.get("/categories", response_model=list[CategoryOut], summary="Active categories (parents first) with product counts over the whole subtree")
 def categories(db: Session = Depends(get_db)) -> list[CategoryOut]:
     return [CategoryOut.model_validate(c) for c in svc.list_categories(db)]
 
 
-@router.get("/brands", response_model=list[BrandOut], summary="All brands")
+@router.get("/brands", response_model=list[BrandOut], summary="Brand names with product counts")
 def brands(db: Session = Depends(get_db)) -> list[BrandOut]:
     return [BrandOut.model_validate(b) for b in svc.list_brands(db)]
 

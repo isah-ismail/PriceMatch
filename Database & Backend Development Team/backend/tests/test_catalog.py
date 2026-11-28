@@ -1,11 +1,12 @@
 API = "/api/v1"
 
 
-def test_categories_parents_first_with_counts(client, ids):
+def test_categories_parents_first_with_subtree_counts(client, ids):
     r = client.get(f"{API}/categories")
     assert r.status_code == 200
     cats = {c["category_id"]: c for c in r.json()}
     assert cats[ids["c_phones"]]["parent_category_id"] is None
+    assert cats[ids["c_phones"]]["slug"] == "telefon"
     assert cats[ids["c_iphone"]]["parent_category_id"] == ids["c_phones"]
     assert cats[ids["c_iphone_pro"]]["parent_category_id"] == ids["c_iphone"]
     assert cats[ids["c_iphone_pro"]]["product_count"] == 1
@@ -15,15 +16,17 @@ def test_categories_parents_first_with_counts(client, ids):
     assert r.json()[0]["parent_category_id"] is None
 
 
-def test_brands(client, ids):
-    brands = {b["name"]: b for b in client.get(f"{API}/brands").json()}
-    assert brands["Apple"]["brand_id"] == ids["b_apple"] and brands["Apple"]["product_count"] == 2
-    assert brands["Samsung"]["product_count"] == 1
+def test_brands_are_names_with_counts(client):
+    assert client.get(f"{API}/brands").json() == [
+        {"name": "Apple", "product_count": 2},
+        {"name": "Samsung", "product_count": 1},
+    ]
 
 
-def test_retailers(client, ids):
+def test_retailers(client):
     retailers = {r["name"]: r for r in client.get(f"{API}/retailers").json()}
-    assert retailers["Pozitif Teknoloji"]["offer_count"] == 2
+    assert retailers["Pozitif Teknoloji"]["offer_count"] == 3
     assert retailers["Samsung"]["offer_count"] == 2
-    assert retailers["Beymen"]["offer_count"] == 1
-    assert retailers["Beymen"]["website_url"] == "https://www.beymen.com"
+    assert retailers["Beymen"] == {
+        "retailer_id": "beymen", "name": "Beymen", "website_url": "https://www.beymen.com", "offer_count": 1,
+    }

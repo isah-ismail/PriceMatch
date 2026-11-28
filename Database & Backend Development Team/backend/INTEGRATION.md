@@ -1,90 +1,78 @@
 # Backend ↔ other teams
 
 What the backend consumes, what it produces, and what is still open.
-Owner: Yake (Backend & API). Updated 2026‑11‑28.
+Owner: Yake (Backend & API). Updated 2026‑11‑28 (shared database integration).
 
 ## Fatima — database (Team 03)
 
-**Using now:** migrations `001_initial_schema.sql` + `002_listing_identity.sql`.
-`app/models.py` mirrors them; please ping me whenever you add a migration so I update the ORM.
+**Using now:** the `pricematch` schema on the shared inflation database (server 195, database `enf`),
+as documented in [`../database/handover/BACKEND_INTEGRATION.md`](../database/handover/BACKEND_INTEGRATION.md).
+The standalone `pricematch_db` and migrations 000–002 are gone from the backend.
 
-**Migration 002 landed (Fatima, 16 Nov) and the backend follows it since 20 Nov:**
-
-* `offers.listing_id` (unique when not null) and `offers.condition` (`new`/`display`/`used`, default `new`)
-  are in the ORM and returned by every offer payload (`OfferOut.listing_id`, `OfferOut.condition`).
-* `offers.product_url` is nullable: the API returns `"product_url": null` instead of failing.
-* `UNIQUE (retailer_id, product_url)` is gone; variants may share a store page.
-  `idx_offers_retailer_source_id (retailer_id, retailer_product_id)` and `idx_products_model` are mirrored.
-* `scripts/seed_demo_data.py` writes `listing_id` and `condition` from Team 01's spec files and no longer
-  drops rows without a URL. Fatima's `scripts/import_week3.py` is the primary loader; the seed script stays
-  for local demo data.
-
-**Favorites and price alerts (28 Nov):** the endpoints need two small tables of our own,
-`favorites` and `price_alerts`, proposed in `backend/sql/favorites_price_alerts.sql`. They only reference
-`products.product_id`, so they fit the new `pricematch` schema unchanged. Please fold them into the next migration.
-
-**Shared inflation database (server 195):** waiting for the final schema. Planned mapping, so nothing is
-rewritten twice: `pricematch.products` → `Product`, `pricematch.listings` → `Offer`, latest price and history
-from the shared `raw_prices` by `raw_product_id`, store names via `sources` → `retailers`. Response shapes in
-`API.md` stay the same.
-
-**Original requests for migration `002`** (kept for the record; the first three are done):
-
-| Change | Why |
+| Backend reads / writes | Database object |
 |---|---|
-| `offers.product_url` → nullable, and `UNIQUE (retailer_id, retailer_product_id)` | A listing is identified by `(retailer, retailer_product_id)`. Vatan's daily prices have no URL. Today the unique key is `(retailer_id, product_url)`, so a missing URL cannot be stored. |
-| `offers.condition VARCHAR(10) NOT NULL DEFAULT 'new'` (`new` / `display` / `used`) | Team 01 asks us never to compare a *teşhir* unit with a new one. For now I encode it in `products.variant` text, which is not filterable. |
-| `products.model` should be indexed (`CREATE INDEX idx_products_model ON products(model)`) | Search matches on model code; it is also the join key for Team 02's output. |
-| Optional: `pg_trgm` extension + `GIN (name gin_trgm_ops)` on `products` | Real relevance ranking and tolerant search (`iphone` vs `İphone`). Week 7 performance item. |
-| Optional: `products.source` / `match_method` text | So the UI can say "matched by model code" vs "matched by name similarity" (Team 02 output). |
+| products, search, brands | `products` (`id`, `name`, `brand`, `model`, `variant`, `barcode`, `image_url`, `category_id`) |
+| categories, recursive filter, counts | `categories` (`id`, `parent_id`, `name`, `slug`, `is_active`, `sort_order`) |
+| offers, retailer, specs, latest price | `v_combined_latest_prices` (one row per listing) |
+| price history | `v_combined_price_history` |
+| retailers list | distinct `retailer_id` / `retailer_name` / `retailer_website` from `v_combined_latest_prices` |
+| favorites | `favorites` (`user_id`, `product_id`, `created_at`) — read, insert, delete |
+| alerts | `price_alerts` (all columns) — read, insert, update `is_active` / `last_triggered_at`, delete |
+| alert events | `alert_events` — one insert per alert and `price_date` when an alert is found triggered; `delivery_status` stays `pending` |
 
-**Queries the API runs** (so you can check indexes): per‑product `MIN(current_price) FILTER (in_stock IS NOT FALSE)`, `COUNT(DISTINCT retailer_id)` over `offers`; `ILIKE` on `products.name / model / variant` and `brands.name`; `price_history` by `offer_id` + `recorded_at >= now() - N days`. The existing `idx_offers_product_price` and `idx_price_history_offer_date` are exactly what those need.
+The ORM (`app/models.py`) mirrors those tables; `app/views.py` declares the two views.
+`DB_SCHEMA=pricematch` is put on the connection's `search_path`, so nothing is hard-coded.
+The API never reads `raw_prices` directly, never runs migrations or importers, and never merges products.
+
+**Checked against your export:** `pricematch_schema.sql` was applied on a local PostgreSQL 16 with stub
+`public.users / retailers / sources / raw_products / raw_prices` tables and the API ran against it
+(retailer via `sources.retailer_id` and via `retailer_mappings`, inflation prices and `sample_prices`,
+nullable prices, missing categories, favorites and alert events).
+
+**Open with you:**
+
+1. **User identity.** `favorites.user_id` / `price_alerts.user_id` reference `public.users`. The API takes a
+   `user_id` UUID and answers `404` for an unknown one; how the frontend gets that UUID (login) is yours to
+   decide with Isah. Until then the endpoints can be tested with an existing `public.users.id`.
+2. **Alert events on read.** The API records an `alert_events` row the first time it sees a triggered alert for a
+   given `price_date`. If you would rather have a job do that, it is one function (`services/alerts.py:_record_event`).
+3. **Read access to 195** for integration tests against real data.
+4. Later, for search quality: `pg_trgm` + GIN index on `products.name` (the existing `to_tsvector` index is not used yet).
 
 ## Umut & Esra — data (Team 01)
 
-The seed script reads your spec files unchanged (`data/specs/*_specs.csv`, columns as in your README) and joins daily prices on
-`retailer_product_id` ↔ `product_id` (Pozitif) / `id` (Samsung) / `UrunID` (Beymen). 14 days of prices gave 13,571 offers; 2,251 spec rows had no price in that window and were skipped.
-
-What would help:
-
-* A `condition` and `model_code` that are never empty strings (use empty, not `nan`).
-* Vatan: once the daily file carries a link or id, add it to `RETAILERS` in `scripts/seed_demo_data.py` (one dict entry) and it is in.
-* Esra: when the cleaned/normalised dataset exists, I will read it instead of the raw spec files. Please keep `retailer`, `retailer_product_id`, `model_code`, `name`, `brand`, `category`, `url`, `image_url`, `condition` as column names.
+Your spec files and daily prices now reach the API through Fatima's importers and the shared `raw_prices`;
+the backend no longer loads CSVs itself (the old `scripts/seed_demo_data.py` is removed). What the API shows from your data:
+`listing_key` (as `listing_id`), `title`, `product_url`, `image_url`, `item_condition`, `in_stock`, `last_seen_at`,
+and the parsed `listing_specs` (`brand`, `model_code`, `color`, `storage_gb`, …) as `specs` on every offer.
+Empty `in_stock` is shown as `unknown`, never as in stock; a listing without a price is shown with `price: null`.
 
 ## Iftikhar & Poyraz — matching (Team 02)
 
-**Today:** the seed script uses the baseline you were going to start from — listings with the same `model_code` (and same `condition`) are one product; everything else is its own product. 385 products currently have offers from 2+ listings.
-
-**Proposed output format** for your matcher (CSV or JSONL, one row per listing):
-
-| column | example | meaning |
-|---|---|---|
-| `retailer` | `Beymen` | as in the spec files |
-| `retailer_product_id` | `1865304` | join key |
-| `canonical_id` | `MG8Q4TU/A` or `grp_000123` | same value ⇒ same product |
-| `canonical_name` | `iPhone 17 Pro 256GB Kozmik Turuncu` | display name for the product |
-| `method` | `model_code` / `name_similarity` / `manual` | how the decision was made |
-| `score` | `0.93` | optional confidence |
-| `status` | `confirmed` / `uncertain` | **uncertain rows are not merged**; they stay separate products |
-
-Give me that file and the backend will import it into `products` / `offers` (a small `scripts/apply_matches.py`, not written yet because there is no input). Your evaluation set (Poyraz) can then be checked against live API answers: `GET /api/v1/products/{id}` lists exactly the listings the system considers the same product.
-
-**Known false match for your error analysis:** product `USB-C 3,5 mm Kulaklık Jakı Adaptörü MW2Q3ZM/A` currently has three offers (399 ₺, 499 ₺, 1 599 ₺). The 1 599 ₺ Beymen row is a different product whose name contains the same model code. Model code from names (Beymen) is weaker than model code from a store API (Pozitif/Samsung).
+Products are shown exactly as stored in `products` / `listings.product_id`. When your approved matches move a
+listing to a canonical product (Fatima's `match_reviews` integration), the API picks it up with no code change:
+`offer_count`, `retailer_count`, `is_lowest` and the history series are computed per `product_id`.
+The API does not merge by `model_code` or anything else on its own.
 
 ## Isah — frontend (Team 04)
 
 * Everything you need is in [`API.md`](API.md); the interactive version is `/docs`.
 * Search page → `GET /api/v1/products?q=…&page=…`; filter menus → `/categories`, `/brands`, `/retailers`.
 * Product page → `GET /api/v1/products/{id}` (offers already sorted, `is_lowest` flagged, `product_url` is the "go to store" link).
-* Price chart → `GET /api/v1/products/{id}/history?days=30`.
-* `image_url` can be `null` (Beymen) — show a placeholder. Use `stock_status` (`in_stock` / `out_of_stock` / `unknown`) for the stock badge; `unknown` must not be shown as "stokta".
-* Favorites and alerts: generate a `user_key` once with `crypto.randomUUID()`, keep it in `localStorage`, send it on every `/favorites` and `/alerts` call. Details in `API.md`.
+* Price chart → `GET /api/v1/products/{id}/history?days=30` (one point per observation date, `recorded_at` is a date).
+* **Changes with the shared database (28 Nov):**
+  * `retailer.retailer_id` is a string (`beymen`), `brand` is `{"name": "Apple"}` without an id, `brand` and `category` can be `null`.
+  * Filter by brand with `?brand=apple` (there is no `brand_id`).
+  * `price` on an offer can be `null` (no recorded price yet); show "fiyat yok" and keep the store link.
+  * Every price has a `price_date`; offers also have `price_age_days`. Show the date next to the price, it is not a live quote.
+  * Use `stock_status` (`in_stock` / `out_of_stock` / `unknown`) for the stock badge; `unknown` must not be shown as "stokta".
+  * Favorites and alerts take the signed-in user's `user_id` (UUID). Login is being coordinated with Fatima.
 * Errors always have `error.code`; switch on it, show `error.message`.
 * CORS is open in dev. Tell me the deployed origin and I will put it in `CORS_ORIGINS`.
 
 ## Ayşe — integration & deployment (Team 04)
 
-* Run instructions: `backend/README.md`. Secrets only through `.env` / environment; `.env.example` lists them.
-* Tests: `cd backend && pytest` (SQLite, no services) — the workflow `.github/workflows/backend-tests.yml` runs this on every push/PR touching the backend. Set `TEST_DATABASE_URL` in CI to also run on a PostgreSQL service container.
-* Smoke test for the integrated build: `GET /health` → 200, `GET /api/v1/products?q=iphone` → `meta.total_items > 0`, `GET /api/v1/products/{first id}` → `offers` non‑empty.
-* Hosting: the app is a plain ASGI service (`uvicorn app.main:app --host 0.0.0.0 --port $PORT`); Render/Railway/Fly all work with `DATABASE_URL` pointing at a managed PostgreSQL.
+* Run instructions: `backend/README.md`. Secrets only through `.env` / environment; `.env.example` lists them. The database credentials for 195 must never be committed.
+* Tests: `cd backend && pytest` (SQLite, no services) — the workflow `.github/workflows/backend-tests.yml` runs this and the same suite on a PostgreSQL service container (`TEST_DATABASE_URL`).
+* Smoke test for the integrated build: `GET /health` → 200, `GET /api/v1/products?q=iphone` → `meta.total_items > 0`, `GET /api/v1/products/{first id}` → `offers` non‑empty, `GET /api/v1/retailers` → 8 retailers.
+* Hosting: plain ASGI service (`uvicorn app.main:app --host 0.0.0.0 --port $PORT`) with `DATABASE_URL` pointing at server 195 and `DB_SCHEMA=pricematch`.

@@ -30,7 +30,7 @@ def _load_product(db: Session, product_id: int):
     product = svc.get_product(db, product_id)
     if product is None:
         raise NotFoundError(f"Product {product_id} not found")
-    return product
+    return product, svc.product_offers(db, product_id)
 
 
 @router.get(
@@ -39,16 +39,16 @@ def _load_product(db: Session, product_id: int):
     responses=VALIDATION,
     summary="Search products",
     description=(
-        "Full-text-ish search over product name, model code, variant and brand. "
-        "Every word in `q` must match. Results carry the cheapest in-stock price. "
-        "Default sort is `relevance`; use `price_asc` for cheapest first."
+        "Full-text-ish search over product name, brand, model code and variant. "
+        "Every word in `q` must match. Results carry the cheapest recorded price that is not out of stock, "
+        "with its observation date. Default sort is `relevance`; use `price_asc` for cheapest first."
     ),
 )
 def search_products(
     q: Annotated[str | None, Query(max_length=200, description="Search text, e.g. `iphone 17 pro 256`")] = None,
-    category_id: Annotated[int | None, Query(ge=1)] = None,
-    brand_id: Annotated[int | None, Query(ge=1)] = None,
-    retailer_id: Annotated[int | None, Query(ge=1, description="Only products sold by this store")] = None,
+    category_id: Annotated[int | None, Query(ge=1, description="The category and all its sub-categories")] = None,
+    brand: Annotated[str | None, Query(min_length=1, max_length=100, description="Exact brand name, case-insensitive")] = None,
+    retailer_id: Annotated[str | None, Query(min_length=1, max_length=64, description="Only products sold by this store, e.g. `beymen`")] = None,
     min_price: Annotated[Decimal | None, Query(ge=0)] = None,
     max_price: Annotated[Decimal | None, Query(ge=0)] = None,
     in_stock: Annotated[bool | None, Query(description="true = at least one in-stock offer")] = None,
@@ -71,7 +71,7 @@ def search_products(
         db,
         q=q,
         category_id=category_id,
-        brand_id=brand_id,
+        brand=brand,
         retailer_id=retailer_id,
         min_price=min_price,
         max_price=max_price,
@@ -98,11 +98,11 @@ def search_products(
     "/{product_id}",
     response_model=ProductDetail,
     responses={**NOT_FOUND, **VALIDATION},
-    summary="Product with all offers (cheapest first)",
+    summary="Product with all offers (cheapest first, unpriced last)",
 )
 def get_product(product_id: Annotated[int, Path(ge=1)], db: Session = Depends(get_db)) -> ProductDetail:
-    product = _load_product(db, product_id)
-    return ProductDetail.model_validate(svc.product_detail_dict(product))
+    product, offers = _load_product(db, product_id)
+    return ProductDetail.model_validate(svc.product_detail_dict(product, offers))
 
 
 @router.get(
@@ -117,22 +117,22 @@ def get_offers(
     in_stock_only: bool = False,
     db: Session = Depends(get_db),
 ) -> list[OfferOut]:
-    product = _load_product(db, product_id)
-    return [OfferOut.model_validate(o) for o in svc.sorted_offers(product.offers, sort=sort, in_stock_only=in_stock_only)]
+    _, offers = _load_product(db, product_id)
+    return [OfferOut.model_validate(o) for o in svc.sorted_offers(offers, sort=sort, in_stock_only=in_stock_only)]
 
 
 @router.get(
     "/{product_id}/history",
     response_model=ProductHistory,
     responses={**NOT_FOUND, **VALIDATION},
-    summary="Price history per offer",
+    summary="Recorded price history per offer",
 )
 def get_history(
     product_id: Annotated[int, Path(ge=1)],
     days: Annotated[int, Query(ge=1, le=365)] = 30,
-    retailer_id: Annotated[int | None, Query(ge=1)] = None,
+    retailer_id: Annotated[str | None, Query(min_length=1, max_length=64)] = None,
     db: Session = Depends(get_db),
 ) -> ProductHistory:
-    product = _load_product(db, product_id)
-    series = svc.price_history(db, product, days=days, retailer_id=retailer_id)
+    _, offers = _load_product(db, product_id)
+    series = svc.price_history(db, offers, days=days, retailer_id=retailer_id)
     return ProductHistory.model_validate({"product_id": product_id, "days": days, "series": series})
