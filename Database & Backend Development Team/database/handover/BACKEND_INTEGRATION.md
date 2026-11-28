@@ -349,3 +349,60 @@ Financial services are not currently supported by the
 physical-product favorites and price-alert foreign keys.
 
 See database/financial_integration/README.md for details.
+
+## Expanded inflation catalog - Migration 015
+
+The shared inflation catalog is accessible through PriceMatch
+views without copying raw records or historical observations.
+
+### Catalog interfaces
+
+Use pricematch.v_inflation_catalog for source-backed discovery.
+
+Use pricematch.v_inflation_unlinked_catalog when presenting
+raw-only records alongside the existing core catalog.
+
+This avoids duplicating records already linked to core listings,
+but does not guarantee elimination of all semantic duplicates.
+
+### Latest recorded price
+
+SELECT *
+FROM pricematch.get_inflation_latest_price(
+    10000000001, '01'
+);
+
+### Historical prices
+
+SELECT price_date, price
+FROM pricematch.v_inflation_price_history
+WHERE raw_product_id = 10000000001
+  AND raw_category = '01'
+  AND price_date >= CURRENT_DATE - 30
+  AND price_date <= CURRENT_DATE
+ORDER BY price_date DESC;
+
+### API integration recommendations
+
+Suggested separate routes:
+
+GET /inflation/catalog
+GET /inflation/catalog/{raw_product_id}
+GET /inflation/catalog/{raw_product_id}/history
+
+Resolve the category from the catalog before price retrieval.
+
+Use parameterized SQL, bounded page sizes, cursor pagination
+and query timeouts.
+
+Use raw_product_id as the source-backed identity.
+Do not pass raw IDs to existing core favorites or alerts.
+
+Price observations are historical records, not live offers.
+Currency and pricing units require source-level validation.
+
+Generic inflation catalog matches must remain separate
+from verified PriceMatch canonical product matches.
+
+Distributed category coverage depends on the shared
+inflation infrastructure becoming available on server 195.

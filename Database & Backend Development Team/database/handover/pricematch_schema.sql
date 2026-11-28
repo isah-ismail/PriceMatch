@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict yg9RMJuODgTg0RCPrRZXVVguNdmDV7mB39qPBTp3QjAcXEe9iphDAebJON6r8QZ
+\restrict 0DlM7RhO4Ps7JkYoMhPMkqxWB6SFod8SLgIFfUu5LuAXNEGl8w5rSGGt51dOsWU
 
 -- Dumped from database version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
 -- Dumped by pg_dump version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
@@ -87,6 +87,27 @@ BEGIN
 
     RETURN NEW;
 END;
+$$;
+
+
+--
+-- Name: get_inflation_latest_price(bigint, character); Type: FUNCTION; Schema: pricematch; Owner: -
+--
+
+CREATE FUNCTION pricematch.get_inflation_latest_price(p_raw_product_id bigint, p_category character) RETURNS TABLE(raw_product_id bigint, raw_category character, price numeric, price_date date)
+    LANGUAGE sql STABLE
+    AS $$
+    SELECT
+        p.raw_product_id,
+        p.category,
+        p.price,
+        p.price_date
+    FROM public.raw_prices p
+    WHERE p.raw_product_id=p_raw_product_id
+      AND p.category=p_category
+      AND p.price_date<=CURRENT_DATE
+    ORDER BY p.price_date DESC
+    LIMIT 1;
 $$;
 
 
@@ -1077,6 +1098,106 @@ CREATE VIEW pricematch.v_financial_comparisons AS
 
 
 --
+-- Name: v_inflation_catalog; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_inflation_catalog AS
+ SELECT r.id AS raw_product_id,
+    r.category AS raw_category,
+    r.source_id,
+    s.retailer_id,
+    rt.name AS retailer_name,
+    r.product_name,
+    r.product_key,
+    r.variant_key,
+    r.brand,
+    r.pack_qty,
+    r.pack_unit,
+    r.coicop_code,
+    r.category_number,
+    r.sub_category_number,
+    r.first_seen,
+    r.last_seen,
+    l.id AS listing_id,
+    l.product_id,
+    pm.catalog_item_id AS inflation_catalog_item_id,
+    (pm.method)::text AS inflation_match_method,
+    pm.confidence AS inflation_match_confidence,
+        CASE
+            WHEN (l.id IS NOT NULL) THEN 'core_linked'::text
+            ELSE 'raw_only'::text
+        END AS integration_status
+   FROM ((((public.raw_products r
+     LEFT JOIN public.sources s ON ((s.id = r.source_id)))
+     LEFT JOIN public.retailers rt ON ((rt.id = s.retailer_id)))
+     LEFT JOIN pricematch.listings l ON (((l.raw_product_id = r.id) AND (l.source_id = r.source_id))))
+     LEFT JOIN public.product_matches pm ON ((pm.raw_product_id = r.id)));
+
+
+--
+-- Name: v_inflation_coverage; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_inflation_coverage AS
+ SELECT raw_category,
+    source_id,
+    retailer_id,
+    retailer_name,
+    count(*) AS raw_records,
+    count(*) FILTER (WHERE (integration_status = 'core_linked'::text)) AS linked_records,
+    count(*) FILTER (WHERE (integration_status = 'raw_only'::text)) AS unlinked_records,
+    count(*) FILTER (WHERE (coicop_code IS NOT NULL)) AS classified_records,
+    count(*) FILTER (WHERE (inflation_catalog_item_id IS NOT NULL)) AS inflation_matched_records,
+    min(first_seen) AS earliest_seen,
+    max(last_seen) AS latest_seen
+   FROM pricematch.v_inflation_catalog
+  GROUP BY raw_category, source_id, retailer_id, retailer_name;
+
+
+--
+-- Name: v_inflation_price_history; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_inflation_price_history AS
+ SELECT raw_product_id,
+    category AS raw_category,
+    price_date,
+    price
+   FROM public.raw_prices;
+
+
+--
+-- Name: v_inflation_unlinked_catalog; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_inflation_unlinked_catalog AS
+ SELECT raw_product_id,
+    raw_category,
+    source_id,
+    retailer_id,
+    retailer_name,
+    product_name,
+    product_key,
+    variant_key,
+    brand,
+    pack_qty,
+    pack_unit,
+    coicop_code,
+    category_number,
+    sub_category_number,
+    first_seen,
+    last_seen,
+    listing_id,
+    product_id,
+    inflation_catalog_item_id,
+    inflation_match_method,
+    inflation_match_confidence,
+    integration_status
+   FROM pricematch.v_inflation_catalog
+  WHERE (integration_status = 'raw_only'::text);
+
+
+--
 -- Name: v_latest_prices; Type: VIEW; Schema: pricematch; Owner: -
 --
 
@@ -1900,4 +2021,4 @@ ALTER TABLE ONLY pricematch.sample_prices
 -- PostgreSQL database dump complete
 --
 
-\unrestrict yg9RMJuODgTg0RCPrRZXVVguNdmDV7mB39qPBTp3QjAcXEe9iphDAebJON6r8QZ
+\unrestrict 0DlM7RhO4Ps7JkYoMhPMkqxWB6SFod8SLgIFfUu5LuAXNEGl8w5rSGGt51dOsWU

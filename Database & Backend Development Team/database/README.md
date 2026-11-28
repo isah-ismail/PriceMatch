@@ -73,3 +73,16 @@ See financial_integration/README.md for implementation
 details and handover/BACKEND_INTEGRATION.md for API guidance.
 
 Financial services remain separate from physical products.
+
+## Expanded inflation catalog - Migration 015
+
+Deployed on November 28, 2026.
+
+Provides direct access to 498,982 inflation catalog records
+and approximately 19.23 million historical price observations
+without duplicating the shared database.
+
+The PriceMatch schema now contains 20 tables and 15 views.
+
+See inflation_integration/README.md and
+handover/BACKEND_INTEGRATION.md for integration details.
