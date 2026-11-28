@@ -406,3 +406,67 @@ from verified PriceMatch canonical product matches.
 
 Distributed category coverage depends on the shared
 inflation infrastructure becoming available on server 195.
+
+## Inflation classification - Migration 016
+
+Use pricematch.v_inflation_classified_catalog for
+category-aware inflation catalog discovery.
+
+Additional fields:
+
+- category_id
+- category_name
+- category_slug
+- matched_prefix
+- classification_status
+
+Classification status values:
+
+- coicop_mapped
+- missing_coicop
+- unmapped_coicop
+
+Category IDs may be NULL.
+
+For category browsing, filter category_id using the
+existing category hierarchy and descendant relationships.
+
+Use integration_status = 'raw_only' when combining
+inflation discovery with the core catalog.
+
+Do not interpret raw_category as the final product category.
+
+## Final database readiness - 2026-11-28
+
+- 20 tables
+- 18 views
+- 126 validated constraints
+- 63 valid indexes
+- 35,343 stored products
+- 35,287 visible canonical products
+- 35,349 listings and specifications
+- 498,982 accessible inflation records
+- 319,247 classified inflation records
+- 477 financial services
+- 52,232 financial comparison records
+- 766 matching predictions
+- 155 pending match reviews
+- 56 canonical product mappings
+- 105 audited canonical listing assignments
+
+Integrity checks found no missing listing specifications,
+invalid indexes, unvalidated constraints or listings
+assigned to superseded products.
+
+## Outstanding integration dependencies
+
+- Distributed category server connectivity.
+- Backend integration against the deployed schema.
+- Frontend and API end-to-end testing.
+- Authentication compatibility for favorites and alerts.
+- Source-level currency and pricing-unit validation.
+- Additional exact-product matching and review resolution.
+- Backup restoration testing.
+
+Do not run legacy standalone migrations against enf.
+The deployed pricematch schema is authoritative.

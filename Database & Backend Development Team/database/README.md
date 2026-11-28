@@ -86,3 +86,19 @@ The PriceMatch schema now contains 20 tables and 15 views.
 
 See inflation_integration/README.md and
 handover/BACKEND_INTEGRATION.md for integration details.
+
+## Category classification - Migration 016
+
+Deployed on November 28, 2026.
+
+Provides category-aware discovery for the expanded
+inflation catalog using the existing COICOP hierarchy.
+
+The deployed schema contains 20 tables, 18 views,
+126 validated constraints and 63 valid indexes.
+
+Migration 016 completes the planned database architecture
+for the current project milestone.
+
+See DATABASE_STATUS.md for verified deployment metrics,
+completed implementation and outstanding dependencies.

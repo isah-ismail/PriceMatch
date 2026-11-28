@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 0DlM7RhO4Ps7JkYoMhPMkqxWB6SFod8SLgIFfUu5LuAXNEGl8w5rSGGt51dOsWU
+\restrict 8OUUBJFjtLTSslTzHnYsDLYoHMJlDBbLm1IPGpufYx2qhaBec2IYk6P3nqbpIwI
 
 -- Dumped from database version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
 -- Dumped by pg_dump version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
@@ -1135,6 +1135,84 @@ CREATE VIEW pricematch.v_inflation_catalog AS
 
 
 --
+-- Name: v_inflation_category_map; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_inflation_category_map AS
+ SELECT c.code AS coicop_code,
+    m.category_id,
+    m.matched_prefix
+   FROM (public.coicop c
+     JOIN LATERAL ( SELECT cm.category_id,
+            cm.coicop_code AS matched_prefix
+           FROM pricematch.category_mappings cm
+          WHERE ((cm.source_id IS NULL) AND (cm.retailer_category IS NULL) AND (cm.coicop_code IS NOT NULL) AND (c.code ~~ (cm.coicop_code || '%'::text)))
+          ORDER BY (length(cm.coicop_code)) DESC
+         LIMIT 1) m ON (true))
+  WHERE (NOT (EXISTS ( SELECT 1
+           FROM pricematch.category_mappings cm
+          WHERE ((cm.source_id IS NULL) AND (cm.retailer_category IS NULL) AND (cm.coicop_code = m.matched_prefix) AND (cm.category_id <> m.category_id)))));
+
+
+--
+-- Name: v_inflation_classified_catalog; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_inflation_classified_catalog AS
+ SELECT r.raw_product_id,
+    r.raw_category,
+    r.source_id,
+    r.retailer_id,
+    r.retailer_name,
+    r.product_name,
+    r.product_key,
+    r.variant_key,
+    r.brand,
+    r.pack_qty,
+    r.pack_unit,
+    r.coicop_code,
+    r.category_number,
+    r.sub_category_number,
+    r.first_seen,
+    r.last_seen,
+    r.listing_id,
+    r.product_id,
+    r.inflation_catalog_item_id,
+    r.inflation_match_method,
+    r.inflation_match_confidence,
+    r.integration_status,
+    m.category_id,
+    c.name AS category_name,
+    c.slug AS category_slug,
+    m.matched_prefix,
+        CASE
+            WHEN (m.category_id IS NOT NULL) THEN 'coicop_mapped'::text
+            WHEN (r.coicop_code IS NULL) THEN 'missing_coicop'::text
+            ELSE 'unmapped_coicop'::text
+        END AS classification_status
+   FROM ((pricematch.v_inflation_catalog r
+     LEFT JOIN pricematch.v_inflation_category_map m ON ((m.coicop_code = r.coicop_code)))
+     LEFT JOIN pricematch.categories c ON ((c.id = m.category_id)));
+
+
+--
+-- Name: v_inflation_category_summary; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_inflation_category_summary AS
+ SELECT raw_category,
+    category_id,
+    category_name,
+    category_slug,
+    classification_status,
+    count(*) AS records,
+    count(*) FILTER (WHERE (integration_status = 'core_linked'::text)) AS linked_records,
+    count(*) FILTER (WHERE (integration_status = 'raw_only'::text)) AS raw_only_records
+   FROM pricematch.v_inflation_classified_catalog
+  GROUP BY raw_category, category_id, category_name, category_slug, classification_status;
+
+
+--
 -- Name: v_inflation_coverage; Type: VIEW; Schema: pricematch; Owner: -
 --
 
@@ -2021,4 +2099,4 @@ ALTER TABLE ONLY pricematch.sample_prices
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 0DlM7RhO4Ps7JkYoMhPMkqxWB6SFod8SLgIFfUu5LuAXNEGl8w5rSGGt51dOsWU
+\unrestrict 8OUUBJFjtLTSslTzHnYsDLYoHMJlDBbLm1IPGpufYx2qhaBec2IYk6P3nqbpIwI
