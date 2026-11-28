@@ -214,7 +214,7 @@ def canonical_ids(db: Session, product_ids: list[int]) -> dict[int, int]:
     """Map every id to its canonical product id (itself when not superseded)."""
     resolved = {i: i for i in product_ids}
     if product_ids:
-        rows = db.execute(select(pcm.c.product_id, pcm.c.canonical_product_id).where(pcm.c.product_id.in_(product_ids))).all()
+        rows = db.execute(select(pcm.c.original_product_id, pcm.c.canonical_product_id).where(pcm.c.original_product_id.in_(product_ids))).all()
         resolved.update({old: new for old, new in rows})
     return resolved
 

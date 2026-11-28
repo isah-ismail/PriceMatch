@@ -1,6 +1,6 @@
 # PriceMatch API contract (v1)
 
-Base URL (local): `http://127.0.0.1:8000`. Product and catalog endpoints are `GET`;
+Base URL (local): `http://127.0.0.1:8000`. Product, catalog and financial endpoints are `GET`;
 favorites and alerts also take `POST` / `PATCH` / `DELETE`. Everything returns JSON.
 Prices are strings with two decimals (`"17999.00"`) so that nothing is lost to
 floating point; `currency` is ISO‑4217 (`TRY`). Dates are `YYYY-MM-DD`, timestamps
@@ -44,7 +44,7 @@ Example 422:
 ## `GET /health`
 
 ```json
-{"status": "ok", "database": "ok", "version": "0.3.0"}
+{"status": "ok", "database": "ok", "version": "0.4.0"}
 ```
 `503` with the error envelope if the database cannot be reached.
 
@@ -315,6 +315,105 @@ the target, one `alert_events` row is recorded for that observation date
 
 A paused alert is never `triggered`. An alert on a product without a recorded price has `observed_price: null` and stays `triggered: false`.
 Another user's alert or favorite answers `404`, never someone else's data.
+
+---
+
+## Financial services (annual card fees)
+
+Credit card fees from the banks (Akbank, DenizBank, Garanti BBVA) are a separate catalog:
+`service_id` is **not** a product id and cannot be used with products, favorites or alerts.
+A fee is the latest recorded observation (`fee.observation_date`); it may be missing
+(`fee: null`), **zero is a valid fee**, and `fee.currency` is `null` when the source did not
+state it (`currency_source` says where the currency came from).
+
+### `GET /api/v1/financial/services`
+
+| Query param | Notes |
+|---|---|
+| `q` | words to match in the service or card name |
+| `retailer_id` | provider, e.g. `akbank` |
+| `fee_type` | `annual_card_fee` · `club_membership_fee` |
+| `card_role` | `primary` · `supplementary` · `not_applicable` |
+| `fee_period` | `first_year` · `subsequent_years` · `unspecified` |
+| `currency` | ISO code, e.g. `TRY` |
+| `quality_status` | e.g. `clean` |
+| `max_fee` | decimal ≥0 |
+| `sort` | `fee_asc` (default, unpriced last) · `fee_desc` · `name_asc` |
+| `page`, `page_size` | as for products |
+
+```json
+{
+  "items": [
+    {
+      "service_id": 4123,
+      "provider": {"retailer_id": "akbank", "name": "Akbank"},
+      "name": "Axess Kart Yıllık Ücret",
+      "original_name": "Axess Kart Yıllık Ücret (İlk Yıl)",
+      "card_name": "Axess",
+      "service_type": "Annual card fee",
+      "service_variant": "Asıl Kart - İlk Yıl",
+      "fee_type": "annual_card_fee",
+      "card_role": "primary",
+      "fee_period": "first_year",
+      "category_id": 148,
+      "quality_status": "clean",
+      "review_reason": null,
+      "application_status": "unknown",
+      "product_url": "https://www.akbank.com/...",
+      "fee": {"amount": "0.00", "currency": "TRY", "currency_source": "recorded_currency", "is_zero_fee": true,
+              "observation_date": "2026-11-28", "fee_age_days": 0}
+    }
+  ],
+  "meta": {"page": 1, "page_size": 20, "total_items": 477, "total_pages": 24, "has_next": true, "has_prev": false}
+}
+```
+
+### `GET /api/v1/financial/services/{service_id}`
+
+The service above plus `comparisons`: **candidates** found by the matching team, best first.
+They are not verified equivalent offers. Show `decision` and `passes_basic_fee_checks`
+(same fee type, card role, period and currency on both sides) and label anything that
+does not pass as a candidate.
+
+```json
+{
+  "service_id": 4123,
+  "...": "fields as above",
+  "comparisons": [
+    {
+      "comparison_id": 100,
+      "other_service": {"service_id": 4310, "provider_name": "Garanti BBVA", "name": "Bonus Kart Yıllık Üyelik Ücreti",
+                        "card_role": "primary", "fee_period": "first_year", "quality_status": "clean",
+                        "fee": {"amount": "850.00", "currency": "TRY", "observation_date": "2026-11-25"}},
+      "similarity": "0.8100",
+      "decision": "comparable_service",
+      "passes_basic_fee_checks": false
+    }
+  ]
+}
+```
+
+### `GET /api/v1/financial/services/{service_id}/comparisons`
+
+Same candidate objects as a bare list. `decision=comparable_service` and `passes_checks=true|false` filter them.
+
+### `GET /api/v1/financial/services/{service_id}/history`
+
+| Query param | Default | Notes |
+|---|---|---|
+| `days` | 365 | 1…730 |
+
+```json
+{"service_id": 4310, "days": 365,
+ "points": [{"recorded_at": "2026-10-19", "amount": "800.00", "currency": "TRY", "currency_source": "recorded_currency", "is_zero_fee": false},
+            {"recorded_at": "2026-11-25", "amount": "850.00", "currency": "TRY", "currency_source": "recorded_currency", "is_zero_fee": false}]}
+```
+
+### `GET /api/v1/financial/providers`
+
+```json
+[{"retailer_id": "akbank", "name": "Akbank", "service_count": 160}]
+```
 
 ---
 

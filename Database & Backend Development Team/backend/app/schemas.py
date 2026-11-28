@@ -224,6 +224,90 @@ class PriceAlertOut(BaseModel):
     product: ProductSummary
 
 
+# --------------------------------------------------------- financial services
+
+
+class FeeObservation(BaseModel):
+    amount: Decimal = Field(description="Latest recorded fee; 0 is a valid fee")
+    currency: str | None = Field(None, description="ISO code or null when the source did not say")
+    currency_source: str | None = Field(None, description="recorded_currency | explicit_source_name | unknown")
+    is_zero_fee: bool
+    observation_date: date
+    fee_age_days: int | None = None
+
+
+class ProviderRef(BaseModel):
+    retailer_id: str
+    name: str
+
+
+class FinancialServiceOut(BaseModel):
+    service_id: int = Field(description="Financial catalog id, unrelated to product ids")
+    provider: ProviderRef
+    name: str
+    original_name: str | None = None
+    card_name: str | None = None
+    service_type: str | None = None
+    service_variant: str | None = None
+    fee_type: str | None = Field(None, description="annual_card_fee | club_membership_fee")
+    card_role: str | None = Field(None, description="primary | supplementary | not_applicable")
+    fee_period: str | None = Field(None, description="first_year | subsequent_years | unspecified")
+    category_id: int | None = None
+    quality_status: str | None = None
+    review_reason: str | None = None
+    application_status: str | None = Field(None, description="closed | unknown")
+    product_url: str | None = None
+    fee: FeeObservation | None = Field(None, description="Null when no fee was recorded")
+
+
+class ComparedFee(BaseModel):
+    amount: Decimal | None = None
+    currency: str | None = None
+    observation_date: date | None = None
+
+
+class ComparedService(BaseModel):
+    service_id: int
+    provider_name: str | None = None
+    name: str | None = None
+    card_role: str | None = None
+    fee_period: str | None = None
+    quality_status: str | None = None
+    fee: ComparedFee
+
+
+class FinancialComparisonOut(BaseModel):
+    comparison_id: int
+    other_service: ComparedService
+    similarity: Decimal | None = Field(None, description="0..1")
+    decision: str | None = Field(None, description="Matching team's label, e.g. comparable_service; a candidate, not a verified match")
+    passes_basic_fee_checks: bool = Field(description="Same fee type, card role, period and currency on both sides")
+
+
+class FinancialServiceDetail(FinancialServiceOut):
+    comparisons: list[FinancialComparisonOut] = Field(default_factory=list, description="Candidates, best first")
+
+
+class FeePoint(BaseModel):
+    recorded_at: date
+    amount: Decimal
+    currency: str | None = None
+    currency_source: str | None = None
+    is_zero_fee: bool
+
+
+class FinancialFeeHistory(BaseModel):
+    service_id: int
+    days: int
+    points: list[FeePoint]
+
+
+class FinancialProviderOut(BaseModel):
+    retailer_id: str
+    name: str
+    service_count: int = 0
+
+
 # ------------------------------------------------------------------- health
 
 

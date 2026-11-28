@@ -70,6 +70,24 @@ Content-Type: application/json
 ###
 DELETE http://127.0.0.1:8000/api/v1/alerts/1?user_id=11111111-1111-1111-1111-111111111111
 
+### Financial services: cheapest annual card fees
+GET http://127.0.0.1:8000/api/v1/financial/services?card_role=primary&fee_period=first_year&sort=fee_asc
+
+###
+GET http://127.0.0.1:8000/api/v1/financial/services?retailer_id=akbank&q=axess
+
+###
+GET http://127.0.0.1:8000/api/v1/financial/services/4123
+
+###
+GET http://127.0.0.1:8000/api/v1/financial/services/4123/comparisons?decision=comparable_service
+
+###
+GET http://127.0.0.1:8000/api/v1/financial/services/4123/history?days=365
+
+###
+GET http://127.0.0.1:8000/api/v1/financial/providers
+
 ### Errors
 GET http://127.0.0.1:8000/api/v1/products/999999
 

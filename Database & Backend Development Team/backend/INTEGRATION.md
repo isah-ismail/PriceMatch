@@ -12,7 +12,7 @@ The standalone `pricematch_db` and migrations 000–002 are gone from the backen
 | Backend reads / writes | Database object |
 |---|---|
 | products, search, brands | `v_canonical_products` (`id`, `name`, `brand`, `model`, `variant`, `barcode`, `image_url`, `category_id`) |
-| superseded product ids | `product_canonical_map` (`product_id` → `canonical_product_id`); favorites and alerts are stored on the canonical id |
+| superseded product ids | `product_canonical_map` (`original_product_id` → `canonical_product_id`); favorites and alerts are stored on the canonical id |
 | categories, recursive filter, counts | `categories` (`id`, `parent_id`, `name`, `slug`, `is_active`, `sort_order`) |
 | offers, retailer, specs, latest price | `v_combined_latest_prices` (one row per listing) |
 | price history | `v_combined_price_history` |
@@ -20,6 +20,7 @@ The standalone `pricematch_db` and migrations 000–002 are gone from the backen
 | favorites | `favorites` (`user_id`, `product_id`, `created_at`) — read, insert, delete |
 | alerts | `price_alerts` (all columns) — read, insert, update `is_active` / `last_triggered_at`, delete |
 | alert events | `alert_events` — one insert per alert and `price_date` when an alert is found triggered; `delivery_status` stays `pending` |
+| financial services | `v_financial_latest_fees`, `v_financial_fee_history`, `v_financial_comparisons` (read only; `v_financial_services` is covered by the latest-fees view) |
 
 The ORM (`app/models.py`) mirrors those tables; `app/views.py` declares the two views.
 `DB_SCHEMA=pricematch` is put on the connection's `search_path`, so nothing is hard-coded.
@@ -32,9 +33,6 @@ nullable prices, missing categories, favorites and alert events).
 
 **Open with you:**
 
-0. **Canonical map columns.** I read `product_canonical_map` as `(product_id, canonical_product_id)` and
-   `v_canonical_products` with the same columns as `products`. If the names differ, it is a one-line change
-   in `app/views.py`; please confirm when the export in PR #16 is updated.
 
 1. **User identity.** `favorites.user_id` / `price_alerts.user_id` reference `public.users`. The API takes a
    `user_id` UUID and answers `404` for an unknown one; how the frontend gets that UUID (login) is yours to
@@ -42,7 +40,9 @@ nullable prices, missing categories, favorites and alert events).
 2. **Alert events on read.** The API records an `alert_events` row the first time it sees a triggered alert for a
    given `price_date`. If you would rather have a job do that, it is one function (`services/alerts.py:_record_event`).
 3. **Read access to 195** for integration tests against real data.
-4. Later, for search quality: `pg_trgm` + GIN index on `products.name` (the existing `to_tsvector` index is not used yet).
+4. **Financial comparisons** are shown as candidates with `decision` and `passes_basic_fee_checks`, never as verified
+   matches; service ids are kept apart from product ids and are not accepted by favorites or alerts.
+5. Later, for search quality: `pg_trgm` + GIN index on `products.name` (the existing `to_tsvector` index is not used yet).
 
 ## Umut & Esra — data (Team 01)
 
@@ -72,6 +72,7 @@ The API does not merge by `model_code` or anything else on its own.
   * Every price has a `price_date`; offers also have `price_age_days`. Show the date next to the price, it is not a live quote.
   * Use `stock_status` (`in_stock` / `out_of_stock` / `unknown`) for the stock badge; `unknown` must not be shown as "stokta".
   * Favorites and alerts take the signed-in user's `user_id` (UUID). Login is being coordinated with Fatima.
+  * Card fees live under `/api/v1/financial/...` with their own `service_id`; a fee can be `0.00` (valid) or `null` (not recorded), `fee.currency` can be `null`. Comparison candidates must be labelled as candidates unless `passes_basic_fee_checks` is true.
 * Errors always have `error.code`; switch on it, show `error.message`.
 * CORS is open in dev. Tell me the deployed origin and I will put it in `CORS_ORIGINS`.
 

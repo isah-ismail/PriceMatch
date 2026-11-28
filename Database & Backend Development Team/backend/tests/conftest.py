@@ -1,9 +1,10 @@
 """Test fixtures: a small, known dataset in the shape of the ``pricematch`` schema.
 
 Tables are created from the ORM models. The database views the API reads are
-stand-ins with the same column names: ``v_combined_price_history`` and
-``product_canonical_map`` are plain tables the fixture fills, ``v_combined_latest_prices``
-and ``v_canonical_products`` are created with portable SQL on top of them.
+stand-ins with the same column names: ``v_combined_price_history``,
+``product_canonical_map`` and the three ``v_financial_*`` views are plain tables the
+fixture fills, ``v_combined_latest_prices`` and ``v_canonical_products`` are created
+with portable SQL on top of them.
 
 Set ``TEST_DATABASE_URL`` to run on PostgreSQL, e.g.
 ``TEST_DATABASE_URL=postgresql+psycopg://postgres:pw@localhost:5432/pricematch_test``.
@@ -24,7 +25,9 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.database import Base, get_db, make_engine
 from app.main import app
 from app.models import AlertEvent, Category, Favorite, Listing, ListingSpec, PriceAlert, Product
-from app.views import price_history, product_canonical_map
+from app.views import financial_comparisons, financial_fee_history, financial_latest_fees, price_history, product_canonical_map
+
+FINANCIAL = [financial_latest_fees, financial_fee_history, financial_comparisons]
 
 TEST_URL = os.environ.get("TEST_DATABASE_URL", "sqlite://")
 
@@ -52,7 +55,7 @@ LEFT JOIN v_combined_price_history p ON p.listing_id = l.id
 CANONICAL_PRODUCTS_VIEW = """
 CREATE VIEW v_canonical_products AS
 SELECT p.* FROM products p
-WHERE NOT EXISTS (SELECT 1 FROM product_canonical_map m WHERE m.product_id = p.id)
+WHERE NOT EXISTS (SELECT 1 FROM product_canonical_map m WHERE m.original_product_id = p.id)
 """
 
 TODAY = date.today()
@@ -68,6 +71,8 @@ def engine():
     shared.create_all(eng)
     price_history.create(eng, checkfirst=True)
     product_canonical_map.create(eng, checkfirst=True)
+    for table in FINANCIAL:
+        table.create(eng, checkfirst=True)
     with eng.begin() as conn:
         conn.execute(text(LATEST_PRICES_VIEW))
         conn.execute(text(CANONICAL_PRODUCTS_VIEW))
@@ -75,6 +80,8 @@ def engine():
     with eng.begin() as conn:
         conn.execute(text("DROP VIEW IF EXISTS v_combined_latest_prices"))
         conn.execute(text("DROP VIEW IF EXISTS v_canonical_products"))
+    for table in FINANCIAL:
+        table.drop(eng)
     product_canonical_map.drop(eng)
     price_history.drop(eng)
     shared.drop_all(eng)
@@ -128,7 +135,7 @@ def seeded(engine) -> dict:
         p6 = Product(name="Apple iPhone 17 Pro 256GB (Beymen)", brand="Apple", category=iphone_pro)
         db.add_all([p1, p2, p3, p4, p5, p6])
         db.flush()
-        db.execute(product_canonical_map.insert(), [{"product_id": p6.id, "canonical_product_id": p1.id}])
+        db.execute(product_canonical_map.insert(), [{"original_product_id": p6.id, "canonical_product_id": p1.id}])
 
         l1 = Listing(product=p1, source_id="pozitifteknoloji", listing_key="POZITIF-367283", retailer_product_id="367283",
                      title="iPhone 17 Pro 256GB Kozmik Turuncu", product_url="https://www.pt.com.tr/iphone-17-pro",
@@ -163,6 +170,7 @@ def seeded(engine) -> dict:
                 _price(l7, 0, "449.00"),
             ],
         )
+        _seed_financial(db)
         db.commit()
 
         return {
@@ -171,6 +179,61 @@ def seeded(engine) -> dict:
             "c_phones": phones.id, "c_iphone": iphone.id, "c_iphone_pro": iphone_pro.id, "c_acc": accessories.id,
             "user": str(uuid4()), "other_user": str(uuid4()),
         }
+
+
+def _service(sid, retailer, provider, name, card, role, period, fee, currency, days_ago=0, quality="clean", **extra):
+    return {
+        "service_id": sid, "retailer_id": retailer, "provider_name": provider, "original_name": name, "service_name": name,
+        "card_name": card, "service_type": "Annual card fee", "service_variant": extra.get("variant"),
+        "fee_type": "annual_card_fee", "card_role": role, "fee_period": period, "category_id": 148,
+        "quality_status": quality, "review_reason": extra.get("review_reason"), "application_status": "unknown",
+        "product_url": extra.get("url"),
+        "observation_id": sid * 10 if fee is not None else None,
+        "observation_date": TODAY - timedelta(days=days_ago) if fee is not None else None,
+        "fee_amount": Decimal(fee) if fee is not None else None,
+        "currency": currency, "currency_source": "recorded_currency" if currency else "unknown",
+        "is_zero_fee": (Decimal(fee) == 0) if fee is not None else None,
+    }
+
+
+def _seed_financial(db: Session) -> None:
+    db.execute(
+        financial_latest_fees.insert(),
+        [
+            _service(1, "akbank", "Akbank", "Axess Kart Yıllık Ücret", "Axess", "primary", "first_year", "0", "TRY"),
+            _service(2, "garantibbva", "Garanti BBVA", "Bonus Kart Yıllık Üyelik Ücreti", "Bonus", "primary", "first_year", "850.00", "TRY", days_ago=3),
+            _service(3, "denizbank", "DenizBank", "Bonus Ek Kart Ücreti", "Bonus", "supplementary", "subsequent_years", "425.00", None, quality="needs_review", review_reason="currency missing"),
+            _service(4, "akbank", "Akbank", "Wings Kart Yıllık Ücret", "Wings", "primary", "unspecified", None, None),
+        ],
+    )
+    db.execute(
+        financial_fee_history.insert(),
+        [
+            {"observation_id": 20, "service_id": 2, "observation_date": TODAY - timedelta(days=3), "fee_amount": Decimal("850.00"), "currency": "TRY", "currency_source": "recorded_currency", "is_zero_fee": False},
+            {"observation_id": 19, "service_id": 2, "observation_date": TODAY - timedelta(days=40), "fee_amount": Decimal("800.00"), "currency": "TRY", "currency_source": "recorded_currency", "is_zero_fee": False},
+            {"observation_id": 18, "service_id": 2, "observation_date": TODAY - timedelta(days=500), "fee_amount": Decimal("700.00"), "currency": "TRY", "currency_source": "recorded_currency", "is_zero_fee": False},
+            {"observation_id": 10, "service_id": 1, "observation_date": TODAY, "fee_amount": Decimal("0"), "currency": "TRY", "currency_source": "recorded_currency", "is_zero_fee": True},
+        ],
+    )
+    db.execute(
+        financial_comparisons.insert(),
+        [
+            {"comparison_id": 100, "service_a_id": 1, "service_b_id": 2, "provider_a": "Akbank", "provider_b": "Garanti BBVA",
+             "service_a": "Axess Kart Yıllık Ücret", "service_b": "Bonus Kart Yıllık Üyelik Ücreti",
+             "latest_fee_a": Decimal("0"), "latest_fee_b": Decimal("850.00"), "currency_a": "TRY", "currency_b": "TRY",
+             "observation_date_a": TODAY, "observation_date_b": TODAY - timedelta(days=3),
+             "card_role_a": "primary", "card_role_b": "primary", "fee_period_a": "first_year", "fee_period_b": "first_year",
+             "quality_a": "clean", "quality_b": "clean", "normalized_similarity_score": Decimal("0.8100"),
+             "decision": "comparable_service", "passes_basic_fee_checks": True},
+            {"comparison_id": 101, "service_a_id": 3, "service_b_id": 2, "provider_a": "DenizBank", "provider_b": "Garanti BBVA",
+             "service_a": "Bonus Ek Kart Ücreti", "service_b": "Bonus Kart Yıllık Üyelik Ücreti",
+             "latest_fee_a": Decimal("425.00"), "latest_fee_b": Decimal("850.00"), "currency_a": None, "currency_b": "TRY",
+             "observation_date_a": TODAY, "observation_date_b": TODAY - timedelta(days=3),
+             "card_role_a": "supplementary", "card_role_b": "primary", "fee_period_a": "subsequent_years", "fee_period_b": "first_year",
+             "quality_a": "needs_review", "quality_b": "clean", "normalized_similarity_score": Decimal("0.6200"),
+             "decision": "different_service", "passes_basic_fee_checks": False},
+        ],
+    )
 
 
 @pytest.fixture

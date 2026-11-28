@@ -7,6 +7,11 @@ the retailer, the specifications and the most recent recorded price;
 ``v_combined_price_history`` is one row per listing per observation date. Both
 merge the shared inflation prices with separately imported prices, so the API
 never reads ``raw_prices``.
+
+Financial services (annual card fees) have their own ids and views:
+``v_financial_latest_fees`` (one row per service with its latest fee
+observation), ``v_financial_fee_history`` and ``v_financial_comparisons``
+(comparison candidates between two services, not verified equivalents).
 """
 
 from sqlalchemy import JSON, BigInteger, Boolean, Column, Date, DateTime, MetaData, Numeric, String, Table, Text
@@ -29,7 +34,7 @@ canonical_products = Table(
 product_canonical_map = Table(
     "product_canonical_map",
     views,
-    Column("product_id", BigInteger),
+    Column("original_product_id", BigInteger),
     Column("canonical_product_id", BigInteger),
 )
 
@@ -79,4 +84,70 @@ price_history = Table(
     Column("price", Numeric(12, 2)),
     Column("currency", String(3)),
     Column("price_source", Text),
+)
+
+financial_latest_fees = Table(
+    "v_financial_latest_fees",
+    views,
+    Column("service_id", BigInteger),
+    Column("retailer_id", Text),
+    Column("provider_name", Text),
+    Column("original_name", Text),
+    Column("service_name", Text),
+    Column("card_name", Text),
+    Column("service_type", Text),
+    Column("service_variant", Text),
+    Column("fee_type", Text),
+    Column("card_role", Text),
+    Column("fee_period", Text),
+    Column("category_id", BigInteger),
+    Column("quality_status", Text),
+    Column("review_reason", Text),
+    Column("application_status", Text),
+    Column("product_url", Text),
+    Column("observation_id", BigInteger),
+    Column("observation_date", Date),
+    Column("fee_amount", Numeric(12, 2)),
+    Column("currency", Text),
+    Column("currency_source", Text),
+    Column("is_zero_fee", Boolean),
+)
+
+financial_fee_history = Table(
+    "v_financial_fee_history",
+    views,
+    Column("observation_id", BigInteger),
+    Column("service_id", BigInteger),
+    Column("observation_date", Date),
+    Column("fee_amount", Numeric(12, 2)),
+    Column("currency", Text),
+    Column("currency_source", Text),
+    Column("is_zero_fee", Boolean),
+)
+
+financial_comparisons = Table(
+    "v_financial_comparisons",
+    views,
+    Column("comparison_id", BigInteger),
+    Column("service_a_id", BigInteger),
+    Column("service_b_id", BigInteger),
+    Column("provider_a", Text),
+    Column("provider_b", Text),
+    Column("service_a", Text),
+    Column("service_b", Text),
+    Column("latest_fee_a", Numeric(12, 2)),
+    Column("latest_fee_b", Numeric(12, 2)),
+    Column("currency_a", Text),
+    Column("currency_b", Text),
+    Column("observation_date_a", Date),
+    Column("observation_date_b", Date),
+    Column("card_role_a", Text),
+    Column("card_role_b", Text),
+    Column("fee_period_a", Text),
+    Column("fee_period_b", Text),
+    Column("quality_a", Text),
+    Column("quality_b", Text),
+    Column("normalized_similarity_score", Numeric(6, 4)),
+    Column("decision", Text),
+    Column("passes_basic_fee_checks", Boolean),
 )

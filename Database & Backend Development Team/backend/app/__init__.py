@@ -1,3 +1,3 @@
 """PriceMatch backend API (Team 03 - Backend & API)."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
