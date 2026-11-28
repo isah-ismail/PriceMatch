@@ -1,6 +1,6 @@
 # PriceMatch API contract (v1)
 
-Base URL (local): `http://127.0.0.1:8000`. Product, catalog and financial endpoints are `GET`;
+Base URL (local): `http://127.0.0.1:8000`. Product, catalog, financial and inflation endpoints are `GET`;
 favorites and alerts also take `POST` / `PATCH` / `DELETE`. Everything returns JSON.
 Prices are strings with two decimals (`"17999.00"`) so that nothing is lost to
 floating point; `currency` is ISO‑4217 (`TRY`). Dates are `YYYY-MM-DD`, timestamps
@@ -44,7 +44,7 @@ Example 422:
 ## `GET /health`
 
 ```json
-{"status": "ok", "database": "ok", "version": "0.4.0"}
+{"status": "ok", "database": "ok", "version": "0.5.0"}
 ```
 `503` with the error envelope if the database cannot be reached.
 
@@ -413,6 +413,73 @@ Same candidate objects as a bare list. `decision=comparable_service` and `passes
 
 ```json
 [{"retailer_id": "akbank", "name": "Akbank", "service_count": 160}]
+```
+
+---
+
+## Inflation catalog
+
+The inflation study's own records (about 500k, all retailers and categories) are browsable
+without copying them. Records are keyed by `raw_product_id`, which is **not** a product id and
+is refused by favorites and alerts. A record linked to a core listing (`integration_status:
+core_linked`) also carries the core `product_id` / `listing_id`; `raw_only` records exist only
+here. `raw_category` is the source's two-digit division, not the product category; the mapped
+PriceMatch category is `category` (null when `classification_status` is not `coicop_mapped`).
+Prices are historical observations, never live offers.
+
+### `GET /api/v1/inflation/catalog`
+
+| Query param | Notes |
+|---|---|
+| `q` | words to match in product name, brand or product key |
+| `category_id` | mapped PriceMatch category and all its sub-categories |
+| `retailer_id` | e.g. `migros` |
+| `raw_category` | two digits, e.g. `01` |
+| `brand` | exact, case-insensitive |
+| `integration_status` | `core_linked` · `raw_only` |
+| `classification_status` | `coicop_mapped` · `missing_coicop` · `unmapped_coicop` |
+| `page`, `page_size` | as for products; sorted by product name |
+
+```json
+{
+  "items": [
+    {
+      "raw_product_id": 10000000001,
+      "raw_category": "01",
+      "retailer": {"retailer_id": "migros", "name": "Migros"},
+      "product_name": "Sütaş Tam Yağlı Süt 1 L",
+      "product_key": "sutas tam yagli sut 1 l",
+      "variant_key": null,
+      "brand": "Sütaş",
+      "pack": {"qty": 1, "unit": "L"},
+      "coicop_code": "01141",
+      "category": {"category_id": 14, "name": "Food", "slug": "food"},
+      "classification_status": "coicop_mapped",
+      "integration_status": "raw_only",
+      "listing_id": null,
+      "product_id": null,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-11-28",
+      "latest_price": {"price": "54.90", "price_date": "2026-11-28", "price_age_days": 0}
+    }
+  ],
+  "meta": {"page": 1, "page_size": 20, "total_items": 498982, "total_pages": 24950, "has_next": true, "has_prev": false}
+}
+```
+
+### `GET /api/v1/inflation/catalog/{raw_product_id}`
+
+One record as above; `404` if unknown.
+
+### `GET /api/v1/inflation/catalog/{raw_product_id}/history`
+
+| Query param | Default | Notes |
+|---|---|---|
+| `days` | 30 | 1…730 |
+
+```json
+{"raw_product_id": 10000000001, "days": 30,
+ "points": [{"recorded_at": "2026-11-27", "price": "52.50"}, {"recorded_at": "2026-11-28", "price": "54.90"}]}
 ```
 
 ---

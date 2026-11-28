@@ -2,7 +2,7 @@
 
 Tables are created from the ORM models. The database views the API reads are
 stand-ins with the same column names: ``v_combined_price_history``,
-``product_canonical_map`` and the three ``v_financial_*`` views are plain tables the
+``product_canonical_map``, the ``v_financial_*`` and ``v_inflation_*`` views are plain tables the
 fixture fills, ``v_combined_latest_prices`` and ``v_canonical_products`` are created
 with portable SQL on top of them.
 
@@ -25,9 +25,17 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.database import Base, get_db, make_engine
 from app.main import app
 from app.models import AlertEvent, Category, Favorite, Listing, ListingSpec, PriceAlert, Product
-from app.views import financial_comparisons, financial_fee_history, financial_latest_fees, price_history, product_canonical_map
+from app.views import (
+    financial_comparisons,
+    financial_fee_history,
+    financial_latest_fees,
+    inflation_catalog,
+    inflation_price_history,
+    price_history,
+    product_canonical_map,
+)
 
-FINANCIAL = [financial_latest_fees, financial_fee_history, financial_comparisons]
+FINANCIAL = [financial_latest_fees, financial_fee_history, financial_comparisons, inflation_catalog, inflation_price_history]
 
 TEST_URL = os.environ.get("TEST_DATABASE_URL", "sqlite://")
 
@@ -117,7 +125,9 @@ def seeded(engine) -> dict:
         iphone = Category(name="iPhone", slug="iphone", parent=phones)
         iphone_pro = Category(name="iPhone 17 Pro", slug="iphone-17-pro", parent=iphone)
         accessories = Category(name="Aksesuar", slug="aksesuar")
-        db.add_all([phones, iphone, iphone_pro, accessories])
+        groceries = Category(name="Groceries", slug="groceries")
+        food = Category(name="Food", slug="food", parent=groceries)
+        db.add_all([phones, iphone, iphone_pro, accessories, groceries, food])
         db.flush()
 
         # Sold by 3 stores; Beymen is cheapest but out of stock, Samsung's stock is unknown.
@@ -171,12 +181,14 @@ def seeded(engine) -> dict:
             ],
         )
         _seed_financial(db)
+        _seed_inflation(db, l1, p1, food)
         db.commit()
 
         return {
             "p_multi": p1.id, "p_single": p2.id, "p_no_offers": p3.id, "p_cheap": p4.id, "p_bare": p5.id, "p_old": p6.id,
             "l_pozitif": l1.id, "l_beymen": l2.id, "l_samsung": l3.id, "l_bare": l6.id,
             "c_phones": phones.id, "c_iphone": iphone.id, "c_iphone_pro": iphone_pro.id, "c_acc": accessories.id,
+            "c_groceries": groceries.id, "c_food": food.id,
             "user": str(uuid4()), "other_user": str(uuid4()),
         }
 
@@ -232,6 +244,45 @@ def _seed_financial(db: Session) -> None:
              "card_role_a": "supplementary", "card_role_b": "primary", "fee_period_a": "subsequent_years", "fee_period_b": "first_year",
              "quality_a": "needs_review", "quality_b": "clean", "normalized_similarity_score": Decimal("0.6200"),
              "decision": "different_service", "passes_basic_fee_checks": False},
+        ],
+    )
+
+
+def _raw(rid, cat, retailer, provider, name, brand=None, coicop=None, status="raw_only", listing=None, product=None,
+         category=None, **extra):
+    classification = "coicop_mapped" if category else ("missing_coicop" if coicop is None else "unmapped_coicop")
+    return {
+        "raw_product_id": rid, "raw_category": cat, "source_id": f"src_{retailer}", "retailer_id": retailer,
+        "retailer_name": provider, "product_name": name, "product_key": extra.get("key", name.lower()),
+        "variant_key": extra.get("variant"), "brand": brand, "pack_qty": extra.get("qty"), "pack_unit": extra.get("unit"),
+        "coicop_code": coicop, "first_seen": TODAY - timedelta(days=60), "last_seen": TODAY,
+        "listing_id": listing, "product_id": product, "integration_status": status,
+        "category_id": category.id if category else None, "category_name": category.name if category else None,
+        "category_slug": category.slug if category else None, "classification_status": classification,
+    }
+
+
+def _seed_inflation(db: Session, l1, p1, food) -> None:
+    db.execute(
+        inflation_catalog.insert(),
+        [
+            _raw(10000000001, "01", "migros", "Migros", "Sütaş Tam Yağlı Süt 1 L", brand="Sütaş", coicop="01141",
+                 category=food, qty=Decimal("1"), unit="L"),
+            _raw(10000000002, "01", "a101", "A101", "Pınar Süt 1 L", brand="Pınar", coicop="01141", category=food,
+                 qty=Decimal("1"), unit="L"),
+            _raw(10000000003, "01", "a101", "A101", "Ekmek 250 g", coicop=None),
+            _raw(80000000001, "08", "pozitifteknoloji", "Pozitif Teknoloji", "iPhone 17 Pro 256GB Kozmik Turuncu",
+                 brand="Apple", coicop="08201", status="core_linked", listing=l1.id, product=p1.id),
+        ],
+    )
+    db.execute(
+        inflation_price_history.insert(),
+        [
+            {"raw_product_id": 10000000001, "raw_category": "01", "price_date": TODAY, "price": Decimal("54.90")},
+            {"raw_product_id": 10000000001, "raw_category": "01", "price_date": TODAY - timedelta(days=1), "price": Decimal("52.50")},
+            {"raw_product_id": 10000000001, "raw_category": "01", "price_date": TODAY - timedelta(days=45), "price": Decimal("49.90")},
+            {"raw_product_id": 10000000002, "raw_category": "01", "price_date": TODAY - timedelta(days=2), "price": Decimal("49.75")},
+            {"raw_product_id": 80000000001, "raw_category": "08", "price_date": TODAY, "price": Decimal("125999.00")},
         ],
     )
 

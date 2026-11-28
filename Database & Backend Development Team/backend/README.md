@@ -4,7 +4,8 @@ FastAPI service that sits between the shared inflation database (Fatima's
 `pricematch` schema on server 195) and Isah's frontend. It answers: *which
 products match my search?*, *who sells this product and for how much?*, *how did
 its price change?*, keeps each user's favorites and price alerts, and lists the
-banks' annual card fees with their comparison candidates.
+banks' annual card fees with their comparison candidates, and lets the inflation
+study's own catalog be browsed with its recorded prices.
 
 | | |
 |---|---|
@@ -27,6 +28,7 @@ banks' annual card fees with their comparison candidates.
 | GET / POST / DELETE | `/api/v1/favorites` | Favorite products per `user_id` |
 | GET / POST / PATCH / DELETE | `/api/v1/alerts` | Price alerts; `triggered` when the watched price reaches the target |
 | GET | `/api/v1/financial/services`, `/services/{id}`, `/services/{id}/history`, `/services/{id}/comparisons`, `/providers` | Annual card fees of the banks with comparison candidates |
+| GET | `/api/v1/inflation/catalog`, `/catalog/{raw_product_id}`, `/catalog/{raw_product_id}/history` | The inflation study's ~500k records with recorded prices |
 
 All errors share one envelope: `{"error": {"code", "message", "details"}}`.
 
@@ -40,6 +42,7 @@ All errors share one envelope: `{"error": {"code", "message", "details"}}`.
 | category | `pricematch.categories` (`parent_id` hierarchy, any depth) |
 | retailer (`retailer_id` text) | shared `public.retailers` via the view |
 | favorites, alerts | `pricematch.favorites`, `price_alerts`, `alert_events`; `user_id` references `public.users` |
+| inflation record (`raw_product_id`) | `pricematch.v_inflation_classified_catalog`, `v_inflation_price_history` (read only, latest price fetched per page) |
 | financial service (`service_id`) | `pricematch.v_financial_latest_fees` (service + latest fee), `v_financial_fee_history`, `v_financial_comparisons` (candidates, `decision`, `passes_basic_fee_checks`) |
 
 The ORM in `app/models.py` mirrors the tables the API writes or joins; `app/views.py`
@@ -72,7 +75,7 @@ in `.env`, which is git-ignored.
 ## Tests
 
 ```bash
-pytest                       # 42 tests on an in-memory SQLite copy of the schema, < 1 s
+pytest                       # 46 tests on an in-memory SQLite copy of the schema, < 1 s
 TEST_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/pricematch_test pytest   # same tests on PostgreSQL
 ```
 
@@ -99,8 +102,8 @@ backend/
     views.py           read-only declarations of the price, canonical-product and financial views
     schemas.py         Pydantic request/response models (= JSON contract)
     errors.py          one error envelope for 404 / 422 / 500 / 503
-    routers/           health, products, catalog, favorites, alerts, financial (thin HTTP layer)
-    services/          SQL queries (search, offers, history, catalog lists, favorites, alerts, financial)
+    routers/           health, products, catalog, favorites, alerts, financial, inflation (thin HTTP layer)
+    services/          SQL queries (search, offers, history, catalog lists, favorites, alerts, financial, inflation)
   tests/               pytest + FastAPI TestClient
   API.md  INTEGRATION.md  requests.http  .env.example  requirements.txt
 ```
@@ -115,5 +118,6 @@ backend/
 | Recursive categories, text retailer ids, nullable brand / category / price | done |
 | Favorites and alerts on the database team's tables | done; the `user_id` has to come from a login that is still being coordinated |
 | Financial services (migration 014): fees with observation date, zero fees, unknown currency, comparison candidates | done |
+| Inflation catalog (migrations 015–016): classified records, latest price, history | done |
 | Live test against server 195 | waiting for read access |
 | Canonical cross-retailer grouping | read from `v_canonical_products` / `product_canonical_map` (first integration, 49 smartphone groups); the API merges nothing itself |

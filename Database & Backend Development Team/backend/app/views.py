@@ -12,6 +12,10 @@ Financial services (annual card fees) have their own ids and views:
 ``v_financial_latest_fees`` (one row per service with its latest fee
 observation), ``v_financial_fee_history`` and ``v_financial_comparisons``
 (comparison candidates between two services, not verified equivalents).
+
+The shared inflation catalog (about 500k raw records) is browsed through
+``v_inflation_classified_catalog`` and ``v_inflation_price_history``, keyed by
+``raw_product_id``; those ids are never accepted by favorites or alerts.
 """
 
 from sqlalchemy import JSON, BigInteger, Boolean, Column, Date, DateTime, MetaData, Numeric, String, Table, Text
@@ -150,4 +154,39 @@ financial_comparisons = Table(
     Column("normalized_similarity_score", Numeric(6, 4)),
     Column("decision", Text),
     Column("passes_basic_fee_checks", Boolean),
+)
+
+inflation_catalog = Table(
+    "v_inflation_classified_catalog",
+    views,
+    Column("raw_product_id", BigInteger),
+    Column("raw_category", String(2)),
+    Column("source_id", Text),
+    Column("retailer_id", Text),
+    Column("retailer_name", Text),
+    Column("product_name", Text),
+    Column("product_key", Text),
+    Column("variant_key", Text),
+    Column("brand", Text),
+    Column("pack_qty", Numeric),
+    Column("pack_unit", Text),
+    Column("coicop_code", Text),
+    Column("first_seen", Date),
+    Column("last_seen", Date),
+    Column("listing_id", BigInteger),
+    Column("product_id", BigInteger),
+    Column("integration_status", Text),
+    Column("category_id", BigInteger),
+    Column("category_name", Text),
+    Column("category_slug", Text),
+    Column("classification_status", Text),
+)
+
+inflation_price_history = Table(
+    "v_inflation_price_history",
+    views,
+    Column("raw_product_id", BigInteger),
+    Column("raw_category", String(2)),
+    Column("price_date", Date),
+    Column("price", Numeric(12, 2)),
 )

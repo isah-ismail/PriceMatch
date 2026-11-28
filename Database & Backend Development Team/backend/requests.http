@@ -88,6 +88,18 @@ GET http://127.0.0.1:8000/api/v1/financial/services/4123/history?days=365
 ###
 GET http://127.0.0.1:8000/api/v1/financial/providers
 
+### Inflation catalog
+GET http://127.0.0.1:8000/api/v1/inflation/catalog?q=süt&raw_category=01&page_size=10
+
+###
+GET http://127.0.0.1:8000/api/v1/inflation/catalog?integration_status=core_linked
+
+###
+GET http://127.0.0.1:8000/api/v1/inflation/catalog/10000000001
+
+###
+GET http://127.0.0.1:8000/api/v1/inflation/catalog/10000000001/history?days=90
+
 ### Errors
 GET http://127.0.0.1:8000/api/v1/products/999999
 

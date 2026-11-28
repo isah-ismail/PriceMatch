@@ -308,6 +308,57 @@ class FinancialProviderOut(BaseModel):
     service_count: int = 0
 
 
+# ----------------------------------------------------------- inflation catalog
+
+
+class InflationPrice(BaseModel):
+    price: Decimal
+    price_date: date
+    price_age_days: int
+
+
+class InflationPack(BaseModel):
+    qty: float | None = None
+    unit: str | None = None
+
+
+class InflationCategoryRef(BaseModel):
+    category_id: int
+    name: str | None = None
+    slug: str | None = None
+
+
+class InflationItemOut(BaseModel):
+    raw_product_id: int = Field(description="Shared inflation record id; not a product id")
+    raw_category: str | None = Field(None, description="Two-digit COICOP division of the source, not the product category")
+    retailer: RetailerRef
+    product_name: str | None = None
+    product_key: str | None = None
+    variant_key: str | None = None
+    brand: str | None = None
+    pack: InflationPack
+    coicop_code: str | None = None
+    category: InflationCategoryRef | None = Field(None, description="Mapped PriceMatch category; null when not classified")
+    classification_status: str | None = Field(None, description="coicop_mapped | missing_coicop | unmapped_coicop")
+    integration_status: str | None = Field(None, description="core_linked (has a listing) | raw_only")
+    listing_id: int | None = Field(None, description="Core offer id when linked")
+    product_id: int | None = Field(None, description="Core product id when linked")
+    first_seen: date | None = None
+    last_seen: date | None = None
+    latest_price: InflationPrice | None = Field(None, description="Latest recorded observation; null when none")
+
+
+class InflationPricePoint(BaseModel):
+    recorded_at: date
+    price: Decimal
+
+
+class InflationHistory(BaseModel):
+    raw_product_id: int
+    days: int
+    points: list[InflationPricePoint]
+
+
 # ------------------------------------------------------------------- health
 
 

@@ -12,12 +12,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import __version__
 from .config import get_settings
 from .errors import install_error_handlers
-from .routers import alerts, catalog, favorites, financial, health, products
+from .routers import alerts, catalog, favorites, financial, health, inflation, products
 
 DESCRIPTION = """
 PriceMatch backend (Team 03). Search products, list every store's offer for a
 product sorted by price, read price history, keep favorites and price alerts,
-and browse financial services (annual card fees) with their comparison candidates.
+browse financial services (annual card fees) with their comparison candidates, and
+browse the shared inflation catalog with its recorded prices.
 
 All errors share one shape:
 
@@ -50,6 +51,7 @@ def create_app() -> FastAPI:
     app.include_router(favorites.router, prefix=settings.api_prefix)
     app.include_router(alerts.router, prefix=settings.api_prefix)
     app.include_router(financial.router, prefix=settings.api_prefix)
+    app.include_router(inflation.router, prefix=settings.api_prefix)
     return app
 
 

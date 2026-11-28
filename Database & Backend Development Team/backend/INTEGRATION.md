@@ -21,6 +21,7 @@ The standalone `pricematch_db` and migrations 000–002 are gone from the backen
 | alerts | `price_alerts` (all columns) — read, insert, update `is_active` / `last_triggered_at`, delete |
 | alert events | `alert_events` — one insert per alert and `price_date` when an alert is found triggered; `delivery_status` stays `pending` |
 | financial services | `v_financial_latest_fees`, `v_financial_fee_history`, `v_financial_comparisons` (read only; `v_financial_services` is covered by the latest-fees view) |
+| inflation catalog | `v_inflation_classified_catalog`, `v_inflation_price_history` (read only; the latest price is fetched for the current page instead of calling `get_inflation_latest_price`) |
 
 The ORM (`app/models.py`) mirrors those tables; `app/views.py` declares the two views.
 `DB_SCHEMA=pricematch` is put on the connection's `search_path`, so nothing is hard-coded.
@@ -42,7 +43,10 @@ nullable prices, missing categories, favorites and alert events).
 3. **Read access to 195** for integration tests against real data.
 4. **Financial comparisons** are shown as candidates with `decision` and `passes_basic_fee_checks`, never as verified
    matches; service ids are kept apart from product ids and are not accepted by favorites or alerts.
-5. Later, for search quality: `pg_trgm` + GIN index on `products.name` (the existing `to_tsvector` index is not used yet).
+5. **Inflation catalog** is served as a separate `/inflation/...` resource keyed by `raw_product_id`, with
+   `integration_status`, `classification_status` and the mapped `category`; raw ids are refused by favorites and
+   alerts. Offset pagination for now; cursor pagination can follow if the 500k rows make deep pages slow.
+6. Later, for search quality: `pg_trgm` + GIN index on `products.name` (the existing `to_tsvector` index is not used yet).
 
 ## Umut & Esra — data (Team 01)
 
@@ -72,6 +76,7 @@ The API does not merge by `model_code` or anything else on its own.
   * Every price has a `price_date`; offers also have `price_age_days`. Show the date next to the price, it is not a live quote.
   * Use `stock_status` (`in_stock` / `out_of_stock` / `unknown`) for the stock badge; `unknown` must not be shown as "stokta".
   * Favorites and alerts take the signed-in user's `user_id` (UUID). Login is being coordinated with Fatima.
+  * The inflation study's records live under `/api/v1/inflation/catalog` with `raw_product_id`; show `latest_price.price_date`, treat `raw_only` records as not comparable with core offers, and never send a `raw_product_id` to favorites or alerts.
   * Card fees live under `/api/v1/financial/...` with their own `service_id`; a fee can be `0.00` (valid) or `null` (not recorded), `fee.currency` can be `null`. Comparison candidates must be labelled as candidates unless `passes_basic_fee_checks` is true.
 * Errors always have `error.code`; switch on it, show `error.message`.
 * CORS is open in dev. Tell me the deployed origin and I will put it in `CORS_ORIGINS`.
