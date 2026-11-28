@@ -315,3 +315,37 @@ Current verified totals:
 - Canonical mappings: 56
 - Matching reviews: 155
 - Matching predictions: 766
+
+## Financial services integration (Migration 014)
+
+Financial services are now available through dedicated views:
+
+- pricematch.v_financial_services
+- pricematch.v_financial_fee_history
+- pricematch.v_financial_latest_fees
+- pricematch.v_financial_comparisons
+
+The financial_comparison_links table provides indexed
+relationships between imported service comparison records
+and financial catalog identities.
+
+Financial service IDs are catalog staging IDs, not physical
+product IDs. Do not use them interchangeably.
+
+Financial service browsing should preserve provider,
+card role, fee period, currency, quality status and
+observation date.
+
+Zero fees are valid. Unknown currency is nullable.
+
+The comparison view contains candidate and rejected
+comparisons. The decision field and passes_basic_fee_checks
+must be respected.
+
+There are currently 182 comparable-service candidates,
+but none pass every basic fee comparison check.
+
+Financial services are not currently supported by the
+physical-product favorites and price-alert foreign keys.
+
+See database/financial_integration/README.md for details.

@@ -57,3 +57,19 @@ Do not execute migrations, schema exports or importers
 against the shared server without database team approval.
 
 Never commit database credentials or production data dumps.
+
+## Financial services — Migration 014
+
+Deployed and validated on November 28, 2026.
+
+- 477 financial services and fee observations
+- 52,232 indexed financial comparison relationships
+- 46 valid zero-fee observations
+- Dedicated financial catalog, history and comparison views
+
+The current PriceMatch schema contains 20 tables and 11 views.
+
+See financial_integration/README.md for implementation
+details and handover/BACKEND_INTEGRATION.md for API guidance.
+
+Financial services remain separate from physical products.

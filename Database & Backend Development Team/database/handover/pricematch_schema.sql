@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict Oyomuy5ehk5N40NE1yZytbtB5CHFzj7i72r9CsiNzYZwS6eYjmyDq0t9NpzFzy0
+\restrict yg9RMJuODgTg0RCPrRZXVVguNdmDV7mB39qPBTp3QjAcXEe9iphDAebJON6r8QZ
 
 -- Dumped from database version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
 -- Dumped by pg_dump version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
@@ -328,6 +328,19 @@ ALTER TABLE pricematch.finance_fee_staging ALTER COLUMN id ADD GENERATED ALWAYS 
     NO MINVALUE
     NO MAXVALUE
     CACHE 1
+);
+
+
+--
+-- Name: financial_comparison_links; Type: TABLE; Schema: pricematch; Owner: -
+--
+
+CREATE TABLE pricematch.financial_comparison_links (
+    comparison_id bigint NOT NULL,
+    service_a_id bigint NOT NULL,
+    service_b_id bigint NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT financial_comparison_links_check CHECK ((service_a_id <> service_b_id))
 );
 
 
@@ -878,6 +891,192 @@ CREATE VIEW pricematch.v_combined_latest_prices AS
 
 
 --
+-- Name: v_financial_services; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_financial_services AS
+ SELECT c.id AS service_id,
+    c.retailer_id,
+    r.name AS provider_name,
+    c.original_name,
+    COALESCE(NULLIF(TRIM(BOTH FROM c.standardized_name), ''::text), c.original_name) AS service_name,
+    NULLIF((c.source_record ->> 'model'::text), ''::text) AS card_name,
+    (c.source_record ->> 'store_category'::text) AS service_type,
+    (c.source_record ->> 'variant'::text) AS service_variant,
+        CASE
+            WHEN ((c.source_record ->> 'store_category'::text) = 'Annual club membership fee'::text) THEN 'club_membership_fee'::text
+            ELSE 'annual_card_fee'::text
+        END AS fee_type,
+        CASE
+            WHEN ((c.source_record ->> 'variant'::text) ~~* 'Asıl Kart%'::text) THEN 'primary'::text
+            WHEN ((c.source_record ->> 'variant'::text) ~~* 'Ek Kart%'::text) THEN 'supplementary'::text
+            ELSE 'not_applicable'::text
+        END AS card_role,
+        CASE
+            WHEN ((c.source_record ->> 'variant'::text) ~~* '%İlk Yıldan Sonra%'::text) THEN 'subsequent_years'::text
+            WHEN ((c.source_record ->> 'variant'::text) ~~* '%İlk Yıl%'::text) THEN 'first_year'::text
+            ELSE 'unspecified'::text
+        END AS fee_period,
+        CASE
+            WHEN ((c.source_record ->> 'store_category'::text) = 'Annual club membership fee'::text) THEN (147)::bigint
+            ELSE (148)::bigint
+        END AS category_id,
+    c.quality_status,
+    NULLIF((c.source_record ->> 'review_reason'::text), ''::text) AS review_reason,
+        CASE
+            WHEN ((c.source_record ->> 'review_reason'::text) ~~* '%closed to new applications%'::text) THEN 'closed'::text
+            ELSE 'unknown'::text
+        END AS application_status,
+    NULLIF((c.source_record ->> 'product_url'::text), ''::text) AS product_url,
+    c.dataset_version,
+    c.source_file,
+    c.record_key
+   FROM (pricematch.catalog_staging c
+     JOIN public.retailers r ON ((r.id = c.retailer_id)))
+  WHERE ((c.linkage_status = 'not_applicable'::text) AND (c.retailer_id = ANY (ARRAY['akbank'::text, 'denizbank'::text, 'garantibbva'::text])) AND ((c.source_record ->> 'store_category'::text) = ANY (ARRAY['Annual Credit Card Membership Fee'::text, 'Asıl Kart Üyelik Ücreti (ilk yıldan sonra)'::text, 'İlk Yıl Asıl Kart Ücreti'::text, 'İlk Yıl Ek Kart Ücreti'::text, 'Ek Kart Üyelik Ücreti (ilk yıldan sonra)'::text, 'Annual card fee'::text, 'Annual club membership fee'::text])));
+
+
+--
+-- Name: v_financial_fee_history; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_financial_fee_history AS
+ SELECT f.id AS observation_id,
+    s.service_id,
+    s.retailer_id,
+    s.provider_name,
+    f.observation_date,
+    f.fee_amount,
+        CASE
+            WHEN (f.currency IS NOT NULL) THEN (f.currency)::text
+            WHEN ((s.original_name ~* '(^|[^[:alnum:]])(TL|TRY)([^[:alnum:]]|$)'::text) AND (s.original_name !~* '(^|[^[:alnum:]])(USD|EUR|GBP)([^[:alnum:]]|$)'::text)) THEN 'TRY'::text
+            ELSE NULL::text
+        END AS currency,
+        CASE
+            WHEN (f.currency IS NOT NULL) THEN 'recorded_currency'::text
+            WHEN ((s.original_name ~* '(^|[^[:alnum:]])(TL|TRY)([^[:alnum:]]|$)'::text) AND (s.original_name !~* '(^|[^[:alnum:]])(USD|EUR|GBP)([^[:alnum:]]|$)'::text)) THEN 'explicit_source_name'::text
+            ELSE 'unknown'::text
+        END AS currency_source,
+    (f.fee_amount = (0)::numeric) AS is_zero_fee,
+    f.source_file
+   FROM (pricematch.finance_fee_staging f
+     JOIN pricematch.v_financial_services s ON ((s.service_id = f.catalog_record_id)));
+
+
+--
+-- Name: v_financial_latest_fees; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_financial_latest_fees AS
+ SELECT s.service_id,
+    s.retailer_id,
+    s.provider_name,
+    s.original_name,
+    s.service_name,
+    s.card_name,
+    s.service_type,
+    s.service_variant,
+    s.fee_type,
+    s.card_role,
+    s.fee_period,
+    s.category_id,
+    s.quality_status,
+    s.review_reason,
+    s.application_status,
+    s.product_url,
+    s.dataset_version,
+    s.source_file,
+    s.record_key,
+    f.observation_id,
+    f.observation_date,
+    f.fee_amount,
+    f.currency,
+    f.currency_source,
+    f.is_zero_fee,
+    (CURRENT_DATE - f.observation_date) AS fee_age_days
+   FROM (pricematch.v_financial_services s
+     LEFT JOIN ( SELECT DISTINCT ON (h.service_id) h.observation_id,
+            h.service_id,
+            h.retailer_id,
+            h.provider_name,
+            h.observation_date,
+            h.fee_amount,
+            h.currency,
+            h.currency_source,
+            h.is_zero_fee,
+            h.source_file
+           FROM pricematch.v_financial_fee_history h
+          ORDER BY h.service_id, h.observation_date DESC, h.observation_id DESC) f ON ((f.service_id = s.service_id)));
+
+
+--
+-- Name: v_financial_comparisons; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_financial_comparisons AS
+ WITH latest_fees AS MATERIALIZED (
+         SELECT v_financial_latest_fees.service_id,
+            v_financial_latest_fees.retailer_id,
+            v_financial_latest_fees.provider_name,
+            v_financial_latest_fees.original_name,
+            v_financial_latest_fees.service_name,
+            v_financial_latest_fees.card_name,
+            v_financial_latest_fees.service_type,
+            v_financial_latest_fees.service_variant,
+            v_financial_latest_fees.fee_type,
+            v_financial_latest_fees.card_role,
+            v_financial_latest_fees.fee_period,
+            v_financial_latest_fees.category_id,
+            v_financial_latest_fees.quality_status,
+            v_financial_latest_fees.review_reason,
+            v_financial_latest_fees.application_status,
+            v_financial_latest_fees.product_url,
+            v_financial_latest_fees.dataset_version,
+            v_financial_latest_fees.source_file,
+            v_financial_latest_fees.record_key,
+            v_financial_latest_fees.observation_id,
+            v_financial_latest_fees.observation_date,
+            v_financial_latest_fees.fee_amount,
+            v_financial_latest_fees.currency,
+            v_financial_latest_fees.currency_source,
+            v_financial_latest_fees.is_zero_fee,
+            v_financial_latest_fees.fee_age_days
+           FROM pricematch.v_financial_latest_fees
+        )
+ SELECT m.id AS comparison_id,
+    a.service_id AS service_a_id,
+    b.service_id AS service_b_id,
+    a.provider_name AS provider_a,
+    b.provider_name AS provider_b,
+    a.service_name AS service_a,
+    b.service_name AS service_b,
+    m.price_a AS recorded_fee_a,
+    m.price_b AS recorded_fee_b,
+    a.fee_amount AS latest_fee_a,
+    b.fee_amount AS latest_fee_b,
+    a.currency AS currency_a,
+    b.currency AS currency_b,
+    a.observation_date AS observation_date_a,
+    b.observation_date AS observation_date_b,
+    a.card_role AS card_role_a,
+    b.card_role AS card_role_b,
+    a.fee_period AS fee_period_a,
+    b.fee_period AS fee_period_b,
+    a.quality_status AS quality_a,
+    b.quality_status AS quality_b,
+    m.similarity_score AS raw_similarity_score,
+    (m.similarity_score / 100.0) AS normalized_similarity_score,
+    m.decision,
+    m.dataset_version,
+    m.source_row_number,
+    (((m.decision = 'comparable_service'::text) AND (a.quality_status = 'clean'::text) AND (b.quality_status = 'clean'::text) AND (a.fee_type = b.fee_type) AND (a.card_role = b.card_role) AND (a.card_role = ANY (ARRAY['primary'::text, 'supplementary'::text])) AND (a.fee_period = b.fee_period) AND (a.fee_period <> 'unspecified'::text) AND (a.currency IS NOT NULL) AND (a.currency = b.currency) AND (a.fee_amount = m.price_a) AND (b.fee_amount = m.price_b)) IS TRUE) AS passes_basic_fee_checks
+   FROM (((pricematch.financial_comparison_links l
+     JOIN pricematch.service_comparison_staging m ON ((m.id = l.comparison_id)))
+     JOIN latest_fees a ON ((a.service_id = l.service_a_id)))
+     JOIN latest_fees b ON ((b.service_id = l.service_b_id)));
+
+
+--
 -- Name: v_latest_prices; Type: VIEW; Schema: pricematch; Owner: -
 --
 
@@ -1048,6 +1247,14 @@ ALTER TABLE ONLY pricematch.finance_fee_staging
 
 ALTER TABLE ONLY pricematch.finance_fee_staging
     ADD CONSTRAINT finance_fee_staging_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: financial_comparison_links financial_comparison_links_pkey; Type: CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.financial_comparison_links
+    ADD CONSTRAINT financial_comparison_links_pkey PRIMARY KEY (comparison_id);
 
 
 --
@@ -1239,6 +1446,20 @@ CREATE INDEX favorites_product_idx ON pricematch.favorites USING btree (product_
 --
 
 CREATE INDEX idx_canonical_map_target ON pricematch.product_canonical_map USING btree (canonical_product_id);
+
+
+--
+-- Name: idx_financial_links_a; Type: INDEX; Schema: pricematch; Owner: -
+--
+
+CREATE INDEX idx_financial_links_a ON pricematch.financial_comparison_links USING btree (service_a_id);
+
+
+--
+-- Name: idx_financial_links_b; Type: INDEX; Schema: pricematch; Owner: -
+--
+
+CREATE INDEX idx_financial_links_b ON pricematch.financial_comparison_links USING btree (service_b_id);
 
 
 --
@@ -1492,6 +1713,30 @@ ALTER TABLE ONLY pricematch.finance_fee_staging
 
 
 --
+-- Name: financial_comparison_links financial_comparison_links_comparison_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.financial_comparison_links
+    ADD CONSTRAINT financial_comparison_links_comparison_id_fkey FOREIGN KEY (comparison_id) REFERENCES pricematch.service_comparison_staging(id) ON DELETE CASCADE;
+
+
+--
+-- Name: financial_comparison_links financial_comparison_links_service_a_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.financial_comparison_links
+    ADD CONSTRAINT financial_comparison_links_service_a_id_fkey FOREIGN KEY (service_a_id) REFERENCES pricematch.catalog_staging(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: financial_comparison_links financial_comparison_links_service_b_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE ONLY pricematch.financial_comparison_links
+    ADD CONSTRAINT financial_comparison_links_service_b_id_fkey FOREIGN KEY (service_b_id) REFERENCES pricematch.catalog_staging(id) ON DELETE RESTRICT;
+
+
+--
 -- Name: listing_specs listing_specs_listing_id_fkey; Type: FK CONSTRAINT; Schema: pricematch; Owner: -
 --
 
@@ -1655,4 +1900,4 @@ ALTER TABLE ONLY pricematch.sample_prices
 -- PostgreSQL database dump complete
 --
 
-\unrestrict Oyomuy5ehk5N40NE1yZytbtB5CHFzj7i72r9CsiNzYZwS6eYjmyDq0t9NpzFzy0
+\unrestrict yg9RMJuODgTg0RCPrRZXVVguNdmDV7mB39qPBTp3QjAcXEe9iphDAebJON6r8QZ
