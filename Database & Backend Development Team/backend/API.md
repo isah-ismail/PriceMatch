@@ -1,6 +1,7 @@
 # PriceMatch API contract (v1)
 
-Base URL (local): `http://127.0.0.1:8000`. All endpoints are `GET` and return JSON.
+Base URL (local): `http://127.0.0.1:8000`. Product and catalog endpoints are `GET`;
+favorites and alerts also take `POST` / `PATCH` / `DELETE`. Everything returns JSON.
 Prices are strings with two decimals (`"17999.00"`) so that nothing is lost to
 floating point; `currency` is ISO‑4217 (`TRY`). Timestamps are ISO‑8601 with
 timezone. Interactive version: `/docs`.
@@ -49,11 +50,11 @@ Example 422:
 | Query param | Type | Default | Notes |
 |---|---|---|---|
 | `q` | string ≤200 | — | Every word must match name, model code, variant or brand (case‑insensitive). `iphone 17 pro 256` |
-| `category_id` | int ≥1 | — | The category or any of its direct sub‑categories |
+| `category_id` | int ≥1 | — | The category and all of its descendants (any depth) |
 | `brand_id` | int ≥1 | — | |
-| `retailer_id` | int ≥1 | — | Only products this store sells |
-| `min_price`, `max_price` | decimal ≥0 | — | Applied to the product's lowest in‑stock price; `min > max` → 422 |
-| `in_stock` | bool | — | `true`: has ≥1 in‑stock offer; `false`: none |
+| `retailer_id` | int ≥1 | — | Only products this store sells. `lowest_price`, `offer_count`, `retailer_count` and the price filters then use **that store's offers only** |
+| `min_price`, `max_price` | decimal ≥0 | — | Applied to the product's `lowest_price`; `min > max` → 422 |
+| `in_stock` | bool | — | `true`: has ≥1 offer with `in_stock == true`; `false`: no confirmed in‑stock offer (unknown stock does not count) |
 | `sort` | `relevance` · `price_asc` · `price_desc` · `name_asc` · `name_desc` | `relevance` | Products without offers go last in price sorts |
 | `page` | int ≥1 | 1 | |
 | `page_size` | int ≥1 | 20 | Capped at 100 |
@@ -72,6 +73,7 @@ Response `200`:
       "variant": "256 GB · Kozmik Turuncu",
       "image_url": "https://www.pt.com.tr/wp-content/uploads/....webp",
       "lowest_price": "122679.38",
+      "stock_status": "unknown",
       "currency": "TRY",
       "offer_count": 3,
       "retailer_count": 2
@@ -81,7 +83,8 @@ Response `200`:
 }
 ```
 
-* `lowest_price` = cheapest offer whose `in_stock` is not `false` (unknown stock counts). `null` when the product has no offer.
+* `lowest_price` = cheapest offer whose `in_stock` is not `false`. `null` when the product has no offer.
+* `stock_status` tells what that lowest offer reported: `in_stock` or `unknown` (the store did not say). `null` when there is no offer. Show "stok bilgisi yok" for `unknown`, never "stokta".
 * `brand` and `image_url` may be `null` (Beymen has no images; show another store's image or a placeholder).
 * An empty result is `200` with `items: []`, never `404`.
 
@@ -110,6 +113,7 @@ Examples:
   "barcode": null,
   "image_url": "https://www.pt.com.tr/wp-content/uploads/2024/06/....webp",
   "lowest_price": "399.00",
+  "stock_status": "in_stock",
   "currency": "TRY",
   "offer_count": 2,
   "retailer_count": 2,
@@ -125,6 +129,7 @@ Examples:
       "price": "399.00",
       "currency": "TRY",
       "in_stock": true,
+      "stock_status": "in_stock",
       "last_updated": "2026-10-30T09:00:00Z",
       "is_lowest": true
     },
@@ -139,6 +144,7 @@ Examples:
       "price": "499.00",
       "currency": "TRY",
       "in_stock": true,
+      "stock_status": "in_stock",
       "last_updated": "2026-10-30T09:00:00Z",
       "is_lowest": false
     }
@@ -148,7 +154,7 @@ Examples:
 
 * `offers` are sorted by price ascending **including** out‑of‑stock ones, so the UI can grey them out.
 * Exactly one offer has `is_lowest: true` (the cheapest with `in_stock != false`), or none if all are out of stock.
-* `in_stock`: `true` / `false` / `null` (store did not say).
+* `in_stock`: `true` / `false` / `null` (store did not say). `stock_status` says the same as a word: `in_stock` / `out_of_stock` / `unknown`.
 
 ---
 
@@ -159,7 +165,7 @@ Same offer objects as above, as a bare list.
 | Query param | Default | Notes |
 |---|---|---|
 | `sort` | `price_asc` | or `price_desc` |
-| `in_stock_only` | `false` | drop offers with `in_stock == false` |
+| `in_stock_only` | `false` | keep only offers with `in_stock == true` (unknown stock is dropped too) |
 
 ---
 
@@ -215,9 +221,63 @@ One series per offer, points oldest → newest. An offer with no points in the w
 
 ---
 
+## Favorites
+
+There is no login. The browser generates a random `user_key` once (e.g. `crypto.randomUUID()`),
+keeps it in `localStorage` and sends it with every call. Each favorite carries the same product
+object as a search result card.
+
+| Method | Path | Body / query | Response |
+|---|---|---|---|
+| GET | `/api/v1/favorites?user_key=…` | — | `200` list, newest first |
+| POST | `/api/v1/favorites` | `{"user_key": "…", "product_id": 2909}` | `201` the favorite; `200` if it already existed; `404` unknown product |
+| DELETE | `/api/v1/favorites/{product_id}?user_key=…` | — | `204`; `404` if not a favorite |
+
+```json
+[
+  {
+    "favorite_id": 7,
+    "created_at": "2026-11-28T18:02:11Z",
+    "product": {"product_id": 2909, "name": "iPhone 17 Pro 256GB Kozmik Turuncu", "brand": {"brand_id": 1, "name": "Apple"},
+                "category": {"category_id": 12, "name": "iPhone 17 Pro", "parent_category_id": 9}, "model": "MG8Q4TU/A",
+                "variant": "256 GB · Kozmik Turuncu", "image_url": null, "lowest_price": "122679.38", "stock_status": "unknown",
+                "currency": "TRY", "offer_count": 3, "retailer_count": 2}
+  }
+]
+```
+
+## Price alerts
+
+An alert says "tell me when this product costs `target_price` or less". `triggered` is computed
+from the current `lowest_price` every time the alert is read, so the frontend can show a badge
+without any background job.
+
+| Method | Path | Body / query | Response |
+|---|---|---|---|
+| GET | `/api/v1/alerts?user_key=…&active_only=false` | — | `200` list, newest first |
+| POST | `/api/v1/alerts` | `{"user_key": "…", "product_id": 2909, "target_price": "120000"}` | `201` the alert; `404` unknown product; `422` if `target_price ≤ 0` |
+| PATCH | `/api/v1/alerts/{alert_id}?user_key=…` | `{"is_active": false}` | `200` pause / resume |
+| DELETE | `/api/v1/alerts/{alert_id}?user_key=…` | — | `204` |
+
+```json
+{
+  "alert_id": 3,
+  "target_price": "120000.00",
+  "is_active": true,
+  "triggered": false,
+  "created_at": "2026-11-28T18:05:40Z",
+  "product": {"product_id": 2909, "name": "iPhone 17 Pro 256GB Kozmik Turuncu", "lowest_price": "122679.38", "stock_status": "unknown", "currency": "TRY", "offer_count": 3, "retailer_count": 2, "brand": {"brand_id": 1, "name": "Apple"}, "category": {"category_id": 12, "name": "iPhone 17 Pro", "parent_category_id": 9}, "model": "MG8Q4TU/A", "variant": "256 GB · Kozmik Turuncu", "image_url": null}
+}
+```
+
+A paused alert is never `triggered`. An alert on a product without offers stays `triggered: false`.
+An alert or favorite of another `user_key` answers `404`, never someone else's data.
+
+---
+
 ## Conventions
 
-* Read‑only API; no authentication for the MVP.
+* No authentication for the MVP; favorites and alerts are keyed by the browser's anonymous `user_key`.
 * CORS: configured by `CORS_ORIGINS` (default allow all during development).
 * Versioned under `/api/v1`; breaking changes go to `/api/v2`.
 * IDs in responses are the database's `product_id` / `offer_id` / … — the frontend should treat them as opaque integers.

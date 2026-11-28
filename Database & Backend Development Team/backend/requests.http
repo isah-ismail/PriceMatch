@@ -28,6 +28,36 @@ GET http://127.0.0.1:8000/api/v1/brands
 ###
 GET http://127.0.0.1:8000/api/v1/retailers
 
+### Favorites
+GET http://127.0.0.1:8000/api/v1/favorites?user_key=demo-browser
+
+###
+POST http://127.0.0.1:8000/api/v1/favorites
+Content-Type: application/json
+
+{"user_key": "demo-browser", "product_id": 2909}
+
+###
+DELETE http://127.0.0.1:8000/api/v1/favorites/2909?user_key=demo-browser
+
+### Price alerts
+GET http://127.0.0.1:8000/api/v1/alerts?user_key=demo-browser
+
+###
+POST http://127.0.0.1:8000/api/v1/alerts
+Content-Type: application/json
+
+{"user_key": "demo-browser", "product_id": 2909, "target_price": "100000"}
+
+###
+PATCH http://127.0.0.1:8000/api/v1/alerts/1?user_key=demo-browser
+Content-Type: application/json
+
+{"is_active": false}
+
+###
+DELETE http://127.0.0.1:8000/api/v1/alerts/1?user_key=demo-browser
+
 ### Errors
 GET http://127.0.0.1:8000/api/v1/products/999999
 
