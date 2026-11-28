@@ -1,0 +1,267 @@
+# PriceMatch Database — Backend Integration
+
+## 1. Current environment
+
+- Database server: 195
+- PostgreSQL version: 16
+- Database: enf
+- Application schema: pricematch
+- Schema snapshot: November 28, 2026
+- Database migrations: 001-012
+
+The live database currently contains:
+
+- 35,343 product records
+- 35,349 retailer listings
+- 35,349 listing specification records
+- 18,684 inflation-linked listings
+- 12,557 separately imported price observations
+- 850 reference comparison pairs
+- 766 matching predictions
+- 155 pending matching reviews
+
+Product records are not necessarily unique canonical products.
+Final cross-retailer grouping is still under development.
+
+## 2. Schema reference files
+
+- pricematch_schema.sql: live schema-only export
+- schema_columns.csv: column names, types and nullability
+- view_definitions.csv: SQL definitions of database views
+
+These files document the live database.
+Do not execute the schema export on server 195.
+
+## 3. Backend model mapping
+
+Products:
+  pricematch.products
+  Primary key: id (bigint)
+
+Retailer offers:
+  pricematch.listings
+  Primary key: id (bigint)
+  Product reference: product_id
+  Listing identity: source_id + listing_key
+
+Specifications:
+  pricematch.listing_specs
+  Primary key: listing_id
+
+Categories:
+  pricematch.categories
+  Primary key: id
+  Hierarchy: parent_id
+
+Retailer identifiers are text, not integers.
+Brands are text attributes, not separate brand IDs.
+
+Existing API response field names may be preserved
+through explicit database-to-response mappings.
+
+## 4. Recommended read interfaces
+
+pricematch.v_listings
+  Listing details, retailer information and specifications.
+
+pricematch.v_combined_latest_prices
+  Latest recorded price for each listing.
+
+pricematch.v_combined_price_history
+  Historical prices from both shared inflation data
+  and separately imported price observations.
+
+pricematch.v_category_descendants
+  Ancestor and descendant category relationships.
+
+Use the combined price views instead of querying
+public.raw_prices directly.
+
+## 5. Example queries
+
+Product search:
+
+SELECT id, name, brand, category_id
+FROM pricematch.products
+WHERE name ILIKE '%iphone%'
+ORDER BY id
+LIMIT 20;
+
+Offers for a product (example ID):
+
+SELECT listing_id, product_id, retailer_id,
+       retailer_name, title, latest_price,
+       currency, price_date, price_age_days,
+       price_source, in_stock
+FROM pricematch.v_combined_latest_prices
+WHERE product_id = 1
+ORDER BY latest_price ASC NULLS LAST;
+
+Price history (example listing ID):
+
+SELECT listing_id, price_date, price,
+       currency, price_source
+FROM pricematch.v_combined_price_history
+WHERE listing_id = 1
+ORDER BY price_date;
+
+Category descendants (example category ID):
+
+SELECT descendant_id
+FROM pricematch.v_category_descendants
+WHERE ancestor_id = 1;
+
+Replace example IDs with actual API parameters.
+Use parameterized SQL in application code.
+
+## 6. Nullability and price semantics
+
+- Missing prices must remain null, not zero.
+- Missing categories and brands must not prevent search.
+- Stock availability supports true, false and null.
+- A recorded price does not establish stock availability.
+- Price dates represent observation dates.
+- Product URLs and image URLs may be unavailable.
+- Do not describe historical observations as live prices.
+- Do not compare prices across different currencies.
+- Retailer filters must restrict both prices and offer counts.
+
+## 7. Favorites
+
+Table: pricematch.favorites
+
+Columns:
+- user_id: UUID
+- product_id: bigint
+- created_at: timestamptz
+
+Primary key: (user_id, product_id)
+
+user_id references public.users.id.
+product_id references pricematch.products.id.
+
+Anonymous browser-generated user keys cannot be
+inserted directly into this structure.
+
+Authentication and user identity must be coordinated.
+
+## 8. Price alerts
+
+Table: pricematch.price_alerts
+
+Columns:
+- id: bigint
+- user_id: UUID
+- product_id: bigint
+- listing_id: nullable bigint
+- target_price: numeric(12,2), greater than zero
+- currency: char(3), default TRY
+- is_active: boolean
+- created_at: timestamptz
+- last_triggered_at: nullable timestamptz
+
+A non-null listing_id must belong to the specified product.
+
+Alert events:
+  pricematch.alert_events
+
+Columns:
+- id
+- alert_id
+- observed_price
+- price_date
+- triggered_at
+- delivery_status
+- delivered_at
+
+Delivery statuses: pending, sent, failed.
+
+Duplicate events are prevented per alert and price date.
+
+All user-specific operations must enforce ownership.
+Automatic notification delivery is not yet implemented.
+
+Do not create replacement favorites or alert tables.
+
+## 9. Product matching
+
+Matching evidence is stored in:
+
+- comparison_pairs
+- matching_runs
+- matching_predictions
+- match_reviews
+
+Benchmark predictions are not automatically approved
+canonical product matches.
+
+Do not independently merge product identities.
+Final matching integration remains in progress.
+
+## 10. Shared database dependencies
+
+The PriceMatch schema depends on shared objects:
+
+- public.raw_products
+- public.raw_prices
+- public.sources
+- public.retailers
+- public.coicop
+- public.users
+
+Do not modify these shared objects.
+
+The schema export is not a standalone installer.
+Distributed category connectivity is still pending.
+
+## 11. Migration and importer safety
+
+Migrations 003-012 have been applied on the live server.
+
+Migration tracking reconciliation and fresh installation
+testing remain pending.
+
+Do not run the migration runner against server 195
+until the database team approves it.
+
+Import scripts are retained for reproducibility.
+They are not intended to be executed by the backend.
+
+## 12. Backend implementation priorities
+
+Ready for integration:
+- Product search and pagination
+- Category hierarchy and filtering
+- Retailer filtering
+- Listing specifications
+- Latest recorded prices
+- Historical price retrieval
+- Three-state stock availability
+
+Requires further coordination:
+- Authentication
+- Favorites and alert persistence
+- Canonical cross-retailer product grouping
+- Financial service comparisons
+- Distributed category coverage
+- Live database access and integration testing
+
+Database credentials must never be committed to GitHub.
+
+## 13. Importer environment
+
+The import scripts currently assume:
+
+- Repository location: ~/PriceMatch
+- PostgreSQL database: enf
+- Python dependency: psycopg2
+- Original team datasets in their expected directories
+
+These are controlled initial-import scripts, not
+automated incremental synchronization jobs.
+
+Do not rerun them against populated tables.
+The database team manages their execution.
+
+The live database migration tracking history
+has not yet been reconciled with the repository.

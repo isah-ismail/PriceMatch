@@ -1,0 +1,189 @@
+viewname,definition
+v_category_descendants," WITH RECURSIVE hierarchy AS (
+         SELECT categories.id AS ancestor_id,
+            categories.id AS descendant_id,
+            0 AS depth,
+            ARRAY[categories.id] AS path
+           FROM pricematch.categories
+        UNION ALL
+         SELECT h.ancestor_id,
+            c.id,
+            (h.depth + 1),
+            (h.path || c.id)
+           FROM (hierarchy h
+             JOIN pricematch.categories c ON ((c.parent_id = h.descendant_id)))
+          WHERE (NOT (c.id = ANY (h.path)))
+        )
+ SELECT ancestor_id,
+    descendant_id,
+    depth
+   FROM hierarchy;"
+v_combined_latest_prices," SELECT l.listing_id,
+    l.product_id,
+    l.listing_key,
+    l.retailer_product_id,
+    l.raw_product_id,
+    l.source_id,
+    l.retailer_id,
+    l.retailer_name,
+    l.retailer_website,
+    l.raw_category,
+    l.coicop_code,
+    l.title,
+    l.product_url,
+    l.image_url,
+    l.item_condition,
+    l.currency,
+    l.in_stock,
+    l.availability_checked_at,
+    l.last_seen_at,
+    l.brand,
+    l.model_code,
+    l.family,
+    l.retailer_category,
+    l.color,
+    l.color_group,
+    l.storage_gb,
+    l.ram_gb,
+    l.screen_size_in,
+    l.capacity,
+    l.processor,
+    l.connectivity,
+    l.description,
+    l.is_bundle,
+    l.quality_status,
+    l.quality_reason,
+    l.attributes,
+    p.price AS latest_price,
+    p.price_date,
+    (CURRENT_DATE - p.price_date) AS price_age_days,
+    p.price_source
+   FROM (pricematch.v_listings l
+     LEFT JOIN LATERAL ( SELECT h.price,
+            h.price_date,
+            h.price_source
+           FROM pricematch.v_combined_price_history h
+          WHERE (h.listing_id = l.listing_id)
+          ORDER BY h.price_date DESC
+         LIMIT 1) p ON (true));"
+v_combined_price_history," SELECT h.listing_id,
+    h.product_id,
+    h.raw_product_id,
+    h.category,
+    h.price_date,
+    h.price,
+    h.currency,
+    'shared_inflation'::text AS price_source
+   FROM pricematch.v_price_history h
+UNION ALL
+ SELECT l.id AS listing_id,
+    l.product_id,
+    l.raw_product_id,
+    NULL::character(2) AS category,
+    s.price_date,
+    s.price,
+    s.currency,
+    'recorded_sample'::text AS price_source
+   FROM (pricematch.sample_prices s
+     JOIN pricematch.listings l ON ((l.id = s.listing_id)))
+  WHERE (NOT (EXISTS ( SELECT 1
+           FROM pricematch.v_price_history h
+          WHERE ((h.listing_id = s.listing_id) AND (h.price_date = s.price_date)))));"
+v_latest_prices," SELECT l.listing_id,
+    l.product_id,
+    l.listing_key,
+    l.retailer_product_id,
+    l.raw_product_id,
+    l.source_id,
+    l.retailer_id,
+    l.retailer_name,
+    l.retailer_website,
+    l.raw_category,
+    l.coicop_code,
+    l.title,
+    l.product_url,
+    l.image_url,
+    l.item_condition,
+    l.currency,
+    l.in_stock,
+    l.availability_checked_at,
+    l.last_seen_at,
+    l.brand,
+    l.model_code,
+    l.family,
+    l.retailer_category,
+    l.color,
+    l.color_group,
+    l.storage_gb,
+    l.ram_gb,
+    l.screen_size_in,
+    l.capacity,
+    l.processor,
+    l.connectivity,
+    l.description,
+    l.is_bundle,
+    l.quality_status,
+    l.quality_reason,
+    l.attributes,
+    p.price AS latest_price,
+    p.price_date,
+    (CURRENT_DATE - p.price_date) AS price_age_days
+   FROM (pricematch.v_listings l
+     LEFT JOIN LATERAL ( SELECT raw_prices.price,
+            raw_prices.price_date
+           FROM raw_prices
+          WHERE ((raw_prices.raw_product_id = l.raw_product_id) AND (raw_prices.category = l.raw_category))
+          ORDER BY raw_prices.price_date DESC
+         LIMIT 1) p ON (true));"
+v_listings," SELECT l.id AS listing_id,
+    l.product_id,
+    l.listing_key,
+    l.retailer_product_id,
+    l.raw_product_id,
+    l.source_id,
+    r.id AS retailer_id,
+    COALESCE(r.name, s.name, l.source_id) AS retailer_name,
+    r.website AS retailer_website,
+    rp.category AS raw_category,
+    rp.coicop_code,
+    l.title,
+    l.product_url,
+    l.image_url,
+    l.item_condition,
+    l.currency,
+    l.in_stock,
+    l.availability_checked_at,
+    l.last_seen_at,
+    ls.brand,
+    ls.model_code,
+    ls.family,
+    ls.retailer_category,
+    ls.color,
+    ls.color_group,
+    ls.storage_gb,
+    ls.ram_gb,
+    ls.screen_size_in,
+    ls.capacity,
+    ls.processor,
+    ls.connectivity,
+    ls.description,
+    ls.is_bundle,
+    ls.quality_status,
+    ls.quality_reason,
+    ls.attributes
+   FROM (((((pricematch.listings l
+     LEFT JOIN raw_products rp ON (((rp.id = l.raw_product_id) AND (rp.source_id = l.source_id) AND ((rp.category)::text = lpad(((l.raw_product_id / '10000000000'::bigint))::text, 2, '0'::text)))))
+     LEFT JOIN sources s ON ((s.id = l.source_id)))
+     LEFT JOIN pricematch.retailer_mappings m ON ((m.source_id = l.source_id)))
+     LEFT JOIN retailers r ON ((r.id = COALESCE(s.retailer_id, m.retailer_id))))
+     LEFT JOIN pricematch.listing_specs ls ON ((ls.listing_id = l.id)));"
+v_price_history," SELECT l.id AS listing_id,
+    l.product_id,
+    l.raw_product_id,
+    rp.category,
+    p.price_date,
+    p.price,
+    l.currency
+   FROM ((pricematch.listings l
+     JOIN raw_products rp ON (((rp.id = l.raw_product_id) AND (rp.source_id = l.source_id) AND ((rp.category)::text = lpad(((l.raw_product_id / '10000000000'::bigint))::text, 2, '0'::text)))))
+     JOIN raw_prices p ON (((p.raw_product_id = rp.id) AND (p.category = rp.category))));"
