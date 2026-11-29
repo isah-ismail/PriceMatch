@@ -3,7 +3,7 @@
 Tables are created from the ORM models. The database views the API reads are
 stand-ins with the same column names: ``v_combined_price_history``,
 ``product_canonical_map``, the ``v_financial_*`` and ``v_inflation_*`` views are plain tables the
-fixture fills, ``v_combined_latest_prices`` and ``v_canonical_products`` are created
+fixture fills, ``v_listings``, ``v_combined_latest_prices`` and ``v_canonical_products`` are created
 with portable SQL on top of them.
 
 Set ``TEST_DATABASE_URL`` to run on PostgreSQL, e.g.
@@ -42,8 +42,8 @@ TEST_URL = os.environ.get("TEST_DATABASE_URL", "sqlite://")
 shared = MetaData()
 retailers = Table("retailers", shared, Column("id", Text, primary_key=True), Column("name", Text), Column("website", Text))
 
-LATEST_PRICES_VIEW = """
-CREATE VIEW v_combined_latest_prices AS
+LISTINGS_VIEW = """
+CREATE VIEW v_listings AS
 SELECT l.id AS listing_id, l.product_id, l.listing_key, l.retailer_product_id, l.raw_product_id, l.source_id,
        r.id AS retailer_id, COALESCE(r.name, l.source_id) AS retailer_name, r.website AS retailer_website,
        CAST(NULL AS TEXT) AS raw_category, CAST(NULL AS TEXT) AS coicop_code,
@@ -51,13 +51,18 @@ SELECT l.id AS listing_id, l.product_id, l.listing_key, l.retailer_product_id, l
        l.availability_checked_at, l.last_seen_at,
        ls.brand, ls.model_code, ls.family, ls.retailer_category, ls.color, ls.color_group, ls.storage_gb, ls.ram_gb,
        ls.screen_size_in, ls.capacity, ls.processor, ls.connectivity, ls.description, ls.is_bundle,
-       ls.quality_status, ls.quality_reason, ls.attributes,
-       p.price AS latest_price, p.price_date, p.price_source
+       ls.quality_status, ls.quality_reason, ls.attributes
 FROM listings l
 LEFT JOIN retailers r ON r.id = l.source_id
 LEFT JOIN listing_specs ls ON ls.listing_id = l.id
-LEFT JOIN v_combined_price_history p ON p.listing_id = l.id
-   AND p.price_date = (SELECT MAX(h.price_date) FROM v_combined_price_history h WHERE h.listing_id = l.id)
+"""
+
+LATEST_PRICES_VIEW = """
+CREATE VIEW v_combined_latest_prices AS
+SELECT l.*, p.price AS latest_price, p.price_date, p.price_source
+FROM v_listings l
+LEFT JOIN v_combined_price_history p ON p.listing_id = l.listing_id
+   AND p.price_date = (SELECT MAX(h.price_date) FROM v_combined_price_history h WHERE h.listing_id = l.listing_id)
 """
 
 CANONICAL_PRODUCTS_VIEW = """
@@ -74,6 +79,7 @@ def engine():
     eng = make_engine(TEST_URL, echo=False)
     with eng.begin() as conn:
         conn.execute(text("DROP VIEW IF EXISTS v_combined_latest_prices"))
+        conn.execute(text("DROP VIEW IF EXISTS v_listings"))
         conn.execute(text("DROP VIEW IF EXISTS v_canonical_products"))
     Base.metadata.create_all(eng)
     shared.create_all(eng)
@@ -82,11 +88,13 @@ def engine():
     for table in FINANCIAL:
         table.create(eng, checkfirst=True)
     with eng.begin() as conn:
+        conn.execute(text(LISTINGS_VIEW))
         conn.execute(text(LATEST_PRICES_VIEW))
         conn.execute(text(CANONICAL_PRODUCTS_VIEW))
     yield eng
     with eng.begin() as conn:
         conn.execute(text("DROP VIEW IF EXISTS v_combined_latest_prices"))
+        conn.execute(text("DROP VIEW IF EXISTS v_listings"))
         conn.execute(text("DROP VIEW IF EXISTS v_canonical_products"))
     for table in FINANCIAL:
         table.drop(eng)

@@ -6,7 +6,8 @@ to its canonical id. ``v_combined_latest_prices`` is one row per listing with
 the retailer, the specifications and the most recent recorded price;
 ``v_combined_price_history`` is one row per listing per observation date. Both
 merge the shared inflation prices with separately imported prices, so the API
-never reads ``raw_prices``.
+never reads ``raw_prices``. ``v_listings`` is the same row per listing without
+the price lookup, for lists that do not need prices.
 
 Financial services (annual card fees) have their own ids and views:
 ``v_financial_latest_fees`` (one row per service with its latest fee
@@ -40,6 +41,17 @@ product_canonical_map = Table(
     views,
     Column("original_product_id", BigInteger),
     Column("canonical_product_id", BigInteger),
+)
+
+listings = Table(
+    "v_listings",
+    views,
+    Column("listing_id", BigInteger),
+    Column("product_id", BigInteger),
+    Column("source_id", Text),
+    Column("retailer_id", Text),
+    Column("retailer_name", Text),
+    Column("retailer_website", Text),
 )
 
 latest_prices = Table(

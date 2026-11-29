@@ -18,24 +18,24 @@ from ..models import Category
 from ..schemas import OfferSortOption, SortOption, StockStatus
 from ..views import canonical_products as cp
 from ..views import latest_prices as lp
+from ..views import listings as lv
 from ..views import price_history as ph
 from ..views import product_canonical_map as pcm
 
-# An offer counts towards the lowest price unless the store explicitly says it is out of stock.
-_NOT_OUT_OF_STOCK = lp.c.in_stock.isnot(False)
-_PRICED = lp.c.latest_price.isnot(None)
+def listing_summary(retailer_id: str | None = None, product_ids=None):
+    """Per-product offer counts and the cheapest listing, from one pass over the price view.
 
-
-def _listing_rows(retailer_id: str | None):
-    stmt = select(lp)
+    The view computes the latest price for every listing, so it is read once (a CTE)
+    and both aggregates are derived from it. Pass ``product_ids`` to keep that pass small.
+    """
+    rows = select(lp)
     if retailer_id is not None:
-        stmt = stmt.where(lp.c.retailer_id == retailer_id)
-    return stmt
+        rows = rows.where(lp.c.retailer_id == retailer_id)
+    if product_ids is not None:
+        rows = rows.where(lp.c.product_id.in_(product_ids))
+    rows = rows.cte("listing_rows")
 
-
-def offer_count_subquery(retailer_id: str | None = None):
-    rows = _listing_rows(retailer_id).subquery()
-    return (
+    counts = (
         select(
             rows.c.product_id.label("product_id"),
             func.count(rows.c.listing_id).label("offer_count"),
@@ -47,21 +47,23 @@ def offer_count_subquery(retailer_id: str | None = None):
         .subquery("offer_counts")
     )
 
-
-def lowest_offer_subquery(retailer_id: str | None = None):
-    """The cheapest priced listing per product that is not reported out of stock."""
-    rows = _listing_rows(retailer_id).where(_PRICED, _NOT_OUT_OF_STOCK).subquery()
-    ranked = select(
-        rows.c.product_id,
-        rows.c.latest_price,
-        rows.c.price_date,
-        rows.c.in_stock,
-        rows.c.currency,
-        func.row_number()
-        .over(partition_by=rows.c.product_id, order_by=[rows.c.latest_price, rows.c.listing_id])
-        .label("rn"),
-    ).subquery()
-    return select(ranked).where(ranked.c.rn == 1).subquery("lowest")
+    # The cheapest priced listing per product that is not reported out of stock.
+    ranked = (
+        select(
+            rows.c.product_id,
+            rows.c.latest_price,
+            rows.c.price_date,
+            rows.c.in_stock,
+            rows.c.currency,
+            func.row_number()
+            .over(partition_by=rows.c.product_id, order_by=[rows.c.latest_price, rows.c.listing_id])
+            .label("rn"),
+        )
+        .where(rows.c.latest_price.isnot(None), rows.c.in_stock.isnot(False))
+        .subquery()
+    )
+    lowest = select(ranked).where(ranked.c.rn == 1).subquery("lowest")
+    return counts, lowest
 
 
 def category_subtree(category_id: int) -> Select:
@@ -174,8 +176,7 @@ def search_products(
     page_size: int = 20,
 ) -> tuple[list[dict], int]:
     """Return (rows, total). Each row is a dict ready for ``ProductSummary``."""
-    counts = offer_count_subquery(retailer_id)
-    lowest = lowest_offer_subquery(retailer_id)
+    counts, lowest = listing_summary(retailer_id)
     base = _apply_filters(
         _summary_select(counts, lowest),
         counts,
@@ -188,8 +189,6 @@ def search_products(
         max_price=max_price,
         in_stock=in_stock,
     )
-
-    total = db.scalar(select(func.count()).select_from(base.order_by(None).subquery())) or 0
 
     price = lowest.c.latest_price
     no_price_last = case((price.is_(None), 1), else_=0)
@@ -206,7 +205,9 @@ def search_products(
         order = [cp.c.name.asc()]
     order.append(cp.c.id.asc())
 
-    rows = db.execute(base.order_by(*order).offset((page - 1) * page_size).limit(page_size)).all()
+    page_stmt = base.add_columns(func.count().over().label("total")).order_by(*order)
+    rows = db.execute(page_stmt.offset((page - 1) * page_size).limit(page_size)).all()
+    total = rows[0].total if rows else db.scalar(select(func.count()).select_from(base.subquery())) or 0
     return [_summary_dict(r) for r in rows], int(total)
 
 
@@ -224,9 +225,8 @@ def summaries_by_id(db: Session, product_ids: list[int]) -> dict[int, dict]:
     if not product_ids:
         return {}
     resolved = canonical_ids(db, product_ids)
-    rows = db.execute(
-        _summary_select(offer_count_subquery(), lowest_offer_subquery()).where(cp.c.id.in_(set(resolved.values())))
-    ).all()
+    canonical = set(resolved.values())
+    rows = db.execute(_summary_select(*listing_summary(product_ids=canonical)).where(cp.c.id.in_(canonical))).all()
     by_canonical = {r.product_id: _summary_dict(r) for r in rows}
     return {i: by_canonical[c] for i, c in resolved.items() if c in by_canonical}
 
@@ -234,7 +234,7 @@ def summaries_by_id(db: Session, product_ids: list[int]) -> dict[int, dict]:
 def get_product(db: Session, product_id: int):
     """The canonical product row for an id, following ``product_canonical_map``; None if unknown."""
     canonical = canonical_ids(db, [product_id])[product_id]
-    return db.execute(_summary_select(offer_count_subquery(), lowest_offer_subquery()).where(cp.c.id == canonical)).first()
+    return db.execute(_summary_select(*listing_summary(product_ids=[canonical])).where(cp.c.id == canonical)).first()
 
 
 def product_offers(db: Session, product_id: int) -> list:
@@ -373,9 +373,9 @@ def list_brands(db: Session) -> list[dict]:
 
 
 def list_retailers(db: Session) -> list[dict]:
-    retailer = func.coalesce(lp.c.retailer_id, lp.c.source_id)
-    name = func.max(func.coalesce(lp.c.retailer_name, lp.c.source_id))
+    retailer = func.coalesce(lv.c.retailer_id, lv.c.source_id)
+    name = func.max(func.coalesce(lv.c.retailer_name, lv.c.source_id))
     rows = db.execute(
-        select(retailer, name, func.max(lp.c.retailer_website), func.count(lp.c.listing_id)).group_by(retailer).order_by(name)
+        select(retailer, name, func.max(lv.c.retailer_website), func.count(lv.c.listing_id)).group_by(retailer).order_by(name)
     ).all()
     return [{"retailer_id": rid, "name": n, "website_url": site, "offer_count": int(c)} for rid, n, site, c in rows]
