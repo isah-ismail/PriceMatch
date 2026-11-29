@@ -6,8 +6,8 @@
 - PostgreSQL version: 16
 - Database: enf
 - Application schema: pricematch
-- Schema snapshot: November 28, 2026
-- Server-based schema extensions: 003-012
+- Schema snapshot: November 29, 2026
+- Server-based schema extensions: 003-018
 - Original standalone migrations 000-002: deprecated
 
 The live database currently contains:
@@ -22,7 +22,7 @@ The live database currently contains:
 - 155 pending matching reviews
 
 Product records are not necessarily unique canonical products.
-Final cross-retailer grouping is still under development.
+Audited smartphone grouping is deployed; broader exact-product matching remains ongoing.
 
 ## 2. Schema reference files
 
@@ -83,7 +83,7 @@ public.raw_prices directly.
 Product search:
 
 SELECT id, name, brand, category_id
-FROM pricematch.products
+FROM pricematch.v_canonical_products
 WHERE name ILIKE '%iphone%'
 ORDER BY id
 LIMIT 20;
@@ -95,7 +95,7 @@ SELECT listing_id, product_id, retailer_id,
        currency, price_date, price_age_days,
        price_source, in_stock
 FROM pricematch.v_combined_latest_prices
-WHERE product_id = 1
+WHERE product_id = 37045
 ORDER BY latest_price ASC NULLS LAST;
 
 Price history (example listing ID):
@@ -103,7 +103,7 @@ Price history (example listing ID):
 SELECT listing_id, price_date, price,
        currency, price_source
 FROM pricematch.v_combined_price_history
-WHERE listing_id = 1
+WHERE listing_id = 37051
 ORDER BY price_date;
 
 Category descendants (example category ID):
@@ -197,7 +197,7 @@ Benchmark predictions are not automatically approved
 canonical product matches.
 
 Do not independently merge product identities.
-Final matching integration remains in progress.
+Audited canonical smartphone integration is deployed. Additional matching reviews remain pending.
 
 ## 10. Shared database dependencies
 
@@ -213,11 +213,11 @@ The PriceMatch schema depends on shared objects:
 Do not modify these shared objects.
 
 The schema export is not a standalone installer.
-Distributed category connectivity is still pending.
+Distributed category connectivity is operational across all four servers.
 
 ## 11. Migration and importer safety
 
-Migrations 003-012 have been applied on the live server.
+Migrations 003-018 have been applied on the live server.
 
 Migration tracking reconciliation and fresh installation
 testing remain pending.
@@ -244,7 +244,7 @@ Requires further coordination:
 - Favorites and alert persistence
 - Canonical cross-retailer product grouping
 - Financial service comparisons
-- Distributed category coverage
+- Distributed API performance optimization
 - Live database access and integration testing
 
 Database credentials must never be committed to GitHub.
@@ -404,8 +404,7 @@ Currency and pricing units require source-level validation.
 Generic inflation catalog matches must remain separate
 from verified PriceMatch canonical product matches.
 
-Distributed category coverage depends on the shared
-inflation infrastructure becoming available on server 195.
+Distributed category coverage is operational through the shared public.all_* views on server 195.
 
 ## Inflation classification - Migration 016
 
@@ -436,7 +435,7 @@ inflation discovery with the core catalog.
 
 Do not interpret raw_category as the final product category.
 
-## Final database readiness - 2026-11-28
+## Historical database readiness snapshot - 2026-11-28
 
 - 20 tables
 - 18 views
@@ -460,8 +459,8 @@ assigned to superseded products.
 
 ## Outstanding integration dependencies
 
-- Distributed category server connectivity.
-- Backend integration against the deployed schema.
+- Distributed category connectivity completed on November 29.
+- Backend integration partially verified; bulk query optimization and dedicated login testing remain pending.
 - Frontend and API end-to-end testing.
 - Authentication compatibility for favorites and alerts.
 - Source-level currency and pricing-unit validation.
@@ -470,3 +469,101 @@ assigned to superseded products.
 
 Do not run legacy standalone migrations against enf.
 The deployed pricematch schema is authoritative.
+
+## Distributed integration - Migration 017
+
+Deployed November 29, 2026.
+
+The inflation catalog and price history now cover all
+13 categories across servers 195, 119, 201 and 88.
+
+Verified catalog snapshot:
+- 1,644,694 raw product records
+- 18,684 core-linked records
+- 1,626,010 raw-only records
+
+Additional shared dependencies:
+- public.all_raw_products
+- public.all_raw_prices
+- public.all_sources
+- public.all_product_matches
+
+These shared views and their FDW infrastructure must
+exist before applying Migration 017.
+
+Do not recreate or modify the shared public objects
+from the PriceMatch backend.
+
+The schema export is not a standalone database installer.
+
+For individual inflation latest-price retrieval, use:
+
+SELECT *
+FROM pricematch.get_inflation_latest_price(
+    20000000001, '02'
+);
+
+Filter by both raw product ID and raw category.
+Retrieve prices for bounded catalog pages rather than
+aggregating the entire distributed price history.
+
+## Latest-price optimization - Migration 018
+
+Deployed November 29, 2026.
+
+The combined latest-price view now retrieves the latest
+shared observation and latest recorded sample separately.
+
+The newer observation wins. Shared observations retain
+priority when dates are identical.
+
+The existing view interface is preserved.
+
+Validation across 102 listings returned zero mismatches.
+
+## Backend performance recommendations
+
+- Paginate products before retrieving associated offers
+  whenever compatible with the requested filtering and sorting.
+- Avoid computing latest prices for every catalog record
+  when only a small page is requested.
+- Avoid unnecessary price-history joins for retailer metadata.
+- Use bounded historical price queries.
+- Preserve currency, observation date and price source.
+- Use the dedicated backend role rather than personal credentials.
+
+All 46 automated backend tests passed.
+
+Live product detail, offers and history requests completed
+in under one second after Migration 018.
+
+Bulk product retrieval and retailer queries returned HTTP 200
+but remain too slow for production use.
+
+Inflation catalog endpoint optimization remains outstanding.
+
+## Database access
+
+The pricematch_backend role has initial catalog read grants,
+including canonical products, canonical ID mapping,
+combined prices, categories, financial interfaces and
+inflation catalog interfaces.
+
+Direct authentication as this role remains unverified.
+
+User-specific write permissions must be coordinated with
+authentication and authorization implementation.
+
+Do not expose unauthenticated favorites or alert operations.
+
+## Ingestion scheduling
+
+Server 119 automatic ingestion is enabled and active.
+
+Scheduled times: 23:30 UTC and 06:30 UTC.
+
+First automatic execution and PostgreSQL restart recovery
+remain to be verified.
+
+See DATABASE_STATUS.md for the latest deployment status,
+verified metrics, performance results and limitations.

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 8OUUBJFjtLTSslTzHnYsDLYoHMJlDBbLm1IPGpufYx2qhaBec2IYk6P3nqbpIwI
+\restrict 3ke9mEa6wGO5QcMAZlBOSDMtxWU4pYty5cq6ws5euuxRyRQbAjsqBFgcrDSwq1x
 
 -- Dumped from database version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
 -- Dumped by pg_dump version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
@@ -97,15 +97,14 @@ $$;
 CREATE FUNCTION pricematch.get_inflation_latest_price(p_raw_product_id bigint, p_category character) RETURNS TABLE(raw_product_id bigint, raw_category character, price numeric, price_date date)
     LANGUAGE sql STABLE
     AS $$
-    SELECT
-        p.raw_product_id,
-        p.category,
-        p.price,
-        p.price_date
-    FROM public.raw_prices p
-    WHERE p.raw_product_id=p_raw_product_id
-      AND p.category=p_category
-      AND p.price_date<=CURRENT_DATE
+    SELECT p.raw_product_id,
+           p.raw_category,
+           p.price,
+           p.price_date
+    FROM pricematch.v_inflation_price_history p
+    WHERE p.raw_product_id = p_raw_product_id
+      AND p.raw_category = p_category
+      AND p.price_date <= CURRENT_DATE
     ORDER BY p.price_date DESC
     LIMIT 1;
 $$;
@@ -761,53 +760,6 @@ CREATE VIEW pricematch.v_category_descendants AS
 
 
 --
--- Name: v_price_history; Type: VIEW; Schema: pricematch; Owner: -
---
-
-CREATE VIEW pricematch.v_price_history AS
- SELECT l.id AS listing_id,
-    l.product_id,
-    l.raw_product_id,
-    rp.category,
-    p.price_date,
-    p.price,
-    l.currency
-   FROM ((pricematch.listings l
-     JOIN public.raw_products rp ON (((rp.id = l.raw_product_id) AND (rp.source_id = l.source_id) AND ((rp.category)::text = lpad(((l.raw_product_id / '10000000000'::bigint))::text, 2, '0'::text)))))
-     JOIN public.raw_prices p ON (((p.raw_product_id = rp.id) AND (p.category = rp.category))));
-
-
---
--- Name: v_combined_price_history; Type: VIEW; Schema: pricematch; Owner: -
---
-
-CREATE VIEW pricematch.v_combined_price_history AS
- SELECT h.listing_id,
-    h.product_id,
-    h.raw_product_id,
-    h.category,
-    h.price_date,
-    h.price,
-    h.currency,
-    'shared_inflation'::text AS price_source
-   FROM pricematch.v_price_history h
-UNION ALL
- SELECT l.id AS listing_id,
-    l.product_id,
-    l.raw_product_id,
-    NULL::character(2) AS category,
-    s.price_date,
-    s.price,
-    s.currency,
-    'recorded_sample'::text AS price_source
-   FROM (pricematch.sample_prices s
-     JOIN pricematch.listings l ON ((l.id = s.listing_id)))
-  WHERE (NOT (EXISTS ( SELECT 1
-           FROM pricematch.v_price_history h
-          WHERE ((h.listing_id = s.listing_id) AND (h.price_date = s.price_date)))));
-
-
---
 -- Name: v_listings; Type: VIEW; Schema: pricematch; Owner: -
 --
 
@@ -902,13 +854,75 @@ CREATE VIEW pricematch.v_combined_latest_prices AS
     (CURRENT_DATE - p.price_date) AS price_age_days,
     p.price_source
    FROM (pricematch.v_listings l
-     LEFT JOIN LATERAL ( SELECT h.price,
-            h.price_date,
-            h.price_source
-           FROM pricematch.v_combined_price_history h
-          WHERE (h.listing_id = l.listing_id)
-          ORDER BY h.price_date DESC
+     LEFT JOIN LATERAL ( SELECT candidate.price,
+            candidate.price_date,
+            candidate.price_source
+           FROM (( SELECT rp.price,
+                    rp.price_date,
+                    'shared_inflation'::text AS price_source,
+                    1 AS priority
+                   FROM public.raw_prices rp
+                  WHERE ((rp.raw_product_id = l.raw_product_id) AND (rp.category = l.raw_category))
+                  ORDER BY rp.price_date DESC
+                 LIMIT 1)
+                UNION ALL
+                ( SELECT sp.price,
+                    sp.price_date,
+                    'recorded_sample'::text AS price_source,
+                    2 AS priority
+                   FROM pricematch.sample_prices sp
+                  WHERE (sp.listing_id = l.listing_id)
+                  ORDER BY sp.price_date DESC
+                 LIMIT 1)) candidate
+          ORDER BY candidate.price_date DESC, candidate.priority
          LIMIT 1) p ON (true));
+
+
+--
+-- Name: v_price_history; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_price_history AS
+ SELECT l.id AS listing_id,
+    l.product_id,
+    l.raw_product_id,
+    rp.category,
+    p.price_date,
+    p.price,
+    l.currency
+   FROM ((pricematch.listings l
+     JOIN public.raw_products rp ON (((rp.id = l.raw_product_id) AND (rp.source_id = l.source_id) AND ((rp.category)::text = lpad(((l.raw_product_id / '10000000000'::bigint))::text, 2, '0'::text)))))
+     JOIN public.raw_prices p ON (((p.raw_product_id = rp.id) AND (p.category = rp.category))));
+
+
+--
+-- Name: v_combined_price_history; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_combined_price_history AS
+ SELECT h.listing_id,
+    h.product_id,
+    h.raw_product_id,
+    h.category,
+    h.price_date,
+    h.price,
+    h.currency,
+    'shared_inflation'::text AS price_source
+   FROM pricematch.v_price_history h
+UNION ALL
+ SELECT l.id AS listing_id,
+    l.product_id,
+    l.raw_product_id,
+    NULL::character(2) AS category,
+    s.price_date,
+    s.price,
+    s.currency,
+    'recorded_sample'::text AS price_source
+   FROM (pricematch.sample_prices s
+     JOIN pricematch.listings l ON ((l.id = s.listing_id)))
+  WHERE (NOT (EXISTS ( SELECT 1
+           FROM pricematch.v_price_history h
+          WHERE ((h.listing_id = s.listing_id) AND (h.price_date = s.price_date)))));
 
 
 --
@@ -1127,11 +1141,11 @@ CREATE VIEW pricematch.v_inflation_catalog AS
             WHEN (l.id IS NOT NULL) THEN 'core_linked'::text
             ELSE 'raw_only'::text
         END AS integration_status
-   FROM ((((public.raw_products r
-     LEFT JOIN public.sources s ON ((s.id = r.source_id)))
+   FROM ((((public.all_raw_products r
+     LEFT JOIN public.all_sources s ON (((s.id = r.source_id) AND (s.server = r.server))))
      LEFT JOIN public.retailers rt ON ((rt.id = s.retailer_id)))
      LEFT JOIN pricematch.listings l ON (((l.raw_product_id = r.id) AND (l.source_id = r.source_id))))
-     LEFT JOIN public.product_matches pm ON ((pm.raw_product_id = r.id)));
+     LEFT JOIN public.all_product_matches pm ON ((pm.raw_product_id = r.id)));
 
 
 --
@@ -1241,7 +1255,7 @@ CREATE VIEW pricematch.v_inflation_price_history AS
     category AS raw_category,
     price_date,
     price
-   FROM public.raw_prices;
+   FROM public.all_raw_prices;
 
 
 --
@@ -2099,4 +2113,4 @@ ALTER TABLE ONLY pricematch.sample_prices
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 8OUUBJFjtLTSslTzHnYsDLYoHMJlDBbLm1IPGpufYx2qhaBec2IYk6P3nqbpIwI
+\unrestrict 3ke9mEa6wGO5QcMAZlBOSDMtxWU4pYty5cq6ws5euuxRyRQbAjsqBFgcrDSwq1x
