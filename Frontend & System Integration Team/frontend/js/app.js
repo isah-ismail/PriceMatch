@@ -13,21 +13,6 @@ const sortSelect = document.getElementById("sortSelect");
 let currentProducts = [];
 let currentTotal = null;
 
-function priceValue(product) {
-    if (product.lowest_price === null || product.lowest_price === undefined || product.lowest_price === "") return null;
-    const price = Number(product.lowest_price);
-    return Number.isFinite(price) ? price : null;
-}
-
-function compareByPrice(a, b, direction) {
-    const aPrice = priceValue(a);
-    const bPrice = priceValue(b);
-    if (aPrice === null && bPrice === null) return 0;
-    if (aPrice === null) return 1;
-    if (bPrice === null) return -1;
-    return direction === "low" ? aPrice - bPrice : bPrice - aPrice;
-}
-
 function displayProducts() {
     productGrid.replaceChildren();
     currentProducts.forEach(product => productGrid.appendChild(createProductCard(product)));
