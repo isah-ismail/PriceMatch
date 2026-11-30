@@ -11,6 +11,7 @@ const retryButton = document.getElementById("retryButton");
 const sortSelect = document.getElementById("sortSelect");
 
 let currentProducts = [];
+let currentTotal = null;
 
 function priceValue(product) {
     if (product.lowest_price === null || product.lowest_price === undefined || product.lowest_price === "") return null;
@@ -28,14 +29,12 @@ function compareByPrice(a, b, direction) {
 }
 
 function displayProducts() {
-    const items = [...currentProducts];
-    if (sortSelect?.value === "low") items.sort((a, b) => compareByPrice(a, b, "low"));
-    if (sortSelect?.value === "high") items.sort((a, b) => compareByPrice(a, b, "high"));
-
     productGrid.replaceChildren();
-    items.forEach(product => productGrid.appendChild(createProductCard(product)));
-    emptyState.hidden = items.length > 0;
-    if (resultsCount) resultsCount.textContent = items.length + " products shown";
+    currentProducts.forEach(product => productGrid.appendChild(createProductCard(product)));
+    emptyState.hidden = currentProducts.length > 0;
+    if (resultsCount) resultsCount.textContent = currentTotal !== null
+        ? currentTotal + " products found · showing " + currentProducts.length
+        : currentProducts.length + " products shown";
 }
 
 async function loadProducts() {
@@ -56,13 +55,13 @@ async function loadProducts() {
     if (resultsCount) resultsCount.textContent = "Loading products…";
 
     try {
-        const result = await PriceMatchAPI.search({ query, categoryId, limit: 24, offset: 0 });
+        const sort = sortSelect?.value === "low" ? "price_asc" :
+            sortSelect?.value === "high" ? "price_desc" : "relevance";
+        const result = await PriceMatchAPI.search({ query, categoryId, limit: 24, offset: 0, sort });
         currentProducts = result.products;
+        currentTotal = result.total;
         loadingState.hidden = true;
         displayProducts();
-        if (result.total !== null && resultsCount) {
-            resultsCount.textContent = result.total + " products found · showing " + currentProducts.length;
-        }
     } catch (error) {
         loadingState.hidden = true;
         errorState.hidden = false;
@@ -81,7 +80,7 @@ if (searchForm) {
         window.location.href = destination.toString();
     });
 }
-sortSelect?.addEventListener("change", displayProducts);
+sortSelect?.addEventListener("change", loadProducts);
 retryButton?.addEventListener("click", loadProducts);
 
 if (productGrid) loadProducts();
