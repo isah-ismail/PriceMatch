@@ -151,12 +151,12 @@ def read_csv(path):
     )
 
 
-def load_specs(shop):
+def load_specs(shop, data_dir=DATA_TEAM):
     """Load actual iPhone devices, excluding accessories by category."""
     if shop not in SHOPS:
         raise ValueError(f"Unsupported shop: {shop}")
 
-    path = DATA_TEAM / "clean" / f"{shop}_specs.csv"
+    path = Path(data_dir) / "clean" / f"{shop}_specs.csv"
 
     if not path.exists():
         raise FileNotFoundError(f"Missing cleaned specs: {path}")

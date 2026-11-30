@@ -1,0 +1,58 @@
+{
+  "version": "ml-week5-v2",
+  "seed": 20261129,
+  "label_policy": "same = match; different and comparable = not a match; unsure excluded",
+  "labelled_pairs_used": 798,
+  "split_counts": {
+    "cars/test": 62,
+    "cars/train": 143,
+    "cosmetics/test": 75,
+    "cosmetics/train": 175,
+    "dorms/dropped": 107,
+    "dorms/test": 40,
+    "dorms/train": 103,
+    "phones/test": 28,
+    "phones/train": 65
+  },
+  "split_policy": "No listing appears in both training and test pairs; the independent set is never used for training",
+  "models": {
+    "Logistic Regression": {
+      "settings": {
+        "logisticregression__C": 1
+      },
+      "threshold": 0.65,
+      "cv_f1": 0.632
+    },
+    "Random Forest": {
+      "settings": {
+        "max_depth": 6,
+        "min_samples_leaf": 1
+      },
+      "threshold": 0.45,
+      "cv_f1": 0.656
+    }
+  },
+  "saved_model": "Random Forest",
+  "final_method": "Random Forest + conflict check",
+  "conflict_checks": {
+    "phones": [
+      "model_code",
+      "size",
+      "variant_words"
+    ],
+    "cosmetics": [
+      "size",
+      "variant_words",
+      "other_numbers"
+    ],
+    "dorms": [
+      "occupancy",
+      "room_type"
+    ],
+    "cars": [
+      "year",
+      "version"
+    ]
+  },
+  "rule_threshold": 0.8
+}

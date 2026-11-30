@@ -1,9 +1,26 @@
-"""Match Beymen–Pozitif iPhones and compare confirmed offers."""
+"""
+Match Beymen and Pozitif iPhones and compare the prices of confirmed matches.
+
+Decisions come from the Hybrid rules in matching_rules.py:
+    same       confirmed match (written to product_matches.csv)
+    review     uncertain; never confirmed automatically (matching_reviews.csv)
+    different  known conflict in model, storage or colour
+
+When the trained model exists (train_model.py), every confirmed and review
+pair also gets the model's match probability as extra evidence. The model
+never confirms a pair on its own.
+
+Run
+    python match_products.py
+    python match_products.py --threshold 0.85
+    python match_products.py --data "<folder with clean/ and prices/>" --output "<results folder>"
+"""
 
 import argparse
 import json
 import re
 from decimal import Decimal, InvalidOperation
+from pathlib import Path
 
 import pandas as pd
 
@@ -45,11 +62,11 @@ def price_text(value):
     return f"{Decimal(value) / 100:.2f}"
 
 
-def load_offers(shop):
-    specs = load_specs(shop)
+def load_offers(shop, data_dir):
+    specs = load_specs(shop, data_dir)
 
     files = sorted(
-        (DATA_TEAM / "prices").glob(f"{shop}_prices_*.csv")
+        (Path(data_dir) / "prices").glob(f"{shop}_prices_*.csv")
     )
     if not files:
         raise FileNotFoundError(f"No price files found for {shop}")
@@ -90,7 +107,17 @@ def load_offers(shop):
     return offers
 
 
-def comparison_row(a, b, reason):
+def model_probability(model, a, b):
+    """The trained model's match probability, or blank when no model is saved."""
+    if model is None:
+        return ""
+    import train_model
+
+    probability, _, _ = train_model.score_pair(model, a["name"], b["name"], "phones")
+    return f"{probability:.3f}"
+
+
+def comparison_row(a, b, reason, probability=""):
     result = {
         "beymen_listing_id": a["listing_id"],
         "pozitif_listing_id": b["listing_id"],
@@ -115,7 +142,9 @@ def comparison_row(a, b, reason):
         "best_price_shop": "",
         "price_difference": "",
         "price_status": "",
+        "decision_method": "hybrid rules",
         "reason": reason,
+        "ml_probability": probability,
         "algorithm_version": VERSION,
     }
 
@@ -142,11 +171,36 @@ def save_rows(rows, destination, columns):
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="Match Beymen and Pozitif iPhones.")
     parser.add_argument("--max-pairs", type=int, default=100_000)
+    parser.add_argument(
+        "--threshold", type=float, default=THRESHOLD,
+        help="Name-similarity threshold for the Hybrid rule (default %(default)s)",
+    )
+    parser.add_argument(
+        "--data", type=Path, default=DATA_TEAM,
+        help="Folder holding the data team's clean/ and prices/ folders",
+    )
+    parser.add_argument(
+        "--output", type=Path, default=RESULTS,
+        help="Folder for the result files",
+    )
+    parser.add_argument(
+        "--no-model", action="store_true",
+        help="Do not add the trained model's probability",
+    )
     args = parser.parse_args()
+    if not 0 < args.threshold <= 1:
+        parser.error("--threshold must be greater than 0 and at most 1")
 
-    offers = {shop: load_offers(shop) for shop in SHOPS}
+    model = None
+    if not args.no_model:
+        import train_model
+
+        if train_model.MODEL_FILE.exists():
+            model = train_model.load_model()
+
+    offers = {shop: load_offers(shop, args.data) for shop in SHOPS}
     confirmed = []
     reviews = []
     matched_ids = {shop: set() for shop in SHOPS}
@@ -159,10 +213,12 @@ def main():
         max_pairs=args.max_pairs,
     ):
         candidate_count += 1
-        decision, reason = hybrid_decision(a, b)
+        decision, reason = hybrid_decision(a, b, args.threshold)
 
         if decision == "same":
-            confirmed.append(comparison_row(a, b, reason))
+            confirmed.append(
+                comparison_row(a, b, reason, model_probability(model, a, b))
+            )
             matched_ids["beymen"].add(a["listing_id"])
             matched_ids["pozitif"].add(b["listing_id"])
         elif decision == "review":
@@ -172,7 +228,9 @@ def main():
                 "beymen_name": a["name"],
                 "pozitif_name": b["name"],
                 "decision": decision,
+                "decision_method": "hybrid rules",
                 "reason": reason,
+                "ml_probability": model_probability(model, a, b),
                 "algorithm_version": VERSION,
             })
         else:
@@ -195,7 +253,8 @@ def main():
                 ),
             })
 
-    RESULTS.mkdir(parents=True, exist_ok=True)
+    output = args.output
+    output.mkdir(parents=True, exist_ok=True)
 
     match_columns = [
         "beymen_listing_id", "pozitif_listing_id",
@@ -208,30 +267,34 @@ def main():
         "beymen_price_source", "pozitif_price_source",
         "beymen_observed_at", "pozitif_observed_at",
         "best_price", "best_price_shop", "price_difference",
-        "price_status", "reason", "algorithm_version",
+        "price_status", "decision_method", "reason", "ml_probability",
+        "algorithm_version",
     ]
     save_rows(
-        confirmed, RESULTS / "product_matches.csv", match_columns
+        confirmed, output / "product_matches.csv", match_columns
     )
     save_rows(
         reviews,
-        RESULTS / "matching_reviews.csv",
+        output / "matching_reviews.csv",
         [
             "beymen_listing_id", "pozitif_listing_id",
             "beymen_name", "pozitif_name",
-            "decision", "reason", "algorithm_version",
+            "decision", "decision_method", "reason", "ml_probability",
+            "algorithm_version",
         ],
     )
     save_rows(
         unmatched,
-        RESULTS / "unmatched_listings.csv",
+        output / "unmatched_listings.csv",
         ["shop", "listing_id", "name", "url", "reason"],
     )
 
     metadata = {
         "algorithm_version": VERSION,
         "algorithm": "hybrid",
-        "threshold": THRESHOLD,
+        "threshold": args.threshold,
+        "data_folder": str(args.data),
+        "ml_model": model["version"] if model else "not used",
         "shops": list(SHOPS),
         "listings": {s: len(offers[s]) for s in SHOPS},
         "candidate_pairs": candidate_count,
@@ -243,12 +306,12 @@ def main():
             "or availability guarantee"
         ),
     }
-    (RESULTS / "matching_run.json").write_text(
+    (output / "matching_run.json").write_text(
         json.dumps(metadata, indent=2), encoding="utf-8"
     )
 
     print(json.dumps(metadata, indent=2))
-    print(f"\nResults saved in: {RESULTS}")
+    print(f"\nResults saved in: {output}")
 
 
 if __name__ == "__main__":

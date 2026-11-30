@@ -1,0 +1,49 @@
+﻿test_set,method,category,pairs,matches,TP,FP,FN,TN,precision,recall,F1,accuracy
+test,Exact name,all,283,99,48,0,51,184,1.0,0.485,0.653,0.82
+test,Exact name,cars,62,0,0,0,0,62,,,,1.0
+test,Exact name,cosmetics,75,17,5,0,12,58,1.0,0.294,0.455,0.84
+test,Exact name,dorms,43,18,0,0,18,25,,0.0,0.0,0.581
+test,Exact name,food,75,54,33,0,21,21,1.0,0.611,0.759,0.72
+test,Exact name,phones,28,10,10,0,0,18,1.0,1.0,1.0,1.0
+test,RapidFuzz cleaned,all,283,99,77,55,22,129,0.583,0.778,0.667,0.728
+test,RapidFuzz cleaned,cars,62,0,0,16,0,46,0.0,,0.0,0.742
+test,RapidFuzz cleaned,cosmetics,75,17,13,12,4,46,0.52,0.765,0.619,0.787
+test,RapidFuzz cleaned,dorms,43,18,0,0,18,25,,0.0,0.0,0.581
+test,RapidFuzz cleaned,food,75,54,54,21,0,0,0.72,1.0,0.837,0.72
+test,RapidFuzz cleaned,phones,28,10,10,6,0,12,0.625,1.0,0.769,0.786
+test,TF-IDF cleaned,all,283,99,76,43,23,141,0.639,0.768,0.697,0.767
+test,TF-IDF cleaned,cars,62,0,0,15,0,47,0.0,,0.0,0.758
+test,TF-IDF cleaned,cosmetics,75,17,12,10,5,48,0.545,0.706,0.615,0.8
+test,TF-IDF cleaned,dorms,43,18,0,0,18,25,,0.0,0.0,0.581
+test,TF-IDF cleaned,food,75,54,54,18,0,3,0.75,1.0,0.857,0.76
+test,TF-IDF cleaned,phones,28,10,10,0,0,18,1.0,1.0,1.0,1.0
+test,Rules (best per category),all,283,99,80,3,19,181,0.964,0.808,0.879,0.922
+test,Rules (best per category),cars,62,0,0,0,0,62,,,,1.0
+test,Rules (best per category),cosmetics,75,17,8,3,9,55,0.727,0.471,0.571,0.84
+test,Rules (best per category),dorms,43,18,16,0,2,25,1.0,0.889,0.941,0.953
+test,Rules (best per category),food,75,54,47,0,7,21,1.0,0.87,0.931,0.907
+test,Rules (best per category),phones,28,10,9,0,1,18,1.0,0.9,0.947,0.964
+test,Logistic Regression,all,283,99,90,6,9,178,0.938,0.909,0.923,0.947
+test,Logistic Regression,cars,62,0,0,0,0,62,,,,1.0
+test,Logistic Regression,cosmetics,75,17,10,5,7,53,0.667,0.588,0.625,0.84
+test,Logistic Regression,dorms,43,18,16,0,2,25,1.0,0.889,0.941,0.953
+test,Logistic Regression,food,75,54,54,1,0,20,0.982,1.0,0.991,0.987
+test,Logistic Regression,phones,28,10,10,0,0,18,1.0,1.0,1.0,1.0
+test,Logistic Regression + conflict check,all,283,99,90,6,9,178,0.938,0.909,0.923,0.947
+test,Logistic Regression + conflict check,cars,62,0,0,0,0,62,,,,1.0
+test,Logistic Regression + conflict check,cosmetics,75,17,10,5,7,53,0.667,0.588,0.625,0.84
+test,Logistic Regression + conflict check,dorms,43,18,16,0,2,25,1.0,0.889,0.941,0.953
+test,Logistic Regression + conflict check,food,75,54,54,1,0,20,0.982,1.0,0.991,0.987
+test,Logistic Regression + conflict check,phones,28,10,10,0,0,18,1.0,1.0,1.0,1.0
+test,Random Forest,all,283,99,92,7,7,177,0.929,0.929,0.929,0.951
+test,Random Forest,cars,62,0,0,0,0,62,,,,1.0
+test,Random Forest,cosmetics,75,17,12,6,5,52,0.667,0.706,0.686,0.853
+test,Random Forest,dorms,43,18,16,0,2,25,1.0,0.889,0.941,0.953
+test,Random Forest,food,75,54,54,1,0,20,0.982,1.0,0.991,0.987
+test,Random Forest,phones,28,10,10,0,0,18,1.0,1.0,1.0,1.0
+test,Random Forest + conflict check,all,283,99,92,7,7,177,0.929,0.929,0.929,0.951
+test,Random Forest + conflict check,cars,62,0,0,0,0,62,,,,1.0
+test,Random Forest + conflict check,cosmetics,75,17,12,6,5,52,0.667,0.706,0.686,0.853
+test,Random Forest + conflict check,dorms,43,18,16,0,2,25,1.0,0.889,0.941,0.953
+test,Random Forest + conflict check,food,75,54,54,1,0,20,0.982,1.0,0.991,0.987
+test,Random Forest + conflict check,phones,28,10,10,0,0,18,1.0,1.0,1.0,1.0

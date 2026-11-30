@@ -460,7 +460,7 @@ def tfidf_scores(records, fit_indices, evaluation_indices):
     ).ravel()
 
 
-def all_predictions(a, b, cosine):
+def all_predictions(a, b, cosine, threshold=THRESHOLD):
     full_a = normalize(a["name"])
     full_b = normalize(b["name"])
 
@@ -476,10 +476,10 @@ def all_predictions(a, b, cosine):
     ) / 100
 
     attribute, attribute_reason = attribute_decision(a, b)
-    hybrid, hybrid_reason = hybrid_decision(a, b)
+    hybrid, hybrid_reason = hybrid_decision(a, b, threshold)
 
     def threshold_decision(score):
-        return "same" if score >= THRESHOLD else "different"
+        return "same" if score >= threshold else "different"
 
     return {
         "Exact name": (
@@ -599,7 +599,15 @@ def main():
         type=Path,
         default=DEFAULT_MANUAL,
     )
+    parser.add_argument(
+        "--threshold",
+        type=float,
+        default=THRESHOLD,
+        help="Name-similarity threshold, the same setting match_products.py uses (default %(default)s)",
+    )
     args = parser.parse_args()
+    if not 0 < args.threshold <= 1:
+        parser.error("--threshold must be greater than 0 and at most 1")
 
     original_pairs = load_manual(args.manual)
     input_count = len(original_pairs)
@@ -631,7 +639,7 @@ def main():
         pair = pairs.iloc[index]
         a, b = records[index]
 
-        predictions = all_predictions(a, b, cosine_value)
+        predictions = all_predictions(a, b, cosine_value, args.threshold)
 
         for algorithm, prediction in predictions.items():
             decision, reason, similarity = prediction
@@ -699,7 +707,7 @@ def main():
         "algorithm_version": VERSION,
         "manual_file": str(args.manual),
         "evaluation_mode": mode,
-        "threshold": THRESHOLD,
+        "threshold": args.threshold,
         "input_pairs": input_count,
         "out_of_scope_pairs": excluded_count,
         "in_scope_pairs": len(pairs),

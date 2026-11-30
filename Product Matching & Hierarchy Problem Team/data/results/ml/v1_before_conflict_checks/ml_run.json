@@ -1,0 +1,29 @@
+{
+  "version": "ml-week5-v1",
+  "seed": 20261129,
+  "label_policy": "same = match; different and comparable = not a match; unsure excluded",
+  "labelled_pairs_used": 798,
+  "train_pairs": 486,
+  "test_pairs": 205,
+  "dropped_pairs": 107,
+  "split_policy": "No listing appears in both training and test pairs",
+  "models": {
+    "Logistic Regression": {
+      "settings": {
+        "logisticregression__C": 1
+      },
+      "threshold": 0.75,
+      "cv_f1": 0.582
+    },
+    "Random Forest": {
+      "settings": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "threshold": 0.55,
+      "cv_f1": 0.598
+    }
+  },
+  "saved_model": "Logistic Regression",
+  "rule_threshold": 0.8
+}
