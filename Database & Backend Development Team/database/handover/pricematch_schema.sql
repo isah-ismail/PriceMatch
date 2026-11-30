@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 3ke9mEa6wGO5QcMAZlBOSDMtxWU4pYty5cq6ws5euuxRyRQbAjsqBFgcrDSwq1x
+\restrict 17h4DhInSmRS7Y980fIjbzs91Rrbotp3GEfe3cvJp9oTxZyc5ZJp1MTwudvZePJ
 
 -- Dumped from database version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
 -- Dumped by pg_dump version 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
@@ -107,6 +107,23 @@ CREATE FUNCTION pricematch.get_inflation_latest_price(p_raw_product_id bigint, p
       AND p.price_date <= CURRENT_DATE
     ORDER BY p.price_date DESC
     LIMIT 1;
+$$;
+
+
+--
+-- Name: refresh_latest_prices(); Type: FUNCTION; Schema: pricematch; Owner: -
+--
+
+CREATE FUNCTION pricematch.refresh_latest_prices() RETURNS void
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'pg_temp'
+    AS $$
+BEGIN
+    REFRESH MATERIALIZED VIEW CONCURRENTLY
+        pricematch.mv_combined_latest_prices;
+
+    ANALYZE pricematch.mv_combined_latest_prices;
+END;
 $$;
 
 
@@ -557,92 +574,6 @@ ALTER TABLE pricematch.matching_runs ALTER COLUMN id ADD GENERATED ALWAYS AS IDE
 
 
 --
--- Name: price_alerts; Type: TABLE; Schema: pricematch; Owner: -
---
-
-CREATE TABLE pricematch.price_alerts (
-    id bigint NOT NULL,
-    user_id uuid NOT NULL,
-    product_id bigint NOT NULL,
-    listing_id bigint,
-    target_price numeric(12,2) NOT NULL,
-    currency character(3) DEFAULT 'TRY'::bpchar NOT NULL,
-    is_active boolean DEFAULT true NOT NULL,
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    last_triggered_at timestamp with time zone,
-    CONSTRAINT price_alerts_target_price_check CHECK ((target_price > (0)::numeric))
-);
-
-
---
--- Name: price_alerts_id_seq; Type: SEQUENCE; Schema: pricematch; Owner: -
---
-
-ALTER TABLE pricematch.price_alerts ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
-    SEQUENCE NAME pricematch.price_alerts_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1
-);
-
-
---
--- Name: product_canonical_map; Type: TABLE; Schema: pricematch; Owner: -
---
-
-CREATE TABLE pricematch.product_canonical_map (
-    original_product_id bigint NOT NULL,
-    canonical_product_id bigint NOT NULL,
-    matching_run_id bigint NOT NULL,
-    identity_key text NOT NULL,
-    method text NOT NULL,
-    original_category_id bigint,
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    CONSTRAINT product_canonical_map_check CHECK ((original_product_id <> canonical_product_id)),
-    CONSTRAINT product_canonical_map_identity_key_check CHECK ((length(TRIM(BOTH FROM identity_key)) > 0))
-);
-
-
---
--- Name: products; Type: TABLE; Schema: pricematch; Owner: -
---
-
-CREATE TABLE pricematch.products (
-    id bigint NOT NULL,
-    name text NOT NULL,
-    brand text,
-    model text,
-    variant text,
-    barcode text,
-    category_code character(2),
-    specifications jsonb DEFAULT '{}'::jsonb NOT NULL,
-    image_url text,
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    category_id bigint,
-    CONSTRAINT products_category_code_check CHECK ((category_code ~ '^(0[1-9]|1[0-3])$'::text)),
-    CONSTRAINT products_name_check CHECK ((btrim(name) <> ''::text)),
-    CONSTRAINT products_specifications_check CHECK ((jsonb_typeof(specifications) = 'object'::text))
-);
-
-
---
--- Name: products_id_seq; Type: SEQUENCE; Schema: pricematch; Owner: -
---
-
-ALTER TABLE pricematch.products ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
-    SEQUENCE NAME pricematch.products_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1
-);
-
-
---
 -- Name: retailer_mappings; Type: TABLE; Schema: pricematch; Owner: -
 --
 
@@ -671,92 +602,6 @@ CREATE TABLE pricematch.sample_prices (
     CONSTRAINT sample_prices_price_check CHECK ((price > (0)::numeric)),
     CONSTRAINT sample_prices_source_record_check CHECK ((jsonb_typeof(source_record) = 'object'::text))
 );
-
-
---
--- Name: service_comparison_staging; Type: TABLE; Schema: pricematch; Owner: -
---
-
-CREATE TABLE pricematch.service_comparison_staging (
-    id bigint NOT NULL,
-    dataset_version text NOT NULL,
-    source_file text NOT NULL,
-    source_row_number integer NOT NULL,
-    retailer_a text NOT NULL,
-    product_a text NOT NULL,
-    price_a numeric,
-    retailer_b text NOT NULL,
-    product_b text NOT NULL,
-    price_b numeric,
-    similarity_score numeric,
-    decision text NOT NULL,
-    source_record jsonb NOT NULL,
-    imported_at timestamp with time zone DEFAULT now() NOT NULL,
-    CONSTRAINT service_comparison_staging_source_record_check CHECK ((jsonb_typeof(source_record) = 'object'::text))
-);
-
-
---
--- Name: service_comparison_staging_id_seq; Type: SEQUENCE; Schema: pricematch; Owner: -
---
-
-ALTER TABLE pricematch.service_comparison_staging ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
-    SEQUENCE NAME pricematch.service_comparison_staging_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1
-);
-
-
---
--- Name: v_canonical_products; Type: VIEW; Schema: pricematch; Owner: -
---
-
-CREATE VIEW pricematch.v_canonical_products AS
- SELECT id,
-    name,
-    brand,
-    model,
-    variant,
-    barcode,
-    category_code,
-    specifications,
-    image_url,
-    created_at,
-    updated_at,
-    category_id
-   FROM pricematch.products p
-  WHERE (NOT (EXISTS ( SELECT 1
-           FROM pricematch.product_canonical_map m
-          WHERE (m.original_product_id = p.id))));
-
-
---
--- Name: v_category_descendants; Type: VIEW; Schema: pricematch; Owner: -
---
-
-CREATE VIEW pricematch.v_category_descendants AS
- WITH RECURSIVE hierarchy AS (
-         SELECT categories.id AS ancestor_id,
-            categories.id AS descendant_id,
-            0 AS depth,
-            ARRAY[categories.id] AS path
-           FROM pricematch.categories
-        UNION ALL
-         SELECT h.ancestor_id,
-            c.id,
-            (h.depth + 1),
-            (h.path || c.id)
-           FROM (hierarchy h
-             JOIN pricematch.categories c ON ((c.parent_id = h.descendant_id)))
-          WHERE (NOT (c.id = ANY (h.path)))
-        )
- SELECT ancestor_id,
-    descendant_id,
-    depth
-   FROM hierarchy;
 
 
 --
@@ -876,6 +721,227 @@ CREATE VIEW pricematch.v_combined_latest_prices AS
                  LIMIT 1)) candidate
           ORDER BY candidate.price_date DESC, candidate.priority
          LIMIT 1) p ON (true));
+
+
+--
+-- Name: mv_combined_latest_prices; Type: MATERIALIZED VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE MATERIALIZED VIEW pricematch.mv_combined_latest_prices AS
+ SELECT listing_id,
+    product_id,
+    listing_key,
+    retailer_product_id,
+    raw_product_id,
+    source_id,
+    retailer_id,
+    retailer_name,
+    retailer_website,
+    raw_category,
+    coicop_code,
+    title,
+    product_url,
+    image_url,
+    item_condition,
+    currency,
+    in_stock,
+    availability_checked_at,
+    last_seen_at,
+    brand,
+    model_code,
+    family,
+    retailer_category,
+    color,
+    color_group,
+    storage_gb,
+    ram_gb,
+    screen_size_in,
+    capacity,
+    processor,
+    connectivity,
+    description,
+    is_bundle,
+    quality_status,
+    quality_reason,
+    attributes,
+    latest_price,
+    price_date,
+    price_age_days,
+    price_source
+   FROM pricematch.v_combined_latest_prices
+  WITH NO DATA;
+
+
+--
+-- Name: price_alerts; Type: TABLE; Schema: pricematch; Owner: -
+--
+
+CREATE TABLE pricematch.price_alerts (
+    id bigint NOT NULL,
+    user_id uuid NOT NULL,
+    product_id bigint NOT NULL,
+    listing_id bigint,
+    target_price numeric(12,2) NOT NULL,
+    currency character(3) DEFAULT 'TRY'::bpchar NOT NULL,
+    is_active boolean DEFAULT true NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    last_triggered_at timestamp with time zone,
+    CONSTRAINT price_alerts_target_price_check CHECK ((target_price > (0)::numeric))
+);
+
+
+--
+-- Name: price_alerts_id_seq; Type: SEQUENCE; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE pricematch.price_alerts ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME pricematch.price_alerts_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: product_canonical_map; Type: TABLE; Schema: pricematch; Owner: -
+--
+
+CREATE TABLE pricematch.product_canonical_map (
+    original_product_id bigint NOT NULL,
+    canonical_product_id bigint NOT NULL,
+    matching_run_id bigint NOT NULL,
+    identity_key text NOT NULL,
+    method text NOT NULL,
+    original_category_id bigint,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT product_canonical_map_check CHECK ((original_product_id <> canonical_product_id)),
+    CONSTRAINT product_canonical_map_identity_key_check CHECK ((length(TRIM(BOTH FROM identity_key)) > 0))
+);
+
+
+--
+-- Name: products; Type: TABLE; Schema: pricematch; Owner: -
+--
+
+CREATE TABLE pricematch.products (
+    id bigint NOT NULL,
+    name text NOT NULL,
+    brand text,
+    model text,
+    variant text,
+    barcode text,
+    category_code character(2),
+    specifications jsonb DEFAULT '{}'::jsonb NOT NULL,
+    image_url text,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    category_id bigint,
+    CONSTRAINT products_category_code_check CHECK ((category_code ~ '^(0[1-9]|1[0-3])$'::text)),
+    CONSTRAINT products_name_check CHECK ((btrim(name) <> ''::text)),
+    CONSTRAINT products_specifications_check CHECK ((jsonb_typeof(specifications) = 'object'::text))
+);
+
+
+--
+-- Name: products_id_seq; Type: SEQUENCE; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE pricematch.products ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME pricematch.products_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: service_comparison_staging; Type: TABLE; Schema: pricematch; Owner: -
+--
+
+CREATE TABLE pricematch.service_comparison_staging (
+    id bigint NOT NULL,
+    dataset_version text NOT NULL,
+    source_file text NOT NULL,
+    source_row_number integer NOT NULL,
+    retailer_a text NOT NULL,
+    product_a text NOT NULL,
+    price_a numeric,
+    retailer_b text NOT NULL,
+    product_b text NOT NULL,
+    price_b numeric,
+    similarity_score numeric,
+    decision text NOT NULL,
+    source_record jsonb NOT NULL,
+    imported_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT service_comparison_staging_source_record_check CHECK ((jsonb_typeof(source_record) = 'object'::text))
+);
+
+
+--
+-- Name: service_comparison_staging_id_seq; Type: SEQUENCE; Schema: pricematch; Owner: -
+--
+
+ALTER TABLE pricematch.service_comparison_staging ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME pricematch.service_comparison_staging_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: v_canonical_products; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_canonical_products AS
+ SELECT id,
+    name,
+    brand,
+    model,
+    variant,
+    barcode,
+    category_code,
+    specifications,
+    image_url,
+    created_at,
+    updated_at,
+    category_id
+   FROM pricematch.products p
+  WHERE (NOT (EXISTS ( SELECT 1
+           FROM pricematch.product_canonical_map m
+          WHERE (m.original_product_id = p.id))));
+
+
+--
+-- Name: v_category_descendants; Type: VIEW; Schema: pricematch; Owner: -
+--
+
+CREATE VIEW pricematch.v_category_descendants AS
+ WITH RECURSIVE hierarchy AS (
+         SELECT categories.id AS ancestor_id,
+            categories.id AS descendant_id,
+            0 AS depth,
+            ARRAY[categories.id] AS path
+           FROM pricematch.categories
+        UNION ALL
+         SELECT h.ancestor_id,
+            c.id,
+            (h.depth + 1),
+            (h.path || c.id)
+           FROM (hierarchy h
+             JOIN pricematch.categories c ON ((c.parent_id = h.descendant_id)))
+          WHERE (NOT (c.id = ANY (h.path)))
+        )
+ SELECT ancestor_id,
+    descendant_id,
+    depth
+   FROM hierarchy;
 
 
 --
@@ -1767,6 +1833,34 @@ CREATE INDEX matching_predictions_review_idx ON pricematch.matching_predictions 
 
 
 --
+-- Name: mv_latest_prices_listing_uidx; Type: INDEX; Schema: pricematch; Owner: -
+--
+
+CREATE UNIQUE INDEX mv_latest_prices_listing_uidx ON pricematch.mv_combined_latest_prices USING btree (listing_id);
+
+
+--
+-- Name: mv_latest_prices_product_idx; Type: INDEX; Schema: pricematch; Owner: -
+--
+
+CREATE INDEX mv_latest_prices_product_idx ON pricematch.mv_combined_latest_prices USING btree (product_id);
+
+
+--
+-- Name: mv_latest_prices_product_price_idx; Type: INDEX; Schema: pricematch; Owner: -
+--
+
+CREATE INDEX mv_latest_prices_product_price_idx ON pricematch.mv_combined_latest_prices USING btree (product_id, latest_price);
+
+
+--
+-- Name: mv_latest_prices_retailer_idx; Type: INDEX; Schema: pricematch; Owner: -
+--
+
+CREATE INDEX mv_latest_prices_retailer_idx ON pricematch.mv_combined_latest_prices USING btree (retailer_id);
+
+
+--
 -- Name: price_alerts_active_idx; Type: INDEX; Schema: pricematch; Owner: -
 --
 
@@ -2113,4 +2207,4 @@ ALTER TABLE ONLY pricematch.sample_prices
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 3ke9mEa6wGO5QcMAZlBOSDMtxWU4pYty5cq6ws5euuxRyRQbAjsqBFgcrDSwq1x
+\unrestrict 17h4DhInSmRS7Y980fIjbzs91Rrbotp3GEfe3cvJp9oTxZyc5ZJp1MTwudvZePJ

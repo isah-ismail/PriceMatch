@@ -567,3 +567,71 @@ remain to be verified.
 
 See DATABASE_STATUS.md for the latest deployment status,
 verified metrics, performance results and limitations.
+
+## Materialized latest prices - Migration 019
+
+Deployed November 30, 2026.
+
+Backend read interface:
+pricematch.mv_combined_latest_prices
+
+The original latest-price view remains available.
+
+Verified results:
+- 35,349 unique listings
+- 31,241 listings with recorded prices
+- Four indexes
+- Total storage: 29 MB
+- Zero mismatches across 100 sampled listings
+- Full listing count: 34.466 ms
+- Product aggregation sample: 28.048 ms
+- Individual product offers: 2.242 ms
+- Concurrent refresh: 58.068 seconds
+
+Concurrent refresh is supported through the unique
+listing_id index.
+
+Refresh script:
+database/scripts/refresh_latest_prices.sh
+
+The script prevents overlapping refresh executions.
+
+Automatic post-ingestion refresh coordination is pending.
+Materialized prices and calculated price ages reflect
+the most recent successful refresh.
+
+Both scheduled ingestion executions on server 119
+completed successfully on November 30.
+
+Backend end-to-end performance and dedicated account
+authentication remain to be verified.
+
+## Secure refresh and backend permissions
+
+Migrations 020 and 021 are deployed.
+
+Refresh function:
+SELECT pricematch.refresh_latest_prices();
+
+- SECURITY DEFINER with restricted search_path.
+- Public execution revoked.
+- EXECUTE granted to alpdalli.
+- Backend refresh permission disabled.
+- Successful function test: 75.861 seconds.
+
+Agreed automatic refresh schedule:
+- 00:30 UTC
+- 07:30 UTC
+
+Cron installation and verification are assigned to Alp.
+
+Backend SELECT permissions have been verified on
+23 application tables and views, including the
+materialized view.
+
+Internal staging and audit tables remain restricted.
+Application write permissions remain disabled pending
+authentication and authorization integration.
+
+Dedicated backend login and end-to-end API benchmarks
+are assigned to Yake.

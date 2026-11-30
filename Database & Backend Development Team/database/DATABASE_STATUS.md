@@ -145,3 +145,26 @@ read grants. Direct login verification remains pending.
 - handover/view_definitions.csv
 - handover/BACKEND_INTEGRATION.md
 - migrations/
+
+## November 30 - Performance and deployment update
+
+- Both scheduled ingestion executions on 119 succeeded.
+- Migration 019: materialized latest-price view deployed.
+- Migration 020: secure refresh function deployed.
+- Migration 021: backend read permissions deployed.
+- 35,349 materialized listings.
+- 31,241 listings with recorded prices.
+- Four additional indexes.
+- 29 MB materialized view storage.
+- Zero mismatches across 100 sampled listings.
+- Individual product offers query: 2.242 ms.
+- Full listing count: 34.466 ms.
+- Concurrent refresh verified.
+- Secure refresh function verified.
+- Backend read permissions verified on 23 objects.
+
+Remaining integration:
+- Alp: automatic refresh cron configuration.
+- Yake: backend deployment and API benchmarks on 195.
+- Uraz: external API access configuration.
+- Frontend team: API and authentication integration.
