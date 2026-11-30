@@ -92,8 +92,15 @@ const PriceMatchAPI = (() => {
     }
 
     async function search({ query = "", category = "", limit = 24, offset = 0 } = {}) {
-        const payload = await get("/products", { q: query, category, limit, offset });
-        return { products: itemsFrom(payload).map(normalizeProduct), total: payload?.total ?? payload?.total_count ?? null };
+        const pageSize = Math.max(1, Number(limit) || 24);
+        const page = Math.floor((Math.max(0, Number(offset) || 0) / pageSize)) + 1;
+        const payload = await get("/products", { q: query, category_id: category, page, page_size: pageSize });
+        return {
+            products: itemsFrom(payload).map(normalizeProduct),
+            total: payload?.meta?.total_items ?? null,
+            page: payload?.meta?.page ?? page,
+            pageSize: payload?.meta?.page_size ?? pageSize
+        };
     }
 
     async function product(id) {
