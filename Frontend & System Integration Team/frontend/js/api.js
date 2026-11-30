@@ -66,7 +66,7 @@ const PriceMatchAPI = (() => {
             in_stock: first(offer, ["in_stock", "available"]),
             price_date: first(offer, ["price_date", "observed_at", "last_updated"]),
             price_source: first(offer, ["price_source", "source"]),
-            is_lowest: false
+            is_lowest: offer.is_lowest === true
         };
     }
 
@@ -91,10 +91,23 @@ const PriceMatchAPI = (() => {
         };
     }
 
-    async function search({ query = "", category = "", limit = 24, offset = 0 } = {}) {
-        const pageSize = Math.max(1, Number(limit) || 24);
+    let categoriesPromise;
+
+    async function categories() {
+        if (!categoriesPromise) {
+            categoriesPromise = get("/categories").then(itemsFrom).catch(error => {
+                categoriesPromise = null;
+                throw error;
+            });
+        }
+        return categoriesPromise;
+    }
+
+    async function search({ query = "", categoryId = "", limit = 24, offset = 0 } = {}) {
+        const pageSize = Math.min(100, Math.max(1, Number(limit) || 24));
         const page = Math.floor((Math.max(0, Number(offset) || 0) / pageSize)) + 1;
-        const payload = await get("/products", { q: query, category_id: category, page, page_size: pageSize });
+        const numericCategoryId = /^\\d+$/.test(String(categoryId)) ? Number(categoryId) : undefined;
+        const payload = await get("/products", { q: query, category_id: numericCategoryId, page, page_size: pageSize });
         return {
             products: itemsFrom(payload).map(normalizeProduct),
             total: payload?.meta?.total_items ?? null,
@@ -113,5 +126,5 @@ const PriceMatchAPI = (() => {
         return itemsFrom(payload).map(normalizeOffer);
     }
 
-    return { search, product, offers, normalizeProduct };
+    return { search, categories, product, offers, normalizeProduct };
 })();
