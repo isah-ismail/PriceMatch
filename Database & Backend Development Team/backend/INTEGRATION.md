@@ -47,15 +47,15 @@ nullable prices, missing categories, favorites and alert events).
    `integration_status`, `classification_status` and the mapped `category`; raw ids are refused by favorites and
    alerts. Offset pagination for now; cursor pagination can follow if the 500k rows make deep pages slow.
 6. Later, for search quality: `pg_trgm` + GIN index on `products.name` (the existing `to_tsvector` index is not used yet).
-7. **Bulk speed.** `v_combined_latest_prices` looks up the latest price per listing, so one full pass over it cost
-   about 20 s with 35k listings (measured 29 Nov). The product list now reads the price source once per request
-   (one CTE for counts and lowest price, total via `count(*) over ()`) and that source is the materialized
-   `mv_combined_latest_prices` (migration 019), which makes the pass a few milliseconds. The inflation catalog
-   (1.66M rows through `v_inflation_classified_catalog`, two thirds of them read over `postgres_fdw`) is the
-   remaining slow list: the count alone takes about 22 s and the first page about 9 s (external sort of
-   `raw_products`). It keeps count and page as two plain queries, because a `count(*) over ()` there has to
-   materialize the whole union. The fix is the same as for prices: a materialized copy of the view with indexes
-   on `(product_name, raw_product_id)`, `raw_category`, `retailer_id` and `coicop_code`, refreshed with it.
+7. **Bulk speed** (measured on 195, 30 Nov, 35k listings, 1.66M inflation records). The product list reads
+   the price source once per request (one CTE for counts and lowest price, total via `count(*) over ()`) and that
+   source is the materialized `mv_combined_latest_prices` (migration 019): product list 0.8 s, search 0.5 s,
+   detail 0.06 s, offers 0.03 s, history 0.5 s, retailers 0.05 s. The inflation catalog reads
+   `v_inflation_classified_catalog`, two thirds of it over `postgres_fdw`: filtered by `raw_category` 1.7 s, by
+   text 5.5 s, unfiltered first page 39 s (count 22 s plus an external sort of `raw_products`). Count and page
+   stay two plain queries there, because a `count(*) over ()` would materialize the whole union. The remaining fix
+   is the same as for prices: a materialized copy of the view with indexes on `(product_name, raw_product_id)`,
+   `raw_category`, `retailer_id` and `coicop_code`, refreshed with `mv_combined_latest_prices`.
 
 ## Umut & Esra — data (Team 01)
 
