@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-from sqlalchemy import Select, func, or_, select, tuple_
+from sqlalchemy import Select, func, or_, select
 from sqlalchemy.orm import Session
 
 from ..views import inflation_catalog as ic
@@ -19,26 +19,25 @@ from .products import category_subtree
 
 
 def _latest_prices(db: Session, rows) -> dict[tuple[int, str], tuple]:
-    keys = [(r.raw_product_id, r.raw_category) for r in rows]
+    """Latest (price, price_date) per catalog record on the page.
+
+    Plain ``IN`` lists on both key columns, so the condition can be pushed down to the
+    remote category servers; the exact pairs are matched here.
+    """
+    keys = {(r.raw_product_id, r.raw_category) for r in rows}
     if not keys:
         return {}
-    latest = (
-        select(ih.c.raw_product_id, ih.c.raw_category, func.max(ih.c.price_date).label("price_date"))
-        .where(tuple_(ih.c.raw_product_id, ih.c.raw_category).in_(keys))
-        .group_by(ih.c.raw_product_id, ih.c.raw_category)
-        .subquery()
-    )
-    priced = db.execute(
+    daily = db.execute(
         select(ih.c.raw_product_id, ih.c.raw_category, ih.c.price_date, func.min(ih.c.price).label("price"))
-        .join(
-            latest,
-            (latest.c.raw_product_id == ih.c.raw_product_id)
-            & (latest.c.raw_category == ih.c.raw_category)
-            & (latest.c.price_date == ih.c.price_date),
-        )
+        .where(ih.c.raw_product_id.in_({k[0] for k in keys}), ih.c.raw_category.in_({k[1] for k in keys}))
         .group_by(ih.c.raw_product_id, ih.c.raw_category, ih.c.price_date)
     ).all()
-    return {(r.raw_product_id, r.raw_category): (r.price, r.price_date) for r in priced}
+    latest: dict[tuple[int, str], tuple] = {}
+    for r in daily:
+        key = (r.raw_product_id, r.raw_category)
+        if key in keys and (key not in latest or r.price_date > latest[key][1]):
+            latest[key] = (r.price, r.price_date)
+    return latest
 
 
 def _item_dict(row, latest: tuple | None) -> dict:
