@@ -103,11 +103,11 @@ const PriceMatchAPI = (() => {
         return categoriesPromise;
     }
 
-    async function search({ query = "", categoryId = "", limit = 24, offset = 0 } = {}) {
+    async function search({ query = "", categoryId = "", limit = 24, offset = 0, sort = "relevance" } = {}) {
         const pageSize = Math.min(100, Math.max(1, Number(limit) || 24));
         const page = Math.floor((Math.max(0, Number(offset) || 0) / pageSize)) + 1;
-        const numericCategoryId = /^\\d+$/.test(String(categoryId)) ? Number(categoryId) : undefined;
-        const payload = await get("/products", { q: query, category_id: numericCategoryId, page, page_size: pageSize });
+        const numericCategoryId = /^\d+$/.test(String(categoryId)) ? Number(categoryId) : undefined;
+        const payload = await get("/products", { q: query, category_id: numericCategoryId, page, page_size: pageSize, sort });
         return {
             products: itemsFrom(payload).map(normalizeProduct),
             total: payload?.meta?.total_items ?? null,
