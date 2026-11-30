@@ -14,9 +14,9 @@ The standalone `pricematch_db` and migrations 000–002 are gone from the backen
 | products, search, brands | `v_canonical_products` (`id`, `name`, `brand`, `model`, `variant`, `barcode`, `image_url`, `category_id`) |
 | superseded product ids | `product_canonical_map` (`original_product_id` → `canonical_product_id`); favorites and alerts are stored on the canonical id |
 | categories, recursive filter, counts | `categories` (`id`, `parent_id`, `name`, `slug`, `is_active`, `sort_order`) |
-| offers, retailer, specs, latest price | `v_combined_latest_prices` (one row per listing) |
+| offers, retailer, specs, latest price | `mv_combined_latest_prices` (one row per listing; materialized copy of `v_combined_latest_prices`, refreshed after the daily load) |
 | price history | `v_combined_price_history` |
-| retailers list | distinct `retailer_id` / `retailer_name` / `retailer_website` from `v_listings` (no price lookup) |
+| retailers list | distinct `retailer_id` / `retailer_name` / `retailer_website` from `mv_combined_latest_prices` |
 | favorites | `favorites` (`user_id`, `product_id`, `created_at`) — read, insert, delete |
 | alerts | `price_alerts` (all columns) — read, insert, update `is_active` / `last_triggered_at`, delete |
 | alert events | `alert_events` — one insert per alert and `price_date` when an alert is found triggered; `delivery_status` stays `pending` |
@@ -47,12 +47,11 @@ nullable prices, missing categories, favorites and alert events).
    `integration_status`, `classification_status` and the mapped `category`; raw ids are refused by favorites and
    alerts. Offset pagination for now; cursor pagination can follow if the 500k rows make deep pages slow.
 6. Later, for search quality: `pg_trgm` + GIN index on `products.name` (the existing `to_tsvector` index is not used yet).
-7. **Bulk speed.** `v_combined_latest_prices` looks up the latest price per listing, so one full pass over it costs
-   about 20 s with 35k listings (measured 29 Nov). The product list now reads it once per request (one CTE for
-   counts and lowest price, total via `count(*) over ()`) and the retailer list reads `v_listings` instead, but the
-   list still needs that one pass. To get it under a second the pass has to be precomputed on the database side:
-   a materialized view with the same columns, refreshed at the end of the daily load, and the backend points
-   `latest_prices` in `app/views.py` at it. Product detail, offers and history filter by product and stay fast.
+7. **Bulk speed.** `v_combined_latest_prices` looks up the latest price per listing, so one full pass over it cost
+   about 20 s with 35k listings (measured 29 Nov). The product list now reads the price source once per request
+   (one CTE for counts and lowest price, total via `count(*) over ()`) and that source is the materialized
+   `mv_combined_latest_prices` (migration 019), which makes the pass a few milliseconds. The inflation catalog
+   (1.66M rows through `v_inflation_classified_catalog`) is the remaining slow list.
 
 ## Umut & Esra — data (Team 01)
 

@@ -3,7 +3,7 @@
 Tables are created from the ORM models. The database views the API reads are
 stand-ins with the same column names: ``v_combined_price_history``,
 ``product_canonical_map``, the ``v_financial_*`` and ``v_inflation_*`` views are plain tables the
-fixture fills, ``v_listings``, ``v_combined_latest_prices`` and ``v_canonical_products`` are created
+fixture fills, ``v_listings``, ``mv_combined_latest_prices`` and ``v_canonical_products`` are created
 with portable SQL on top of them.
 
 Set ``TEST_DATABASE_URL`` to run on PostgreSQL, e.g.
@@ -58,7 +58,7 @@ LEFT JOIN listing_specs ls ON ls.listing_id = l.id
 """
 
 LATEST_PRICES_VIEW = """
-CREATE VIEW v_combined_latest_prices AS
+CREATE VIEW mv_combined_latest_prices AS
 SELECT l.*, p.price AS latest_price, p.price_date, p.price_source
 FROM v_listings l
 LEFT JOIN v_combined_price_history p ON p.listing_id = l.listing_id
@@ -78,7 +78,7 @@ TODAY = date.today()
 def engine():
     eng = make_engine(TEST_URL, echo=False)
     with eng.begin() as conn:
-        conn.execute(text("DROP VIEW IF EXISTS v_combined_latest_prices"))
+        conn.execute(text("DROP VIEW IF EXISTS mv_combined_latest_prices"))
         conn.execute(text("DROP VIEW IF EXISTS v_listings"))
         conn.execute(text("DROP VIEW IF EXISTS v_canonical_products"))
     Base.metadata.create_all(eng)
@@ -93,7 +93,7 @@ def engine():
         conn.execute(text(CANONICAL_PRODUCTS_VIEW))
     yield eng
     with eng.begin() as conn:
-        conn.execute(text("DROP VIEW IF EXISTS v_combined_latest_prices"))
+        conn.execute(text("DROP VIEW IF EXISTS mv_combined_latest_prices"))
         conn.execute(text("DROP VIEW IF EXISTS v_listings"))
         conn.execute(text("DROP VIEW IF EXISTS v_canonical_products"))
     for table in FINANCIAL:

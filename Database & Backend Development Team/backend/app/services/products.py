@@ -3,7 +3,7 @@
 The catalog is ``v_canonical_products`` (products not superseded by a match);
 a superseded id is resolved through ``product_canonical_map``. Everything about
 a listing (retailer, specs, latest recorded price) comes from
-``v_combined_latest_prices`` and history from ``v_combined_price_history``.
+``mv_combined_latest_prices`` and history from ``v_combined_price_history``.
 """
 
 from __future__ import annotations
@@ -18,7 +18,6 @@ from ..models import Category
 from ..schemas import OfferSortOption, SortOption, StockStatus
 from ..views import canonical_products as cp
 from ..views import latest_prices as lp
-from ..views import listings as lv
 from ..views import price_history as ph
 from ..views import product_canonical_map as pcm
 
@@ -373,9 +372,9 @@ def list_brands(db: Session) -> list[dict]:
 
 
 def list_retailers(db: Session) -> list[dict]:
-    retailer = func.coalesce(lv.c.retailer_id, lv.c.source_id)
-    name = func.max(func.coalesce(lv.c.retailer_name, lv.c.source_id))
+    retailer = func.coalesce(lp.c.retailer_id, lp.c.source_id)
+    name = func.max(func.coalesce(lp.c.retailer_name, lp.c.source_id))
     rows = db.execute(
-        select(retailer, name, func.max(lv.c.retailer_website), func.count(lv.c.listing_id)).group_by(retailer).order_by(name)
+        select(retailer, name, func.max(lp.c.retailer_website), func.count(lp.c.listing_id)).group_by(retailer).order_by(name)
     ).all()
     return [{"retailer_id": rid, "name": n, "website_url": site, "offer_count": int(c)} for rid, n, site, c in rows]

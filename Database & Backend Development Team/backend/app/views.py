@@ -2,12 +2,12 @@
 
 ``v_canonical_products`` is the catalog: products that were not superseded by a
 cross-retailer match. ``product_canonical_map`` resolves a superseded product id
-to its canonical id. ``v_combined_latest_prices`` is one row per listing with
-the retailer, the specifications and the most recent recorded price;
-``v_combined_price_history`` is one row per listing per observation date. Both
-merge the shared inflation prices with separately imported prices, so the API
-never reads ``raw_prices``. ``v_listings`` is the same row per listing without
-the price lookup, for lists that do not need prices.
+to its canonical id. ``mv_combined_latest_prices`` is one row per listing with
+the retailer, the specifications and the most recent recorded price (a
+materialized copy of ``v_combined_latest_prices``, refreshed after the daily
+load); ``v_combined_price_history`` is one row per listing per observation
+date. Both merge the shared inflation prices with separately imported prices,
+so the API never reads ``raw_prices``.
 
 Financial services (annual card fees) have their own ids and views:
 ``v_financial_latest_fees`` (one row per service with its latest fee
@@ -43,19 +43,8 @@ product_canonical_map = Table(
     Column("canonical_product_id", BigInteger),
 )
 
-listings = Table(
-    "v_listings",
-    views,
-    Column("listing_id", BigInteger),
-    Column("product_id", BigInteger),
-    Column("source_id", Text),
-    Column("retailer_id", Text),
-    Column("retailer_name", Text),
-    Column("retailer_website", Text),
-)
-
 latest_prices = Table(
-    "v_combined_latest_prices",
+    "mv_combined_latest_prices",
     views,
     Column("listing_id", BigInteger),
     Column("product_id", BigInteger),
