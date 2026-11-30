@@ -41,12 +41,13 @@ function displayProducts() {
 async function loadProducts() {
     const params = new URLSearchParams(window.location.search);
     const query = (params.get("q") || "").trim();
-    const category = (params.get("category") || "").trim();
+    const categoryId = (params.get("category_id") || "").trim();
+    const categoryName = (params.get("category_name") || "").trim();
 
     if (searchInput) searchInput.value = query;
     if (resultsTitle) resultsTitle.textContent = query
         ? 'Results for "' + query + '"'
-        : category || "Products";
+        : categoryName || "Products";
 
     loadingState.hidden = false;
     errorState.hidden = true;
@@ -55,7 +56,7 @@ async function loadProducts() {
     if (resultsCount) resultsCount.textContent = "Loading products…";
 
     try {
-        const result = await PriceMatchAPI.search({ query, category, limit: 24, offset: 0 });
+        const result = await PriceMatchAPI.search({ query, categoryId, limit: 24, offset: 0 });
         currentProducts = result.products;
         loadingState.hidden = true;
         displayProducts();
