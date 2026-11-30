@@ -27,7 +27,7 @@
     }
 
     async function loadCategories() {
-        if (!options || !window.PriceMatchAPI?.categories) return;
+        if (!options || typeof PriceMatchAPI === "undefined" || !PriceMatchAPI.categories) return;
         try {
             const categories = await PriceMatchAPI.categories();
             const parentCategories = categories.filter(category => category.parent_category_id === null);
