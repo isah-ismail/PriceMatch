@@ -18,11 +18,6 @@ function showError(message) {
 function displayOffers(product) {
     offerList.replaceChildren();
     const offers = [...(product.offers || [])];
-    const prices = offers.map(offer => Number(offer.price)).filter(Number.isFinite);
-    const lowest = prices.length ? Math.min(...prices) : null;
-    offers.forEach(offer => {
-        offer.is_lowest = lowest !== null && Number(offer.price) === lowest;
-    });
     offers.sort((a, b) => {
         const aPrice = Number(a.price);
         const bPrice = Number(b.price);
