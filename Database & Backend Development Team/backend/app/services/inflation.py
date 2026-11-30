@@ -102,9 +102,10 @@ def _apply_filters(
 
 def search_catalog(db: Session, *, page: int, page_size: int, **filters) -> tuple[list[dict], int]:
     base = _apply_filters(select(ic), **filters)
-    page_stmt = base.add_columns(func.count().over().label("total")).order_by(ic.c.product_name, ic.c.raw_product_id)
-    rows = db.execute(page_stmt.offset((page - 1) * page_size).limit(page_size)).all()
-    total = rows[0].total if rows else db.scalar(select(func.count()).select_from(base.subquery())) or 0
+    total = db.scalar(select(func.count()).select_from(base.subquery())) or 0
+    rows = db.execute(
+        base.order_by(ic.c.product_name, ic.c.raw_product_id).offset((page - 1) * page_size).limit(page_size)
+    ).all()
     latest = _latest_prices(db, rows)
     return [_item_dict(r, latest.get((r.raw_product_id, r.raw_category))) for r in rows], int(total)
 

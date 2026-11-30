@@ -51,7 +51,11 @@ nullable prices, missing categories, favorites and alert events).
    about 20 s with 35k listings (measured 29 Nov). The product list now reads the price source once per request
    (one CTE for counts and lowest price, total via `count(*) over ()`) and that source is the materialized
    `mv_combined_latest_prices` (migration 019), which makes the pass a few milliseconds. The inflation catalog
-   (1.66M rows through `v_inflation_classified_catalog`) is the remaining slow list.
+   (1.66M rows through `v_inflation_classified_catalog`, two thirds of them read over `postgres_fdw`) is the
+   remaining slow list: the count alone takes about 22 s and the first page about 9 s (external sort of
+   `raw_products`). It keeps count and page as two plain queries, because a `count(*) over ()` there has to
+   materialize the whole union. The fix is the same as for prices: a materialized copy of the view with indexes
+   on `(product_name, raw_product_id)`, `raw_category`, `retailer_id` and `coicop_code`, refreshed with it.
 
 ## Umut & Esra — data (Team 01)
 
