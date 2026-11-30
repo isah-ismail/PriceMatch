@@ -1,0 +1,7 @@
+﻿category,algorithm,evaluated_pairs,positive_pairs,negative_pairs,TP,FP,FN,TN,precision,recall,F1,operational_accuracy,review_count,review_positive_count,review_negative_count,automatic_decision_coverage,automatic_decision_accuracy,unresolved_reference_pairs
+dorms,Attributes,250,76,174,71,0,5,174,1.0,0.9342105263157895,0.9659863945578231,0.98,0,0,0,1.0,0.98,0
+dorms,Exact normalized name,250,76,174,0,0,76,174,,0.0,0.0,0.696,0,0,0,1.0,0.696,0
+dorms,RapidFuzz,250,76,174,0,0,76,174,,0.0,0.0,0.696,0,0,0,1.0,0.696,0
+dorms,RapidFuzz cleaned,250,76,174,0,0,76,174,,0.0,0.0,0.696,0,0,0,1.0,0.696,0
+dorms,TF-IDF cleaned,250,76,174,0,0,76,174,,0.0,0.0,0.696,0,0,0,1.0,0.696,0
+dorms,Hybrid,250,76,174,0,0,76,174,,0.0,0.0,0.696,71,71,0,0.716,0.9720670391061452,0

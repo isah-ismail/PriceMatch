@@ -1,132 +1,91 @@
-Product Matching & Hierarchy
-
-Project Overview:
-
-This module focuses on the Product Matching & Hierarchy Problem within the PriceMatch project.
-
-The objective is to develop a system capable of cleaning, normalizing, categorizing, and matching product records collected from different online retailers.
-
-Because retailers often use different naming conventions, product descriptions, and category structures, identifying identical products across multiple datasets presents a significant challenge.
-
-This module investigates data preprocessing, product normalization, hierarchy-based filtering, and machine-learning techniques to improve the accuracy and reliability of product matching.
-
-Project Objectives:
-
-- Clean and prepare product datasets collected from different retailers.
-
-- Normalize product names, brands, model numbers, and category information.
-
-- Establish a consistent product hierarchy for comparing products.
-
-- Identify potential matching products across different stores.
-
-- Develop and evaluate a product-matching algorithm.
-
-- Measure matching performance using accuracy, precision, recall, and F1 score.
-
-Main Components:
-
-1. Data Cleaning — data_cleaning.py
-
-- Responsible for preparing raw product datasets.
-
-- Planned operations include:
-
-- Detecting and handling missing values
-
-- Removing duplicate records
-
-- Validating product names and prices
-
-- Correcting inconsistent data formats
-
-- Preparing cleaned datasets for normalization
-
-2. Data Normalization — data_normalization.py
-
-Responsible for transforming cleaned product records into a consistent representation.
-
-Planned operations include:
-
-- Standardizing product names
-
-- Normalizing capitalization and whitespace
-
-- Handling punctuation and special characters
-
-- Standardizing brand names
-
-- Extracting model numbers and relevant attributes
-
-- Standardizing category and subcategory identifiers
-
-3. Product Matching and Machine Learning — matching_ml.py
-
-Responsible for identifying products that represent the same item across different retailers.
-
-Planned operations include:
-
-- Generating candidate product pairs
-
-- Applying category and hierarchy-based filtering
-
-- Calculating product-name similarity
-
-- Comparing brands, model numbers, and other available attributes
-
-- Training a supervised matching model using labeled product pairs
-
-- Classifying matching and non-matching products
-
-- Evaluating matching performance
-
-The initial matching approach may combine rule-based techniques with machine learning.
-
-Evaluation Metrics:
-
-The matching algorithm will be evaluated using manually labeled examples of matching and non-matching products, such as:
-
-- Metric
-
-- Purpose
-
-- Accuracy
-
-- Percentage of correctly classified product pairs
-
-- Precision
-
-- Proportion of predicted matches that are correct
-
-- Recall
-
-- Proportion of actual matches successfully identified
-
-- F1 Score
-
-- Harmonic mean of precision and recall
-
-Precision and recall will be especially important because product-matching datasets may contain substantially more non-matching pairs than matching pairs.
-
-Proposed Technologies:
-
-- Python
-
-- Pandas
-
-- NumPy
-
-- RapidFuzz
-
-- Scikit-learn
-
-Current Status:
-
-1- Initial development and prototype planning.
-
-2- Implement a machine-learning matching model.
-
-3- Evaluate accuracy, precision, recall, and F1 score.
-
-4- Test the complete pipeline using retailer datasets.
-
+Product Matching & Hierarchy (Team 2)
+=====================================
+
+This folder decides which listings in different shops are the same product, so the
+website can compare their prices. Inputs come from the Data Collection & Processing
+Team; nothing here changes their files.
+
+Setup
+-----
+
+    cd "Product Matching & Hierarchy Problem Team"
+    pip install -r requirements.txt
+
+Scripts
+-------
+
+matching_rules.py
+    Shared iPhone rules (Beymen and Pozitif). A pair is "same" only when the
+    manufacturer code agrees, or model, storage and colour agree and the names are
+    similar. Any model, storage or colour conflict makes it "different". Missing or
+    contradictory evidence makes it "review", which is never confirmed automatically.
+
+match_products.py  - the matcher
+    python match_products.py
+    python match_products.py --threshold 0.85
+    python match_products.py --data "<folder with clean/ and prices/>" --output "<folder>"
+    python match_products.py --no-model
+
+    Options
+      --threshold  name-similarity threshold of the Hybrid rule (default 0.80)
+      --data       data folder with clean/<shop>_specs.csv and prices/<shop>_prices_<date>.csv
+                   (default: ../Data Collection & Processing Team/data)
+      --output     where results are written (default: data/results)
+      --no-model   do not add the trained model's probability
+
+    Outputs (in the output folder)
+      product_matches.csv     confirmed pairs, both prices, best price and shop,
+                              decision_method, reason, ml_probability
+      matching_reviews.csv    uncertain pairs with the reason and ml_probability
+      unmatched_listings.csv  listings with no confirmed partner, with the reason
+      matching_run.json       settings and counts of the run
+
+compare_algorithms.py  - iPhone evaluation against the manual phone sheet
+    python compare_algorithms.py --threshold 0.80
+    Scores Exact name, RapidFuzz, RapidFuzz cleaned, TF-IDF, Attributes and Hybrid.
+    Outputs: data/results/algorithm_comparison.csv, algorithm_predictions.csv,
+    algorithm_errors.csv, evaluation_run.json.
+
+category_matching_rules.py and compare_category_algorithms.py
+    Rules and evaluation for cars, cosmetics and dorms.
+    python compare_category_algorithms.py --category all --threshold 0.8
+    Outputs: data/results/<category>/...
+
+train_model.py  - the supervised machine-learning model
+    python train_model.py
+    python train_model.py --predict "name A" "name B" --category cosmetics
+    Trains Logistic Regression and Random Forest on all manual comparisons, tests them
+    against the rules on the same held-out pairs and saves the model.
+    Outputs: data/results/ml/ (matching_model.joblib, ml_comparison.csv,
+    ml_test_predictions.csv, ml_errors.csv, ml_feature_importance.csv, ml_split.csv,
+    ml_run.json). The first version's results are kept in
+    data/results/ml/v1_before_conflict_checks/.
+
+matching_ml.py
+    The older Category 12 (bank card fee) experiment. It is separate from the work
+    above and does not run at the moment: its input files in data/processed were
+    removed from the repository.
+
+Manual comparison data (data/manual)
+------------------------------------
+
+    phone_pairs_manual.csv            100 Beymen/Pozitif iPhone pairs (Iftikhar)
+    cosmetics/                        250 Gratis/Watsons/Rossmann pairs (Yake)
+    cosmetics_2/               250 new Gratis/Watsons/Rossmann pairs (Iftikhar),
+                                      kept apart as an independent test set
+    dorms/                            250 Bilkent/Ozyegin/Ankara room pairs
+    cars/                             250 car pairs (Esra)
+    food/                             250 Migros/Cagri supermarket pairs
+
+Labels: same = identical product; different or comparable = not the same; unsure is
+left out of all scores.
+
+Limitations
+-----------
+
+- The live matcher covers Beymen and Pozitif iPhones only. The other categories are
+  evaluated on the manual pairs but not yet matched across full shop catalogues.
+- Prices are the data team's 6 November 2026 samples, not live prices.
+- Cars has only 2 matching pairs, so no score can be given for cars.
+- The test set has 99 matching pairs; a difference of 0.01 F1 is about one pair, so
+  small differences between methods are not meaningful.

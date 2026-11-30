@@ -1,0 +1,7 @@
+﻿category,algorithm,evaluated_pairs,positive_pairs,negative_pairs,TP,FP,FN,TN,precision,recall,F1,operational_accuracy,review_count,review_positive_count,review_negative_count,automatic_decision_coverage,automatic_decision_accuracy,unresolved_reference_pairs
+cars,Attributes,205,2,203,2,0,0,203,1.0,1.0,1.0,1.0,0,0,0,1.0,1.0,45
+cars,RapidFuzz,205,2,203,0,23,2,180,0.0,0.0,0.0,0.8780487804878049,0,0,0,1.0,0.8780487804878049,45
+cars,RapidFuzz cleaned,205,2,203,0,21,2,182,0.0,0.0,0.0,0.8878048780487805,0,0,0,1.0,0.8878048780487805,45
+cars,TF-IDF cleaned,205,2,203,0,14,2,189,0.0,0.0,0.0,0.9219512195121952,0,0,0,1.0,0.9219512195121952,45
+cars,Exact normalized name,205,2,203,0,0,2,203,,0.0,0.0,0.9902439024390244,0,0,0,1.0,0.9902439024390244,45
+cars,Hybrid,205,2,203,0,0,2,203,,0.0,0.0,0.9902439024390244,2,2,0,0.9902439024390244,1.0,45

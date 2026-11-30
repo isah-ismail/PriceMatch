@@ -1,0 +1,22 @@
+{
+  "category": "cars",
+  "algorithm_version": "category-benchmark-v1",
+  "evaluation_mode": "exploratory",
+  "threshold": 0.8,
+  "source": "C:\\Users\\LENOVO\\Desktop\\Work\\Last Year\\401\\project code\\Product Matching & Hierarchy Problem Team\\PriceMatch\\Product Matching & Hierarchy Problem Team\\data\\manual\\cars\\cars_pairs_manual.csv",
+  "input_pairs": 250,
+  "excluded_low_confidence": 0,
+  "duplicate_pairs_removed": 0,
+  "unique_pairs": 250,
+  "resolved_pairs": 205,
+  "positive_pairs": 2,
+  "unsure_pairs": 45,
+  "original_label_counts": {
+    "comparable": 203,
+    "unsure": 45,
+    "same": 2
+  },
+  "features": "Model parsed from title; year, condition and version supplied by comparison CSV. Specification task only.",
+  "tfidf_fit": "Unique evaluated names within this category. No independent holdout.",
+  "metric_policy": "same versus not confirmed; reviews count against positive recall and are also reported separately"
+}

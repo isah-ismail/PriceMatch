@@ -1,0 +1,251 @@
+﻿pair_id,shop_a,name_a,price_a,shop_b,name_b,price_b,manual_label
+FOOD-001,Migros,Kinder Süt Dilimi 28 gr,19.5,Çağrı,Kinder Süt Dilimi 28 gr,19.25,same
+FOOD-002,Migros,Kinder Pingui 30 gr,26.5,Çağrı,Kinder Pingui 30 gr,27.45,same
+FOOD-003,Migros,Eti Lifalif Yer Fıstıklı ve Hurmalı Müsli 350 g,138.95,Çağrı,Eti Lifalif Yer Fıstıklı ve Hurmalı Müsli 350 gr,116,same
+FOOD-004,Migros,Duru Dermason Fasulye 1 Kg,154.95,Çağrı,Duru Dermason Fasulye 1 kg,139.95,same
+FOOD-005,Migros,Wefood İnce Öğütülmüş Glutensiz Yulaf Ezmesi 300G,130.5,Çağrı,Wefood Glutensiz İnce Öğütülmüş Yulaf Ezmesi 300 gr,110,same
+FOOD-006,Migros,Duru Aşurelik Buğday 1 Kg,61.95,Çağrı,Duru Aşurelik Buğday 1 kg,54.95,same
+FOOD-007,Migros,Duru Başbaşı Bulgur 1 Kg,75.95,Çağrı,Duru Başbaşı Bulgur 1 kg,64.95,same
+FOOD-008,Migros,Polonez Tütsülenmiş Piliç Jumbo Sosis 320 G,159.9,Çağrı,Polonez Piliç Jumbo Tütsülenmiş Sosis 320gr,144.95,same
+FOOD-009,Migros,Fiskobirlik Fındık Ezmesi 300 G,360.45,Çağrı,Fiskobirlik Fındık Ezmesi 300 gr,299.95,same
+FOOD-010,Migros,Nesfit Kabak Çekirdekli Turna Yemişli Granola 300 G,128.95,Çağrı,Nesfit Kabak Çekirdekli Turna Yemişli Granola 300 gr,224.95,same
+FOOD-011,Migros,Nuhun Ankara Sebzeli Nuhun Gemisi Makarna 350 G,45.95,Çağrı,Nuhun Ankara Makarna Sebzeli Nuhun Gemisi 350 gr,34.95,same
+FOOD-012,Migros,Sarelle Duo Sütlü Kakaolu Fındık Kreması 350 G,208.45,Çağrı,Sarelle Duo Sütlü Kakaolu Fındık Kreması 350 gr,189.95,same
+FOOD-013,Migros,Keskinoğlu Piliç Tütsülenmiş Jumbo Sosis 330 G,103.5,Çağrı,Keskinoğlu Piliç Tütsülenmiş Jumbo Sosis 330 gr,89.95,same
+FOOD-014,Migros,Dr.Oetker Bitter Çikolatalı Sos 122 G,48.95,Çağrı,Dr.Oetker Bitter Çikolatalı Sos 122gr,57.45,same
+FOOD-015,Migros,Kellogg's Granola Beyaz Çikolatalı Antep Fıstıklı 300 G,239.9,Çağrı,Kelloggs Granola Beyaz Çikolatalı Antep Fıstıklı 300 gr,209.95,same
+FOOD-016,Migros,Fiskobirlik Nuga Kakaolu Fındık Kreması 350 G,205.95,Çağrı,Fiskobirlik Nuga Kakaolu Fındık Kreması 350 gr,159.95,same
+FOOD-017,Migros,Danone Hüpper Çikolatalı Puding 70G,39,Çağrı,Danone Hüpper Çikolatalı Puding 70 gr,34.95,same
+FOOD-018,Migros,Danone Meyveli Yoğurt Çilekli 400G,107.5,Çağrı,Danone Çilekli Meyveli Yoğurt 400 gr,77.45,same
+FOOD-019,Migros,Züber Nutzilla Kakaolu Fındık Kreması 315 G,599.95,Çağrı,Züber Nutzilla Kakaolu Fındık Kreması 315 gr,499.95,same
+FOOD-020,Migros,Dudomi Kore Usulü Körili Noodle 60 G Bardak,27.97,Çağrı,Dudomi Kore Usulü Körili Noodle 60 gr Bardak,29.95,same
+FOOD-021,Migros,Pınar Aç Bitir Hindi Salam Büyük Dilim 60 G,46.9,Çağrı,Pınar Aç Bitir Büyük Dilim Hindi Salam 60 gr,34.95,same
+FOOD-022,Migros,Knorr Kajun Baharatlı Patates Çeşnisi 60 G,93.95,Çağrı,Knorr Kajun Baharatlı Patates Çeşnisi 60 gr,59.95,same
+FOOD-023,Migros,La Vache Qui Rit Krem Peynir 270G,159,Çağrı,La Vache Qui Rit Krem Peynir 270 gr,108.95,same
+FOOD-024,Migros,Torku Banada Kakaolu Fındık Kreması 400 G,162.95,Çağrı,Torku Banada Kakaolu Fındık Kreması 400 gr,174.95,same
+FOOD-025,Migros,Torku Banada Kakaolu Fındık Kreması 700 G,259,Çağrı,Torku Banada Kakaolu Fındık Kreması 700 gr,284.95,same
+FOOD-026,Migros,Hasata Kahramanmaraş Patlayan Mısır 500 G,49.95,Çağrı,Hasata Kahramanmaraş Patlayan Mısır 500 gr,37.95,same
+FOOD-027,Migros,Filiz Arpa Şehriye 500 G,37.95,Çağrı,Filiz Arpa Şehriye 500 gr,30.95,same
+FOOD-028,Migros,Dudomi Tavuk Çeşnili Noodle 60 G Bardak,27.97,Çağrı,Dudomi Tavuk Çeşnili Noodle 60 gr Bardak,29.95,same
+FOOD-029,Migros,Bahçıvan Mozzarella Peyniri Rende 200 G,169.9,Çağrı,Bahçıvan Rende Mozzarella Peyniri 200 gr,159.95,same
+FOOD-030,Migros,Ünal Dilimli Klasik Beyaz Peynir 450 G,415,Çağrı,Ünal Klasik Dilimli Beyaz Peynir 450 gr,319.95,same
+FOOD-031,Migros,Bağdat İsot Biber 80 G,84.95,Çağrı,Bağdat İsot Biber 80 gr,74.95,same
+FOOD-032,Migros,Kühne Türk Tipi Kornişon Turşu 350 G,179.95,Çağrı,Kühne Türk Tipi Kornişon Turşu 350 gr,154.95,same
+FOOD-033,Migros,Gedik Piliç Cordon Bleu 285G,113.5,Çağrı,Gedik Piliç Cordon Bleu 285 gr,94.95,same
+FOOD-034,Migros,Sarelle Kakaolu Fındık Ezmesi 700 G,394.95,Çağrı,Sarelle Kakaolu Fındık Ezmesi 700 gr,344.95,same
+FOOD-035,Migros,Sarelle Kakaolu Fındık Ezmesi 350 G,208.45,Çağrı,Sarelle Kakaolu Fındık Ezmesi 350 gr,189.95,same
+FOOD-036,Migros,Fellas Glutensiz Yulaf Ezmesi 300 G,129.95,Çağrı,Fellas Glutensiz Yulaf Ezmesi 300 gr,119.95,same
+FOOD-037,Migros,Bahçıvan Dilimli Beyaz Peynir 420 G,189.9,Çağrı,Bahçıvan Beyaz Peynir Dilimli 420 gr,169.95,same
+FOOD-038,Migros,Nesfit Karışık Meyveli 400G,237.95,Çağrı,Nesfit  Karışık Meyveli 400 gr,239.95,same
+FOOD-039,Migros,Züber Original Fıstık Ezmesi 315 G,399.95,Çağrı,Züber Fıstık Ezmesi Original 315 gr,299.95,same
+FOOD-040,Migros,Filiz Yassı Spagetti Makarna 500 G,37.95,Çağrı,Filiz Yassı Spagetti Makarna 500 gr,30.95,same
+FOOD-041,Migros,Pastavilla Spaghetti Makarna 500 G,52.95,Çağrı,Pastavilla Makarna Spaghetti 500 gr,29.95,same
+FOOD-042,Migros,Bahçıvan Serpme Beyaz Peynir 200 G,151.95,Çağrı,Bahçıvan Serpme Beyaz Peynir 200 gr,69.95,same
+FOOD-043,Migros,Ülker Çokokrem 950 G,244.95,Çağrı,Ülker Çokokrem 950 gr,245,same
+FOOD-044,Migros,Ülker Çokokrem 400 G,112.95,Çağrı,Ülker Çokokrem 400 gr,112.95,same
+FOOD-045,Migros,Hasata Yozgat Sultani Yeşil Mercimek 1 Kg,119.95,Çağrı,Hasata Yozgat Sultani Yeşil Mercimek 1 kg,164.95,same
+FOOD-046,Migros,La Vache Qui Rit Üçgen Peynir 16'lı 200 G,157,Çağrı,La Vache Qui Rit Üçgen Peynir 16lı 200 gr,108.95,same
+FOOD-047,Migros,Bağdat Hindistan Cevizi Eko 160 G,159.95,Çağrı,Bağdat Eko Hindistan Cevizi 160 gr,159.95,same
+FOOD-048,Migros,Züber Antep Fıstığı Kreması 200 G,549.95,Çağrı,Züber Antep Fıstığı Kreması 200 gr,549.95,same
+FOOD-049,Migros,Burcu Kahvaltılık Sos Tatlı 320 G,59.95,Çağrı,Burcu Sos Kahvaltılık Tatlı 320 gr,79.95,same
+FOOD-050,Migros,Dudomi Tom Yum Noodle Bardak 60 G,27.97,Çağrı,Dudomi Tom Yum Noodle 60 gr Bardak,29.95,same
+FOOD-051,Migros,Pastavilla İri Arpa Şehriye 500 G,52.95,Çağrı,Pastavilla İri Arpa Şehriye 500 gr,29.95,same
+FOOD-052,Migros,Pastavilla Linguine Makarna 500 G,52.95,Çağrı,Pastavilla Makarna Linguine 500 gr,29.95,same
+FOOD-053,Migros,Muratbey Anadolu Lezzetleri 200 G,239.9,Çağrı,Muratbey Anadolu Lezzetleri 200 gr,169.95,same
+FOOD-054,Migros,Kellogg's Çikolata Parçacıklı & Fındıklı  Granola 340 G,239.9,Çağrı,Kelloggs Granola Çikolata Parçacıklı Fındıklı 340 gr,209.95,same
+FOOD-055,Migros,Bağdat Ekstra Acı Pul Biber 80 G,89.95,Çağrı,Bağdat Pul Biber Ekstra Acı 80 gr,76.95,same
+FOOD-056,Migros,Kellogg's Granola Çikolata Parçacıklı & Fındıklı 60 G,36,Çağrı,Kelloggs Granola Çikolata Parçacıklı Fındıklı 60 gr,44.95,same
+FOOD-057,Migros,Kellogg's Granola Karışık Meyveli 340 G,239.9,Çağrı,Kelloggs Granola Karışık Meyveli 340 gr,209.95,same
+FOOD-058,Migros,Pastavilla Kelebek Makarna 500 G,52.95,Çağrı,Pastavilla Makarna Kelebek 500 gr,29.95,same
+FOOD-059,Migros,Hasata Kadim Maş Fasulyesi 500 G,89.95,Çağrı,Hasata Kadim Maş Fasulyesi 500 gr,99.95,same
+FOOD-060,Migros,Yayla Gurme Basmati Pirinç 500 G,99.95,Çağrı,Yayla Gurme Basmati Pirinç 500 gr,69.95,same
+FOOD-061,Migros,Kiri Tam Yağlı Taze Peynir 150 G,119,Çağrı,Kiri Tam Yağlı Taze Peynir 150 gr,79.95,same
+FOOD-062,Migros,Eker Kayısılı Probiyotik Yoğurt 4X100 G,104.5,Çağrı,Eker Probiotik Yoğurt Kayısılı 4X100 gr,79.95,same
+FOOD-063,Migros,İçim İçimino Çilekli Büyüme Küpü 6X40g,49.9,Çağrı,İçim İçimino Büyüme Küpü Çilekli 6x40 gr,52.95,same
+FOOD-064,Migros,Komili Yemeklik Riviera Zeytinyağı 1 L,409.95,Çağrı,Komili Yemeklik Riviera Zeytinyağ 1 lt,369.95,same
+FOOD-065,Migros,Komili Yemeklik Riviera Zeytinyağı 2 L,767.95,Çağrı,Komili Yemeklik Riviera Zeytinyağ 2 lt,734.95,same
+FOOD-066,Migros,Anavarza Süzme Çiçek Balı 850 G,659.95,Çağrı,Anavarza Süzme Çiçek Balı 850 gr,589.95,same
+FOOD-067,Migros,Anavarza Süzme Çiçek Balı 450 G,349,Çağrı,Anavarza Süzme Çiçek Balı 450 gr,339.95,same
+FOOD-068,Migros,Burcu Kahvaltılık Sos Acı 320 G,59.95,Çağrı,Burcu Sos Kahvaltılık Acı 320 gr,79.95,same
+FOOD-069,Migros,Nesfit Çikolatalı Granola 300 G,128.95,Çağrı,Nesfit Çikolatalı Granola 300 gr,224.95,same
+FOOD-070,Migros,Arbella Çarliston Makarna 500 G,33.95,Çağrı,Arbella Çarliston Makarna 500 gr,19.95,same
+FOOD-071,Migros,Arbella Spaghetti Makarna 500 G,33.95,Çağrı,Arbella Spaghetti Makarna 500 gr,19.95,same
+FOOD-072,Migros,Pastavilla Erişte Makarna 500 G,52.95,Çağrı,Pastavilla Makarna Erişte 500 gr,29.95,same
+FOOD-073,Migros,Pastavilla Dirsek Makarna 500 G,52.95,Çağrı,Pastavilla Makarna Dirsek 500 gr,29.95,same
+FOOD-074,Migros,Hasata Kadim Keten Tohumu 250 G,44.95,Çağrı,Hasata Kadim Keten Tohumu 250 gr,46.95,same
+FOOD-075,Migros,President Cheddar Peyniri 220 G,275.9,Çağrı,President Cheddar Peyniri 220 gr,239.95,same
+FOOD-076,Migros,Danette Çikolatalı Puding 375 G,104.5,Çağrı,Danette Çikolatalı Puding 375 gr,89.45,same
+FOOD-077,Migros,Danone Hüpper Muzlu Puding 70 G,39,Çağrı,Danone Hüpper Muzlu Puding 70 gr,34.95,same
+FOOD-078,Migros,Pınar Aç Bitir Macar Salam 60 G,91.5,Çağrı,Pınar Aç Bitir Macar Salam 60 gr,75.95,same
+FOOD-079,Migros,Polonez Hindi Jambon 50 G,58.5,Çağrı,Polonez Hindi Jambon 50gr,34.95,same
+FOOD-080,Migros,Eker Orman Meyveli Probiyotik Yoğurt 4x100g,104.5,Çağrı,Eker Probiotik Yoğurt Orman Meyveli 4X100 gr,79.95,same
+FOOD-081,Migros,Fellas Vegan Protein Granola Kırmızı Meyveler 270 G,239.95,Çağrı,Fellas Vegan Protein Granola Kırmızı Meyveler Granola 270 gr,199.95,same
+FOOD-082,Migros,Filiz Erişte 500 G,37.95,Çağrı,Filiz Erişte 500 gr,30.95,same
+FOOD-083,Migros,Nuh'un Ankara İnce Uzun Makarna 500 G,37.95,Çağrı,Nuhun Ankara İnce Uzun Makarna 500 gr,30.95,same
+FOOD-084,Migros,Bahçıvan Burger Peyniri Dilimli 200 G,227.95,Çağrı,Bahçıvan Dilimli Burger Peynir 200 gr,144.95,same
+FOOD-085,Migros,Tamek Haşlanmış Barbunya 800 G,99.95,Çağrı,Tamek Haşlanmış Barbunya 800 gr,89.95,same
+FOOD-086,Migros,Öncü Domates Salçası Cam 700 G,119.95,Çağrı,Öncü Domates Salçası Cam 700 gr,84.95,same
+FOOD-087,Migros,Züber %100 Fıstık Ezmesi 315 G,399.95,Çağrı,Züber %100 Fıstık Ezmesi 315 gr,299.95,same
+FOOD-088,Migros,Eti Lifalif Yulaf Ezmesi 500 G,77.95,Çağrı,Eti Lifalif Yulaf Ezmesi 500 gr,87.5,same
+FOOD-089,Migros,Pastavilla Mantı Makarna 500 G,52.95,Çağrı,Pastavilla Makarna Mantı 500 gr,29.95,same
+FOOD-090,Migros,Pastavilla Kalem Makarna 500 G,52.95,Çağrı,Pastavilla Makarna Kalem 500 gr,29.95,same
+FOOD-091,Migros,Pastavilla Burgu Makarna 500 G,52.95,Çağrı,Pastavilla Makarna Burgu 500 gr,29.95,same
+FOOD-092,Migros,Yayla Gurme Keten Tohumu 500 G,64.95,Çağrı,Yayla Gurme Keten Tohumu 500 gr,64.95,same
+FOOD-093,Migros,Nuh'Un Ankara Tam Buğday Spaghetti Makarna 500 G,52.95,Çağrı,Nuhun Ankara Makarna Tam Buğday Spaghetti 500 gr,39.95,same
+FOOD-094,Migros,Hasata Derinkuyu Kuru Fasulyesi 1 Kg,109.95,Çağrı,Hasata Derinkuyu Kuru Fasulyesi 1 kg,144.95,same
+FOOD-095,Migros,Filiz Yumurtalı Uzun Erişte Makarna 350 G,52.95,Çağrı,Filiz Yumurtali Uzun Erişte Makarna 350 gr,40.95,same
+FOOD-096,Migros,Fide Közlenmiş Patlıcan 650 G,99.95,Çağrı,Fide Közlenmiş Patlıcan 650 gr,89.95,same
+FOOD-097,Migros,Tamek Haşlanmış Fasulye 800 G,87.95,Çağrı,Tamek Haşlanmış Fasulye 800 gr,79.95,same
+FOOD-098,Migros,Yayla Haşlanmış Bezelye 700 G,79.95,Çağrı,Yayla Haşlanmış Bezelye 700 gr,59.95,same
+FOOD-099,Migros,Tat Köy Domates Salçası 560 G,149.95,Çağrı,Tat Köy Domates Salçası 560 gr,129.95,same
+FOOD-100,Migros,Tat Domates Salçası Cam 710 G,109.95,Çağrı,Tat Domates Salçası Cam 710 gr,89.95,same
+FOOD-101,Migros,Arbella Kelebek Makarna 500 G,33.95,Çağrı,Arbella Kelebek Makarna 500 gr,19.95,same
+FOOD-102,Migros,Pastavilla Arpa Şehriye 500 G,52.95,Çağrı,Pastavilla Arpa Şehriye 500 gr,29.95,same
+FOOD-103,Migros,Filiz İnce Uzun Makarna 500 G,37.95,Çağrı,Filiz İnce Uzun Makarna 500 gr,30.95,same
+FOOD-104,Migros,Hasata Kadim Karabuğday 500 G,99.95,Çağrı,Hasata Kadim Karabuğday 500 gr,69.95,same
+FOOD-105,Migros,Yayla Gurme Maş Fasulye 500 G,79.95,Çağrı,Yayla Gurme Maş Fasulye 500 gr,67.95,same
+FOOD-106,Migros,President Gouda Peyniri 220 G,275.9,Çağrı,President Gouda Peyniri 220 gr,239.95,same
+FOOD-107,Migros,Bahçıvan Hellim Peyniri 225 G,259.9,Çağrı,Bahçıvan Hellim Peyniri 225 gr,159.95,same
+FOOD-108,Migros,Pınar Denge Laktozsuz Süt 1 L,87.5,Çağrı,Pınar Denge Laktozsuz Süt 1 lt,75.95,same
+FOOD-109,Migros,Nuh'un Ankara Kelebek Makarna 500 G,37.95,Çağrı,Nuhun Ankara Kelebek Makarna 500 gr,30.95,same
+FOOD-110,Migros,Duru Şehriyeli Pilavlık Bulgur 1 Kg,75.95,Çağrı,Duru Şehriyeli Pilavlık Bulgur 1 kg,64.95,same
+FOOD-111,Migros,Duru Esmer Çiğ Köftelik Bulgur 1 Kg,75.95,Çağrı,Duru Esmer Çiğ Köftelik Bulgur 1 kg,64.95,same
+FOOD-112,Migros,Hasata Mardin Kırmızı Mercimek 1 Kg,159.95,Çağrı,Hasata Mardin Kırmızı Mercimek 1 kg,144.95,same
+FOOD-113,Migros,Yudum Egemden Sızma Zeytinyağı Yumuşak Lezzet 2 L,959.95,Çağrı,Yudum Egemden Yumuşak Lezzet Sızma Zeytinyağı Pet 2 lt,794.95,same
+FOOD-114,Migros,Bağdat Hindistan Cevizi 50 G,64.95,Çağrı,Bağdat Hindistan Cevizi 50 gr,63.95,same
+FOOD-115,Migros,Filiz Yumurtalı Erişte 350 G,52.95,Çağrı,Filiz Erişte Yumurtalı 350 gr,40.95,same
+FOOD-116,Migros,Pastavilla Tel Şehriye 500 G,52.95,Çağrı,Pastavilla Tel Şehriye 500 gr,29.95,same
+FOOD-117,Migros,Yayla Gurme Karabuğday 500 G,63.95,Çağrı,Yayla Gurme Karabuğday 500 gr,59.95,same
+FOOD-118,Migros,Eker Sakızlı Muhallebi 150 G,59.95,Çağrı,Eker Sakızlı Muhallebi 150 gr,44.95,same
+FOOD-119,Migros,Pakmaya Çikolatalı Sos 125 G,60.5,Çağrı,Pakmaya Çikolatalı Sos 125 gr,44.95,same
+FOOD-120,Migros,Eker Probiyotik Yoğurt 500 G,70.95,Çağrı,Eker Probiyotik Yoğurt 500 gr,59.95,same
+FOOD-121,Migros,Pınar Hindi Uzun Sosis 430 G,235,Çağrı,Pınar Sosis Hindi Uzun 430 gr,169.95,same
+FOOD-122,Migros,Nuh'un Ankara Boncuk Makarna 500 G,37.95,Çağrı,Nuhun Ankara Boncuk Makarna 500 gr,30.95,same
+FOOD-123,Migros,Hasata Köftelik Antep Bulguru 1 Kg,75.95,Çağrı,Hasata Köftelik Antep Bulguru 1 kg,64.95,same
+FOOD-124,Migros,Yayla Gurme Beluga Mercimek 500 G,75.95,Çağrı,Yayla Gurme Belluga Mercimek 500 gr,69.95,same
+FOOD-125,Migros,Hasata Kırşehir Koçbaşı Nohut 1 Kg,154.95,Çağrı,Hasata Kırşehir Koçbaşı Nohut 1 kg,144.95,same
+FOOD-126,Migros,Hasata Pilavlık Antep Bulguru 1 Kg,75.95,Çağrı,Hasata Pilavlık Antep Bulguru 1 kg,64.95,same
+FOOD-127,Migros,İçim İçimino Çikolatalı Süt 180 Ml,20.9,Çağrı,İçim İçimino Çikolatalı Süt 180 ml,17.95,same
+FOOD-128,Migros,Knorr Kremalı Mantar Makarna Sosu 52 G,79.95,Çağrı,Knorr Kremalı Mantarlı Makarna Sosu 52 gr,59.95,same
+FOOD-129,Migros,Fide Paça + İlikli Kemik Suyu Jöle Kıvamında Sade 480 Ml,76.95,Çağrı,Fide Paçalı İlikli Jöle Kıvamında Sade Kemik Suyu  480 ml,34.95,same
+FOOD-130,Migros,Tukaş Domates Salçası 700 G,107.95,Çağrı,Tukaş Domates Salçası 700 gr,69.95,same
+FOOD-131,Migros,Tat Doğranmış Domates 400 G,69.95,Çağrı,Tat Doğranmış Domates 400 gr,54.95,same
+FOOD-132,Migros,Tamek Domates Salçası 830 G,92.95,Çağrı,Tamek Domates Salçası 830 gr,74.95,same
+FOOD-133,Migros,Tukaş Haşlanmış Nohut 800 G,99.95,Çağrı,Tukaş Haşlanmış Nohut 800 gr,67.5,same
+FOOD-134,Migros,Öncü Domates Salçası 1650 G,239.95,Çağrı,Öncü Domates Salçası 1650 gr,199.95,same
+FOOD-135,Migros,Yayla Haşlanmış Nohut 700 G,88.95,Çağrı,Yayla Haşlanmış Nohut 700 gr,67.5,same
+FOOD-136,Migros,Yayla Haşlanmış Meksika Fasulyesi 400 G,84.95,Çağrı,Yayla Haşlanmış Meksika Fasulye 400 gr,69.95,same
+FOOD-137,Migros,Knorr Çıtır Pane Harcı 90 G,67.95,Çağrı,Knorr Çıtır Pane Harcı 90 gr,49.95,same
+FOOD-138,Migros,Bağdat Sarımsak Granül 40 G,59.95,Çağrı,Bağdat Sarımsak Granül 40 gr,49.95,same
+FOOD-139,Migros,Sarelle Fındık Ezmesi 350 G,369.95,Çağrı,Sarelle Fındık Ezmesi 350 gr,334.95,same
+FOOD-140,Migros,Arbella Burgu Makarna 500 G,33.95,Çağrı,Arbella Burgu Makarna 500 gr,19.95,same
+FOOD-141,Migros,Indomie Sebzeli Noodle 75 G,19.95,Çağrı,Indomie Sebzeli Noodle 75 gr,19.95,same
+FOOD-142,Migros,Nuh'un Ankara Mantı Makarna 500 G,37.95,Çağrı,Nuhun Ankara Mantı Makarna 500 gr,30.95,same
+FOOD-143,Migros,Nuh'un Ankara Burgu Makarna 500 G,37.95,Çağrı,Nuhun Ankara Burgu Makarna 500 gr,30.95,same
+FOOD-144,Migros,Filiz Kelebek Makarna 500 G,37.95,Çağrı,Filiz Kelebek Makarna 500 gr,30.95,same
+FOOD-145,Migros,Bahçıvan Örgü Peyniri 200 G,229.95,Çağrı,Bahçıvan Örgü Peyniri 200 gr,159.95,same
+FOOD-146,Migros,Bahçıvan Tost Peyniri 600 G,329,Çağrı,Bahçıvan Tost Peyniri 600 gr,219.95,same
+FOOD-147,Migros,Bahçıvan Süzme Peynir 500 G,144.9,Çağrı,Bahçıvan Süzme Peynir 500 gr,159.95,same
+FOOD-148,Migros,Kenton Sos Çikolatalı 128 G,58.5,Çağrı,Kenton Sos Çikolatalı 128 gr,50.95,same
+FOOD-149,Migros,Eti Süt Burger Kakaolu 35 G,19.5,Çağrı,Eti Süt Burger Kakaolu 35 gr,18.5,same
+FOOD-150,Migros,Eker Çikolatalı Puding 65 G,34.5,Çağrı,Eker Çikolatalı Puding 65 gr,24.95,same
+FOOD-151,Migros,Eker Çırpılmış Yoğurt 500 G,84.95,Çağrı,Eker Çırpılmış Yoğurt 500 gr,59.95,same
+FOOD-152,Migros,Pınar Protein Vanilya Aromalı Süt 500 ml,89.95,Çağrı,Pınar Süt Protein Pro+ Vanilya 500 ml,99.95,same
+FOOD-153,Migros,Nuh'un Ankara Arpa Şehriye 500 G,37.95,Çağrı,Nuhun Ankara Arpa Şehriye 500 gr,30.95,same
+FOOD-154,Migros,Pınar Protein Kakaolu Süt 500 Ml,89.95,Çağrı,Pınar Süt Protein Kakaolu 500 ml,74.95,same
+FOOD-155,Migros,Tat Domates Salçası 1500 G,149.95,Çağrı,Tat Domates Salçası 1500 gr,224.95,same
+FOOD-156,Migros,Tat Sriracha Mayonez 350 G,132.97,Çağrı,Tat Sriracha Mayonez 350 gr,139.95,same
+FOOD-157,Migros,Bağdat Sebzeli Çeşni 250 G,74.95,Çağrı,Bağdat Sebzeli Çeşni 250 gr,69.95,same
+FOOD-158,Migros,Balparmak Apitera Up 7x7 G,179.95,Çağrı,Balparmak Apitera Up 7x7 gr,149.95,same
+FOOD-159,Migros,Nesfit Ballı Granola 300 G,128.95,Çağrı,Nesfit Ballı Granola 300 gr,224.95,same
+FOOD-160,Migros,Filiz Yıldız Şehriye 500 G,37.95,Çağrı,Filiz Yıldız Şehriye 500 gr,30.95,same
+FOOD-161,Migros,Filiz Boncuk Makarna 500 G,37.95,Çağrı,Filiz Boncuk Makarna 500 gr,30.95,same
+FOOD-162,Migros,Hasata Kadim Börülce 500 G,109.95,Çağrı,Hasata Kadim Börülce 500 gr,109.95,same
+FOOD-163,Migros,Bahçıvan Dil Peyniri 200 G,229.95,Çağrı,Bahçıvan Dil Peyniri 200 gr,159.95,same
+FOOD-164,Migros,Muratbey Topi Peynir 200 G,169.9,Çağrı,Muratbey Topi Peynir 200 gr,174.95,same
+FOOD-165,Migros,Bizim Paket Margarin 250 G,60,Çağrı,Bizim Paket Margarin 250 gr,44.95,same
+FOOD-166,Migros,Fiskobirlik Nuga Kakaolu Fındık Kreması 700 G,334.95,Çağrı,Fiskobirlik Nuga Kakaolu Fındık Kreması Cam 700 gr,299.95,same
+FOOD-167,Migros,Nuh'un Ankara Tel Şehriye 500 G,37.95,Çağrı,Nuhun Ankara Tel Şehriye 500 gr,30.95,same
+FOOD-168,Migros,Tikveşli %18 Yağlı Krema 200 Ml,72.5,Çağrı,Tikveşli %18 Yağlı Krema 200 ml,49.95,same
+FOOD-169,Migros,İçim Şef %18 Yağlı Krema 200 Ml,52.5,Çağrı,İçim Şef Krema %18 Yağlı 200 ml,54.95,same
+FOOD-170,Migros,Tat Domates Rendesi 685 G,71.95,Çağrı,Tat Domates Rendesi 685 gr,79.95,same
+FOOD-171,Migros,Tat Domates Salçası 830 G,81.95,Çağrı,Tat Domates Salçası 830 gr,79.95,same
+FOOD-172,Migros,Heinz Mayonez Light 420 G,242.95,Çağrı,Heinz Mayonez Light 420 gr,194.95,same
+FOOD-173,Migros,Filiz Fırın Makarna 500 G,37.95,Çağrı,Filiz Fırın Makarna 500 gr,30.95,same
+FOOD-174,Migros,Mutlu Penne Makarna 500 G,25.46,Çağrı,Mutlu Penne Makarna 500 gr,23.95,same
+FOOD-175,Migros,Filiz Kalem Makarna 500 G,37.95,Çağrı,Filiz Kalem Makarna 500 gr,30.95,same
+FOOD-176,Migros,Teksüt Beyaz Peynir 900 G,299,Çağrı,Teksüt Beyaz Peynir 900 gr,229.95,same
+FOOD-177,Migros,Eti Süt Burger Muzlu 35 G,19.5,Çağrı,Eti Süt Burger Muzlu 35 gr,18.5,same
+FOOD-178,Migros,Wefood Glütensiz Yulaf Ezmesi  300 G,130.5,Çağrı,Wefood Glutensiz Yulaf Ezmesi 300 gr,110,same
+FOOD-179,Migros,Lifalif Granola Kuruyemişli 200 G,179.95,Çağrı,Eti Lifalif Granola Kuruyemişli 200 gr,162.5,same
+FOOD-180,Migros,Koska Tahin Pekmez Karışımı 350 G,194.95,Çağrı,Koska Tahin Pekmez Karışımı Cam 350 gr,184.95,same
+FOOD-181,Migros,Yudum Egemden Yumuşak Lezzet Sızma Zeytinyağı Teneke 5 L,1899.95,Çağrı,Yudum Egemden Yumuşak Lezzet Sızma Zeytinyağı Teneke 3 lt,1149.95,different
+FOOD-182,Migros,Danone Yocrush Kakaolu Gevrek 150 G,54.9,Çağrı,Danone Yocrush Kakaolu Gevrek 150 ml,48.95,different
+FOOD-183,Migros,Polonez Zeytinyağlı Kekikli Hindi Füme 150 G,160,Çağrı,Polonez Hindi Füme Zeytinyağlı - Kekikli 50gr,34.95,different
+FOOD-184,Migros,Lezita Tam Tahıllı Çıtır Jumbo Fileto 300 G,154.5,Çağrı,Lezita Tam Tahıllı Çıtır Jumbo Fileto 700 gr,259.95,different
+FOOD-185,Migros,Namet Isıl İşlem Görmüş Kangal Sucuk 500 G,475,Çağrı,Namet Isıl İşlem Görmüş Kangal Sucuk 200 gr,209.95,different
+FOOD-186,Migros,Becel Kase Margarin Zeytinyağlı 500 G,109.9,Çağrı,Becel Zeytinyağlı Kase Margarin 250 gr,49.95,different
+FOOD-187,Migros,Lezita Acılı Çıtır Jumbo Fileto 300 G,154.5,Çağrı,Lezita Acılı Çıtır Jumbo Fileto 700 gr,299.95,different
+FOOD-188,Migros,Indomie Tavuk Çeşnili Noodle 5 x 70 G,85.5,Çağrı,Indomie Tavuk Çeşnili Noodle 70 gr,19.95,different
+FOOD-189,Migros,Bahçıvan Dilimli Tost Peyniri 500 G,419.95,Çağrı,Bahçıvan Dilimli Tost Peyniri 350 gr,159.95,different
+FOOD-190,Migros,La Vache Qui Rit Burger Dilimli Peynir 288 G,205,Çağrı,La Vache Qui Rit Burger Dilimli Peynir 180 gr,139.95,different
+FOOD-191,Migros,İçim Tam Yağlı Beyaz Peynir 500 G,197.95,Çağrı,İçim Tam Yağlı Beyaz Peynir 900 gr,244.95,different
+FOOD-192,Migros,İçim Dilimli Tost Peyniri 200 G,134.9,Çağrı,İçim Dilimli Tost Peyniri 500 gr,269.95,different
+FOOD-193,Migros,İçim İçimino Çilekli Süt 6X180ml,115.95,Çağrı,İçim İçimino Çilekli Süt 180 ml,17.95,different
+FOOD-194,Migros,Nesfit Kırmızı Meyveli 2 x 400 G,430.5,Çağrı,Nesfit Kırmızı Meyveli 400 gr,239.95,different
+FOOD-195,Migros,Çotanak Fındık Yağı 2 L Teneke,649.95,Çağrı,Çotanak Fındık Yağı Teneke 3 lt,699.95,different
+FOOD-196,Migros,Sütaş Light Beyaz Peynir 700 G,229.95,Çağrı,Sütaş Light Beyaz Peynir 500 gr,139.95,different
+FOOD-197,Migros,Altınkılıç Gold Tam Yağlı Olgunlaştırılmış Tulum Peyniri 300 G,375.9,Çağrı,Altınkılıç Tam Yağlı Olgunlaştırılmış Tulum Peyniri 250 gr,209.95,different
+FOOD-198,Migros,Yayla Gurme Beyaz Kinoa 250 G,74.95,Çağrı,Yayla Gurme Beyaz Kinoa 500 gr,174.95,different
+FOOD-199,Migros,Yayla Gurme Chia Tohumu 250 G,84.95,Çağrı,Yayla Gurme Chia Tohumu 500 gr,174.95,different
+FOOD-200,Migros,Sütaş Kaymaksız Yoğurt 1000 G,99.5,Çağrı,Sütaş Kaymaksız Yoğurt 1500 gr,104.95,different
+FOOD-201,Migros,Polonez Dana Jambon 90 G,119,Çağrı,Polonez Dana Jambon 50gr,66.95,different
+FOOD-202,Migros,Pınar Protein Kahveli Süt 500 ml,89.95,Çağrı,Pınar Kahveli Proteinli Süt 1 lt,124.95,different
+FOOD-203,Migros,Öncü Domates Salçası 370 G,59.95,Çağrı,Öncü Domates Salçası 830 gr,74.95,different
+FOOD-204,Migros,Bağdat Karabiber Tane 60 G,119.95,Çağrı,Bağdat Karabiber Tane 40 gr,74.95,different
+FOOD-205,Migros,Hasata Gönen Baldo Pirinç 1 Kg,169.95,Çağrı,Hasata Gönen Baldo Pirinç 2 kg,289.95,different
+FOOD-206,Migros,Hasata Gönen Baldo Pirinç 2 Kg,349.95,Çağrı,Hasata Gönen Baldo Pirinç 1 kg,149.95,different
+FOOD-207,Migros,Namet Piliç Füme 150 G,94.5,Çağrı,Namet Piliç Füme 50 gr,34.95,different
+FOOD-208,Migros,Tukaş Karışık Turşu 680 G,92.37,Çağrı,Tukaş Karışık Turşu 670 gr,89.95,different
+FOOD-209,Migros,Terem Kase Margarin 500 G,175,Çağrı,Terem Kase Margarin 600 gr,109.95,different
+FOOD-210,Migros,Kristal Riviera Zeytinyağı 1 L,409.95,Çağrı,Kristal Riviera Zeytinyağı Pet 2 lt,734.95,different
+FOOD-211,Migros,Kristal Riviera Zeytinyağı 2 L,759.95,Çağrı,Kristal Riviera Zeytinyağı Pet 1 lt,369.95,different
+FOOD-212,Migros,Eker Çilekli Probiyotik Yoğurt 400 G,94.95,Çağrı,Eker Probiotik Yoğurt Çilek 4X100 gr,79.95,different
+FOOD-213,Migros,Superfresh Mısırlı Ton 150 G,129.95,Çağrı,Superfresh Ton Mix Mısırlı 2x150 gr,99.95,different
+FOOD-214,Migros,Sütaş Süzme Peynir 250 G,95,Çağrı,Sütaş Süzme Peynir 500 gr,119.95,different
+FOOD-215,Migros,Eker Efsane Yoğurt 250 G,33.95,Çağrı,Eker Efsane Yoğurt 750 gr,79.95,different
+FOOD-216,Migros,Sütaş Kaymaklım Yoğurt 500 G,86.95,Çağrı,Sütaş Kaymaklı Yoğurt 850 gr,88.95,different
+FOOD-217,Migros,Activia Sade Probiyotik Yoğurt 8x100 G,210,Çağrı,Danone Activia Probiyotik Sade Yoğurt 4x100 gr,79.95,different
+FOOD-218,Migros,Sütaş Süzme Yoğurt 750 G,159.5,Çağrı,Sütaş Süzme Yoğurt 375 gr,75.95,different
+FOOD-219,Migros,Torku Dilimli Salam 60 G,89.95,Çağrı,Torku Dilimli Salam 50 gr,54.95,different
+FOOD-220,Migros,Gedik Piliç Nugget 700 G,164.95,Çağrı,Gedik Piliç Nugget 600 gr,149.95,different
+FOOD-221,Migros,Hasata Osmancık Pirinç 2 Kg,206.47,Çağrı,Hasata Osmancık Pirinç 1 kg,109.95,different
+FOOD-222,Migros,Hasata Osmancık Pirinç 1 Kg,104.97,Çağrı,Hasata Osmancık Pirinç 2 kg,249.95,different
+FOOD-223,Migros,Activia Shot X2 Probiyotik Ahududu & Hibiskus 4X80 Ml,139.5,Çağrı,Danone Activia Probiyotik Shot Ahududu & Hibiskus 80 ml,32.45,different
+FOOD-224,Migros,Nesquik Kakaolu Süt 6x180 Ml,176.95,Çağrı,Nesquik Kakaolu Süt 180 ml,27.95,different
+FOOD-225,Migros,Komili Lezzetlik Meyvemsi Natürel Sızma Zeytinyağı 1 L,529.95,Çağrı,Komili Lezzetlik Meyvemsi Sızma Zeytinyağı 3 lt,1249.95,different
+FOOD-226,Migros,Komili Ayçiçek Yağı 2 L,349.95,Çağrı,Komili Ayçiçek Yağı 1 lt,119.95,different
+FOOD-227,Migros,Komili Ayçiçek Yağı 1 L,214.95,Çağrı,Komili Ayçiçek Yağı 2 lt,199.95,different
+FOOD-228,Migros,İçim Süzme Peynir 500 G,172.95,Çağrı,İçim Süzme Peynir 250 gr,79.95,different
+FOOD-229,Migros,Danone Yocrush İkili Renk Topçuk 150 G,54.9,Çağrı,Danone Yocrush 2 Renk Topcuk 150 ml,48.95,different
+FOOD-230,Migros,Koska Fıstıklı Kürek Helva 350 G,395.8,Çağrı,Koska Helva Fıstıklı 500 gr,359.95,different
+FOOD-231,Migros,Hasata Basmati Pirinç 1 Kg,199.95,Çağrı,Hasata Basmati Pirinç 2 kg,249.95,different
+FOOD-232,Migros,Teksüt Kaşar Peyniri 700 G,427.9,Çağrı,Teksüt Kaşar Peynir 400 gr,179.95,different
+FOOD-233,Migros,Pınar Organik Yoğurt 1000 G,152.95,Çağrı,Pınar Yoğurt Organik 1 kg,137.95,different
+FOOD-234,Migros,Nestle Gold Corn Flakes Tam Tahıl Mısır Gevreği 200 G,122.5,Çağrı,Nestle Gold Corn Flakes Mısır Gevreği 400 gr,174.95,different
+FOOD-235,Migros,Knorr Köfte Harcı 82 G,67.95,Çağrı,Knorr Köfte Harcı 85 gr,49.95,different
+FOOD-236,Migros,Koska Kakaolu Kürek Helva 350 G,195.95,Çağrı,Koska Helva Kakaolu 500 gr,164.95,different
+FOOD-237,Migros,Tariş Kuzey Ege Sızma Zeytinyağı 1 L,639.95,Çağrı,Tariş Kuzey Ege Sızma Zeytinyağ Tnk 2 lt,1149.95,different
+FOOD-238,Migros,Duru Osmancık Pirinç 1 Kg,142.95,Çağrı,Duru Osmancık Pirinç 2 kg,249.95,different
+FOOD-239,Migros,Duru Osmancık Pirinç 2 Kg,281.95,Çağrı,Duru Osmancık Pirinç 1 kg,134.95,different
+FOOD-240,Migros,Fide Ekonomik Ton Balığı 3x80 G,174.95,Çağrı,Fide Ton Balık Ekonomik 4x80 gr,189.95,different
+FOOD-241,Migros,Pakmaya Orman Meyveli Sos 300 G,185,Çağrı,Pakmaya Orman Meyveli Sos 78 gr,24.95,different
+FOOD-242,Migros,Komili Lezzetlik Yumuşak Natürel Sızma Zeytinyağı 2 L,929.95,Çağrı,Komili Lezzetlik Yumuşak Sızma Zeytinyağ 1 lt,429.95,different
+FOOD-243,Migros,Apikoğlu Kangal Sucuk 340 G,879,Çağrı,Apikoğlu Sucuk Kangal 280 gr,599.95,different
+FOOD-244,Migros,Dudomi Tavuk Çeşnili 5 x 70 G Paket,59.15,Çağrı,Dudomi Tavuk Çeşnili Noodle 70 gr 5'li Paket,64.95,different
+FOOD-245,Migros,Dardanel Zeytinyağlı Ton Balığı 2 x 140 G,472.95,Çağrı,Dardanel Zeytinyağlı Ton Balığı Poşet 80 gr,169.95,different
+FOOD-246,Migros,Tamek Çilek Reçeli 800 G,155.5,Çağrı,Tamek Reçel Çilek 380 gr,99.95,different
+FOOD-247,Migros,Fiskobirlik Nuga Sütlü Fındık Kreması 350 G,244.95,Çağrı,Fiskobirlik Sütlü Fındık Kreması 400 gr,124.95,different
+FOOD-248,Migros,Reis Gönen Baldo Pirinç 1 Kg,143.47,Çağrı,Reis Gönen Baldo Pirinç 2.5 kg,369.95,different
+FOOD-249,Migros,Pınar Aç Bitir Hindi Kokteyl Sosis 130 G,72.5,Çağrı,Pınar Aç Bitir Sosis Kokteyl 180 gr,79.95,different
+FOOD-250,Migros,Bağdat Limon Tuzu 105 G,74.95,Çağrı,Bağdat Limon Tuzu 60 gr,46.95,different
