@@ -11,9 +11,7 @@ const PriceMatchAPI = (() => {
     async function get(path, params = {}) {
         const url = new URL(baseUrl() + path);
         Object.entries(params).forEach(([key, value]) => {
-            if (value !== undefined && value !== null && value !== "") {
-                url.searchParams.set(key, value);
-            }
+            if (value !== undefined && value !== null && value !== "") url.searchParams.set(key, value);
         });
 
         let response;
@@ -22,17 +20,13 @@ const PriceMatchAPI = (() => {
         } catch {
             throw new Error("PriceMatch could not reach the product service. Check the API address and server connection.");
         }
-
         if (!response.ok) {
             if (response.status === 401 || response.status === 403) {
                 throw new Error("The product service requires access that is not configured yet.");
             }
-            if (response.status === 404) {
-                throw new Error("The requested product or API route was not found.");
-            }
+            if (response.status === 404) throw new Error("The requested product or API route was not found.");
             throw new Error("The product service returned an error (HTTP " + response.status + "). Please try again later.");
         }
-
         try {
             return await response.json();
         } catch {
@@ -42,7 +36,7 @@ const PriceMatchAPI = (() => {
 
     function itemsFrom(payload) {
         if (Array.isArray(payload)) return payload;
-        for (const key of ["items", "results", "products", "data"]) {
+        for (const key of ["items", "results", "products", "offers", "listings", "data"]) {
             if (Array.isArray(payload?.[key])) return payload[key];
         }
         if (Array.isArray(payload?.data?.items)) return payload.data.items;
@@ -84,12 +78,8 @@ const PriceMatchAPI = (() => {
             ...product,
             product_id: first(product, ["product_id", "id"]),
             name: first(product, ["name", "title"]) || "Unnamed product",
-            brand: typeof brand === "string" ? { name: brand } : {
-                ...brand, name: brand.name || product.brand_name || null
-            },
-            category: typeof category === "string" ? { name: category } : {
-                ...category, name: category.name || product.category_name || null
-            },
+            brand: typeof brand === "string" ? { name: brand } : { ...brand, name: brand.name || product.brand_name || null },
+            category: typeof category === "string" ? { name: category } : { ...category, name: category.name || product.category_name || null },
             model: first(product, ["model", "model_code"]),
             variant: first(product, ["variant", "variant_name", "specification"]),
             image_url: first(product, ["image_url", "image"]),
