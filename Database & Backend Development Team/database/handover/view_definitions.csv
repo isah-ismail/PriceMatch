@@ -1,0 +1,507 @@
+schemaname,viewname,definition
+pricematch,v_canonical_products," SELECT id,
+    name,
+    brand,
+    model,
+    variant,
+    barcode,
+    category_code,
+    specifications,
+    image_url,
+    created_at,
+    updated_at,
+    category_id
+   FROM pricematch.products p
+  WHERE (NOT (EXISTS ( SELECT 1
+           FROM pricematch.product_canonical_map m
+          WHERE (m.original_product_id = p.id))));"
+pricematch,v_category_descendants," WITH RECURSIVE hierarchy AS (
+         SELECT categories.id AS ancestor_id,
+            categories.id AS descendant_id,
+            0 AS depth,
+            ARRAY[categories.id] AS path
+           FROM pricematch.categories
+        UNION ALL
+         SELECT h.ancestor_id,
+            c.id,
+            (h.depth + 1),
+            (h.path || c.id)
+           FROM (hierarchy h
+             JOIN pricematch.categories c ON ((c.parent_id = h.descendant_id)))
+          WHERE (NOT (c.id = ANY (h.path)))
+        )
+ SELECT ancestor_id,
+    descendant_id,
+    depth
+   FROM hierarchy;"
+pricematch,v_combined_latest_prices," SELECT l.listing_id,
+    l.product_id,
+    l.listing_key,
+    l.retailer_product_id,
+    l.raw_product_id,
+    l.source_id,
+    l.retailer_id,
+    l.retailer_name,
+    l.retailer_website,
+    l.raw_category,
+    l.coicop_code,
+    l.title,
+    l.product_url,
+    l.image_url,
+    l.item_condition,
+    l.currency,
+    l.in_stock,
+    l.availability_checked_at,
+    l.last_seen_at,
+    l.brand,
+    l.model_code,
+    l.family,
+    l.retailer_category,
+    l.color,
+    l.color_group,
+    l.storage_gb,
+    l.ram_gb,
+    l.screen_size_in,
+    l.capacity,
+    l.processor,
+    l.connectivity,
+    l.description,
+    l.is_bundle,
+    l.quality_status,
+    l.quality_reason,
+    l.attributes,
+    p.price AS latest_price,
+    p.price_date,
+    (CURRENT_DATE - p.price_date) AS price_age_days,
+    p.price_source
+   FROM (pricematch.v_listings l
+     LEFT JOIN LATERAL ( SELECT candidate.price,
+            candidate.price_date,
+            candidate.price_source
+           FROM (( SELECT rp.price,
+                    rp.price_date,
+                    'shared_inflation'::text AS price_source,
+                    1 AS priority
+                   FROM raw_prices rp
+                  WHERE ((rp.raw_product_id = l.raw_product_id) AND (rp.category = l.raw_category))
+                  ORDER BY rp.price_date DESC
+                 LIMIT 1)
+                UNION ALL
+                ( SELECT sp.price,
+                    sp.price_date,
+                    'recorded_sample'::text AS price_source,
+                    2 AS priority
+                   FROM pricematch.sample_prices sp
+                  WHERE (sp.listing_id = l.listing_id)
+                  ORDER BY sp.price_date DESC
+                 LIMIT 1)) candidate
+          ORDER BY candidate.price_date DESC, candidate.priority
+         LIMIT 1) p ON (true));"
+pricematch,v_combined_price_history," SELECT h.listing_id,
+    h.product_id,
+    h.raw_product_id,
+    h.category,
+    h.price_date,
+    h.price,
+    h.currency,
+    'shared_inflation'::text AS price_source
+   FROM pricematch.v_price_history h
+UNION ALL
+ SELECT l.id AS listing_id,
+    l.product_id,
+    l.raw_product_id,
+    NULL::character(2) AS category,
+    s.price_date,
+    s.price,
+    s.currency,
+    'recorded_sample'::text AS price_source
+   FROM (pricematch.sample_prices s
+     JOIN pricematch.listings l ON ((l.id = s.listing_id)))
+  WHERE (NOT (EXISTS ( SELECT 1
+           FROM pricematch.v_price_history h
+          WHERE ((h.listing_id = s.listing_id) AND (h.price_date = s.price_date)))));"
+pricematch,v_financial_comparisons," WITH latest_fees AS MATERIALIZED (
+         SELECT v_financial_latest_fees.service_id,
+            v_financial_latest_fees.retailer_id,
+            v_financial_latest_fees.provider_name,
+            v_financial_latest_fees.original_name,
+            v_financial_latest_fees.service_name,
+            v_financial_latest_fees.card_name,
+            v_financial_latest_fees.service_type,
+            v_financial_latest_fees.service_variant,
+            v_financial_latest_fees.fee_type,
+            v_financial_latest_fees.card_role,
+            v_financial_latest_fees.fee_period,
+            v_financial_latest_fees.category_id,
+            v_financial_latest_fees.quality_status,
+            v_financial_latest_fees.review_reason,
+            v_financial_latest_fees.application_status,
+            v_financial_latest_fees.product_url,
+            v_financial_latest_fees.dataset_version,
+            v_financial_latest_fees.source_file,
+            v_financial_latest_fees.record_key,
+            v_financial_latest_fees.observation_id,
+            v_financial_latest_fees.observation_date,
+            v_financial_latest_fees.fee_amount,
+            v_financial_latest_fees.currency,
+            v_financial_latest_fees.currency_source,
+            v_financial_latest_fees.is_zero_fee,
+            v_financial_latest_fees.fee_age_days
+           FROM pricematch.v_financial_latest_fees
+        )
+ SELECT m.id AS comparison_id,
+    a.service_id AS service_a_id,
+    b.service_id AS service_b_id,
+    a.provider_name AS provider_a,
+    b.provider_name AS provider_b,
+    a.service_name AS service_a,
+    b.service_name AS service_b,
+    m.price_a AS recorded_fee_a,
+    m.price_b AS recorded_fee_b,
+    a.fee_amount AS latest_fee_a,
+    b.fee_amount AS latest_fee_b,
+    a.currency AS currency_a,
+    b.currency AS currency_b,
+    a.observation_date AS observation_date_a,
+    b.observation_date AS observation_date_b,
+    a.card_role AS card_role_a,
+    b.card_role AS card_role_b,
+    a.fee_period AS fee_period_a,
+    b.fee_period AS fee_period_b,
+    a.quality_status AS quality_a,
+    b.quality_status AS quality_b,
+    m.similarity_score AS raw_similarity_score,
+    (m.similarity_score / 100.0) AS normalized_similarity_score,
+    m.decision,
+    m.dataset_version,
+    m.source_row_number,
+    (((m.decision = 'comparable_service'::text) AND (a.quality_status = 'clean'::text) AND (b.quality_status = 'clean'::text) AND (a.fee_type = b.fee_type) AND (a.card_role = b.card_role) AND (a.card_role = ANY (ARRAY['primary'::text, 'supplementary'::text])) AND (a.fee_period = b.fee_period) AND (a.fee_period <> 'unspecified'::text) AND (a.currency IS NOT NULL) AND (a.currency = b.currency) AND (a.fee_amount = m.price_a) AND (b.fee_amount = m.price_b)) IS TRUE) AS passes_basic_fee_checks
+   FROM (((pricematch.financial_comparison_links l
+     JOIN pricematch.service_comparison_staging m ON ((m.id = l.comparison_id)))
+     JOIN latest_fees a ON ((a.service_id = l.service_a_id)))
+     JOIN latest_fees b ON ((b.service_id = l.service_b_id)));"
+pricematch,v_financial_fee_history," SELECT f.id AS observation_id,
+    s.service_id,
+    s.retailer_id,
+    s.provider_name,
+    f.observation_date,
+    f.fee_amount,
+        CASE
+            WHEN (f.currency IS NOT NULL) THEN (f.currency)::text
+            WHEN ((s.original_name ~* '(^|[^[:alnum:]])(TL|TRY)([^[:alnum:]]|$)'::text) AND (s.original_name !~* '(^|[^[:alnum:]])(USD|EUR|GBP)([^[:alnum:]]|$)'::text)) THEN 'TRY'::text
+            ELSE NULL::text
+        END AS currency,
+        CASE
+            WHEN (f.currency IS NOT NULL) THEN 'recorded_currency'::text
+            WHEN ((s.original_name ~* '(^|[^[:alnum:]])(TL|TRY)([^[:alnum:]]|$)'::text) AND (s.original_name !~* '(^|[^[:alnum:]])(USD|EUR|GBP)([^[:alnum:]]|$)'::text)) THEN 'explicit_source_name'::text
+            ELSE 'unknown'::text
+        END AS currency_source,
+    (f.fee_amount = (0)::numeric) AS is_zero_fee,
+    f.source_file
+   FROM (pricematch.finance_fee_staging f
+     JOIN pricematch.v_financial_services s ON ((s.service_id = f.catalog_record_id)));"
+pricematch,v_financial_latest_fees," SELECT s.service_id,
+    s.retailer_id,
+    s.provider_name,
+    s.original_name,
+    s.service_name,
+    s.card_name,
+    s.service_type,
+    s.service_variant,
+    s.fee_type,
+    s.card_role,
+    s.fee_period,
+    s.category_id,
+    s.quality_status,
+    s.review_reason,
+    s.application_status,
+    s.product_url,
+    s.dataset_version,
+    s.source_file,
+    s.record_key,
+    f.observation_id,
+    f.observation_date,
+    f.fee_amount,
+    f.currency,
+    f.currency_source,
+    f.is_zero_fee,
+    (CURRENT_DATE - f.observation_date) AS fee_age_days
+   FROM (pricematch.v_financial_services s
+     LEFT JOIN ( SELECT DISTINCT ON (h.service_id) h.observation_id,
+            h.service_id,
+            h.retailer_id,
+            h.provider_name,
+            h.observation_date,
+            h.fee_amount,
+            h.currency,
+            h.currency_source,
+            h.is_zero_fee,
+            h.source_file
+           FROM pricematch.v_financial_fee_history h
+          ORDER BY h.service_id, h.observation_date DESC, h.observation_id DESC) f ON ((f.service_id = s.service_id)));"
+pricematch,v_financial_services," SELECT c.id AS service_id,
+    c.retailer_id,
+    r.name AS provider_name,
+    c.original_name,
+    COALESCE(NULLIF(TRIM(BOTH FROM c.standardized_name), ''::text), c.original_name) AS service_name,
+    NULLIF((c.source_record ->> 'model'::text), ''::text) AS card_name,
+    (c.source_record ->> 'store_category'::text) AS service_type,
+    (c.source_record ->> 'variant'::text) AS service_variant,
+        CASE
+            WHEN ((c.source_record ->> 'store_category'::text) = 'Annual club membership fee'::text) THEN 'club_membership_fee'::text
+            ELSE 'annual_card_fee'::text
+        END AS fee_type,
+        CASE
+            WHEN ((c.source_record ->> 'variant'::text) ~~* 'Asıl Kart%'::text) THEN 'primary'::text
+            WHEN ((c.source_record ->> 'variant'::text) ~~* 'Ek Kart%'::text) THEN 'supplementary'::text
+            ELSE 'not_applicable'::text
+        END AS card_role,
+        CASE
+            WHEN ((c.source_record ->> 'variant'::text) ~~* '%İlk Yıldan Sonra%'::text) THEN 'subsequent_years'::text
+            WHEN ((c.source_record ->> 'variant'::text) ~~* '%İlk Yıl%'::text) THEN 'first_year'::text
+            ELSE 'unspecified'::text
+        END AS fee_period,
+        CASE
+            WHEN ((c.source_record ->> 'store_category'::text) = 'Annual club membership fee'::text) THEN (147)::bigint
+            ELSE (148)::bigint
+        END AS category_id,
+    c.quality_status,
+    NULLIF((c.source_record ->> 'review_reason'::text), ''::text) AS review_reason,
+        CASE
+            WHEN ((c.source_record ->> 'review_reason'::text) ~~* '%closed to new applications%'::text) THEN 'closed'::text
+            ELSE 'unknown'::text
+        END AS application_status,
+    NULLIF((c.source_record ->> 'product_url'::text), ''::text) AS product_url,
+    c.dataset_version,
+    c.source_file,
+    c.record_key
+   FROM (pricematch.catalog_staging c
+     JOIN retailers r ON ((r.id = c.retailer_id)))
+  WHERE ((c.linkage_status = 'not_applicable'::text) AND (c.retailer_id = ANY (ARRAY['akbank'::text, 'denizbank'::text, 'garantibbva'::text])) AND ((c.source_record ->> 'store_category'::text) = ANY (ARRAY['Annual Credit Card Membership Fee'::text, 'Asıl Kart Üyelik Ücreti (ilk yıldan sonra)'::text, 'İlk Yıl Asıl Kart Ücreti'::text, 'İlk Yıl Ek Kart Ücreti'::text, 'Ek Kart Üyelik Ücreti (ilk yıldan sonra)'::text, 'Annual card fee'::text, 'Annual club membership fee'::text])));"
+pricematch,v_inflation_catalog," SELECT r.id AS raw_product_id,
+    r.category AS raw_category,
+    r.source_id,
+    s.retailer_id,
+    rt.name AS retailer_name,
+    r.product_name,
+    r.product_key,
+    r.variant_key,
+    r.brand,
+    r.pack_qty,
+    r.pack_unit,
+    r.coicop_code,
+    r.category_number,
+    r.sub_category_number,
+    r.first_seen,
+    r.last_seen,
+    l.id AS listing_id,
+    l.product_id,
+    pm.catalog_item_id AS inflation_catalog_item_id,
+    (pm.method)::text AS inflation_match_method,
+    pm.confidence AS inflation_match_confidence,
+        CASE
+            WHEN (l.id IS NOT NULL) THEN 'core_linked'::text
+            ELSE 'raw_only'::text
+        END AS integration_status
+   FROM ((((all_raw_products r
+     LEFT JOIN all_sources s ON (((s.id = r.source_id) AND (s.server = r.server))))
+     LEFT JOIN retailers rt ON ((rt.id = s.retailer_id)))
+     LEFT JOIN pricematch.listings l ON (((l.raw_product_id = r.id) AND (l.source_id = r.source_id))))
+     LEFT JOIN all_product_matches pm ON ((pm.raw_product_id = r.id)));"
+pricematch,v_inflation_category_map," SELECT c.code AS coicop_code,
+    m.category_id,
+    m.matched_prefix
+   FROM (coicop c
+     JOIN LATERAL ( SELECT cm.category_id,
+            cm.coicop_code AS matched_prefix
+           FROM pricematch.category_mappings cm
+          WHERE ((cm.source_id IS NULL) AND (cm.retailer_category IS NULL) AND (cm.coicop_code IS NOT NULL) AND (c.code ~~ (cm.coicop_code || '%'::text)))
+          ORDER BY (length(cm.coicop_code)) DESC
+         LIMIT 1) m ON (true))
+  WHERE (NOT (EXISTS ( SELECT 1
+           FROM pricematch.category_mappings cm
+          WHERE ((cm.source_id IS NULL) AND (cm.retailer_category IS NULL) AND (cm.coicop_code = m.matched_prefix) AND (cm.category_id <> m.category_id)))));"
+pricematch,v_inflation_category_summary," SELECT raw_category,
+    category_id,
+    category_name,
+    category_slug,
+    classification_status,
+    count(*) AS records,
+    count(*) FILTER (WHERE (integration_status = 'core_linked'::text)) AS linked_records,
+    count(*) FILTER (WHERE (integration_status = 'raw_only'::text)) AS raw_only_records
+   FROM pricematch.v_inflation_classified_catalog
+  GROUP BY raw_category, category_id, category_name, category_slug, classification_status;"
+pricematch,v_inflation_classified_catalog," SELECT r.raw_product_id,
+    r.raw_category,
+    r.source_id,
+    r.retailer_id,
+    r.retailer_name,
+    r.product_name,
+    r.product_key,
+    r.variant_key,
+    r.brand,
+    r.pack_qty,
+    r.pack_unit,
+    r.coicop_code,
+    r.category_number,
+    r.sub_category_number,
+    r.first_seen,
+    r.last_seen,
+    r.listing_id,
+    r.product_id,
+    r.inflation_catalog_item_id,
+    r.inflation_match_method,
+    r.inflation_match_confidence,
+    r.integration_status,
+    m.category_id,
+    c.name AS category_name,
+    c.slug AS category_slug,
+    m.matched_prefix,
+        CASE
+            WHEN (m.category_id IS NOT NULL) THEN 'coicop_mapped'::text
+            WHEN (r.coicop_code IS NULL) THEN 'missing_coicop'::text
+            ELSE 'unmapped_coicop'::text
+        END AS classification_status
+   FROM ((pricematch.v_inflation_catalog r
+     LEFT JOIN pricematch.v_inflation_category_map m ON ((m.coicop_code = r.coicop_code)))
+     LEFT JOIN pricematch.categories c ON ((c.id = m.category_id)));"
+pricematch,v_inflation_coverage," SELECT raw_category,
+    source_id,
+    retailer_id,
+    retailer_name,
+    count(*) AS raw_records,
+    count(*) FILTER (WHERE (integration_status = 'core_linked'::text)) AS linked_records,
+    count(*) FILTER (WHERE (integration_status = 'raw_only'::text)) AS unlinked_records,
+    count(*) FILTER (WHERE (coicop_code IS NOT NULL)) AS classified_records,
+    count(*) FILTER (WHERE (inflation_catalog_item_id IS NOT NULL)) AS inflation_matched_records,
+    min(first_seen) AS earliest_seen,
+    max(last_seen) AS latest_seen
+   FROM pricematch.v_inflation_catalog
+  GROUP BY raw_category, source_id, retailer_id, retailer_name;"
+pricematch,v_inflation_price_history," SELECT raw_product_id,
+    category AS raw_category,
+    price_date,
+    price
+   FROM all_raw_prices;"
+pricematch,v_inflation_unlinked_catalog," SELECT raw_product_id,
+    raw_category,
+    source_id,
+    retailer_id,
+    retailer_name,
+    product_name,
+    product_key,
+    variant_key,
+    brand,
+    pack_qty,
+    pack_unit,
+    coicop_code,
+    category_number,
+    sub_category_number,
+    first_seen,
+    last_seen,
+    listing_id,
+    product_id,
+    inflation_catalog_item_id,
+    inflation_match_method,
+    inflation_match_confidence,
+    integration_status
+   FROM pricematch.v_inflation_catalog
+  WHERE (integration_status = 'raw_only'::text);"
+pricematch,v_latest_prices," SELECT l.listing_id,
+    l.product_id,
+    l.listing_key,
+    l.retailer_product_id,
+    l.raw_product_id,
+    l.source_id,
+    l.retailer_id,
+    l.retailer_name,
+    l.retailer_website,
+    l.raw_category,
+    l.coicop_code,
+    l.title,
+    l.product_url,
+    l.image_url,
+    l.item_condition,
+    l.currency,
+    l.in_stock,
+    l.availability_checked_at,
+    l.last_seen_at,
+    l.brand,
+    l.model_code,
+    l.family,
+    l.retailer_category,
+    l.color,
+    l.color_group,
+    l.storage_gb,
+    l.ram_gb,
+    l.screen_size_in,
+    l.capacity,
+    l.processor,
+    l.connectivity,
+    l.description,
+    l.is_bundle,
+    l.quality_status,
+    l.quality_reason,
+    l.attributes,
+    p.price AS latest_price,
+    p.price_date,
+    (CURRENT_DATE - p.price_date) AS price_age_days
+   FROM (pricematch.v_listings l
+     LEFT JOIN LATERAL ( SELECT raw_prices.price,
+            raw_prices.price_date
+           FROM raw_prices
+          WHERE ((raw_prices.raw_product_id = l.raw_product_id) AND (raw_prices.category = l.raw_category))
+          ORDER BY raw_prices.price_date DESC
+         LIMIT 1) p ON (true));"
+pricematch,v_listings," SELECT l.id AS listing_id,
+    l.product_id,
+    l.listing_key,
+    l.retailer_product_id,
+    l.raw_product_id,
+    l.source_id,
+    r.id AS retailer_id,
+    COALESCE(r.name, s.name, l.source_id) AS retailer_name,
+    r.website AS retailer_website,
+    rp.category AS raw_category,
+    rp.coicop_code,
+    l.title,
+    l.product_url,
+    l.image_url,
+    l.item_condition,
+    l.currency,
+    l.in_stock,
+    l.availability_checked_at,
+    l.last_seen_at,
+    ls.brand,
+    ls.model_code,
+    ls.family,
+    ls.retailer_category,
+    ls.color,
+    ls.color_group,
+    ls.storage_gb,
+    ls.ram_gb,
+    ls.screen_size_in,
+    ls.capacity,
+    ls.processor,
+    ls.connectivity,
+    ls.description,
+    ls.is_bundle,
+    ls.quality_status,
+    ls.quality_reason,
+    ls.attributes
+   FROM (((((pricematch.listings l
+     LEFT JOIN raw_products rp ON (((rp.id = l.raw_product_id) AND (rp.source_id = l.source_id) AND ((rp.category)::text = lpad(((l.raw_product_id / '10000000000'::bigint))::text, 2, '0'::text)))))
+     LEFT JOIN sources s ON ((s.id = l.source_id)))
+     LEFT JOIN pricematch.retailer_mappings m ON ((m.source_id = l.source_id)))
+     LEFT JOIN retailers r ON ((r.id = COALESCE(s.retailer_id, m.retailer_id))))
+     LEFT JOIN pricematch.listing_specs ls ON ((ls.listing_id = l.id)));"
+pricematch,v_price_history," SELECT l.id AS listing_id,
+    l.product_id,
+    l.raw_product_id,
+    rp.category,
+    p.price_date,
+    p.price,
+    l.currency
+   FROM ((pricematch.listings l
+     JOIN raw_products rp ON (((rp.id = l.raw_product_id) AND (rp.source_id = l.source_id) AND ((rp.category)::text = lpad(((l.raw_product_id / '10000000000'::bigint))::text, 2, '0'::text)))))
+     JOIN raw_prices p ON (((p.raw_product_id = rp.id) AND (p.category = rp.category))));"
