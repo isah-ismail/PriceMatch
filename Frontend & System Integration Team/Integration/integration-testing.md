@@ -56,3 +56,11 @@ Week 1 exit: reviewers accept the matrix and fixture plan, setup evidence is rec
 - In each pull request, describe what changed and list the checks you ran and their results. Mention any relevant checks you could not run.
 - For backend changes, run `python -m pytest -q` from the backend folder and check the applicable GitHub Actions results. For frontend changes, open the affected page in a browser and test the behavior you changed.
 - Before merging, ask one teammate from the affected area to review the change. Address their feedback and check that the applicable tests pass.
+
+---
+
+## Week 5 Execution & Verification Update (03 Dec 2026)
+
+Since Week 1, automated testing has been implemented and verified across two layers:
+1. **Backend Test Suite (CI + Local):** `Database & Backend Development Team/backend/tests/` runs on every push/PR via `.github/workflows/backend-tests.yml` (SQLite in-memory and PostgreSQL service container). Current status on `main`: **31/31 passed** (`46/46` on `backend/shared-db-schema` branch).
+2. **System Integration Smoke & E2E Runner ([smoke_test.py](smoke_test.py)):** Verifies Search-to-Results, 3-level recursive categories, multi-offer sorting, three-valued `stock_status`, `/history`, nullable `product_url`, Favorites/Alerts lifecycle, and 404 error envelopes (**14/14 checks passing**). Supports live server validation via `--url` and shared-schema `/financial` + `/inflation` checks via `--v05`.

@@ -97,4 +97,53 @@ The schema also has `schema_migrations`. Category self-parenting is prohibited, 
 
 Data collection owns source extraction and source-format documentation; matching owns canonical product and hierarchy decisions; database/backend owns persistence and API contracts; system integration coordinates contracts, environment setup, test evidence and deployment planning. These are proposed responsibility boundaries, not assignments of unapproved work.
 
-See [open decisions](integration-contract.md). No frontend, backend, importer or matching algorithm is implemented by this documentation.
+See [open decisions](integration-contract.md). The section above documents the **Week 1 baseline (6-table `pricematch_db` proposal)**.
+
+---
+
+## Week 5 Updated Architecture: Distributed Shared Database (Nov 29–30, 2026)
+
+Per Team 03 database updates (PR #16, Migrations `003`–`021`) and `backend/shared-db-schema` (`v0.5.0`), the active target architecture replaces the standalone 6-table database with the **shared PostgreSQL 16 `enf` database (`pricematch` schema) on server `195`**, federating all **13 COICOP categories** across four servers (`195`, `119`, `201`, `88`) via `postgres_fdw`.
+
+```mermaid
+flowchart LR
+    subgraph Sources["Distributed Data & Automation (119, 201, 88, 195)"]
+        S119["Server 119: Twice-daily systemd ingestion (02:30 & 09:30 TR) + Cat 02,06,09,10,11,12"]
+        S201["Server 201: Cat 05, 13"]
+        S88["Server 88: Cat 07, 08"]
+        S195["Server 195: Cat 01, 03, 04 (528k rows)"]
+    end
+
+    subgraph DB["Server 195: PostgreSQL 16 (enf / pricematch schema)"]
+        FDW["postgres_fdw Federation (1.64M raw records)"]
+        MAT["mv_combined_latest_prices (35,349 listings, Migration 019)"]
+        CAN["v_canonical_products + product_canonical_map (35,287 products)"]
+        FIN["Financial Views (477 services, 52,232 comparisons)"]
+        INF["v_inflation_classified_catalog (~500k browsable records)"]
+        USR["favorites & price_alerts (UUID user_id -> public.users)"]
+    end
+
+    subgraph App["Application & UI Layer"]
+        API["FastAPI Backend v0.5.0 (/api/v1/products, /financial, /inflation, /favorites, /alerts)"]
+        UI["Static HTML/CSS/JS Frontend (index, search, product)"]
+    end
+
+    S119 --> FDW
+    S201 --> FDW
+    S88 --> FDW
+    S195 --> FDW
+    FDW --> INF
+    FDW --> MAT
+    MAT --> API
+    CAN --> API
+    FIN --> API
+    INF --> API
+    USR --> API
+    API <-->|"HTTPS / Reverse Proxy (Pending Ata Özyeğin)"| UI
+```
+
+### Key Architectural Shifts (Week 1 ➔ Week 5)
+1. **6 Tables ➔ 20 Tables & 18 Views:** Expanded beyond `categories/brands/products/retailers/offers/price_history` to include `listings`, `listing_specs`, `match_reviews`, `product_canonical_map`, `favorites`, `price_alerts`, `alert_events`, financial service tables, and distributed inflation views.
+2. **Automated Scheduled Ingestion:** Replaced ad-hoc CSV imports (`import_week3.py`) with automated `systemd` + `flock` ingestion on server `119` (`02:30` and `09:30` Europe/Istanbul) and materialized view refreshes (Migration 019–020).
+3. **Canonical Grouping Boundary:** Only approved match reviews (`match_reviews`, currently 56 smartphone groups / 105 audited listings) merge listings into canonical products; unconfirmed pairs and `raw_only` inflation records remain isolated.
+4. **Expanded API Scope:** Added `/api/v1/financial/*` (credit card annual fees) and `/api/v1/inflation/*` (all 13 categories) alongside core retail product comparisons.

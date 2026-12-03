@@ -1,13 +1,16 @@
 # Local development setup
 
-This guide starts the existing FastAPI backend and PostgreSQL database from the team repository. Run the checks at the end and record your own setup result.
+This guide starts the existing FastAPI backend and PostgreSQL database from the team repository, and summarizes both the current `main` (`v0.2.0`) workflow and the Week 5 transition to the shared database (`enf`, schema `pricematch` on server `195`).
+
+> [!NOTE]
+> **Week 5 Database Transition (3 Dec 2026):** In PR #16 (`fatima/database-integration`) and `backend/shared-db-schema` (`v0.5.0`), the standalone `pricematch_db` + Migrations `001`/`002` move to `database/legacy/` and the backend connects to the shared `enf` database (`DB_SCHEMA=pricematch`) on server `195`. Until those branches merge into `main` and SSH tunneling on `195` is opened (via **Ata Özyeğin**), use **in-memory SQLite (`pytest` / `smoke_test.py`)** or local `pricematch_db` as described below.
 
 ## Prerequisites
 
 - Git.
 - Python 3.12, the version used by backend CI.
-- PostgreSQL 17, running locally, with psql and createdb on PATH.
-- Access to external daily CSVs only if exercising daily-data joins.
+- PostgreSQL 16/17 (optional for `pytest` and `smoke_test.py`, which run offline on in-memory SQLite; required for local PostgreSQL tests).
+- Access to external daily CSVs only if exercising standalone scraper checks.
 
 Use a new checkout directory for a clean setup check. If you already have the team repository checked out, use your existing checkout and record its commit.
 
@@ -74,7 +77,13 @@ To run the backend tests, stop the server with Ctrl+C and run this from the back
 
 With `TEST_DATABASE_URL` unset, the suite uses SQLite. For PostgreSQL tests, use a separate empty test database because the tests create and drop tables.
 
-For a frontend check, open `Frontend & System Integration Team/frontend/index.html` and check that the page and its sample products load. The frontend currently uses local sample data.
+For a frontend check, serve the `Frontend & System Integration Team/frontend` directory over HTTP (`python -m http.server 5500` from that folder) and open `http://127.0.0.1:5500/index.html`. Note that live API connectivity (`js/api.js`) resides on the `week4/frontend-api-integration` branch until merged to `main`.
+
+To run the full System Integration smoke suite without configuring PostgreSQL:
+
+```powershell
+& $python ".\Frontend & System Integration Team\Integration\smoke_test.py"
+```
 
 ## macOS / Linux equivalents
 
@@ -98,7 +107,7 @@ After migrations, enter `Database & Backend Development Team/backend`, copy `.en
 From the repository root, install the scraper requirements and provide the actual external Datas directory. On Windows, install `tzdata` in the virtual environment if Python cannot load `Europe/Istanbul`:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r '.\Data Collection & Processing Team\scrapers\requirements.txt'
+.\.venv\Scripts\python.exe -m pip install -r '.\Data Collection & Processing Team\requirements.txt'
 $env:INFLATION_DATAS = "C:\path\to\InflationResearchStudy\InflationItems\Datas"
 .\.venv\Scripts\python.exe ".\Data Collection & Processing Team\scrapers\beymen_specs.py" --help
 ```

@@ -14,7 +14,7 @@ Baseline: `f53cb3c`, reviewed 2026-11-05.
 
 Joins are scoped to a retailer. Existing grocery documentation says names resolving to multiple listing IDs must not be linked. Joining daily prices to retailer listings is distinct from matching products across stores.
 
-Electronics specification fields are defined by `SPEC_FIELDS`; groceries use `GROCERY_FIELDS` in [common.py](../../Data%20Collection%20%26%20Processing%20Team/scrapers/specs/common.py). Both include retailer, listing ID, name, brand, category, URLs, attributes and first/last seen dates. Electronics additionally include model and variant details; groceries include barcode and size.
+Electronics specification fields are defined by `SPEC_FIELDS` in [common.py](../../Data%20Collection%20%26%20Processing%20Team/scrapers/common.py) (legacy grocery `GROCERY_FIELDS` has moved to `Archive/scrapers/specs/common.py`). Both include retailer, listing ID, name, brand, category, URLs, attributes and first/last seen dates. Electronics additionally include model and variant details.
 
 Existing CSV readers use UTF-8 with BOM support. Preserve IDs and barcodes as strings. Specification first/last seen values are dates in Europe/Istanbul; they are not the price observation timestamp.
 
@@ -39,20 +39,23 @@ Do not silently drop unmapped fields or assume that one barcode proves product e
 
 Every item below is **open**. Suggested reviewers identify relevant roles, not confirmed assignees.
 
-| ID | Decision needed | Status (Week 4) | Resolution / Evidence | Suggested reviewers |
+| ID | Decision needed | Status (Week 5) | Resolution / Evidence | Suggested reviewers |
 |---|---|---|---|---|
-| INT-01 | Canonical listing identity and uniqueness | **RESOLVED** | Migration 002 added `listing_id VARCHAR(255)` with unique partial index `uq_offers_listing_id`. PR #10 mirrored in Backend ORM. | Data, database/backend |
-| INT-02 | Missing or invalid URL handling | **RESOLVED** | Migration 002 made `product_url` nullable (`DROP NOT NULL`). PR #10 updated `OfferOut` schema to allow null URLs without 500 error. | Data, database/backend |
-| INT-03 | Variant and condition representation | **RESOLVED** | Migration 002 added `condition VARCHAR(10)` with check constraint `('new', 'display', 'used')`. Backend ORM synced. | Matching, database/backend |
-| INT-04 | Grocery join normalization and ambiguity policy | Open | Scrapers merged to 3 clean MVP retailers (Beymen, Pozitif, Samsung). Grocery formats archived. | Data, matching, integration |
-| INT-05 | Canonical category mapping | In Progress | 250-pair sets generated for Phones, Cosmetics, Cars, Dorms, Bikes to train hybrid matcher. | Matching/hierarchy, data, database |
-| INT-06 | Price parsing, currency and observation time | Open | Prices standardized to float/numeric. History timestamp defaults to current timestamp in UTC. | Data, database/backend |
-| INT-07 | Import identity and replay behavior | Open | Importer `import_week3.py` processes listings; canonical grouping to be applied in Week 5. | Database/backend, integration |
-| INT-08 | Late data, corrections and atomic updates | Open | Database transactions wrap multi-store imports atomically. | Database/backend, integration |
-| INT-09 | Unresolved matching results and provenance | In Progress | Matching outputs confidence scores and reasons; unconfirmed matches remain separated. | Matching, integration, database |
-| INT-10 | Stock and freshness semantics | In Progress | Nullable `in_stock` and `last_updated` supported. API treats unknown stock as eligible for lowest price. | Data, backend, frontend |
-| INT-11 | API request/response and error contracts | **CONFIRMED** | Verified by Week 4 automated smoke test suite (10/10 checks passing). | Backend, frontend, integration |
-| INT-12 | Supported runtime and reproducible dependencies | **CONFIRMED** | Python 3.12, PostgreSQL 17, FastAPI, React frontend confirmed across teams. | Component owners, integration |
+| INT-01 | Canonical listing identity and uniqueness | **RESOLVED** | Migration 002 (`uq_offers_listing_id`) + Shared Schema `listings.listing_key` exposed as `OfferOut.listing_id`. | Data, database/backend |
+| INT-02 | Missing or invalid URL handling | **RESOLVED** | `product_url` nullable across DB, Backend `OfferOut`, and Frontend branch (`components.js`). | Data, database/backend |
+| INT-03 | Variant and condition representation | **RESOLVED** | Condition enum (`new`, `display`, `used`, `refurbished`, `unknown`) + `listing_specs` JSON on `v0.5.0`. | Matching, database/backend |
+| INT-04 | Grocery join normalization and ambiguity policy | **RESOLVED (Shared DB)** | Extended grocery catalog & distributed 13-category `postgres_fdw` views deployed in PR #16 (`1.64M` records). | Data, matching, integration |
+| INT-05 | Canonical category mapping | In Progress | 13 COICOP categories integrated on DB (`009` / `016`); 56 canonical mappings (smartphone groups) live; other categories awaiting review. | Matching/hierarchy, data, database |
+| INT-06 | Price parsing, currency and observation time | **RESOLVED (Shared DB)** | Prices carry `price_date` (`YYYY-MM-DD`), `price_age_days`, `price_source`; nullable `price` preserved (never `0`). | Data, database/backend |
+| INT-07 | Import identity and replay behavior | **RESOLVED (Shared DB)** | Twice-daily scheduled ingestion (`02:30` & `09:30` TR) on server `119` with `flock` + `mv_combined_latest_prices` (Migration 019–020). | Database/backend, integration |
+| INT-08 | Late data, corrections and atomic updates | **RESOLVED (Shared DB)** | Migration 018–020 prioritizes `shared_inflation` over `recorded_sample` on identical dates; concurrent MV refresh active. | Database/backend, integration |
+| INT-09 | Unresolved matching results and provenance | In Progress | Matching ML & rules (PR #19) + `match_reviews` table; unconfirmed matches kept separate in `v_canonical_products` / `/inflation/catalog`. | Matching, integration, database |
+| INT-10 | Stock and freshness semantics | **RESOLVED (Backend)** | Three-valued `stock_status` (`in_stock` \| `out_of_stock` \| `unknown`) merged to `main` (PR #15); UI badge update needed on search cards. | Data, backend, frontend |
+| INT-11 | API request/response and error contracts | **CONFIRMED (Main v0.2)** | `main` `v0.2.0` verified (31 pytest + smoke suite); **`v0.5.0` branch** introduces string `retailer_id`, `?brand=`, `/financial`, `/inflation`. | Backend, frontend, integration |
+| INT-12 | Supported runtime and reproducible dependencies | **CONFIRMED** | Python 3.12, PostgreSQL 16/17 (`enf` / `pricematch` schema), FastAPI + SQLAlchemy 2 + psycopg 3, Static HTML/CSS/JS frontend. | Component owners, integration |
+| INT-13 | User identity for Favorites & Alerts | **OPEN (Breaking)** | `main` (`v0.2`) uses anonymous `user_key` string; `shared-db-schema` (`v0.5`) requires `user_id` UUID referencing `public.users`. Login flow pending (Fatima & Isah). | Database, backend, frontend |
+| INT-14 | Server `195` tunneling & API exposure | **OPEN (Blocker)** | SSH tunneling disabled on `195`; Yake & Fatima coordinating with **Ata Özyeğin** (referred by Uraz 30 Nov) for DB tunnel and FastAPI reverse proxy. | Deployment, backend, frontend |
+| INT-15 | Inflation catalog & Financial candidate separation | **PENDING MERGE** | `/api/v1/financial/*` (`477` services) and `/api/v1/inflation/*` (`~500k` catalog) kept separate from core products/favorites/alerts on `v0.5.0`. | Backend, frontend, matching |
 
 ## Frontend and backend API v1 review
 
@@ -230,7 +233,7 @@ This table records the stack visible in the repository. Each team should confirm
 
 Record each team's confirmation, date and any requested changes here. The Python dependencies currently listed in requirements files may allow a range of package versions. Confirm any reproducibility requirements with the relevant team before choosing exact pins.
 
-References: [frontend entry page](../frontend/index.html), [backend requirements](../../Database%20%26%20Backend%20Development%20Team/backend/requirements.txt), [backend CI](../../.github/workflows/backend-tests.yml), [scraper requirements](../../Data%20Collection%20%26%20Processing%20Team/scrapers/requirements.txt) and [matching requirements](../../Product%20Matching%20%26%20Hierarchy%20Problem%20Team/requirements.txt).
+References: [frontend entry page](../frontend/index.html), [backend requirements](../../Database%20%26%20Backend%20Development%20Team/backend/requirements.txt), [backend CI](../../.github/workflows/backend-tests.yml), [scraper requirements](../../Data%20Collection%20%26%20Processing%20Team/requirements.txt) and [matching requirements](../../Product%20Matching%20%26%20Hierarchy%20Problem%20Team/requirements.txt).
 
 ## Proposed contract acceptance process
 
