@@ -1,6 +1,6 @@
 """
 Product specs read from a product *name*, for retailers whose daily data
-has nothing but the name (Beymen, and Vatan until its CSV carries a URL).
+has nothing but the name (Beymen, Vatan, Xiaomi, Huawei).
 
     parse_name("MacBook Air 13\" M5 Çip 10 Çekirdekli CPU 10 Çekirdekli GPU 24GB Bellek 1TB SSD Gümüş Laptop MDH94TU/A")
     -> {"storage_gb": 1024, "ram_gb": 24, "screen_size_in": 13, "color": "Gümüş",
@@ -23,6 +23,8 @@ RAM_AFTER_RE = re.compile(r"^\s*(?:LP)?(?:DDR\d\w*\s+)?(RAM|Bellek|Unified)\b", 
 # Graphics memory: "RTX 5060 8GB", "8GB RTX5060", "12GB GeForce", "16GB GDDR7".
 GPU_BEFORE_RE = re.compile(r"(RTX|GTX|GeForce|Arc|Blackwell|Radeon)[\w ]{0,12}$", re.IGNORECASE)
 GPU_AFTER_RE = re.compile(r"^\s*(GDDR|GeForce|RTX|GTX|NVIDIA|Radeon)", re.IGNORECASE)
+# RAM and storage written as a pair: "12/256GB", "8+128 GB", "8G+256G", "16 GB+512 GB", "12 GB + 1 TB".
+MEMORY_PAIR_RE = re.compile(r"(?<![\w.])(\d{1,2})\s*(?:GB|G)?\s*[/+]\s*(\d{2,4}|1|2)\s*(GB|TB|G)\b", re.IGNORECASE)
 
 
 def _gb(value, unit):
@@ -31,8 +33,15 @@ def _gb(value, unit):
 
 
 def storage_and_ram(name):
-    """(storage_gb, ram_gb). A size followed by RAM/Bellek is RAM; graphics memory is skipped.
+    """(storage_gb, ram_gb). A pair like "12/256GB" or "8G+256G" is RAM then storage.
+    Otherwise a size followed by RAM/Bellek is RAM; graphics memory is skipped.
     Of the unmarked sizes the largest is storage and, when there are two, the smaller is RAM."""
+    pair = MEMORY_PAIR_RE.search(name)
+    if pair:
+        ram = int(pair.group(1))
+        storage = _gb(pair.group(2), "TB" if pair.group(3).upper() == "TB" else "GB")
+        if ram < storage:
+            return storage, ram
     ram, unmarked = None, []
     for m in SIZE_RE.finditer(name):
         before, after = name[:m.start()], name[m.end():]
@@ -178,7 +187,7 @@ def brand(name, code="", device=True):
     return min(hits)[1] if hits else ""
 
 
-FAMILY_END_RE = re.compile(r"\s(\d+(?:[.,]\d+)?\s*(?:GB|TB)\b|\d+(?:[.,]\d+)?\s*(?:\"|”|''|inç)|Wi-?Fi|Akıllı|Laptop|Tablet)",
+FAMILY_END_RE = re.compile(r"\s(\d{1,2}\s*(?:GB|G)?\s*[/+]\s*\d{1,4}\s*(?:GB|TB|G)\b|\d+(?:[.,]\d+)?\s*(?:GB|TB)\b|\d+(?:[.,]\d+)?\s*(?:\"|”|''|inç)|Wi-?Fi|Akıllı|Laptop|Tablet)",
                            re.IGNORECASE)
 
 

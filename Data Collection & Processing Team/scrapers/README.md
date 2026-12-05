@@ -1,7 +1,7 @@
 # Spec scrapers
 
 Each scraper collects what a store's products **are** (model code, brand, colour,
-storage, link, image) and saves them to `data/clean/<store>_specs.csv`, keyed by the
+storage, link, image) and saves them to `data/tech/clean/<store>_specs.csv`, keyed by the
 store's own product id, the same id the inflation study's daily price files carry.
 Columns: [DATA_DICTIONARY.md](../DATA_DICTIONARY.md).
 
@@ -10,6 +10,29 @@ Columns: [DATA_DICTIONARY.md](../DATA_DICTIONARY.md).
 | Pozitif (pt.com.tr) | `pozitif_specs.py` | Store's public WooCommerce API | ~15, ~1 min | `product_id` |
 | Samsung (samsung.com/tr) | `samsung_specs.py` | Samsung's public product finder API | 21, ~1 min | `id` |
 | Beymen (beymen.com) | `beymen_specs.py` | Names in the inflation study's daily files | none | `UrunID` |
+| Vatan (vatanbilgisayar.com) | `vatan_specs.py` | Names and codes in the inflation study's daily files | none | `product_url` (path without `.html`) |
+| Xiaomi (mi.com/tr) | `xiaomi_specs.py` | Names in the inflation study's daily files | none | `Commodity ID` |
+| Huawei (consumer.huawei.com/tr) | `huawei_specs.py` | Daily files + catalogue API + public spec pages | ~125 the first time, ~7 after | `Product ID` |
+| D&R (dr.com.tr) | `dr_specs.py` | Daily files + category pages + product pages (barcode) | ~2,500 the first time (~1 h), ~70 + new products after | `Product ID` |
+
+Grocery stores save to `data/grocery/clean/<store>_specs.csv` with their own columns
+(`grocery.py`). Their daily files have no id, so the join is by name:
+
+| Store | Script | Source | Requests | Join column in the daily file |
+|---|---|---|---|---|
+| Marketzade (marketzade.com) | `marketzade_specs.py` | Store's public WooCommerce API | ~29, ~1 min | `product_name` |
+| Hakmar (hakmarexpress.com.tr) | `hakmar_specs.py` | Sitemap and product pages (schema.org data + page payload) | 1 + one per new product | `product_name` |
+| Sarıyer (sariyermarket.com) | `sariyer_specs.py` | Category listings + product pages (GTIN) | ~350 + one per new product (first run ~6,300, ~2.5 h) | `product_name` |
+| HappyCenter (happycenter.com.tr) | `happycenter_specs.py` | Aisle pages + product pages (brand) | ~900 + one per new product (first run ~5,900, ~1 h) | `product_name` |
+| İdeal (ideal.com.tr) | `ideal_specs.py` | Category pages + product pages | ~70 + one per new product (first run ~2,700) | `product_name` |
+| A101 (a101.com.tr) | `a101_specs.py` | Product API (whole catalogue, barcodes) | ~17, ~1 min | `product_name` |
+| Migros (migros.com.tr) | `migros_specs.py` | Product API + product detail API (barcode) | ~150–300 + one per new product (first run ~7,200, ~2.3 h) | `product_name` |
+| Macrocenter (macrocenter.com.tr) | `macrocenter_specs.py` | Same API as Migros | ~170–340 + one per new product (first run ~7,400, ~2.3 h) | `product_name` |
+| Mopaş (mopas.com.tr) | `mopas_specs.py` | Category pages + product pages (schema.org: barcode, brand) | ~440 + one per new product (first run ~5,350, ~2 h) | `product_name` |
+| Şehzade (sehzadeonline.com) | `sehzade_specs.py` | Category pages + product pages (barcode, full name) | ~500 + one per new product (first run ~9,100, ~3.5 h) | `product_name` |
+| Başdaş (basdasonline.com) | `basdas_specs.py` | Sitemap + product pages (Next.js record: barcode, brand) | ~3 + one per new product (first run ~6,100, ~2.4 h) | `product_name` |
+| Gürmar (gurmar.com.tr) | `gurmar_specs.py` | Same as Hakmar: sitemap + product pages | 1 + one per new product (first run ~3,300, ~1.2 h) | `product_name` |
+| Çağrı (cagri.com) | `cagri_specs.py` | Product API: catalogue, each category, each brand | ~1,100, ~20 min | `product_name` |
 
 ## Pozitif
 
@@ -61,8 +84,7 @@ has no RAM or processor, so those stay empty; empty means unknown, not zero.
 
 ## Beymen
 
-**`beymen_specs.py` makes no requests.** Beymen's listing API is disallowed by its
-`robots.txt`, so the script reads the product names the inflation study's daily scraper
+The script reads the product names the inflation study's daily scraper
 already collected and extracts the specs from them with `name_parser.py`.
 
 1. It reads every `beymen_YYYY-MM-DD.csv` in `<INFLATION_DATAS>/08_Communication/Beymen/`,
@@ -78,6 +100,328 @@ There are no images in the daily data.
 Example: `iPhone 17 Pro 256GB Kozmik Turuncu Akıllı Cep Telefonu MG8H4TU/A` gives
 `model_code MG8H4TU/A`, `brand Apple`, `family iPhone 17 Pro`, `storage_gb 256`,
 `color Kozmik Turuncu`.
+
+## Vatan
+
+**`vatan_specs.py` makes no requests.** Like `beymen_specs.py`, it reads the inflation study's
+daily files (`<INFLATION_DATAS>/08_Communication/VatanComputer/vatan_computer_YYYY-MM-DD.csv`).
+
+1. Only files from 2026-11-01 on are read: older ones have no `product_code` or `product_url`.
+2. Vatan has no product id in the daily data, so `retailer_product_id` is the link's path
+   without `.html` (`iphone-15-128-gb-akilli-telefon-mavi`), the same key the inflation study uses.
+3. `model_code` is the card's `product_code`, not guessed from the name. The 2026-11-01 file
+   adds `outlet <number>` to outlet codes; that is cut off and `attributes` gets `"outlet": true`.
+   Codes with spaces (`PRIME X870-P`) are model names, not part numbers, so `clean_tech.py` empties them.
+4. `brand` comes from the part number or a known product line, as for Beymen. Otherwise it is
+   the name's first word, because Vatan names start with the brand (`THERMALTAKE CT120 ...` →
+   `Thermaltake`; two-word brands are listed in `TWO_WORD_BRANDS`). Vatan's own PC bundles
+   (codes starting `VTN`) get none.
+5. Specs, categories and `first_seen` / `last_seen` work as for Beymen. No images.
+
+## Xiaomi
+
+Xiaomi scraper reads from (`<INFLATION_DATAS>/08_Communication/Xiaomi/xiaomi_urunler_YYYY-MM-DD.csv`).
+
+1. Only files from 2026-11-02 on are read: older ones have no ids.
+2. One row per variant (colour / memory): `retailer_product_id` is `Commodity ID`. `Product ID`,
+   which groups the variants of one product, is kept in `attributes` as `product_id`.
+3. `brand` is always `Xiaomi` (mi.com sells only Xiaomi, Redmi, POCO and Mijia). The names carry
+   no part numbers, so `model_code` is empty: match Xiaomi on family, storage, RAM and colour.
+4. Phone names put the colour before the memory (`POCO F9 Pro Kutup Yeşili 12 GB + 256 GB`).
+   The two words before the RAM are the colour when `clean.color_group` knows the last one,
+   and `family` is cut where the colour starts.
+5. `(Paket) ...` names are product sets: `is_bundle` is `True`.
+6. No link or image in the daily data.
+
+## Huawei
+
+`huawei_specs.py` is built on the inflation study's Huawei scraper
+(`Codes/08_Communication/Huawei/huawei_scraper.py`): the same catalogue API and listing pages.
+That scraper keeps a name, category and link per product and drops the rest of the catalogue
+entry. This one keeps all of it and reads each product's public spec page once.
+
+1. **Daily files** (no requests): every `huawei_YYYY-MM-DD.csv` from 2026-09-28 on (older ones have
+   no ids; not the `huawei_repair_` files). They say which products are sold, so the price API is
+   not needed. `retailer_product_id` is `Product ID`; the TÜİK item, `category` (`Telefon`,
+   `Akıllı Saat`, `Aksesuar`, ...), `url` and `first_seen` / `last_seen` come from here.
+2. **Catalogue API** (1 request, `/.rest/service/ecommerce/v1/products/tr`): each product's
+   colours, selling points and the links to its page and spec page, kept whole in
+   `attributes["catalog"]`.
+3. **Listing pages** (6 requests): the names the site shows. A product no listing page shows
+   (mostly accessories) gets its name from the link (`HUAWEI nova13 pro`) and `listed_on_site`
+   False in `attributes`.
+4. **Spec pages** (one per product, only products not read before; `--refresh` reads all again):
+   the schema.org Product block gives `image_url` and `description`, and the spec table is kept
+   whole in `attributes["page"]["specs"]` as `{section: {label: value}}`. From it:
+
+| Spec page | Column | Example |
+|---|---|---|
+| `Şebeke` > `Çift SIM modeli` (phones only) | `model_code` | `SCA-LX9 (Tek SIM modeli)` → `SCA-LX9` |
+| `Ekran` > `Ekran Boyutu` / `Boyut` | `screen_size_in` | `6,9 inç` → `6.9` |
+| `İşlemci` / `Çipset` | `processor` | `Kirin 9030S, Sekiz Çekirdek` → `Kirin 9030S` |
+| `Hafıza` > `RAM + ROM`, `RAM`, `ROM`; `Bellek`, `Depolama` | `ram_gb`, `storage_gb` | `12 GB RAM + 512 GB ROM` → 12, 512 |
+| `Şebeke` section or a SIM label / `WLAN` (phones, tablets, watches) | `connectivity` | `Wi-Fi + Cellular` / `Wi-Fi` |
+
+Huawei's price is per product, not per variant: the site's "Başlangıç" (from) price, the lowest
+across colours and memory sizes. So `color`, `storage_gb` and `ram_gb` are filled only when the
+product comes in **one** colour or size; otherwise they stay empty and every option is kept in
+`attributes["colors"]` and `attributes["memory_options"]` (`MatePad 11.5`: RAM 8, storage 128 or 256
+→ `ram_gb 8`, `storage_gb` empty). `brand` is always `Huawei`; for devices `family` is the name
+without "HUAWEI" (`Pura 80 Ultra`).
+
+Gaps: spec pages give a model number only for phones. Most accessories have no page of their own
+(their link redirects to the accessories page; recorded as `missing`, not asked for again), and
+some watch and band pages lay out their specs per case size instead of in the table, so those
+stay empty. `--offline` rebuilds the columns from the saved raw data without requests.
+
+## D&R
+
+`dr_specs.py` is built on the inflation study's D&R scraper
+(`Codes/08_Communication/DR/dr_scraper.py`): the same technology categories (its allowlist),
+found the same way on `/kategori/elektronik`, plus office technology. That scraper keeps a
+card's name, price, brand, category and one image. This one keeps everything that says what a
+product is and opens each product's page once, since only the page has the barcode and colour.
+
+1. **Daily files** (no requests): every `dr_YYYY-MM-DD.csv` from 2026-05-31 on (older ones have no
+   ids). The TÜİK item, `first_seen` / `last_seen`, and the products that have left the site, so
+   their old prices still join. `retailer_product_id` is `Product ID`.
+2. **Category pages** (~70 requests): each card's `data-gtm` payload is kept in
+   `attributes["card"]`, without the values that change daily (price, stock, favourites; prices
+   are in the daily files). It adds the fourth category level (`... > Kulaklıklar > Kulak İçi
+   Kulaklıklar`), `item_group_id` (`attributes["group_id"]`: every colour of one product shares
+   it) and all images.
+3. **Product pages** (one per product, only products not fetched before; `--refresh` fetches all
+   again). Kept in `attributes["page"]`:
+   - schema.org Product: `gtin13` → `barcode` (kept only with a valid check digit), `color`,
+     brand, sku, images
+   - "Tüm Formatlar": the product's other colours with their ids (`variants`), so a sibling's
+     colour is known before its own page is read
+   - "Ürün Açıklaması": the store's spec list → `description` (one line) and
+     `attributes["page"]["specs"]` (`{"Güç": "24W", "Bağlantı": "Bluetooth 5.3", ...}`)
+
+   A page that no longer exists is recorded as `missing` and not asked for again.
+
+`model_code`, storage, RAM and screen size come from the name with `name_parser`, and the spec
+list fills what the name lacks (`Dahili Hafıza`, `RAM`, `Ekran Boyutu`, `Model`). `capacity`
+is the battery or tank size from the spec list (`3000mAh`), `processor` and `connectivity` come
+from it too. `brand` is D&R's own, spelled the shared way (`İnstax` → `Fujifilm`).
+
+The first run reads ~2,500 product pages at one a second (about an hour); after that only new
+products are fetched. Progress is saved every 100 pages and the run stops after 5 failures in a
+row, so a stopped run continues where it left off. `--limit N` fetches at most N pages,
+`--no-pages` only crawls the categories, `--offline` rebuilds the columns from the saved file.
+
+## Groceries
+
+Since 2026-10-26 the inflation study's grocery files have only `product_name`, `price` and the
+two TÜİK codes. A price is joined to its product through the name, so each grocery scraper
+writes `name` exactly as the store's daily file does. Each one has `--check`, which makes no
+requests and reports how many names in the latest daily file link to exactly one id.
+A name listed under two ids is never linked: the price could belong to either.
+
+`grocery.py` holds what they share: the grocery columns, `barcode()` (from `clean.py`: 8, 12,
+13 or 14 digits with a valid GS1 check digit, outside GS1's in-store ranges; stores' own codes,
+produce codes and weighed-goods labels such as `2910259000004` are rejected), `pack_size()`
+(from `clean_grocery.py`), `brand_as_named()`, cleaning on save (`clean_grocery.clean_row()`),
+`reclean()`, the name-join report, and the product-page loop
+(`fetch_pages()`: one page at a time, saved every 100 pages, stops after 5 failures in a row)
+with `saved_attributes()`, which lets a run reuse the pages earlier runs fetched.
+
+The scrapers that read product pages keep everything the page says about the product in
+`attributes` (only prices, stock and ratings are left out), and fetch a page only for products
+in the latest daily file that have none yet. `--limit N` fetches at most N pages, `--refresh`
+fetches known products' pages again, and Sarıyer, HappyCenter, İdeal, Migros, Macrocenter,
+Mopaş and Şehzade have `--no-pages`.
+
+### Marketzade
+
+WooCommerce, like Pozitif: the public Store API (`/wp-json/wc/store/v1/products`, allowed by
+`robots.txt`) returns the whole catalogue. The name is cleaned like the daily scraper does it
+(HTML entities and tags removed, spaces collapsed). `barcode` is the SKU when it is a valid
+barcode, else the barcode the image file is named after. On 2026-12-02, 2,724 of 2,733 daily
+names (99.7%) linked to one product.
+
+### Hakmar
+
+Hakmar's `robots.txt` disallows `/api/`, so this does not use the JSON API the earlier version
+called. Instead:
+
+1. `sitemap.xml` lists every product link, built from the name and the id
+   (`/uno-kruvasan-cikolata-kremali-30-gr-1012345-p`).
+2. Each name in the latest daily file is written in that link form (`slug()`; apostrophes are
+   dropped: `Kellogg's` → `kelloggs`), which finds its product.
+3. The product page's schema.org `Product` data gives the barcode (`gtin13`), brand, image and
+   id (`sku`); its breadcrumb gives the category. The page's Next.js payload adds the store's
+   product record (`productInfo`: unit, package weight, the store's own barcode field, ...),
+   the info card and the "Ürün Özellikleri" table. When `gtin13` is missing, the store's barcode
+   field is used if it is a real barcode (for produce it is an in-store code and is dropped).
+
+Only products not yet in the spec file are fetched, one page every 3 seconds. Progress is saved
+every 50 pages, and the run stops after 5 failed pages in a row, so a stopped run continues where
+it left off. The site stops answering after ~500 pages whatever the pace (on 2026-12-04 at 2 and
+at 3 seconds a page) and answers again within an hour, so the first full run takes three runs
+an hour apart. On 2026-12-04: 1,154 of 1,164 daily names (99.1%) linked to one product, 1,079
+with a barcode (26 of them from the store's own barcode field); most without one are produce
+and butcher items.
+`--limit N` fetches at most N pages.
+
+### Sarıyer
+
+nopCommerce. The cards come from `POST /Catalog/OBAjaxFilterProducts`, as in the study's daily
+scraper, but `robots.txt` disallows `/search?`, which is where category links redirect. So the
+category id is read from the redirect header without following it, and the form's anti-forgery
+token comes from `/contactus`. Only the 14 top-level categories are read; the listing includes
+their subcategories. A card gives the id, name, link, the store's code (`sku`), image and sale
+unit (kg / adet). The product page adds the barcode (GTIN), the manufacturer (`brand`), the full
+category path and the description lines (nutrition values, ingredients, net amount, origin).
+Product pages are fetched one every 1.5 seconds: at one a second the site answers 429.
+On 2026-12-04: 6,357 products, 6,315 of 6,369 daily names (99.2%) linked to one product, a
+page for 6,295 (23 gone; two links are broken on the site itself and give 400/404), a barcode
+for 5,850 and a brand for 6,172 (737 brands; produce labelled `Manav` or `Reyondan` has none). 445 GTIN fields are left out of `barcode`: 260 are
+the store's in-store numbers (produce and weighed goods, `2…`), 68 say "Belirtilmemiş", and the
+rest (mostly toys and barbecue goods) are UPCs with the leading zero dropped or have a wrong
+check digit.
+
+### HappyCenter
+
+No API: the cards are read from the aisle pages, walked like the study's daily scraper (food
+groups only, down the "Reyon Seçiniz" lists, a parent aisle read only when its children do not
+hold all of its products). The name is cleaned with the daily scraper's own `clean()`. Many
+images are named after the barcode (`.../Uploads/8690504107453-F6DB8.png`), which gives
+`barcode` when it passes the check digit; a reused picture can give a wrong one, so check brand
+and size too. The product page adds the brand (the store writes it in upper-case ASCII,
+`CAYKUR`; `brand_as_named()` writes it as the name does, `Çaykur`, and every product of one
+store brand then takes the spelling most of its names use, so `ALGIDA`'s Magnum is `Algida`
+too), the breadcrumb, the description (usually empty) and the search tags. The site has no
+barcode field. `--offline` rebuilds the columns from the saved attributes without requests.
+On 2026-12-04: 5,966 products, 5,864 of 5,894 daily names (99.5%) linked to one product, a
+barcode for 1,561, a brand for 4,109 (the rest of the pages show none, or a supplier code that the cleaning removes).
+
+### İdeal
+
+No API: the cards are read from the top-level category pages (50 per page), like the study's
+daily scraper. A card gives the id (the end of `/urun/<slug>/<id>`), name, link and image. The
+product page is read for its schema.org `Product` data, breadcrumb and any property table.
+
+### A101
+
+The site reads its products from a JSON API (`rio.a101.com.tr`), as the study's daily scraper
+does. One request per main category (16) returns every product of its subcategories with
+its id, name, brand, barcodes, net and gross weight, storage condition, image, link and
+category path, so no product pages are needed. Some products list several barcodes (one per
+supplier; produce lists in-store numbers): `barcode` is the first manufacturer barcode, and
+all of them are in `attributes`. A101 writes every brand in capitals (`ÜLKER`); the cleaning
+writes it as the other stores do (`Ülker`). `robots.txt` disallows only the search pages.
+On 2026-12-04: 8,708 products, 8,497 of 8,642 daily names (98.3%) linked to one product
+(95 names are listed under two ids), a barcode for 8,451 and a brand for 8,561.
+
+### Migros and Macrocenter
+
+Both run the Migros group's shop software with the same JSON API, so `migros_platform.py`
+serves both and `migros_specs.py` / `macrocenter_specs.py` only name the store. The cards come
+from `/rest/products/search` one main category at a time (60 per page; the study's sections:
+Migros's food sections, all of Macrocenter's). A card gives the product code (sku, the id
+here), name, brand, category path, image, link and sale unit. The detail API
+(`/rest/products/screens/<id>`) adds the barcode (`productSafetyInfo.barcodes`), the
+description, ingredients, allergens, nutrition values and the supplier; it is read once per
+product in the latest daily file, one a second. `robots.txt` disallows only `/arama` (search
+pages) and account pages. Migros labels unbranded produce `Reyondan`; the cleaning leaves
+`brand` empty for it.
+
+The listing pages are numbered from 1 to `pageCount`; page 0 returns the same products as
+page 1, so starting at 0 reads the first page twice and never the last. They are read newest
+first (`sirala=son-eklenenler`), an order that stays put while the pages are read. A section
+that comes back short of the API's `hitCount` is read once more; about 3% never come back (the
+API counts products it does not show), so the run logs a warning for most sections. Products
+are never removed from the spec file, so later runs fill in what one run misses.
+
+On 2026-12-04:
+- **Migros:** 8,064 products (7,756 listed that day), 7,234 of 7,931 daily names (91.2%)
+  linked to one product, a barcode for 6,675 and a brand for 7,760. The study's latest Migros
+  file is from 2026-11-27, and most of the 690 names not found have left the listing since (the
+  750 g Nutella, for one, is no longer sold; the 400 g is linked).
+- **Macrocenter:** 9,131 products (8,824 listed that day), 7,414 of 7,637 daily names (97.1%)
+  linked, a barcode for 6,818 and a brand for 8,951.
+
+A product's detail page, and so its barcode, is fetched only when it is in the daily file.
+
+### Mopaş
+
+SAP Commerce (Hybris). The cards come from the category pages linked on the home page
+(`/<slug>/c/<code>?q=:relevance&page=N`, 24 a page, from page 0), as in the study's daily
+scraper; past the last page the site repeats it, which ends the category. A card gives the
+product code (the id), title, pack quantity (`1 Adet`), brand, link and image. The daily file
+writes the title and the quantity together (`Cappy Vişne 1 L 1 Adet`), and so does `name`.
+The product page's schema.org `Product` data adds the barcode (`gtin13`), brand, images and
+description; its breadcrumb (without the product itself) gives the category. Loose fruit and
+vegetables are listed under the store's own name (`Mopaş`); for those `brand` is left empty.
+Nearly every card's quantity is the sale unit `1 Adet`, which would hide the pack count
+(`Molfix … 38'li 1 Adet`), so the size is read from the title alone then
+(`attributes["size_name"]`); a weight (`500 gr` on meat and dried fruit) is kept. The brand
+field writes a dotless ı for i (`Molfıx`); the cleaning takes the name's spelling.
+`robots.txt` disallows only the cart, checkout and account pages.
+On 2026-12-04: 5,476 products, 5,356 of 5,461 daily names (98.1%) linked to one product, a
+barcode for 5,087 (most without one are produce), a brand for 5,391 and a size for 5,188.
+
+### Şehzade
+
+A Next.js shop. The cards come from the 138 category pages listed on `/sitemap`
+(`/<slug>-c-<id>`, `?sayfa=2..N`), found the way the study's daily scraper finds them (the
+box around a product link that holds "Sepete Ekle"). A card gives the id (the end of
+`/<slug>-<code>-p-<id>`), the name as the listing shows it and the link; the page's Next.js
+data adds the full title and image. The listing **cuts long names short** (`... Kedi Maması
+1,4..`), and the daily file has them that way too, so `name` stays the short form (it is the
+join key) and the whole name is in `attributes["full_name"]`, which the cleaning reads the
+size from. The product page gives the barcode (in the box under the store's code), the full
+name and the breadcrumb. **The site shows no brand**, so `brand` is empty; match on barcode.
+`robots.txt` disallows only the cart, account and search pages.
+On 2026-12-04: 9,202 products, 9,092 of 9,178 daily names (99.1%) linked to one product
+(14 names are listed under two ids), a page for 9,104 (17 gone), a barcode for 8,785 and a
+size for 6,379 (most without one are household goods, toys and clothes). 119 names are cut
+short.
+
+### Başdaş
+
+A Next.js shop (kommerz.io). The category pages show no barcode, so `sitemaps/products-*.xml`
+gives every product link and each product page is read once: its Next.js data holds the
+store's product record, whose `stockCode` is the barcode for packaged goods, with the name
+(`stockName`, what the listing and the daily file show), brand, category path, images, sale
+unit, description and feature table. Later runs read only links not seen before (`--refresh`
+reads all again). `robots.txt` allows everything but two search filters.
+On 2026-12-04: 6,136 products, 2,777 of 2,780 daily names (99.9%) linked to one product, a
+barcode for 5,806 and a brand for 6,012.
+
+### Gürmar
+
+Gürmar runs the same shop software as Hakmar (`/<slug>-<id>-p` links, `/api/` disallowed),
+so `gurmar_specs.py` reuses `hakmar_specs.py`: the sitemap's links (~13,800) find each daily
+name's product, and the product page's schema.org data and Next.js payload give the barcode,
+brand, category and the store's product record. Unlike Hakmar's, the site answers one page a
+second. Loose produce is listed under the store's name (`GÜRMAR`); for it `brand` is left
+empty. The study's Gürmar daily files for 2026-12-02 and 12-03 have only the header, so
+the latest file with rows is used (`grocery.latest_daily()` skips empty ones): 2026-11-30.
+On 2026-12-05: 3,265 of the 3,298 daily names (99.0%) linked to one product (20 names map to
+two links, 12 Red Bull names are not in the sitemap), a barcode for 3,012 (most without one
+are produce) and a brand for 3,159.
+
+### Çağrı
+
+The API the study's daily scraper reads (`POST api.cagri.com/product/product/all/WEB`)
+gives each product's id, the store's code, name, sale unit, link and images, but no brand,
+category or barcode field. So, without product pages (robots.txt disallows ~22,000 of
+them by name):
+- the whole catalogue is read once, **sorted by name**: the API ignores `sort=id,asc`, and
+  its own order has ties that put some products on two pages and never show others (5,408 of
+  7,191 in one pass);
+- the first page also lists every category with its parent and every brand with its id;
+  each category is read once (a product takes the deepest that lists it, as a path) and
+  each brand once (the brand filter);
+- the image files are named after the barcode (`product/25770/<time>-<n>-8697548420715.jpg`);
+  the last number is used when it passes the check digit. Of the 5,048 that other stores also
+  sell, a sample matched the same product there.
+Produce is labelled `Çağrı Manav`, which the cleaning treats as "no brand".
+On 2026-12-05: 7,191 products, 6,914 of 6,996 daily names (98.8%) linked to one product, a
+barcode for 6,847, a brand for 7,106 and a category for all.
 
 ## Shared code
 
@@ -98,30 +442,60 @@ first and then moved into place, so a crash never leaves half a CSV.
 `common.py` also finds the inflation study's `Datas` folder (`INFLATION_DATAS`) and has the
 storage and screen-size converters the scrapers share.
 
-### `clean.py`: cleaning rules
+### Cleaning rules: `clean.py`, `clean_tech.py`, `clean_grocery.py`
 
-`save_specs()` runs `clean.clean_row()` on **every row of the file** each time it is saved,
-including products that have left the store. The rules only use the row itself, so running
-them twice gives the same result:
+Every save runs the cleaning rules on **every row of the file**, including products that have
+left the store: `common.save_specs()` calls `clean_tech.clean_row()`, and
+`grocery.merge_and_save()` calls `clean_grocery.clean_row()`. The rules only use the row
+itself, so running them twice gives the same result. A rule that drops a value keeps it in
+`quality_reason` (`model_code_removed (...)`, `brand_removed (...)`), so a re-clean with
+changed rules still finds it.
+
+`clean.py`, shared by both:
 
 | Rule | Example |
 |---|---|
 | `listing_id` = store + the store's id | `POZITIF-17870` |
-| Name: HTML codes decoded, spaces collapsed | `iPad &#8211; Kılıf` → `iPad – Kılıf` |
-| Brand: one spelling (`brands.py`) | `Beats Electronics` → `Beats` |
-| Same thing written one way | Colour family in `color_group` (`Gece Mavisi`, `Lacivert` → `Mavi`), `Wi-Fi + Cell` → `Wi-Fi + Cellular`, `24.000 Btu/Saat` → `24000 BTU` |
-| Model code must look like a part number: capital letters, digits, `.` `/` `-` | `Kargo-Bedeli-2`, `_Z536`, `BeatsSesPaketi...` are removed; the removed code is kept in `quality_reason` |
+| Barcode: 8, 12, 13 or 14 digits, valid check digit, outside GS1's in-store ranges | `2910259000004` (weighed goods) → empty |
 | Not a product → `quality_status = exclude` | Shipping fees (`Kargo Bedeli`), payment tokens (`Ödeme Jetonu`), warranty or service packages (`Garanti Paketi`, `Hizmet Paketi`) |
 
-To re-clean every file without scraping (after changing a rule): `python scrapers/clean.py`.
+`clean_tech.py`:
+
+| Rule | Example |
+|---|---|
+| Text fields: HTML codes decoded, spaces collapsed | `iPad &#8211; Kılıf` → `iPad – Kılıf`, `G&#252;m&#252;ş` → `Gümüş` |
+| Brand: one spelling (`brands.py`) | `Beats Electronics` → `Beats` |
+| Colour: not-a-colour values emptied, family in `color_group` | `XL`, `Playstation 5` → empty; `Gece Mavisi`, `Lacivert`, `Füme` → `Mavi`, `Mavi`, `Gri` |
+| Family: Samsung's placeholder filled, a repeat of the brand emptied | `{size}" QLED` → `65" QLED`; Vatan `ASUS` → empty |
+| Same thing written one way | `Wi-Fi + Cell` → `Wi-Fi + Cellular`, `24.000 Btu/Saat` → `24000 BTU`, `10.000mAh` → `10000 mAh`, `530L` → `530 L` |
+| Model code must look like a part number: capital letters, digits, `.` `/` `-` | `Kargo-Bedeli-2`, `_Z536`, `BeatsSesPaketi...` are removed; the removed code is kept in `quality_reason` |
+
+`clean_grocery.py`:
+
+| Rule | Example |
+|---|---|
+| Pack size from the name, written one way (`size`, `pack_count`, `amount`, `base_unit`) | `1000 Gr` → `1 kg` / 1000 g; `0,5 Lt` → `500 ml`; `6X200 ml` → `6 x 200 ml` / 6 / 1200 ml; `800 Gr 4'lü` → `800 g` / 4; `12'li` → `12 adet` |
+| Size read from the product's own name where `name` is not it | Şehzade's shortened `... Kedi Maması 1,4..` → the whole name in `attributes["full_name"]`; Mopaş's `Molfix … 38'li 1 Adet` → `attributes["size_name"]`, without the sale unit `1 Adet` → `38 adet` |
+| Brand: one spelling across stores (`brands.py`) | `Dr.Oetker`, `Dr Oetker` → `Dr. Oetker`; `Caykur` → `Çaykur`; `KOMILI YAG` → `Komili` |
+| Brand in capitals: the name's spelling, else title case | A101 `SOFFİO` on "Soffio Pure Touch …" → `Soffio`; `ÜLKER` → `Ülker`; `KIWI` → `Kiwi` |
+| Brand with a dotless ı at Mopaş: the name's spelling | `Molfıx` → `Molfix`; `Tchıbo` → `Tchibo` (elsewhere ı stays: Sarıyer's `Falım`) |
+| Brand: "no brand" and supplier codes emptied | `MARKASIZ`, `Reyondan`, `Manav`, `Çağrı Manav`; HappyCenter's `DANDY` on Falım gum (a capitalised brand none of whose words is in the name; HappyCenter only) |
+
+`python scrapers/brands.py` lists the brands the spec files still write in more than one way
+(ignoring case, spaces, punctuation and Turkish letters), with the stores that use each
+spelling. Add the right one to `brand_spelling.json` and re-clean.
+
+To re-clean every tech and grocery file without scraping (after changing a rule):
+`python scrapers/clean.py`.
 
 ### `name_parser.py`: specs from a name
 
-Used for Beymen, whose data has only names. It uses regular expressions:
+Used for the stores whose data has only names (Beymen, Vatan, Xiaomi), and for what D&R and Huawei names add to their pages. It uses regular expressions:
 
 | Text in the name | Becomes |
 |---|---|
 | `24GB Bellek` | `ram_gb 24` (a size followed by RAM / Bellek) |
+| `12/256GB`, `8+128 GB`, `8G+256G`, `12 GB + 1 TB` | `ram_gb` then `storage_gb` (a memory pair); `family` ends where the pair starts |
 | `1TB SSD` | `storage_gb 1024` |
 | `13"` | `screen_size_in 13` |
 | `Gümüş` | `color` |
@@ -141,8 +515,9 @@ name at the start of the name counts as the brand, and none when the name says "
 ### `brands.py`: one spelling per brand
 
 Different stores write one brand differently. `canonical()` looks the brand up in
-`brand_spelling.json` (keys are lower case, Turkish letters folded); brands not in the list
-are kept as written. When two stores spell a brand differently, add a line there and run
+`brand_spelling.json` (keys are lower case, Turkish letters folded; spaces and punctuation are
+ignored when looking up, so one line `dr. oetker` covers `Dr.Oetker` and `Dr Oetker`); brands
+not in the list are kept as written. When two stores spell a brand differently, add a line there and run
 `python scrapers/clean.py`.
 
 ## Adding a store
@@ -151,4 +526,4 @@ are kept as written. When two stores spell a brand differently, add a line there
    `retailer_product_id`: the id that the store's daily price file carries.
 2. Save with `common.merge_and_save("<Store>", rows)`. `listing_id` and cleaning are added for you.
 3. In `price_match/build_price_sample.py`, copy `samsung_match()` to `<store>_match()`, change
-   the file prefix and the id column, call it from `main()`, and copy a daily file into `data/raw/`.
+   the file prefix and the id column, call it from `main()`, and copy a daily file into `data/tech/raw/`.

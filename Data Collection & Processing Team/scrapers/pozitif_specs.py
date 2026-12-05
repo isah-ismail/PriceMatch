@@ -18,7 +18,7 @@ one line of plain text: "Çip: M5 Pro çip, ... | Bellek: 48 GB ... | 2026 yıl�
 Join key: retailer_product_id == `product_id` in
 Datas/08_Communication/PozitifTeknoloji/pozitifTeknoloji_YYYY-MM-DD.csv.
 
-Output: data/clean/pozitif_specs.csv (cleaned by clean.py on save)
+Output: data/tech/clean/pozitif_specs.csv (cleaned by clean_tech.py on save)
 """
 
 import html

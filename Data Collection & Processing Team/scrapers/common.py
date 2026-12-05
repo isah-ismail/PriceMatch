@@ -7,10 +7,10 @@ same store product id the daily price files carry:
 
     daily price file (UrunID / product_id / id)  ->  spec file (retailer_product_id)
 
-Every store writes the same columns (SPEC_FIELDS) to data/clean/<store>_specs.csv.
+Every store writes the same columns (SPEC_FIELDS) to data/tech/clean/<store>_specs.csv.
 A run merges into the existing file instead of replacing it: new products are
 added, known ones are updated, and products that left the site are kept so older
-price rows still join. Every row, old and new, goes through clean.clean_row()
+price rows still join. Every row, old and new, goes through clean_tech.clean_row()
 before the file is written, so the whole file always follows the current rules.
 """
 
@@ -27,10 +27,12 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-import clean
+import clean_tech
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-CLEAN_DIR = REPO_ROOT / "data" / "clean"
+# Data is split by store category: data/<category>/{raw,clean,prices}. All current stores are tech.
+DATA_DIR = REPO_ROOT / "data"
+CLEAN_DIR = DATA_DIR / "tech" / "clean"
 
 
 def _inflation_datas():
@@ -45,6 +47,19 @@ def _inflation_datas():
 
 INFLATION_DATAS = _inflation_datas()
 
+# TÜİK 08 items the inflation scraper assigns in their daily files (Codes/08_Communication/tuik08.py).
+TUIK08_CATEGORIES = {
+    "0812002": "Cep telefonu",
+    "0813101": "Bilgisayar",
+    "0813209": "Bilgisayar çevre birimleri",
+    "0814001": "Ses ve görüntü ekipmanı",
+    "0814007": "Televizyon",
+    "0819103": "Diğer iletişim cihazları",
+    "0819201": "Bilgi ve iletişim aksesuarları",
+    "0": "Diğer",
+}
+TUIK08_ACCESSORIES = "0819201"
+
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
@@ -55,34 +70,35 @@ SPEC_FIELDS = [
     "retailer",
     "retailer_product_id",  # the store's own id; join key to the daily price files
     "model_code",           # manufacturer part number, the cross-store matching key
+    "barcode",              # EAN-13 / EAN-8 / UPC with a valid check digit (clean.py); D&R only for now
     "name",
     "brand",
     "category",             # store's category path, "A > B > C"
     "family",               # product line, e.g. "Galaxy S26"
     "color",                # as the store writes it: "Gece Mavisi"
-    "color_group",          # colour family: "Mavi" (clean.py)
+    "color_group",          # colour family: "Mavi" (clean_tech.py)
     "storage_gb",
     "ram_gb",
     "screen_size_in",
-    "capacity",             # non-storage capacity: "9 kg", "12000 BTU" (clean.py)
+    "capacity",             # non-storage capacity: "9 kg", "12000 BTU" (clean_tech.py)
     "processor",
     "connectivity",
     "condition",            # new / display / used
     "is_bundle",
-    "quality_status",       # ok / exclude (clean.py)
-    "quality_reason",       # why, when there is something to say (clean.py)
+    "quality_status",       # ok / exclude (clean_tech.py)
+    "quality_reason",       # why, when there is something to say (clean_tech.py)
     "url",
     "image_url",
-    "description",          # the store's product description as one line of plain text (Pozitif only)
+    "description",          # the store's product description as one line of plain text (Pozitif, D&R, Huawei)
     "attributes",           # every raw attribute the site gave, as JSON
     "first_seen",
     "last_seen",
 ]
 
 
-def make_session(headers=None):
+def make_session(headers=None, retries=5):
     retry = Retry(
-        total=5,
+        total=retries,
         backoff_factor=2,
         status_forcelist=(429, 500, 502, 503, 504),
         allowed_methods=("GET",),
@@ -136,7 +152,7 @@ def load_specs(path):
 
 def save_specs(path, rows):
     """Clean every row and write the file. Written to a .part file first, so a crash never leaves half a CSV."""
-    rows = [clean.clean_row({k: ("" if row.get(k) is None else row[k]) for k in SPEC_FIELDS}) for row in rows]
+    rows = [clean_tech.clean_row({k: ("" if row.get(k) is None else row[k]) for k in SPEC_FIELDS}) for row in rows]
     CLEAN_DIR.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".csv.part")
     with open(tmp, "w", newline="", encoding="utf-8-sig") as f:
@@ -147,7 +163,7 @@ def save_specs(path, rows):
 
 
 def merge_and_save(retailer, rows):
-    """Merge rows into data/clean/<retailer>_specs.csv; returns (path, added, updated, kept).
+    """Merge rows into data/tech/clean/<retailer>_specs.csv; returns (path, added, updated, kept).
 
     A row's first_seen/last_seen default to today; a scraper that reads older daily
     files passes the files' dates instead."""

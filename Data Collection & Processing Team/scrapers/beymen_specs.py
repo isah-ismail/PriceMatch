@@ -16,7 +16,7 @@ Every daily file is read, oldest first, so products that have left the site
 are kept and a product's latest name wins; first_seen / last_seen are the
 dates of the first and last daily file that listed it.
 
-Output: data/clean/beymen_specs.csv (cleaned by clean.py on save)
+Output: data/tech/clean/beymen_specs.csv (cleaned by clean_tech.py on save)
 """
 
 import argparse
@@ -32,19 +32,6 @@ import name_parser
 PRODUCT_URL = "https://www.beymen.com/tr/p_x_{}"
 DAILY_RE = re.compile(r"^beymen_(\d{4}-\d{2}-\d{2})\.csv$")  # not beymen_tech_ / beymen_enflasyon_
 
-# TÜİK 08 items the inflation scraper assigns (Codes/08_Communication/tuik08.py).
-CATEGORIES = {
-    "0812002": "Cep telefonu",
-    "0813101": "Bilgisayar",
-    "0813209": "Bilgisayar çevre birimleri",
-    "0814001": "Ses ve görüntü ekipmanı",
-    "0814007": "Televizyon",
-    "0819103": "Diğer iletişim cihazları",
-    "0819201": "Bilgi ve iletişim aksesuarları",
-    "0": "Diğer",
-}
-ACCESSORIES = "0819201"
-
 log = logging.getLogger("beymen_specs")
 
 
@@ -58,13 +45,13 @@ def daily_files(datas):
 def to_spec(row, date):
     name = " ".join(row["product_name"].split())
     item = row["sub_category_number"]
-    specs = name_parser.parse_name(name, device=item != ACCESSORIES)
+    specs = name_parser.parse_name(name, device=item != common.TUIK08_ACCESSORIES)
     return {
         **specs,
         "retailer": "Beymen",
         "retailer_product_id": row["UrunID"],
         "name": name,
-        "category": CATEGORIES.get(item, "Diğer"),
+        "category": common.TUIK08_CATEGORIES.get(item, "Diğer"),
         "capacity": "",
         "processor": "",
         "connectivity": "",
