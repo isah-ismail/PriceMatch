@@ -31,9 +31,13 @@ NOT_A_PRODUCT = [
 BARCODE_RE = re.compile(r"^(\d{8}|\d{12,14})$")
 
 
+# HTML line-break and formatting tags some stores leave in names: Samsung's '990 EVO Plus ... SSD <br>'.
+HTML_TAG_RE = re.compile(r"<\s*/?\s*(?:br|p|b|i|strong|span|div)\b[^>]*>", re.IGNORECASE)
+
+
 def text(value):
-    """HTML codes decoded and whitespace collapsed: 'G&#252;m&#252;ş  ' -> 'Gümüş'."""
-    return " ".join(html.unescape(value or "").split())
+    """HTML codes decoded, HTML tags removed and whitespace collapsed: 'G&#252;m&#252;ş <br> ' -> 'Gümüş'."""
+    return " ".join(HTML_TAG_RE.sub(" ", html.unescape(value or "")).split())
 
 
 def listing_id(retailer, retailer_product_id):

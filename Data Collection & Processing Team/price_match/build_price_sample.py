@@ -1,4 +1,5 @@
 from pathlib import Path
+import html
 import logging
 import re
 import pandas as pd
@@ -10,6 +11,7 @@ RAW = TECH / "raw"
 SPECS = TECH / "clean"
 OUT = TECH / "prices"
 GROCERY = TEAM_ROOT / "data/grocery"
+COSMETICS = TEAM_ROOT / "data/cosmetics"
 LOGS = TEAM_ROOT / "logs"
 
 log = logging.getLogger("build_price_sample")
@@ -293,6 +295,51 @@ def grocery_match(retailer, file_prefix):
     save(day, retailer, date, GROCERY / "prices", GROCERY_OUTPUT_COLUMNS)
 
 
+def cosmetics_price(price):
+    # Watsons writes "1.234,90 ₺", the other stores "1234.9"
+    text = str(price).replace("₺", "").strip()
+    if "," in text:
+        text = text.replace(".", "").replace(",", ".")
+    return pd.to_numeric(text, errors= "coerce")
+
+
+def cosmetics_match(retailer, file_prefix):
+    # Same as grocery_match: the cosmetics daily files have no id either, so a price is linked
+    # through its name (scrapers/cosmetics_specs.py makes one id per name)
+    specs_file = COSMETICS / "clean" / f"{retailer.lower()}_specs.csv"
+    if not specs_file.exists():
+        log.warning("%s: no %s yet (run scrapers/cosmetics_specs.py first); skipped", retailer, specs_file.name)
+        return
+    date, path = latest_raw_file(file_prefix, COSMETICS / "raw")
+    log.info("%s %s %s", retailer, date, path.name)
+
+    day = pd.read_csv(path, dtype= str, encoding= "utf-8-sig", usecols=["product_name", "price"])
+    # HTML codes decoded as in scrapers/cosmetics_specs.py (Watsons: 'Arm&amp;Hammer' -> 'Arm&Hammer')
+    day["name"] = day["product_name"].map(lambda n: html.unescape(n) if isinstance(n, str) else n)
+    day["name"] = day["name"].str.split().str.join(" ")
+    day = day.drop(columns= "product_name")
+    day["price"] = day["price"].map(cosmetics_price)
+    log.info("Beginning item count: %s", len(day))
+
+    day = day[day["price"] > 0]
+    log.info("Valid priced items: %s", len(day))
+
+    specs = pd.read_csv(specs_file, dtype= str, encoding= "utf-8-sig", keep_default_na= False)
+    specs = specs[GROCERY_SPEC_COLUMNS]
+
+    day = day.merge(specs, on= "name", how= "inner")
+    log.info("Items found in the spec file: %s", len(day))
+
+    day = day[day["quality_status"] == "ok"]
+    log.info("Products (not fees or services): %s", len(day))
+
+    # A name listed twice in one day with two prices (Eveshop): the lower one is kept
+    day = day.sort_values("price").drop_duplicates("listing_id")
+    log.info("One price per product: %s", len(day))
+
+    save(day, retailer, date, COSMETICS / "prices", GROCERY_OUTPUT_COLUMNS)
+
+
 def main():
     setup_logging()
     log.info("Run started")
@@ -316,6 +363,14 @@ def main():
     grocery_match("Basdas", "basdas")
     grocery_match("Gurmar", "gurmar_prices")
     grocery_match("Cagri", "cagri")
+    cosmetics_match("Gratis", "gratis")
+    cosmetics_match("Watsons", "watsons")
+    cosmetics_match("Rossmann", "rossmann")
+    cosmetics_match("Eveshop", "eveshop")
+    cosmetics_match("Dermomarket", "dermomarket")
+    cosmetics_match("Dermoeczanem", "dermoeczanem")
+    cosmetics_match("Kozmela", "kozmela")
+    cosmetics_match("BeymenBeauty", "beymen_beauty")
     log.info("Run finished")
 
 

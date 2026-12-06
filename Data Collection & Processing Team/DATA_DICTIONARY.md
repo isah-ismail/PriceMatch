@@ -153,3 +153,23 @@ product in the spec file (a name listed under two ids is skipped: the price coul
 
 Copied unchanged from the inflation study (`InflationItems/Datas/01_Food/<Store>/`). Columns:
 `product_name`, `price`, `category_number` (`1` = food), `sub_category_number` (TÜİK item code).
+
+# Cosmetics files: `data/cosmetics/`
+
+Cosmetics stores (Gratis, Watsons, Rossmann, Eveshop, Dermomarket, Dermoeczanem, Kozmela, BeymenBeauty) use the grocery columns above,
+in the same three folders. Written by `scrapers/cosmetics_specs.py` from the inflation study's daily
+files only (no requests); prices by `price_match/build_price_sample.py` (`cosmetics_match()`).
+Where they differ from the grocery files:
+
+| Column | Cosmetics |
+|---|---|
+| `retailer` | `Gratis`, `Watsons`, `Rossmann`, `Eveshop`, `Dermomarket`, `Dermoeczanem`, `Kozmela` or `BeymenBeauty` |
+| `retailer_product_id` | The daily files have no id: the name as a link-style slug (`nivea-krem-100-ml`). One per name |
+| `brand` | Read from the start of the name (the first words that begin names at two or more cosmetics stores, see `scrapers/README.md`). Empty when no brand is found; Eveshop names often leave it out. Kozmela: the brand its names end with (`... 50ml - Nivea`) |
+| `barcode`, `category`, `url`, `image_url` | Always empty: the daily files do not have them |
+| `attributes` | `{"source": "inflation study daily files"}` |
+| `first_seen` / `last_seen` | First and last daily file that listed the name |
+| `price` (price files) | Watsons' `1.234,90 ₺` is read as `1234.9`. A name listed twice in one day keeps the lower price |
+
+Raw daily files (`data/cosmetics/raw/`): copied unchanged from `InflationItems/Datas/13_Personal_Care/Cosmetics/<Store>/`
+by `cosmetics_specs.py`. Same columns as the grocery ones (`category_number` `13` = personal care).

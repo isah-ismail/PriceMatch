@@ -423,6 +423,63 @@ Produce is labelled `Çağrı Manav`, which the cleaning treats as "no brand".
 On 2026-12-05: 7,191 products, 6,914 of 6,996 daily names (98.8%) linked to one product, a
 barcode for 6,847, a brand for 7,106 and a category for all.
 
+## Cosmetics
+
+**`cosmetics_specs.py` makes no requests.** It builds the spec files of eight cosmetics stores from
+the inflation study's daily files (`<INFLATION_DATAS>/13_Personal_Care/Cosmetics/<Store>/`), which,
+like the grocery files, have only `product_name`, `price` and the two TÜİK codes. So the files use
+the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean_row()`), go to
+`data/cosmetics/clean/<store>_specs.csv`, and a price joins through the name.
+
+| Store | Daily files | Join column in the daily file |
+|---|---|---|
+| Gratis | `Gratis/gratis_YYYY-MM-DD.csv` | `product_name` |
+| Watsons | `Watsons/watsons_YYYY-MM-DD.csv` | `product_name` |
+| Rossmann | `Rossmann/rossmann_YYYY-MM-DD.csv` | `product_name` |
+| Eveshop | `Eveshop/eveshop_YYYY-MM-DD.csv` | `product_name` |
+| Dermomarket | `Dermomarket/dermomarket_YYYY-MM-DD.csv` | `product_name` |
+| Dermoeczanem | `Dermoeczanem/dermoeczanem_YYYY-MM-DD.csv` | `product_name` |
+| Kozmela | `Kozmela/kozmela_YYYY-MM-DD.csv` | `product_name` |
+| BeymenBeauty | `BeymenBeauty/beymen_beauty_YYYY-MM-DD.csv` | `product_name` |
+
+1. Every daily file of the store is read, oldest first, with HTML codes in names decoded (Watsons
+   writes `Arm&amp;Hammer`; the name becomes `Arm&Hammer`, and the price builder reads the daily
+   file the same way so it still joins). Each name seen once is a product;
+   `first_seen` / `last_seen` are the first and last file that listed it, and `tuik_code` is the
+   latest file's `sub_category_number`.
+2. There is no id, so `retailer_product_id` is the name as a link-style slug
+   (`Nivea Krem 100 ml` → `nivea-krem-100-ml`). One name gives one id, so every name links.
+3. `brand` is read from the start of the name, learned from the latest names of all 15 cosmetics
+   stores in the study: the shortest start (one to three words) that begins names at two or more
+   stores and is followed by at least four different words, none of them in 90% of its names
+   (`Golden` is nearly always followed by `Rose`, so the brand is `Golden Rose`). Starts that are
+   everyday words (`Duş`, `El`, `Saç`) or short words such as `La` and `The` are not brands. Best
+   effort: some brands are found in two spellings (`L'Oréal` and `L'Oréal Paris`), and a brand
+   that only one store sells is not found. Kozmela ends every name with ` - <brand>`
+   (`... Nemlendirici Krem 50ml - Nivea`), so its brand is taken from there.
+4. `size`, `pack_count`, `amount` and `base_unit` come from the name (`clean_grocery.pack_size`).
+   `barcode`, `category`, `url` and `image_url` stay empty: the daily files do not have them.
+5. The latest daily file of each store is copied to `data/cosmetics/raw/`, where
+   `price_match/build_price_sample.py` (`cosmetics_match()`) reads it. Watsons writes prices as
+   `1.234,90 ₺`; the price builder reads that too. When a name is listed twice in one day with two prices
+   (Eveshop), the lower price is kept.
+
+On 2026-12-05 (latest daily file → spec file):
+
+| Store | Products in the spec file | Names in the latest file | With a brand | With a size |
+|---|---:|---:|---:|---:|
+| Gratis | 16,541 | 13,680 | 8,729 | 7,995 |
+| Watsons | 12,039 | 8,118 | 7,876 | 5,805 |
+| Rossmann | 11,923 | 9,011 | 7,928 | 9,029 |
+| Eveshop | 8,394 | 8,210 | 772 | 4,053 |
+| Dermomarket | 16,456 | 12,681 | 12,773 | 12,812 |
+| Dermoeczanem | 11,686 | 11,282 | 10,281 | 9,923 |
+| Kozmela | 9,545 | 8,341 | 9,543 | 6,672 |
+| BeymenBeauty | 28,858 | 19,213 | 15,769 | 19,681 |
+
+Eveshop names often leave the brand out (`Color Protect Saç Kremi 290 ml`), so few of them have
+one. Watsons' daily file has not changed since 2026-10-30, and 1,425 of its rows have no name.
+
 ## Shared code
 
 ### `common.py`: columns and saving
@@ -463,7 +520,7 @@ changed rules still finds it.
 
 | Rule | Example |
 |---|---|
-| Text fields: HTML codes decoded, spaces collapsed | `iPad &#8211; Kılıf` → `iPad – Kılıf`, `G&#252;m&#252;ş` → `Gümüş` |
+| Text fields: HTML codes decoded, HTML tags removed, spaces collapsed | `iPad &#8211; Kılıf` → `iPad – Kılıf`, `G&#252;m&#252;ş` → `Gümüş`, Samsung's `990 EVO Plus ... SSD <br>` → `990 EVO Plus ... SSD` |
 | Brand: one spelling (`brands.py`) | `Beats Electronics` → `Beats` |
 | Colour: not-a-colour values emptied, family in `color_group` | `XL`, `Playstation 5` → empty; `Gece Mavisi`, `Lacivert`, `Füme` → `Mavi`, `Mavi`, `Gri` |
 | Family: Samsung's placeholder filled, a repeat of the brand emptied | `{size}" QLED` → `65" QLED`; Vatan `ASUS` → empty |
@@ -475,6 +532,7 @@ changed rules still finds it.
 | Rule | Example |
 |---|---|
 | Pack size from the name, written one way (`size`, `pack_count`, `amount`, `base_unit`) | `1000 Gr` → `1 kg` / 1000 g; `0,5 Lt` → `500 ml`; `6X200 ml` → `6 x 200 ml` / 6 / 1200 ml; `800 Gr 4'lü` → `800 g` / 4; `12'li` → `12 adet` |
+| A weight class is not a pack size: the end of a range is not read | Migros `Levrek 300/400 Kg` (one fish's weight) and `Meysu 1/5 lt` → no size, instead of `400 kg` and `5 L` |
 | Size read from the product's own name where `name` is not it | Şehzade's shortened `... Kedi Maması 1,4..` → the whole name in `attributes["full_name"]`; Mopaş's `Molfix … 38'li 1 Adet` → `attributes["size_name"]`, without the sale unit `1 Adet` → `38 adet` |
 | Brand: one spelling across stores (`brands.py`) | `Dr.Oetker`, `Dr Oetker` → `Dr. Oetker`; `Caykur` → `Çaykur`; `KOMILI YAG` → `Komili` |
 | Brand in capitals: the name's spelling, else title case | A101 `SOFFİO` on "Soffio Pure Touch …" → `Soffio`; `ÜLKER` → `Ülker`; `KIWI` → `Kiwi` |

@@ -49,8 +49,9 @@ UNITS = {
 UNIT = r"(kg|kilo|gram|gr|mg|g|litre|lt|ml|cl|cc|(?-i:L))"
 END = r"(?![^\W\d_])"        # not followed by a letter: "5 granül" is not 5 g
 # A whole number: not the "5" of "1.5" ("Kav.120 gr" is 120 g), nor the end of a range
-# ("Yumurta (63-72G) 15Li": one egg's weight, not the pack's).
-START = r"(?<!\d)(?<!\d[.,])(?<!\d-)"
+# ("Yumurta (63-72G) 15Li": one egg's weight, not the pack's; "Levrek 300/400 Kg": one fish's
+# weight class).
+START = r"(?<!\d)(?<!\d[.,])(?<!\d-)(?<!\d/)"
 MULTI_RE = re.compile(START + r"(\d+)\s*[x×*]\s*(" + NUMBER + r")\s*" + UNIT + END, re.IGNORECASE)
 # The count after the size: "Dardanel 75 Gr X 4 lü"
 MULTI_AFTER_RE = re.compile(START + "(" + NUMBER + r")\s*" + UNIT + r"\s*[x×*]\s*(\d+)(?!\d)", re.IGNORECASE)
