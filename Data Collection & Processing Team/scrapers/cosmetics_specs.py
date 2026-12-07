@@ -1,6 +1,5 @@
 """
 Spec files for the cosmetics stores, from the inflation study's daily files only (no requests).
-pet_specs.py runs the same steps for the pet shops.
 
 Stores: Gratis, Watsons, Rossmann, Eveshop, Dermomarket, Dermoeczanem, Kozmela, BeymenBeauty,
 GoldenRose, Flormar, LOccitane, Pazarium and Avon, read from
@@ -13,14 +12,14 @@ Each store is saved to data/cosmetics/clean/<store>_specs.csv with the grocery c
 (grocery.GROCERY_FIELDS) and cleaned by clean_grocery.clean_row() (size, brand spelling,
 not-a-product):
 
-- retailer_product_id: the store's product id when the daily file has one (Petlebi); otherwise
-  the name as a link-style slug ("Nivea Krem 100 ml" -> "nivea-krem-100-ml"). A name gives one
-  id, so every name links.
+- retailer_product_id: the store's product id when the daily file has one; otherwise the name as
+  a link-style slug ("Nivea Krem 100 ml" -> "nivea-krem-100-ml"). A name gives one id, so every
+  name links.
 - brand: the store's own brand at a one-brand store (Golden Rose, Flormar, L'Occitane, Avon);
   otherwise read from the start of the name (see brand_finder()). Best effort, as for Beymen and
   Xiaomi; Eveshop names often leave the brand out, so few Eveshop products have one.
 - size, pack_count, amount, base_unit: from the name (clean_grocery.pack_size): "200 ml", "50 g".
-- url: the daily file's link, when it has one (Flormar, Petlebi).
+- url: the daily file's link, when it has one (Flormar).
 - tuik_code: the latest daily file's sub_category_number.
 - first_seen / last_seen: the first and last daily file that listed the name.
 - barcode, category, image_url: empty; the daily files do not have them.
@@ -71,7 +70,7 @@ COSMETICS = Category("cosmetics", {
 
 # Stores that sell only their own brand, whose names leave it out ("Dream Eyes Eyeliner - 416").
 STORE_BRAND = {"GoldenRose": "Golden Rose", "Flormar": "Flormar", "LOccitane": "L'Occitane",
-               "Avon": "Avon", "Petchef": "PetChef"}
+               "Avon": "Avon"}
 
 MAX_BRAND_WORDS = 3
 MIN_NEXT_WORDS = 4   # a brand start is followed by at least 4 different words

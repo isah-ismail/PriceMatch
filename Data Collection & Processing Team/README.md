@@ -10,7 +10,6 @@ Grocery stores: **Marketzade**, **Hakmar**, **Sarıyer**, **HappyCenter**, **İd
 **Macrocenter**, **Mopaş**, **Şehzade**, **Başdaş**, **Gürmar** and **Çağrı** (in `data/grocery/`).
 Cosmetics stores: **Gratis**, **Watsons**, **Rossmann**, **Eveshop**, **Dermomarket**, **Dermoeczanem**, **Kozmela**,
 **BeymenBeauty**, **Golden Rose**, **Flormar**, **L'Occitane**, **Pazarium** and **Avon** (in `data/cosmetics/`).
-Pet shops: **Petlebi**, **Petzzshop** and **Petchef** (in `data/pet/`).
 
 ## How the data flows
 
@@ -64,7 +63,6 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   cagri_specs.py     grocery: Çağrı's product API (category, brand, barcode from image names)
   grocery.py         grocery columns, product-page loop, merge-and-save
   cosmetics_specs.py cosmetics: no requests; the 13 cosmetics stores from the study's daily files
-  pet_specs.py       pet shops: no requests; the 3 pet shops, the same way as cosmetics_specs.py
   beymen_specs.py    no requests: reads the names in the inflation study's daily files
   common.py          columns, merge-and-save, paths
   clean.py           shared cleaning rules (barcode, listing_id, not-a-product); re-cleans every file
@@ -81,7 +79,6 @@ data/                one folder per store category
     prices/          price files: one per store and day
   grocery/           Marketzade, Hakmar, Sarıyer, HappyCenter, İdeal, A101, Migros, Macrocenter, Mopaş, Şehzade, Başdaş, Gürmar, Çağrı (same three folders)
   cosmetics/         Gratis, Watsons, Rossmann, Eveshop, Dermomarket, Dermoeczanem, Kozmela, BeymenBeauty, Golden Rose, Flormar, L'Occitane, Pazarium, Avon (same three folders, grocery columns)
-  pet/               Petlebi, Petzzshop, Petchef (same three folders, grocery columns)
 DATA_DICTIONARY.md   every column of every file
 ```
 
@@ -128,7 +125,6 @@ python scrapers/basdas_specs.py             # grocery; ~3 requests + one per new
 python scrapers/gurmar_specs.py             # grocery; 1 request + one per new product (first run ~3,300, ~1.2 h)
 python scrapers/cagri_specs.py              # grocery; ~1,100 requests, ~20 min
 python scrapers/cosmetics_specs.py          # cosmetics; no requests; reads every daily file of the 13 stores, copies the latest to data/cosmetics/raw/
-python scrapers/pet_specs.py                # pet shops; no requests; the same for the 3 pet shops, into data/pet/
 python price_match/build_price_sample.py    # seconds
 ```
 
@@ -156,9 +152,8 @@ Grocery files go to `data/grocery/raw/` the same way (`01_Food/Marketzade/market
 `Macrocenter/macrocenter_<date>.csv`, `Mopas/mopas_<date>.csv`, `sehzade/sehzade_<date>.csv`,
 `Basdas/basdas_<date>.csv`, `Gurmar/gurmar_prices_<date>.csv`, `Cagri/cagri_<date>.csv`; the older `sariyermarket_`, `ideal_prices_`,
 `a101_kapida_` and `macrocenter_prices_` files stop at 2026-11-02).
-Cosmetics and pet shop files need no copying: `cosmetics_specs.py` copies each store's latest daily file
-(`13_Personal_Care/Cosmetics/<Store>/<store>_<date>.csv`) to `data/cosmetics/raw/`, and `pet_specs.py`
-(`09_Recreation/<Store>/<store>_<date>.csv`) to `data/pet/raw/`.
+Cosmetics files need no copying: `cosmetics_specs.py` copies each store's latest daily file
+(`13_Personal_Care/Cosmetics/<Store>/<store>_<date>.csv`) to `data/cosmetics/raw/`.
 
 Copy only the days you need. The whole inflation study's data is about 4 GB.
 

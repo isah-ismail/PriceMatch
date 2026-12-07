@@ -47,9 +47,7 @@ UNITS = {
     "ml": (1, "ml"), "cl": (10, "ml"), "cc": (1, "ml"),
 }
 UNIT = r"(kg|kilo|gram|gr|mg|g|litre|lt|ml|cl|cc|(?-i:L))"
-# Not followed by a letter ("5 granül" is not 5 g), nor by a time ("1500L/s", "650 Lt/h": an
-# aquarium pump's flow, not its volume).
-END = r"(?![^\W\d_])(?!\s*/\s*(?:s|sn|sa|saat|h|dk)\b)"
+END = r"(?![^\W\d_])"        # not followed by a letter: "5 granül" is not 5 g
 # A whole number: not the "5" of "1.5" ("Kav.120 gr" is 120 g), nor the end of a range
 # ("Yumurta (63-72G) 15Li": one egg's weight, not the pack's; "Levrek 300/400 Kg": one fish's
 # weight class).

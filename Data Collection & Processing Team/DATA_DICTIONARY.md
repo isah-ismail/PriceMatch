@@ -175,19 +175,3 @@ Where they differ from the grocery files:
 Raw daily files (`data/cosmetics/raw/`): copied unchanged from `InflationItems/Datas/13_Personal_Care/Cosmetics/<Store>/`
 by `cosmetics_specs.py`. Same columns as the grocery ones (`category_number` `13` = personal care);
 Flormar's have `product_name`, `price` and `url` only.
-
-# Pet shop files: `data/pet/`
-
-Petlebi, Petzzshop and Petchef, with the same columns, folders and rules as the cosmetics files
-(`scrapers/pet_specs.py`; prices by `cosmetics_match()`). Where they differ:
-
-| Column | Pet shops |
-|---|---|
-| `retailer` | `Petlebi`, `Petzzshop` or `Petchef` |
-| `retailer_product_id` | Petlebi: the store's product id (`33250`). Petzzshop, Petchef: the name as a slug |
-| `brand` | Read from the start of the name, learned from the three stores. Petchef: `PetChef` |
-| `url` | Petlebi: the product's link. Empty at the other two |
-
-Raw daily files (`data/pet/raw/`): copied unchanged from `InflationItems/Datas/09_Recreation/<Store>/`
-by `pet_specs.py`. Columns `product_name`, `price`, `category_number` (`9` = recreation) and
-`sub_category_number`; Petlebi's also `product_id` and `product_url`.

@@ -456,7 +456,7 @@ the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean
    price inside the quoted name (`Saç Serumu 30ml,"219`, price `99`); that part is cut off the name.
 2. There is no id, so `retailer_product_id` is the name as a link-style slug
    (`Nivea Krem 100 ml` → `nivea-krem-100-ml`). One name gives one id, so every name links.
-   Where the daily file has the store's own id (Petlebi), that id is used instead.
+   Where the daily file has the store's own id, that id is used instead.
 3. `brand` is read from the start of the name, learned from the latest names of all 15 cosmetics
    stores in the study: the shortest start (one to three words) that begins names at two or more
    stores and is followed by at least four different words, none of them in 90% of its names
@@ -468,7 +468,7 @@ the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean
    L'Occitane and Avon sell only their own brand and leave it out of the name
    (`Dream Eyes Eyeliner - 416`), so their brand is the store's (`STORE_BRAND`).
 4. `size`, `pack_count`, `amount` and `base_unit` come from the name (`clean_grocery.pack_size`).
-   `url` is the daily file's link where it has one (Flormar, Petlebi). `barcode`, `category` and
+   `url` is the daily file's link where it has one (Flormar). `barcode`, `category` and
    `image_url` stay empty: the daily files do not have them.
    Page text and campaign banners in Avon's list (`FİYAT`, `Paylaş:`, `%30'A VARAN İNDİRİM`) are
    excluded (`not_a_product`), so they get no price.
@@ -499,30 +499,6 @@ Eveshop names often leave the brand out (`Color Protect Saç Kremi 290 ml`), so 
 one. Watsons' daily file has not changed since 2026-10-30, and 1,425 of its rows have no name.
 Golden Rose and L'Occitane names rarely give a size (`Longstay Liquid Matte Lipstick - 23`). Golden Rose
 renames many products, so its spec file keeps 4,506 names for 1,934 listed now.
-
-## Pet shops
-
-**`pet_specs.py` makes no requests.** It runs the same steps as `cosmetics_specs.py` for three pet
-shops in the inflation study (`<INFLATION_DATAS>/09_Recreation/<Store>/`), into `data/pet/clean/`,
-`data/pet/raw/` and (price builder) `data/pet/prices/`. Brands are learned from the three stores' names.
-
-| Store | Daily files | Join column in the daily file |
-|---|---|---|
-| Petlebi | `Petlebi/petlebi_YYYY-MM-DD.csv` (also `product_id`, `product_url`) | `product_name` |
-| Petzzshop | `Petzzshop/petzzshop_YYYY-MM-DD.csv` | `product_name` |
-| Petchef | `Petchef/petchef_YYYY-MM-DD.csv` | `product_name` |
-
-Petlebi's id and link become `retailer_product_id` and `url`. Petchef sells only its own brand
-(`PetChef`). On 2026-12-04:
-
-| Store | Products in the spec file | Names in the latest file | With a brand | With a size |
-|---|---:|---:|---:|---:|
-| Petlebi | 11,803 | 8,856 | 7,493 | 6,229 |
-| Petzzshop | 4,293 | 2,901 | 3,414 | 3,424 |
-| Petchef | 359 | 350 | 359 | 296 |
-
-81 brands are sold at both Petlebi and Petzzshop (Royal Canin, Pro Plan, N&D, M-Pets, ...).
-An aquarium pump's flow (`1500L/s`, `650 Lt/h`) is not read as its volume.
 
 ## Shared code
 
@@ -577,7 +553,6 @@ changed rules still finds it.
 |---|---|
 | Pack size from the name, written one way (`size`, `pack_count`, `amount`, `base_unit`) | `1000 Gr` → `1 kg` / 1000 g; `0,5 Lt` → `500 ml`; `6X200 ml` → `6 x 200 ml` / 6 / 1200 ml; `800 Gr 4'lü` → `800 g` / 4; `12'li` → `12 adet` |
 | A weight class is not a pack size: the end of a range is not read | Migros `Levrek 300/400 Kg` (one fish's weight) and `Meysu 1/5 lt` → no size, instead of `400 kg` and `5 L` |
-| A flow is not a pack size: a unit followed by a time is not read | Petlebi `Kafa Motoru 40W 2000L/s` and Petzzshop `650 Lt/h` → no size, instead of `2000 L` and `650 L` |
 | Size read from the product's own name where `name` is not it | Şehzade's shortened `... Kedi Maması 1,4..` → the whole name in `attributes["full_name"]`; Mopaş's `Molfix … 38'li 1 Adet` → `attributes["size_name"]`, without the sale unit `1 Adet` → `38 adet` |
 | Brand: one spelling across stores (`brands.py`) | `Dr.Oetker`, `Dr Oetker` → `Dr. Oetker`; `Caykur` → `Çaykur`; `KOMILI YAG` → `Komili` |
 | Brand in capitals: the name's spelling, else title case | A101 `SOFFİO` on "Soffio Pure Touch …" → `Soffio`; `ÜLKER` → `Ülker`; `KIWI` → `Kiwi` |

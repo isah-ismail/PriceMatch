@@ -12,7 +12,6 @@ SPECS = TECH / "clean"
 OUT = TECH / "prices"
 GROCERY = TEAM_ROOT / "data/grocery"
 COSMETICS = TEAM_ROOT / "data/cosmetics"
-PET = TEAM_ROOT / "data/pet"
 LOGS = TEAM_ROOT / "logs"
 
 log = logging.getLogger("build_price_sample")
@@ -305,8 +304,8 @@ def cosmetics_price(price):
 
 
 def cosmetics_match(retailer, file_prefix, folder= COSMETICS):
-    # Same as grocery_match: the cosmetics and pet shop daily files are joined through the name too
-    # (scrapers/cosmetics_specs.py and pet_specs.py make one id per name)
+    # Same as grocery_match: the cosmetics daily files are joined through the name too
+    # (scrapers/cosmetics_specs.py makes one id per name)
     specs_file = folder / "clean" / f"{retailer.lower()}_specs.csv"
     if not specs_file.exists():
         log.warning("%s: no %s yet (run scrapers/%s_specs.py first); skipped", retailer, specs_file.name, folder.name)
@@ -377,10 +376,6 @@ def main():
     cosmetics_match("LOccitane", "LOccitane")
     cosmetics_match("Pazarium", "pazarium")
     cosmetics_match("Avon", "avon")
-
-    cosmetics_match("Petlebi", "petlebi", PET)
-    cosmetics_match("Petzzshop", "petzzshop", PET)
-    cosmetics_match("Petchef", "petchef", PET)
     log.info("Run finished")
 
 
