@@ -43,10 +43,13 @@ import grocery
 class Category:
     """A category of stores read from the daily files: where they are and where they go."""
 
-    def __init__(self, name, stores, learn_from):
+    def __init__(self, name, stores, learn_from=None, not_brands=()):
         self.name = name                       # data/<name>/
-        self.stores = stores                   # retailer: (folder under Datas, daily file prefix)
-        self.learn_from = learn_from           # folders whose names teach the brand finder
+        # retailer: (folder under Datas, daily file prefix[, prefix of the copy in raw/]). A prefix
+        # with "{date}" is the whole file name ("{date}_Ereyonprices" for 2026-12-04_Ereyonprices.csv).
+        self.stores = stores
+        self.learn_from = learn_from           # folders whose names teach the brand finder; None: the stores'
+        self.not_brands = set(not_brands)      # folded first words that start names but are no brand
         self.clean_dir = common.DATA_DIR / name / "clean"
         self.raw_dir = common.DATA_DIR / name / "raw"
 
@@ -83,10 +86,11 @@ BROKEN_PRICE_RE = re.compile(r',"\d+$')
 log = logging.getLogger("cosmetics_specs")
 
 
-def daily_files(folder, prefix):
+def daily_files(folder, prefix, raw_prefix=None):
     """[(date, path)] of the store's daily files, oldest first."""
-    pattern = re.compile(r"^" + re.escape(prefix) + r"_(\d{4}-\d{2}-\d{2})\.csv$")
-    return sorted((m.group(1), p) for p in (common.INFLATION_DATAS / folder).glob(f"{prefix}_*.csv")
+    template = prefix if "{date}" in prefix else prefix + "_{date}"
+    pattern = re.compile("^" + re.escape(template).replace(re.escape("{date}"), r"(\d{4}-\d{2}-\d{2})") + r"\.csv$")
+    return sorted((m.group(1), p) for p in (common.INFLATION_DATAS / folder).glob("*.csv")
                   if (m := pattern.match(p.name)))
 
 
@@ -137,7 +141,7 @@ def starts(name, n):
     return " ".join(brands.fold(w) for w in words[:n]) if len(words) >= n else ""
 
 
-def brand_finder(names_per_store):
+def brand_finder(names_per_store, not_brands=()):
     """A function name -> brand, learned from the names of all stores of the category.
 
     A brand is the shortest start of the name (one to three words) that
@@ -146,7 +150,8 @@ def brand_finder(names_per_store):
       (a brand has many products; "Golden" is almost always followed by "Rose", so the brand is
       "Golden Rose"), and
     - does not begin with an everyday word: one the names use more often in the middle than at
-      the start ("Duş", "El", "Saç", "Leke") or a short word such as "La" or "The".
+      the start ("Duş", "El", "Saç", "Leke"), a short word such as "La" or "The", or one of the
+      category's not_brands (hardware: "Yapay", "Karabina", "Trifonlu Kelepçe").
     No such start: no brand. Some stores (Eveshop) often leave the brand out of the name."""
     stores_per_start, next_words = defaultdict(set), defaultdict(Counter)
     at_start, in_middle = Counter(), Counter()
@@ -162,10 +167,12 @@ def brand_finder(names_per_store):
                 next_words[start][words[n]] += 1
 
     def is_brand(start):
+        if not start.split():  # a first word with no letters once folded
+            return False
         first = start.split()[0]
         if first in in_middle and in_middle[first] > at_start[first]:
             return False
-        if start in NOT_A_BRAND or len(stores_per_start[start]) < 2:
+        if start in NOT_A_BRAND or first in not_brands or len(stores_per_start[start]) < 2:
             return False
         following = next_words[start]
         return len(following) >= MIN_NEXT_WORDS and following.most_common(1)[0][1] < TOP_NEXT_SHARE * sum(following.values())
@@ -228,9 +235,11 @@ def save(category, retailer, rows, latest_rows):
 
 
 def copy_latest_raw(category, retailer, date, path):
-    """Copy the latest daily file to data/<category>/raw/, where the price builder reads it."""
+    """Copy the latest daily file to data/<category>/raw/, where the price builder reads it, as
+    <prefix>_<date>.csv (the raw prefix where the store has one: a plain-letter name)."""
     category.raw_dir.mkdir(parents=True, exist_ok=True)
-    target = category.raw_dir / f"{category.stores[retailer][1]}_{date}.csv"
+    store = category.stores[retailer]
+    target = category.raw_dir / f"{store[2] if len(store) > 2 else store[1]}_{date}.csv"
     target.write_bytes(path.read_bytes())
     return target
 
@@ -243,7 +252,7 @@ def main(category, selected):
             log.error("%s: no daily files in %s", retailer, common.INFLATION_DATAS / category.stores[retailer][0])
             raise SystemExit(1)
     latest = {r: read_rows(found[-1][1]) for r, found in files.items()}
-    find_brand = brand_finder(learning_names(category))
+    find_brand = brand_finder(learning_names(category) if category.learn_from else latest, category.not_brands)
 
     for retailer in selected:
         date, latest_path = files[retailer][-1]

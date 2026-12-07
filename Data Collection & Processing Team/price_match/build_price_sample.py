@@ -13,6 +13,7 @@ SPECS = TECH / "clean"
 OUT = TECH / "prices"
 GROCERY = TEAM_ROOT / "data/grocery"
 COSMETICS = TEAM_ROOT / "data/cosmetics"
+CONSTRUCTION = TEAM_ROOT / "data/construction"
 PET = TEAM_ROOT / "data/pet"
 LOGS = TEAM_ROOT / "logs"
 
@@ -305,21 +306,21 @@ def grocery_match(retailer, file_prefix):
 
 
 def cosmetics_price(price):
-    # Watsons writes "1.234,90 ₺", the other stores "1234.9"
-    text = str(price).replace("₺", "").strip()
+    # Watsons writes "1.234,90 ₺", HanCivata "2.200,00TL", SanatYapi "255,00 TL", the other stores "1234.9"
+    text = str(price).replace("₺", "").replace("TL", "").strip()
     if "," in text:
         text = text.replace(".", "").replace(",", ".")
     return pd.to_numeric(text, errors= "coerce")
 
 
-def cosmetics_match(retailer, file_prefix):
-    # Same as grocery_match: the cosmetics daily files have no id either, so a price is linked
-    # through its name (scrapers/cosmetics_specs.py makes one id per name)
-    specs_file = COSMETICS / "clean" / f"{retailer.lower()}_specs.csv"
+def cosmetics_match(retailer, file_prefix, folder= COSMETICS):
+    # Same as grocery_match: the cosmetics and hardware store daily files have no id either, so a
+    # price is linked through its name (scrapers/cosmetics_specs.py makes one id per name)
+    specs_file = folder / "clean" / f"{retailer.lower()}_specs.csv"
     if not specs_file.exists():
-        log.warning("%s: no %s yet (run scrapers/cosmetics_specs.py first); skipped", retailer, specs_file.name)
+        log.warning("%s: no %s yet (run scrapers/%s_specs.py first); skipped", retailer, specs_file.name, folder.name)
         return
-    date, path = latest_raw_file(file_prefix, COSMETICS / "raw")
+    date, path = latest_raw_file(file_prefix, folder / "raw")
     log.info("%s %s %s", retailer, date, path.name)
 
     day = pd.read_csv(path, dtype= str, encoding= "utf-8-sig", usecols=["product_name", "price"])
@@ -346,7 +347,7 @@ def cosmetics_match(retailer, file_prefix):
     day = day.sort_values("price").drop_duplicates("listing_id")
     log.info("One price per product: %s", len(day))
 
-    save(day, retailer, date, COSMETICS / "prices", GROCERY_OUTPUT_COLUMNS)
+    save(day, retailer, date, folder / "prices", GROCERY_OUTPUT_COLUMNS)
 
 
 def pet_name_id(name):
@@ -432,6 +433,14 @@ def main():
     pet_match("Petchef", "petchef")
     pet_match("TemizMama", "temizmama")
     pet_match("Getir", "getir")
+    for retailer, file_prefix in [("Bauhaus", "bauhaus"), ("Koctas", "koctas"), ("Nalburcuk", "nalburcuk"),
+                                  ("Afeks", "afeks"), ("Yapimaks", "yapimaks"),
+                                  ("Nalburtek", "Nalburtek_Products"), ("Nalburadam", "nalburadam"),
+                                  ("SanatYapi", "sanatyapionline"), ("LoyaMakina", "loya_urunler"),
+                                  ("TasciYapi", "tasciyapi_products"), ("Ereyon", "ereyon"),
+                                  ("HanCivata", "han_civata"), ("Yapiyoz", "yapiyoz"),
+                                  ("FiltasYapi", "filtasyapi"), ("Hausmart", "hausmart")]:
+        cosmetics_match(retailer, file_prefix, CONSTRUCTION)
     log.info("Run finished")
 
 

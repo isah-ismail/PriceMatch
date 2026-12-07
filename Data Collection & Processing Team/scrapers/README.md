@@ -500,6 +500,66 @@ one. Watsons' daily file has not changed since 2026-10-30, and 1,425 of its rows
 Golden Rose and L'Occitane names rarely give a size (`Longstay Liquid Matte Lipstick - 23`). Golden Rose
 renames many products, so its spec file keeps 4,506 names for 1,934 listed now.
 
+## Hardware and DIY stores (yapı market)
+
+**`construction_specs.py` makes no requests.** It runs the same code as `cosmetics_specs.py` (the
+`Category` class and `run()`) on fifteen hardware and DIY stores in the inflation study
+(`<INFLATION_DATAS>/05_Furnishings/ConstructionSuppliesMarkets/<Store>/`). Their daily files also have
+only `product_name`, `price` and the two TÜİK codes, so steps 1, 2, 4 and 5 above are the same: one
+product per name, the name as a slug for the id, size from the name, grocery columns, and a price that
+joins through the name. Files go to `data/construction/clean/<store>_specs.csv`.
+
+| Store | Daily files | Copy in `data/construction/raw/` |
+|---|---|---|
+| Bauhaus | `Bauhaus/bauhaus_YYYY-MM-DD.csv` | same name |
+| Koctas | `Koctas/koctas_YYYY-MM-DD.csv` | same name |
+| Nalburcuk | `Nalburcuk/nalburcuk_YYYY-MM-DD.csv` | same name |
+| Afeks | `AfeksYapiMarket/afeks_YYYY-MM-DD.csv` | same name |
+| Yapimaks | `yapimaks/YYYY-MM-DD.csv` | `yapimaks_YYYY-MM-DD.csv` |
+| Nalburtek | `Nalburtek/Nalburtek_Products_YYYY-MM-DD.csv` | same name |
+| Nalburadam | `Nalburadam/nalburadam_YYYY-MM-DD.csv` | same name |
+| SanatYapi | `SanatYapiOnline/sanatyapionline_YYYY-MM-DD.csv` | same name |
+| LoyaMakina | `LoyaMakina/loya_urunler_YYYY-MM-DD.csv` | same name |
+| TasciYapi | `TasciYapiMarket/tasciyapi_products_YYYY-MM-DD.csv` | same name |
+| Ereyon | `Ereyon/YYYY-MM-DD_Ereyonprices.csv` | `ereyon_YYYY-MM-DD.csv` |
+| HanCivata | `HanCivata/han_civata_YYYY-MM-DD.csv` | same name |
+| Yapiyoz | `Yapıyoz/yapiyoz_YYYY-MM-DD.csv` | same name |
+| FiltasYapi | `FiltasYapi/FiltaşYapı_YYYY-MM-DD.csv` | `filtasyapi_YYYY-MM-DD.csv` |
+| Hausmart | `Hausmart/hausmart_YYYY-MM-DD.csv` | same name |
+
+Nalburdayim is in the same folder but left out: its daily files stop in March 2026.
+
+What differs from cosmetics:
+
+- `brand` is learned from the latest names of these fifteen stores only (a start that begins names at
+  two or more of them). Product words that do that too are not brands (`not_brands` in
+  `construction_specs.py`: `Yapay` çiçek, `Karabina`, `Trifonlu Kelepçe`, `Bi Metal Panç`, ...).
+  Koçtaş and Yapimaks names often leave the brand out, so few of them have one.
+- Prices: Nalburcuk and Ereyon write `1.130,10`, HanCivata `2.200,00TL`, SanatYapi `255,00 TL`;
+  `cosmetics_price()` reads all of them. A price of `0,00 TL` or `N/A` (Nalburtek) gets no price row.
+- Sizes are best effort: a model code that looks like a size (`Stanley FB533L`, `Scheppach SM 150L`)
+  or a load capacity (`Max. 130kg`) can be read as one.
+
+On 2026-12-04 (Bauhaus and Koçtaş 2026-12-05):
+
+| Store | Products in the spec file | Names in the latest file | With a brand | With a size |
+|---|---:|---:|---:|---:|
+| Bauhaus | 33,123 | 29,976 | 14,608 | 6,886 |
+| Koctas | 12,066 | 3,316 | 2,070 | 2,147 |
+| Nalburcuk | 19,376 | 19,040 | 13,999 | 2,053 |
+| Afeks | 13,165 | 12,222 | 5,434 | 2,346 |
+| Yapimaks | 10,734 | 8,330 | 995 | 1,744 |
+| Nalburtek | 6,747 | 5,164 | 2,333 | 827 |
+| Nalburadam | 2,840 | 2,297 | 2,288 | 805 |
+| SanatYapi | 7,243 | 1,526 | 5,386 | 823 |
+| LoyaMakina | 1,639 | 1,605 | 1,009 | 182 |
+| TasciYapi | 2,012 | 1,457 | 821 | 447 |
+| Ereyon | 3,566 | 1,328 | 354 | 494 |
+| HanCivata | 1,142 | 1,068 | 279 | 255 |
+| Yapiyoz | 972 | 673 | 708 | 135 |
+| FiltasYapi | 303 | 291 | 87 | 37 |
+| Hausmart | 485 | 237 | 382 | 66 |
+
 ## Shared code
 
 ### `common.py`: columns and saving

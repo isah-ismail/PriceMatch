@@ -175,3 +175,24 @@ Where they differ from the grocery files:
 Raw daily files (`data/cosmetics/raw/`): copied unchanged from `InflationItems/Datas/13_Personal_Care/Cosmetics/<Store>/`
 by `cosmetics_specs.py`. Same columns as the grocery ones (`category_number` `13` = personal care);
 Flormar's have `product_name`, `price` and `url` only.
+
+# Hardware and DIY store files: `data/construction/`
+
+Hardware and DIY stores (Bauhaus, Koctas, Nalburcuk, Afeks, Yapimaks, Nalburtek, Nalburadam, SanatYapi,
+LoyaMakina, TasciYapi, Ereyon, HanCivata, Yapiyoz, FiltasYapi, Hausmart) use the grocery columns, in the
+same three folders, the same way as the cosmetics files above. Written by `scrapers/construction_specs.py`
+from the inflation study's daily files only (no requests); prices by `price_match/build_price_sample.py`
+(`cosmetics_match()` with the `data/construction` folder).
+
+| Column | Hardware and DIY stores |
+|---|---|
+| `retailer` | One of the fifteen store names above |
+| `retailer_product_id` | The name as a link-style slug. One per name |
+| `brand` | Read from the start of the name, learned from these fifteen stores (see `scrapers/README.md`). Empty when no brand is found |
+| `barcode`, `category`, `url`, `image_url` | Always empty: the daily files do not have them |
+| `price` (price files) | `1.130,10`, `2.200,00TL` and `255,00 TL` are read as `1130.1`, `2200.0`, `255.0`. `0,00 TL` and `N/A` get no row |
+
+Raw daily files (`data/construction/raw/`): copied unchanged from
+`InflationItems/Datas/05_Furnishings/ConstructionSuppliesMarkets/<Store>/` by `construction_specs.py`,
+renamed `<store>_<date>.csv` where the study names them otherwise (Yapimaks, Ereyon, FiltasYapi).
+Columns `product_name`, `price`, `category_number`, `sub_category_number` (`0` where the study gave none).

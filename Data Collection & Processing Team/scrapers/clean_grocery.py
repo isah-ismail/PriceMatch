@@ -83,6 +83,11 @@ def show_size(amount, base):
     return f"{show(amount)} {base}"
 
 
+def unit_key(unit):
+    """A unit as UNITS writes it: 'LİTRE' -> 'litre' (a plain lower() gives 'li̇tre', with a dot)."""
+    return unit.replace("İ", "i").replace("I", "i").lower()
+
+
 def pack_size(name):
     """The pack size a name gives: {"size", "pack_count", "amount", "base_unit"}.
 
@@ -100,12 +105,12 @@ def pack_size(name):
     else:
         count = None
     if count:
-        factor, base = UNITS[unit.lower()]
+        factor, base = UNITS[unit_key(unit)]
         each = number(each_text) * factor
         return {"size": f"{count} x {show_size(each, base)}", "pack_count": str(count),
                 "amount": show(each * count), "base_unit": base}
     if measure:
-        factor, base = UNITS[measure.group(2).lower()]
+        factor, base = UNITS[unit_key(measure.group(2))]
         amount = number(measure.group(1)) * factor
         return {"size": show_size(amount, base), "pack_count": pieces.group(1) if pieces else "",
                 "amount": show(amount), "base_unit": base}
