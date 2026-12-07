@@ -1,0 +1,112 @@
+﻿listing_id,retailer,retailer_product_id,name,brand,barcode,animal,category,tuik_code,size,pack_count,amount,base_unit,url,image_url,quality_status,quality_reason,attributes,first_seen,last_seen
+GETIR-41c37ada00,Getir,41c37ada00,Cat's White Kokusuz Kedi Kumu (10 L),Cat's,,kedi,,0,10 L,,10000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-fcdba5c859,Getir,fcdba5c859,Cat's White Pudralı Kedi Kumu (10 L),Cat's,,kedi,,0,10 L,,10000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-99b717018c,Getir,99b717018c,Cat's White Sabunlu Kedi Kumu (5 L),Cat's,,kedi,,0,5 L,,5000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-da6037f430,Getir,da6037f430,Dreamies Sığırlı & Peynirli Kedi Ödül Maması (60 g),Dreamies,,kedi,,0,60 g,,60,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-595f9920e6,Getir,595f9920e6,Dreamies Tavuklu Kedi Ödül Maması (60 g),Dreamies,,kedi,,0,60 g,,60,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-44aa9896f9,Getir,44aa9896f9,Dört Mevsim Muhabbet Kuşu Yemi (400 g),Dört,,kuş,,0,400 g,,400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-6104ed96df,Getir,6104ed96df,FELIX Kedi Çorbası Sığır Etli (48 g),Felix,,kedi,,0,48 g,,48,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-fad63927d0,Getir,fad63927d0,FELIX Kedi Çorbası Sığır Etli (6 x 48 g),Felix,,kedi,,0,6 x 48 g,6,288,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-28798a81c8,Getir,28798a81c8,FELIX Kedi Çorbası Tavuklu (48 g),Felix,,kedi,,0,48 g,,48,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-9cc269b080,Getir,9cc269b080,FELIX Kedi Çorbası Tavuklu (6 x 48 g),Felix,,kedi,,0,6 x 48 g,6,288,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-b1b5721716,Getir,b1b5721716,Felix Doubly Delicious Çifte Lezzet Kuru Kedi Maması Balıklı (400 g),Felix,,kedi,,0,400 g,,400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-453d9699d6,Getir,453d9699d6,Felix Doubly Delicious Çifte Lezzet Kuru Kedi Maması Sığır Etli (400 g),Felix,,kedi,,0,400 g,,400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-6e452b56cb,Getir,6e452b56cb,Felix Somonlu Yaş Kedi Maması (85 g),Felix,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-c6f3fce434,Getir,c6f3fce434,Felix Tavuk Etli Yaş Yavru Kedi Maması (85 g),Felix,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-e72f417519,Getir,e72f417519,Felix Tavuklu Yaş Kedi Maması (85 g),Felix,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-9100198a67,Getir,9100198a67,Felix Ton Balıklı Pouch Yaş Kedi Maması (100 g),Felix,,kedi,,0,100 g,,100,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-993f7b743f,Getir,993f7b743f,Felix Ton Balıklı Yaş Yetişkin Kedi Maması (85 g),Felix,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-b0e4cf4bfa,Getir,b0e4cf4bfa,Felix Yavru Sığır Etli Yaş Kedi Maması (85 g),Felix,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-3f159eb12b,Getir,3f159eb12b,Friskies Somonlu Pouch Mama (85 g),Friskies,,,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-d85d53451f,Getir,d85d53451f,Friskies Sığırlı Pouch Mama (85 g),Friskies,,,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-31a70ab0a6,Getir,31a70ab0a6,Gimcat Kedi Ödül Puding (150 g),Gimcat,,kedi,,0,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-5ebe8a88f4,Getir,5ebe8a88f4,Gimcat Kedi Ödül Çubuğu Hindili (3 x 3 g),Gimcat,,kedi,,0,3 x 3 g,3,9,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-eebc754e2e,Getir,eebc754e2e,Gimcat Kedi Ödül Çubuğu Somonlu ve Morinalı (20 g),Gimcat,,kedi,,0,20 g,,20,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-bbb9b4eaad,Getir,bbb9b4eaad,Gimcat Kedi Ödülü Milk Latte Kedi Sütü (200 ml),Gimcat,,kedi,,0,200 ml,,200,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-7a002df150,Getir,7a002df150,Gimcat Malt Soft Extra Kedi Macunu Tüy Yumağı Engelleyici (100 g),Gimcat,,kedi,,0,100 g,,100,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-23cc08d74e,Getir,23cc08d74e,Gimcat Malt Soft Extra Kedi Macunu Tüy Yumağı Engelleyici (20 g),Gimcat,,kedi,,0,20 g,,20,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-4ad71bef23,Getir,4ad71bef23,Gimdog Köpekler İçin Doğal Çiğneme Kemiği (3 x 9 cm),Gimdog,,,,0,,,,,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-1f117647ff,Getir,1f117647ff,Gourmet Gold Kıyılmış Hindili Kedi Konservesi (85 g),Gourmet,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-54d5dfd7a7,Getir,54d5dfd7a7,Gourmet Gold Kıyılmış Sığır Etli Kedi Yaş Mama (85 g),Gourmet,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-fcfe21b970,Getir,fcfe21b970,Gourmet Gold Kıyılmış Ton Balıklı Kedi Yaş Mama (85 g),Gourmet,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-24819fac9a,Getir,24819fac9a,Gourmet Soup Royale Somonlu Kedi Çorbası (45 g),Gourmet,,kedi,,0,45 g,,45,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-05ef771030,Getir,05ef771030,Gourmet Soup Royale Sığır Etli Kedi Çorbası (45 g),Gourmet,,kedi,,0,45 g,,45,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-750f35c2d9,Getir,750f35c2d9,Jazzy Dardanel Konserve Kedi Maması Sığır Etli (400 g),Jazzy,,kedi,,0,400 g,,400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-4e424f142d,Getir,4e424f142d,Jazzy Dardanel Konserve Kedi Maması Sığır Etli (95 g),Jazzy,,kedi,,0,95 g,,95,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-52f6da599d,Getir,52f6da599d,Jazzy Dardanel Konserve Kedi Maması Tavuklu (400 g),Jazzy,,kedi,,0,400 g,,400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-0c7026fcd7,Getir,0c7026fcd7,Jazzy Dardanel Konserve Kedi Maması Tavuklu (95 g),Jazzy,,kedi,,0,95 g,,95,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-809ffebbb9,Getir,809ffebbb9,Jazzy Dardanel Konserve Kedi Maması Ton Balıklı (95 g),Jazzy,,kedi,,0,95 g,,95,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-985ff7a792,Getir,985ff7a792,Kito Dana Etli Taze Köpek Yemeği,Kito,,köpek,,0,,,,,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-0ee0238767,Getir,0ee0238767,Kito Doğal Besi Kuzu Etli Kısır Kedi Maması (2 Kg),Kito,,kedi,,0,2 kg,,2000,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-3f33de7b6b,Getir,3f33de7b6b,Kito Doğal Besi Kuzu Etli Yetişkin Mini Irk Köpek Maması (2.5 kg),Kito,,köpek,,0,2.5 kg,,2500,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-dbb6b1ab2b,Getir,dbb6b1ab2b,Kito Tavuk Etli Taze Köpek Yemeği,Kito,,köpek,,0,,,,,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-6df43c4f35,Getir,6df43c4f35,Köpek Maması Kabı (1 L),Köpek,,köpek,,0,1 L,,1000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-bad0feb769,Getir,bad0feb769,Lindo Cat Kedi Kumu Pudralı İnce Taneli (10 L),Lindo,,kedi,,0,10 L,,10000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-423f145f84,Getir,423f145f84,Lindo Cat Kedi Kumu Sabunlu İnce Taneli (5 L),Lindo,,kedi,,0,5 L,,5000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-f4b947075a,Getir,f4b947075a,Lindocat Advanced Karbonlu Fresh Kedi Kumu (8 L),Lindocat,,kedi,,0,8 L,,8000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-c95d0407b9,Getir,c95d0407b9,Lindocat Kokusuz Bentonit Kedi Kumu (10 L),Lindocat,,kedi,,0,10 L,,10000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-3ead41d50a,Getir,3ead41d50a,Mastercat Aktif Karbonlu Kedi Kumu (10 L),Mastercat,,kedi,,0,10 L,,10000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-9d4b81d049,Getir,9d4b81d049,Mastercat Marsilya Sabunlu Kedi Kumu (10 L),Mastercat,,kedi,,0,10 L,,10000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-bb6b1702d4,Getir,bb6b1702d4,Me-O Dana & Kuzu Etli Yaş Mama (80 g),Me-O,,,,0,80 g,,80,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-4b4e43bd8c,Getir,4b4e43bd8c,Me-O Delite Konserve Keçi Sütü ile Tavuk Püresi (80 g),Me-O,,,,0,80 g,,80,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-4217cd058c,Getir,4217cd058c,Me-O Delite Konserve Ton Balığı (80 g),Me-O,,,,0,80 g,,80,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-394a332f3f,Getir,394a332f3f,Me-O Delite Konserve Ton Balığı ve Sebzeler (80 g),Me-O,,,,0,80 g,,80,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-5e453f96e1,Getir,5e453f96e1,Me-O Deniz Tarağı & Ton Balığı Ödül Maması (60 g),Me-O,,,,0,60 g,,60,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-13f1373cc4,Getir,13f1373cc4,Me-O Kısırlaştırılmış Yaş Kedi Maması (80 g),Me-O,,kedi,,0,80 g,,80,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-986df4f8d5,Getir,986df4f8d5,Me-O Ton Balıklı Yavru Yaş Mama (80 g),Me-O,,,,0,80 g,,80,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-24d924aed0,Getir,24d924aed0,Me-O Ton Balıklı Yaş Mama (80 g),Me-O,,,,0,80 g,,80,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-e924c7c774,Getir,e924c7c774,Me-O Yengeçli Ödül Maması (60 g),Me-O,,,,0,60 g,,60,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-b0219234cc,Getir,b0219234cc,N&D Ancestral Grain Mini Kuzulu Yetişkin Köpek Maması (800 g),N&D,,köpek,,0,800 g,,800,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-8570c9f622,Getir,8570c9f622,N&D Ancestral Grain Tavuklu Kısırlaştırılmış Kedi Maması (300 g),N&D,,kedi,,0,300 g,,300,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-a6c38ab17e,Getir,a6c38ab17e,N&D Ancestral Kuzu Etli ve Yaban Mersinli Yetişkin Kedi Maması (300 g),N&D,,kedi,,0,300 g,,300,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-d76ffee9ec,Getir,d76ffee9ec,N&D Ocean Kedi Konserve Ton Balığı & Somon (70 g),N&D,,kedi,,0,70 g,,70,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-06b5f9b795,Getir,06b5f9b795,N&D Ocean Yetişkin Kedi Maması Morina Balığı (300 g),N&D,,kedi,,0,300 g,,300,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-65c4335678,Getir,65c4335678,N&D Prime Tahılsız Kuzulu Yetişkin Köpek Maması (800 g),N&D,,köpek,,0,800 g,,800,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-8257093808,Getir,8257093808,N&D Prime Tahılsız Tavuklu ve Narlı Yavru Kedi Maması (300 g),N&D,,kedi,,0,300 g,,300,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-cee7c500a4,Getir,cee7c500a4,N&D Pumpkin Tahılsız Kuzulu Yetişkin Köpek Maması (800 g),N&D,,köpek,,0,800 g,,800,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-4a5faf877e,Getir,4a5faf877e,Pedigree Biscrok Köpek Ödül Bisküvisi (200 g),Pedigree,,köpek,,0,200 g,,200,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-69669b4781,Getir,69669b4781,Pedigree Dentastix Köpek Ödül Maması (180 g),Pedigree,,köpek,,0,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-099976e63c,Getir,099976e63c,Pedigree Erişkin Küçük Irk Biftekli & Sebzeli Köpek Maması (2 kg),Pedigree,,köpek,,0,2 kg,,2000,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-ee449b3379,Getir,ee449b3379,Pedigree Erişkin Küçük Irk Biftekli & Sebzeli Köpek Maması (2 x 2 kg),Pedigree,,köpek,,0,2 x 2 kg,2,4000,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-78e73a856d,Getir,78e73a856d,Pedigree Konserve Sığır Etli Yetişkin Köpek Maması (400 g),Pedigree,,köpek,,0,400 g,,400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-7a39321e89,Getir,7a39321e89,Pedigree Ranchos Sığır Etli Köpek Ödül Maması (70 g),Pedigree,,köpek,,0,70 g,,70,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-b3d5d2144c,Getir,b3d5d2144c,Pedigree Sığır & Kuzu ve Hindili & Havuçlu Yetişkin Köpek Maması (4 x 100 g),Pedigree,,köpek,,0,4 x 100 g,4,400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-11a634311f,Getir,11a634311f,"Pedigree Sığırlı & Kümes Hayvanlı Yetişkin Köpek Maması (2 x 2,6 kg)",Pedigree,,köpek,,0,2 x 2.6 kg,2,5200,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-1665f14b4d,Getir,1665f14b4d,"Pedigree Sığırlı & Kümes Hayvanlı Yetişkin Köpek Maması (2,6 kg)",Pedigree,,köpek,,0,2.6 kg,,2600,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-466917682a,Getir,466917682a,"Perfect Fit Yetişkin Kedi Maması Sığırlı (1,4 kg)",Perfect,,kedi,,0,1.4 kg,,1400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-6867356c7e,Getir,6867356c7e,"Perfect Fit Yetişkin Kedi Maması Tavuklu (1,4 kg)",Perfect,,kedi,,0,1.4 kg,,1400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-9d05f237fd,Getir,9d05f237fd,Pisi Pisi Kedi Kumu İnce Taneli (12 L),Pisi,,kedi,,0,12 L,,12000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-8b52737b35,Getir,8b52737b35,Pisi Pisi Kedi Kumu İnce Taneli (6 L),Pisi,,kedi,,0,6 L,,6000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-67045b7414,Getir,67045b7414,Pisi Pisi Pudralı Kalın Taneli Kedi Kumu (12 L),Pisi,,kedi,,0,12 L,,12000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-4a3981ef73,Getir,4a3981ef73,Proline Bentonit Topaklanan Kedi Kumu (5 L),Proline,,kedi,,0932204,5 L,,5000,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-11-30
+GETIR-d6282be956,Getir,d6282be956,Proline Konserve Kuzu Etli Köpek Maması (415 g),Proline,,köpek,,0,415 g,,415,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-752932c87c,Getir,752932c87c,Proline Kuzu Etli ve Pirinçli Yetişkin Kedi Maması (500 g),Proline,,kedi,,0,500 g,,500,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-e8cac2d075,Getir,e8cac2d075,Proline Kuzu ve Pirinçli Köpek Maması (3 kg),Proline,,köpek,,0,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-56f92b005a,Getir,56f92b005a,Proline Tavuklu Yavru Kedi Maması (400 g),Proline,,kedi,,0,400 g,,400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-b8f630c02c,Getir,b8f630c02c,Proline Tavuklu Yavru Köpek Maması (3 kg),Proline,,köpek,,0,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-c931553aef,Getir,c931553aef,Purina ONE Somonlu Kısırlaştırılmış Kedi Maması (750 g),Purina,,kedi,,0,750 g,,750,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-e299ef0a9c,Getir,e299ef0a9c,Purina ONE Tavuklu Yavru Kuru Kedi Maması (750 g),Purina,,kedi,,0,750 g,,750,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-20f8a965e7,Getir,20f8a965e7,Purina One Junior Tavuklu & Balıklı Yavru Kuru Kedi Maması (800 g),Purina,,kedi,,0,800 g,,800,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-bd48901b26,Getir,bd48901b26,Purina One Junior Tavuklu Yavru Kuru Kedi Maması (200 g),Purina,,kedi,,0,200 g,,200,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-3a616514d3,Getir,3a616514d3,Purina One Junior Tavuklu Yavru Kuru Kedi Maması (800 g),Purina,,kedi,,0,800 g,,800,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-656d8a8872,Getir,656d8a8872,Purina One Kısır Sığır Etli Kedi Maması (800 g),Purina,,kedi,,0,800 g,,800,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-9c53436706,Getir,9c53436706,"Purina One Kısırlaştırılmış Kedi Maması Somonlu (1,5 kg)",Purina,,kedi,,0,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-6d541640f2,Getir,6d541640f2,Purina One Kısırlaştırılmış Kedi Maması Somonlu (200 g),Purina,,kedi,,0,200 g,,200,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-099d86fae3,Getir,099d86fae3,Purina One Kısırlaştırılmış Kedi Maması Somonlu (800 g),Purina,,kedi,,0,800 g,,800,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-cdccc8c003,Getir,cdccc8c003,Purina One Kısırlaştırılmış Kedi Maması Sığır Etli (200 g),Purina,,kedi,,0,200 g,,200,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-7742a4a07c,Getir,7742a4a07c,Purina One Kısırlaştırılmış Kedi Maması Sığır Etli (800 g),Purina,,kedi,,0,800 g,,800,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-0d8ff8be9e,Getir,0d8ff8be9e,Purina One Sığır Etli Yetişkin Kedi Maması (1.5 kg),Purina,,kedi,,0,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-82b139449c,Getir,82b139449c,"Purina One Yetişkin Tavuk Etli Kedi Maması (1,5 kg)",Purina,,kedi,,0,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-baf8b2ac2b,Getir,baf8b2ac2b,Sheba Fresh & Fine Balık Seçkisi (6 x 50 g),Sheba,,balık,,0,6 x 50 g,6,300,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-f4f99effa9,Getir,f4f99effa9,Sheba Fresh & Fine Kümes Hayvanları Seçkisi (6 x 50 g),Sheba,,,,0,6 x 50 g,6,300,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-b36d55c6b1,Getir,b36d55c6b1,"Trendline Kristal Kedi Kumu (3,6 L)",Trendline,,kedi,,0,3.6 L,,3600,ml,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-2f829bc6fc,Getir,2f829bc6fc,Whiskas Biftekli Kedi Maması (300 g),Whiskas,,kedi,,0,300 g,,300,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-a046058c90,Getir,a046058c90,Whiskas Junior Tavuklu Kedi Maması (300 g),Whiskas,,kedi,,0,300 g,,300,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-99207ce087,Getir,99207ce087,Whiskas Konserve Sığır Etli Kedi Maması (400 g),Whiskas,,kedi,,0,400 g,,400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-0d79893bca,Getir,0d79893bca,Whiskas Konserve Tavuk Kedi Maması (400 g),Whiskas,,kedi,,0,400 g,,400,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-c8df094a09,Getir,c8df094a09,Whiskas Kümes Hayvanlı Yaş Yavru Kedi Maması (85 g),Whiskas,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-412f138164,Getir,412f138164,Whiskas Somon Balıklı Yaş Kedi Maması (100 g),Whiskas,,kedi,,0,100 g,,100,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-789e33a5e6,Getir,789e33a5e6,Whiskas Somon Balıklı Yaş Kedi Maması (85 g),Whiskas,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-7f09194870,Getir,7f09194870,Whiskas Sığır Etli Yaş Kedi Maması (100 g),Whiskas,,kedi,,0,100 g,,100,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-12a267af7e,Getir,12a267af7e,Whiskas Sığır Etli Yaş Kedi Maması (85 g),Whiskas,,kedi,,0,85 g,,85,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05
+GETIR-9c61f3f179,Getir,9c61f3f179,Whiskas Yavru Kedi Tavuklu Kedi Maması (300 g),Whiskas,,kedi,,0,300 g,,300,g,,,ok,,"{""source"": ""name""}",2026-11-28,2026-12-05

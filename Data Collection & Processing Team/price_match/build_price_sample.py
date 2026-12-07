@@ -1,5 +1,6 @@
 from pathlib import Path
 import html
+import hashlib
 import logging
 import re
 import pandas as pd
@@ -12,6 +13,7 @@ SPECS = TECH / "clean"
 OUT = TECH / "prices"
 GROCERY = TEAM_ROOT / "data/grocery"
 COSMETICS = TEAM_ROOT / "data/cosmetics"
+PET = TEAM_ROOT / "data/pet"
 LOGS = TEAM_ROOT / "logs"
 
 log = logging.getLogger("build_price_sample")
@@ -28,6 +30,13 @@ GROCERY_SPEC_COLUMNS = ["listing_id", "retailer_product_id", "name", "brand", "b
 # amount and base_unit (the pack's total in g, ml or pieces) give the price per kg or litre.
 GROCERY_OUTPUT_COLUMNS = ["listing_id", "retailer", "retailer_product_id", "date", "price", "currency",
                           "name", "brand", "barcode", "size", "amount", "base_unit", "url"]
+
+
+PET_SPEC_COLUMNS = ["listing_id", "retailer_product_id", "name", "brand", "barcode", "animal", "size",
+                    "amount", "base_unit", "url", "image_url", "quality_status"]
+
+PET_OUTPUT_COLUMNS = ["listing_id", "retailer", "retailer_product_id", "date", "price", "currency",
+                      "name", "brand", "barcode", "animal", "size", "amount", "base_unit", "url", "image_url"]
 
 
 def latest_raw_file(file_prefix, raw= RAW):
@@ -303,14 +312,14 @@ def cosmetics_price(price):
     return pd.to_numeric(text, errors= "coerce")
 
 
-def cosmetics_match(retailer, file_prefix, folder= COSMETICS):
-    # Same as grocery_match: the cosmetics daily files are joined through the name too
-    # (scrapers/cosmetics_specs.py makes one id per name)
-    specs_file = folder / "clean" / f"{retailer.lower()}_specs.csv"
+def cosmetics_match(retailer, file_prefix):
+    # Same as grocery_match: the cosmetics daily files have no id either, so a price is linked
+    # through its name (scrapers/cosmetics_specs.py makes one id per name)
+    specs_file = COSMETICS / "clean" / f"{retailer.lower()}_specs.csv"
     if not specs_file.exists():
-        log.warning("%s: no %s yet (run scrapers/%s_specs.py first); skipped", retailer, specs_file.name, folder.name)
+        log.warning("%s: no %s yet (run scrapers/cosmetics_specs.py first); skipped", retailer, specs_file.name)
         return
-    date, path = latest_raw_file(file_prefix, folder / "raw")
+    date, path = latest_raw_file(file_prefix, COSMETICS / "raw")
     log.info("%s %s %s", retailer, date, path.name)
 
     day = pd.read_csv(path, dtype= str, encoding= "utf-8-sig", usecols=["product_name", "price"])
@@ -337,7 +346,49 @@ def cosmetics_match(retailer, file_prefix, folder= COSMETICS):
     day = day.sort_values("price").drop_duplicates("listing_id")
     log.info("One price per product: %s", len(day))
 
-    save(day, retailer, date, folder / "prices", GROCERY_OUTPUT_COLUMNS)
+    save(day, retailer, date, COSMETICS / "prices", GROCERY_OUTPUT_COLUMNS)
+
+
+def pet_name_id(name):
+    # Same id as scrapers/pet.py name_id(): 10 hex digits of the md5 of the name, whitespace collapsed
+    return hashlib.md5(" ".join(name.split()).encode("utf-8")).hexdigest()[:10]
+
+
+def pet_match(retailer, file_prefix):
+    # Pet daily files: Petlebi has product_id (from 2026-11-06); the other stores have only
+    # the name, so their id is the hash of the name (the same one the spec scraper uses)
+    specs_file = PET / "clean" / f"{retailer.lower()}_specs.csv"
+    if not specs_file.exists():
+        log.warning("%s: no %s yet (run its spec scraper first); skipped", retailer, specs_file.name)
+        return
+    date, path = latest_raw_file(file_prefix, PET / "raw")
+    log.info("%s %s %s", retailer, date, path.name)
+
+    day = pd.read_csv(path, dtype= str, encoding= "utf-8-sig")
+    if "product_id" in day.columns:
+        day["retailer_product_id"] = day["product_id"].str.strip()
+    else:
+        day["retailer_product_id"] = day["product_name"].map(pet_name_id)
+    day = day[["retailer_product_id", "price"]]
+    day["price"] = pd.to_numeric(day["price"], errors= "coerce")
+    log.info("Beginning item count: %s", len(day))
+
+    day = day[day["price"] > 0]
+    log.info("Valid priced items: %s", len(day))
+
+    # one row per product: a name (or id) listed twice on the same day keeps its first price
+    day = day.drop_duplicates("retailer_product_id")
+
+    specs = pd.read_csv(specs_file, dtype= str, encoding= "utf-8-sig")
+    specs = specs[PET_SPEC_COLUMNS]
+
+    day = day.merge(specs, on= "retailer_product_id", how= "inner")
+    log.info("Items found in the spec file: %s", len(day))
+
+    day = day[day["quality_status"] == "ok"]
+    log.info("Products: %s", len(day))
+
+    save(day, retailer, date, PET / "prices", PET_OUTPUT_COLUMNS)
 
 
 def main():
@@ -376,6 +427,11 @@ def main():
     cosmetics_match("LOccitane", "LOccitane")
     cosmetics_match("Pazarium", "pazarium")
     cosmetics_match("Avon", "avon")
+    pet_match("Petlebi", "petlebi")
+    pet_match("Petzzshop", "petzzshop")
+    pet_match("Petchef", "petchef")
+    pet_match("TemizMama", "temizmama")
+    pet_match("Getir", "getir")
     log.info("Run finished")
 
 

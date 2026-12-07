@@ -1,0 +1,360 @@
+﻿listing_id,retailer,retailer_product_id,name,brand,barcode,animal,category,tuik_code,size,pack_count,amount,base_unit,url,image_url,quality_status,quality_reason,attributes,first_seen,last_seen
+PETCHEF-850492c7f9,Petchef,850492c7f9,PetChef Aioli Soslu Raw Ördek Kafası (1500 Gr),PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-13a7c563db,Petchef,13a7c563db,PetChef Badem Köpek Porselen Mama Kasesi 14 Cm,PetChef,,köpek,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-332581bc07,Petchef,332581bc07,PetChef Badem Köpek Porselen Mama Kasesi 17 Cm,PetChef,,köpek,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-4693afd0d6,Petchef,4693afd0d6,PetChef Bambam Köpek Porselen Mama Kasesi 14 Cm,PetChef,,köpek,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-686486cc42,Petchef,686486cc42,PetChef Bağırsak Destek & Intesti Vital Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ee8e78b439,Petchef,ee8e78b439,PetChef Bağırsak Destek & Intesti Vital Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-5d77ebb48b,Petchef,5d77ebb48b,PetChef Bağırsak Destek & Intesti Vital Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-21d3b381a1,Petchef,21d3b381a1,PetChef Bağırsak Destek & Intesti Vital Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b1d2d285f3,Petchef,b1d2d285f3,PetChef Bağırsak Destek & Intesti Vital Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-10a02b734b,Petchef,10a02b734b,PetChef Bonny Köpek Porselen Mama Kasesi 14 Cm,PetChef,,köpek,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1b36230e11,Petchef,1b36230e11,PetChef Böbrek Destek & Renal Vital Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e94822cf43,Petchef,e94822cf43,PetChef Böbrek Destek & Renal Vital Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a4e4c98c61,Petchef,a4e4c98c61,PetChef Böbrek Destek & Renal Vital Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8b92509347,Petchef,8b92509347,PetChef Böbrek Destek & Renal Vital Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7ae69899fc,Petchef,7ae69899fc,PetChef Böbrek Destek & Renal Vital Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-4139c5b72a,Petchef,4139c5b72a,PetChef Böbrek Struvit Destek & Struvite Vital Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2a201d190a,Petchef,2a201d190a,PetChef Böbrek Struvit Destek & Struvite Vital Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3235b6983f,Petchef,3235b6983f,PetChef Böbrek Struvit Destek & Struvite Vital Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-74ef4a079a,Petchef,74ef4a079a,PetChef Böbrek Struvit Destek & Struvite Vital Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-0e835b7313,Petchef,0e835b7313,PetChef Böbrek Struvit Destek & Struvite Vital Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-cd86873239,Petchef,cd86873239,PetChef Chef'in Tadım Menüsü Cooked (Pişmiş) 4000 Gr.(8x500 Gr.),PetChef,,,,0932201,4 kg,,4000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-43ea493f59,Petchef,43ea493f59,PetChef Chef'in Tadım Menüsü Raw Barf (Çiğ) 4.000 Gr.(8x500 Gr),PetChef,,,,0932201,4 g,,4,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-9bce125d35,Petchef,9bce125d35,PetChef Chef'in Tadım Menüsü Raw Barf Kedi,PetChef,,kedi,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a5fe6ef827,Petchef,a5fe6ef827,PetChef Chefin Tadım Menüsü Cooked (Pişmiş) 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a41bb67ff5,Petchef,a41bb67ff5,PetChef Chefin Tadım Menüsü Cooked (Pişmiş) 18 KG,PetChef,,,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2cc88a1ca0,Petchef,2cc88a1ca0,PetChef Chefin Tadım Menüsü Cooked (Pişmiş) 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3ebab78e69,Petchef,3ebab78e69,PetChef Chefin Tadım Menüsü Hipoalerjenik Fresh Galantin 12 Kg,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2f07466818,Petchef,2f07466818,PetChef Chefin Tadım Menüsü Hipoalerjenik Fresh Galantin 3 Kg (6x500 gr),PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-9095479472,Petchef,9095479472,PetChef Chefin Tadım Menüsü Hipoalerjenik Fresh Galantin Kedi 3 Kg (6x500 gr),PetChef,,kedi,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-12-01,2026-12-04
+PETCHEF-39e4429d4a,Petchef,39e4429d4a,PetChef Cooked (Pişmiş) Chef'in Tadım Menüsü Kedi,PetChef,,kedi,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-c0b997e938,Petchef,c0b997e938,"PetChef Cooked (Pişmiş) Dana Etli, Enginarlı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e67523199d,Petchef,e67523199d,"PetChef Cooked (Pişmiş) Dana Etli, Enginarlı Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e03d884e0d,Petchef,e03d884e0d,"PetChef Cooked (Pişmiş) Dana Etli, Enginarlı Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b15432096b,Petchef,b15432096b,"PetChef Cooked (Pişmiş) Dana Etli, Enginarlı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d5cb5d216f,Petchef,d5cb5d216f,"PetChef Cooked (Pişmiş) Dana Etli, Enginarlı Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-db53420f21,Petchef,db53420f21,"PetChef Cooked (Pişmiş) Dana Etli, Enginarlı Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a68b37b3f2,Petchef,a68b37b3f2,"PetChef Cooked (Pişmiş) Dana Etli, Enginarlı Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d2bed197d1,Petchef,d2bed197d1,PetChef Cooked (Pişmiş) Hindi Etli Kedi Tarif 1.500 Gr (3x500 Gr.),PetChef,,kedi,,0932201,1.5 g,,1.5,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-11-30
+PETCHEF-90727648a8,Petchef,90727648a8,PetChef Cooked (Pişmiş) Hindi Etli Tarif Kedi 1.500 Gr (3x500 Gr.),PetChef,,kedi,,0932201,1.5 g,,1.5,g,,,ok,,"{""source"": ""name""}",2026-12-01,2026-12-04
+PETCHEF-04c34b029b,Petchef,04c34b029b,"PetChef Cooked (Pişmiş) Hindi Etli, Kuşkonmazlı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a0ac93f50a,Petchef,a0ac93f50a,"PetChef Cooked (Pişmiş) Hindi Etli, Kuşkonmazlı Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ce271d930a,Petchef,ce271d930a,"PetChef Cooked (Pişmiş) Hindi Etli, Kuşkonmazlı Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-49438040ad,Petchef,49438040ad,"PetChef Cooked (Pişmiş) Hindi Etli, Kuşkonmazlı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f0df60e463,Petchef,f0df60e463,"PetChef Cooked (Pişmiş) Hindi Etli, Kuşkonmazlı Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-36d730da2d,Petchef,36d730da2d,"PetChef Cooked (Pişmiş) Hindi Etli, Kuşkonmazlı Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-265ef7902c,Petchef,265ef7902c,"PetChef Cooked (Pişmiş) Hindi Etli, Kuşkonmazlı Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ab186641d6,Petchef,ab186641d6,PetChef Cooked (Pişmiş) Kuzu Etli Kedi Tarif 1.500 Gr (3x500 Gr),PetChef,,kedi,,0932201,1.5 g,,1.5,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-51a161afe6,Petchef,51a161afe6,"PetChef Cooked (Pişmiş) Kuzu Etli, Balkabaklı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2bbec443b6,Petchef,2bbec443b6,"PetChef Cooked (Pişmiş) Kuzu Etli, Balkabaklı Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f9350d5ac6,Petchef,f9350d5ac6,"PetChef Cooked (Pişmiş) Kuzu Etli, Balkabaklı Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7e94f5794a,Petchef,7e94f5794a,"PetChef Cooked (Pişmiş) Kuzu Etli, Balkabaklı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-89d9f00abd,Petchef,89d9f00abd,"PetChef Cooked (Pişmiş) Kuzu Etli, Balkabaklı Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-594d651a09,Petchef,594d651a09,"PetChef Cooked (Pişmiş) Kuzu Etli, Balkabaklı Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-bb6531f5fd,Petchef,bb6531f5fd,"PetChef Cooked (Pişmiş) Kuzu Etli, Balkabaklı Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-c505dc7697,Petchef,c505dc7697,PetChef Cooked (Pişmiş) Somon Etli Kedi Tarif 1.500 Gr (3x500 Gr),PetChef,,kedi,,0932201,1.5 g,,1.5,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f67e858fe5,Petchef,f67e858fe5,"PetChef Cooked (Pişmiş) Somon Etli, Rezeneli Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-dae798e04b,Petchef,dae798e04b,"PetChef Cooked (Pişmiş) Somon Etli, Rezeneli Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-aa6bcbceff,Petchef,aa6bcbceff,"PetChef Cooked (Pişmiş) Somon Etli, Rezeneli Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-fbbf3fcbd5,Petchef,fbbf3fcbd5,"PetChef Cooked (Pişmiş) Somon Etli, Rezeneli Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3e5dfdadf5,Petchef,3e5dfdadf5,"PetChef Cooked (Pişmiş) Somon Etli, Rezeneli Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-99b6f0aafb,Petchef,99b6f0aafb,"PetChef Cooked (Pişmiş) Somon Etli, Rezeneli Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-4e953a66a8,Petchef,4e953a66a8,"PetChef Cooked (Pişmiş) Somon Etli, Rezeneli Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-78536bcb57,Petchef,78536bcb57,"PetChef Cooked (Pişmiş) Surf&Turf Etli, Brokoli, Ananaslı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3eae12cca4,Petchef,3eae12cca4,"PetChef Cooked (Pişmiş) Surf&Turf Etli, Brokoli, Ananaslı Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-67db867e3a,Petchef,67db867e3a,"PetChef Cooked (Pişmiş) Surf&Turf Etli, Brokoli, Ananaslı Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7e81507547,Petchef,7e81507547,"PetChef Cooked (Pişmiş) Surf&Turf Etli, Brokoli, Ananaslı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-22411ac54d,Petchef,22411ac54d,"PetChef Cooked (Pişmiş) Surf&Turf Etli, Brokoli, Ananaslı Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-74007a2c70,Petchef,74007a2c70,"PetChef Cooked (Pişmiş) Surf&Turf Etli, Brokoli, Ananaslı Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-dcd4f205dc,Petchef,dcd4f205dc,"PetChef Cooked (Pişmiş) Surf&Turf Etli, Brokoli, Ananaslı Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-974286c7d6,Petchef,974286c7d6,PetChef Cooked (Pişmiş) Tavuk Etli Kedi Tarif 1.500 Gr (3x500 Gr.),PetChef,,kedi,,0932201,1.5 g,,1.5,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-75dc112ef6,Petchef,75dc112ef6,"PetChef Cooked (Pişmiş) Tavuk Etli, Enginarlı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-70476d3eda,Petchef,70476d3eda,"PetChef Cooked (Pişmiş) Tavuk Etli, Enginarlı Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-bb26471d9c,Petchef,bb26471d9c,"PetChef Cooked (Pişmiş) Tavuk Etli, Enginarlı Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-795a76d665,Petchef,795a76d665,"PetChef Cooked (Pişmiş) Tavuk Etli, Enginarlı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2c63974226,Petchef,2c63974226,"PetChef Cooked (Pişmiş) Tavuk Etli, Enginarlı Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-bce91d828b,Petchef,bce91d828b,"PetChef Cooked (Pişmiş) Tavuk Etli, Enginarlı Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a6c1af1bdf,Petchef,a6c1af1bdf,"PetChef Cooked (Pişmiş) Tavuk Etli, Enginarlı Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-0fe4792937,Petchef,0fe4792937,"PetChef Cooked (Pişmiş) Tavşan Etli, Yeşil Fasulyeli Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-9381890870,Petchef,9381890870,"PetChef Cooked (Pişmiş) Tavşan Etli, Yeşil Fasulyeli Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-08e4692e86,Petchef,08e4692e86,"PetChef Cooked (Pişmiş) Tavşan Etli, Yeşil Fasulyeli Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d2fd053b4f,Petchef,d2fd053b4f,"PetChef Cooked (Pişmiş) Tavşan Etli, Yeşil Fasulyeli Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f8eb94dd57,Petchef,f8eb94dd57,"PetChef Cooked (Pişmiş) Tavşan Etli, Yeşil Fasulyeli Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b83a3317df,Petchef,b83a3317df,"PetChef Cooked (Pişmiş) Tavşan Etli, Yeşil Fasulyeli Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ff1c99b01b,Petchef,ff1c99b01b,"PetChef Cooked (Pişmiş) Tavşan Etli, Yeşil Fasulyeli Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a9fa298552,Petchef,a9fa298552,"PetChef Cooked (Pişmiş) Ördek Etli Kale Otlu, Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b9bc617c46,Petchef,b9bc617c46,"PetChef Cooked (Pişmiş) Ördek Etli Kale Otlu, Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-99dc431ba7,Petchef,99dc431ba7,"PetChef Cooked (Pişmiş) Ördek Etli Kale Otlu, Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-6f1c6e20cf,Petchef,6f1c6e20cf,"PetChef Cooked (Pişmiş) Ördek Etli Kale Otlu, Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-dd734d2202,Petchef,dd734d2202,"PetChef Cooked (Pişmiş) Ördek Etli Kale Otlu, Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-93f868f3af,Petchef,93f868f3af,"PetChef Cooked (Pişmiş) Ördek Etli Kale Otlu, Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e9e6fa5c8b,Petchef,e9e6fa5c8b,"PetChef Cooked (Pişmiş) Ördek Etli Kale Otlu, Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f2318658ce,Petchef,f2318658ce,PetChef Daisy Köpek Porselen Mama Kasesi 14 Cm,PetChef,,köpek,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-24fc9b8128,Petchef,24fc9b8128,PetChef Daisy Köpek Porselen Mama Kasesi 17 Cm,PetChef,,köpek,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-95860bd1cf,Petchef,95860bd1cf,PetChef Derma Destek & Derma Vital Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-652c6dee8e,Petchef,652c6dee8e,PetChef Derma Destek & Derma Vital Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2abf23cc58,Petchef,2abf23cc58,PetChef Derma Destek & Derma Vital Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-287cdb970f,Petchef,287cdb970f,PetChef Derma Destek & Derma Vital Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-9ca12f7cf2,Petchef,9ca12f7cf2,PetChef Derma Destek & Derma Vital Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-29c9f88904,Petchef,29c9f88904,PetChef Diyabetik Destek & Glyco Vital Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-13355dadd3,Petchef,13355dadd3,PetChef Diyabetik Destek & Glyco Vital Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-0ac88a597f,Petchef,0ac88a597f,PetChef Diyabetik Destek & Glyco Vital Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8ad18180d4,Petchef,8ad18180d4,PetChef Diyabetik Destek & Glyco Vital Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1f6d3c54bd,Petchef,1f6d3c54bd,PetChef Diyabetik Destek & Glyco Vital Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-6d517bac83,Petchef,6d517bac83,PetChef Duman Kedi Porselen Mama Kasesi 12 Cm,PetChef,,kedi,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f156231732,Petchef,f156231732,PetChef Fresh Alex Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f0cba323e7,Petchef,f0cba323e7,PetChef Fresh Balım Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a6eede4898,Petchef,a6eede4898,PetChef Fresh Bella Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1859bd90d3,Petchef,1859bd90d3,PetChef Fresh Bety Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7592d6e504,Petchef,7592d6e504,PetChef Fresh Bond Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d6febe670b,Petchef,d6febe670b,PetChef Fresh Boo Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-fd21204199,Petchef,fd21204199,PetChef Fresh Carlo Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8713a7898c,Petchef,8713a7898c,PetChef Fresh Coco Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-dbae0decea,Petchef,dbae0decea,PetChef Fresh Dark Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b6fe0ca574,Petchef,b6fe0ca574,PetChef Fresh Dodo Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7016e373b6,Petchef,7016e373b6,"PetChef Fresh Galantin Dana Etli, Ispanaklı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-20b51ab1b7,Petchef,20b51ab1b7,"PetChef Fresh Galantin Dana Etli, Ispanaklı Tarif Büyük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e9493b6283,Petchef,e9493b6283,"PetChef Fresh Galantin Dana Etli, Ispanaklı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8731866065,Petchef,8731866065,"PetChef Fresh Galantin Dana Etli, Ispanaklı Tarif Küçük Irk Köpek 2500 Gr (5x500 gr)",PetChef,,köpek,,0932201,2.5 kg,,2500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8428c01b4d,Petchef,8428c01b4d,"PetChef Fresh Galantin Hindi Etli, Balkabağı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-72cbf81608,Petchef,72cbf81608,"PetChef Fresh Galantin Hindi Etli, Balkabağı Tarif Büyük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-fe61e50674,Petchef,fe61e50674,"PetChef Fresh Galantin Hindi Etli, Balkabağı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-0d49138bb6,Petchef,0d49138bb6,"PetChef Fresh Galantin Hindi Etli, Balkabağı Tarif Küçük Irk Köpek 2500 Gr (5x500 gr)",PetChef,,köpek,,0932201,2.5 kg,,2500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-95d11a5602,Petchef,95d11a5602,"PetChef Fresh Galantin Kuzu Etli, Kuşkonmaz Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-363c7d5cb3,Petchef,363c7d5cb3,"PetChef Fresh Galantin Kuzu Etli, Kuşkonmaz Tarif Büyük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f750947cb1,Petchef,f750947cb1,"PetChef Fresh Galantin Kuzu Etli, Kuşkonmaz Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-c527462101,Petchef,c527462101,"PetChef Fresh Galantin Kuzu Etli, Kuşkonmazlı Tarif Küçük Irk Köpek 2500 Gr (5x500 gr)",PetChef,,köpek,,0932201,2.5 kg,,2500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-de4abc382e,Petchef,de4abc382e,"PetChef Fresh Galantin Surf&Turf Etli, Brokoli, Ananas Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-bab0003867,Petchef,bab0003867,"PetChef Fresh Galantin Surf&Turf Etli, Brokoli, Ananas Tarif Büyük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d94773ef2f,Petchef,d94773ef2f,"PetChef Fresh Galantin Surf&Turf Etli, Brokoli, Ananas Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-72499c1fc5,Petchef,72499c1fc5,"PetChef Fresh Galantin Surf&Turf Etli, Brokoli, Ananas Tarif Küçük Irk Köpek 2500 Gr (5x500 gr)",PetChef,,köpek,,0932201,2.5 kg,,2500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d98fedbb1b,Petchef,d98fedbb1b,PetChef Fresh Goji Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-c3a0e4b666,Petchef,c3a0e4b666,PetChef Fresh Gourmet Altın Macun Balkabağı Pesto Tarif 180 Gr 1 Adet,PetChef,,,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-11-30
+PETCHEF-f2c9251978,Petchef,f2c9251978,PetChef Fresh Gourmet Altın Macun Balkabağı Pesto Tarif 180 Gr 12 Adet,PetChef,,,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b879201503,Petchef,b879201503,PetChef Fresh Gourmet Altın Macun Balkabağı Pesto Tarif 180 Gr 4 Adet,PetChef,,,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-c4d4f8d74c,Petchef,c4d4f8d74c,PetChef Fresh Gourmet Altın Macun Balkabağı Pesto Tarif 180 Gr 8 Adet,PetChef,,,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-85473848f5,Petchef,85473848f5,PetChef Fresh Gourmet Altın Macun Biscotti Tarif 180 Gr,PetChef,,,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-eb65cc5712,Petchef,eb65cc5712,PetChef Fresh Gourmet Chef Cooked Hindi Boyun Steak Tarif 1500.Gr,PetChef,,,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d474161140,Petchef,d474161140,PetChef Fresh Gourmet Dog Frankfurter Sosis Tarif 3'lü Paket 1.500 Gr,PetChef,,,,0932201,1.5 g,3,1.5,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-697aa8eb1e,Petchef,697aa8eb1e,PetChef Fresh Gourmet Farce T. Bone Tarif Büyük Irk 1’Paket 1000 Gr,PetChef,,,,0932201,1 kg,,1000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-11-23
+PETCHEF-c362174b6f,Petchef,c362174b6f,PetChef Fresh Gourmet Farce T. Bone Tarif Küçük Irk 1’Paket 1000 Gr,PetChef,,,,0932201,1 kg,,1000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-11-30
+PETCHEF-1e00ac848e,Petchef,1e00ac848e,PetChef Fresh Gourmet Fıstık Ezmesi Butter Krem Tarif 180 Gr 1 Adet,PetChef,,,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-845e1858e5,Petchef,845e1858e5,PetChef Fresh Gourmet Fıstık Ezmesi Butter Krem Tarif 180 Gr 4 Adet,PetChef,,,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-359289ff64,Petchef,359289ff64,PetChef Fresh Gourmet Fıstık Ezmesi Butter Krem Tarif 180 Gr 6 Adet,PetChef,,,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-abba6a6e05,Petchef,abba6a6e05,PetChef Fresh Gourmet Hindi Etli Balkabaklı Çorba Tarif 12'li Set,PetChef,,,,0932201,12 adet,12,12,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-fc6da6b70a,Petchef,fc6da6b70a,PetChef Fresh Gourmet Hipoalerjenik Hindistan Cevizi Yağı Tarif 150 Gr 1 Adet,PetChef,,,,0932204,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d3e5ca0d5f,Petchef,d3e5ca0d5f,PetChef Fresh Gourmet Hipoalerjenik Hindistan Cevizi Yağı Tarif 150 Gr 4 Adet,PetChef,,,,0932204,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-70a3c58828,Petchef,70a3c58828,PetChef Fresh Gourmet Hipoalerjenik Hindistan Cevizi Yağı Tarif 150 Gr 6 Adet,PetChef,,,,0932204,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a9b05b4da9,Petchef,a9b05b4da9,PetChef Fresh Gourmet Kalsiyum Eklem Yumurta Kabuğu Tozu 350 Gr,PetChef,,,,0932204,350 g,,350,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-5753674a71,Petchef,5753674a71,PetChef Fresh Gourmet Kolajen Kelle Paça Suyu Tarif 500 Gr 3 Adet,PetChef,,,,0932201,500 g,,500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-294e32d70a,Petchef,294e32d70a,PetChef Fresh Gourmet Kolajen Takviyesi Balık Suyu Tarif 500 Gr 3 Adet,PetChef,,balık,,0932204,500 g,,500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-0b1d667770,Petchef,0b1d667770,PetChef Fresh Gourmet Norveç Somon Yağı 450 ml Soğuk Sıkım,PetChef,,,,0932204,450 ml,,450,ml,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-510718df16,Petchef,510718df16,PetChef Fresh Gourmet Patisserie Bruee Pup Cake,PetChef,,,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-00768dc7c2,Petchef,00768dc7c2,PetChef Fresh Gourmet Patisserie Deiro Pup Cake,PetChef,,,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-954d5f1d92,Petchef,954d5f1d92,PetChef Fresh Gourmet Patisserie Flam Pup Cake,PetChef,,,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f9c3b03bf6,Petchef,f9c3b03bf6,PetChef Fresh Gourmet Pöç Etli Pancarlı Çorba Tarif 12'li Set,PetChef,,,,0932201,12 adet,12,12,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2fd8433bbc,Petchef,2fd8433bbc,PetChef Fresh Gourmet Raw Hindi Boyun Steak Tarif 1500.Gr,PetChef,,,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-9da9652c0a,Petchef,9da9652c0a,PetChef Fresh Gourmet Tavşan Ciğeri Pâté Tarif 180 Gr 1 Adet,PetChef,,kemirgen,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ea64fcbfa7,Petchef,ea64fcbfa7,PetChef Fresh Gourmet Tavşan Ciğeri Pâté Tarif 180 Gr 4 Adet,PetChef,,kemirgen,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-920a0176b7,Petchef,920a0176b7,PetChef Fresh Gourmet Tavşan Ciğeri Pâté Tarif 180 Gr 6 Adet,PetChef,,kemirgen,,0932201,180 g,,180,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2cd0f7c827,Petchef,2cd0f7c827,PetChef Fresh Hipoalerjenik Dana Galantin 1500 Gr (3x500 gr),PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-11-30
+PETCHEF-e40026aebe,Petchef,e40026aebe,PetChef Fresh Hipoalerjenik Dana Galantin Kedi 1500 Gr (3x500 gr),PetChef,,kedi,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-12-01,2026-12-04
+PETCHEF-4cd5f82592,Petchef,4cd5f82592,PetChef Fresh Hipoalerjenik Hindi Galantin 1500 Gr (3x500 gr),PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-11-30
+PETCHEF-72821ea4ba,Petchef,72821ea4ba,PetChef Fresh Hipoalerjenik Hindi Galantin Kedi 1500 Gr (3x500 gr),PetChef,,kedi,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-12-01,2026-12-04
+PETCHEF-a8ccbfedcb,Petchef,a8ccbfedcb,PetChef Fresh Hipoalerjenik Kuzu Galantin 1500 Gr (3x500 gr),PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-11-30
+PETCHEF-014a7f66ac,Petchef,014a7f66ac,PetChef Fresh Hipoalerjenik Kuzu Galantin Kedi 1500 Gr (3x500 gr),PetChef,,kedi,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-12-01,2026-12-04
+PETCHEF-35d6ea9947,Petchef,35d6ea9947,PetChef Fresh Hipoalerjenik Surf & Turf Galantin 1500 Gr (3x500 gr),PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-11-30
+PETCHEF-1ed957621e,Petchef,1ed957621e,PetChef Fresh Hipoalerjenik Surf & Turf Galantin Kedi 1500 Gr (3x500 gr),PetChef,,kedi,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-12-01,2026-12-04
+PETCHEF-5ea8946cb1,Petchef,5ea8946cb1,PetChef Fresh Jack Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2aebd56df1,Petchef,2aebd56df1,PetChef Fresh Jax Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e4220465bd,Petchef,e4220465bd,PetChef Fresh Kiki Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-53a736d8da,Petchef,53a736d8da,PetChef Fresh Kont Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-9af71d77dd,Petchef,9af71d77dd,PetChef Fresh Kral Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2e05a10cdc,Petchef,2e05a10cdc,PetChef Fresh Kırpık Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b13436190c,Petchef,b13436190c,PetChef Fresh Latte Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f1185c2969,Petchef,f1185c2969,PetChef Fresh Layd Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-15ebdd7d68,Petchef,15ebdd7d68,PetChef Fresh Lena Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1e5a8046f8,Petchef,1e5a8046f8,PetChef Fresh Leo Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-05e6f2c80a,Petchef,05e6f2c80a,PetChef Fresh Lilly Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2639ce6956,Petchef,2639ce6956,PetChef Fresh Lola Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-5eed23dfb4,Petchef,5eed23dfb4,PetChef Fresh Luna Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1d0e4a5d9f,Petchef,1d0e4a5d9f,PetChef Fresh Mars Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-cce7691b27,Petchef,cce7691b27,PetChef Fresh Mia Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7e2930ec63,Petchef,7e2930ec63,PetChef Fresh Miel Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-62bf3a91fe,Petchef,62bf3a91fe,PetChef Fresh Milka Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-209431bcc5,Petchef,209431bcc5,PetChef Fresh Milo Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3c298797f0,Petchef,3c298797f0,PetChef Fresh Mocha Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-fca95e7ca2,Petchef,fca95e7ca2,PetChef Fresh Mojo Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7483a189c1,Petchef,7483a189c1,PetChef Fresh Odi Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a6b4964c69,Petchef,a6b4964c69,PetChef Fresh Oreo Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-5a0bdf63a5,Petchef,5a0bdf63a5,PetChef Fresh Pax Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-deca2630d1,Petchef,deca2630d1,PetChef Fresh Pita Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7b2d2ec345,Petchef,7b2d2ec345,PetChef Fresh Polo Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-585bf282fb,Petchef,585bf282fb,PetChef Fresh Rock Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-63fd77cb34,Petchef,63fd77cb34,PetChef Fresh Simba Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-be943f9b30,Petchef,be943f9b30,PetChef Fresh Tokyo Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-c5be8d8ce1,Petchef,c5be8d8ce1,PetChef Fresh Tommy Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b52b2a0fdb,Petchef,b52b2a0fdb,PetChef Fresh Trex Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8e2d794a03,Petchef,8e2d794a03,PetChef Fresh Yogi Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-310ac7fac2,Petchef,310ac7fac2,PetChef Fresh Zoe Köpek Pastası,PetChef,,köpek,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-aa956d0301,Petchef,aa956d0301,PetChef Füme Kurutulmuş Ördek Ayağı (150 Gr),PetChef,,,,0932201,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3b005f6c59,Petchef,3b005f6c59,PetChef Füme Kurutulmuş Ördek Kafası (160 Gr),PetChef,,,,0932201,160 g,,160,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ae4fdb0a60,Petchef,ae4fdb0a60,PetChef Gastroental Destek & Vital Gastro Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-bb1112556d,Petchef,bb1112556d,PetChef Gastroental Destek & Vital Gastro Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1d1c090392,Petchef,1d1c090392,PetChef Gastroental Destek & Vital Gastro Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2c9ef20e26,Petchef,2c9ef20e26,PetChef Gastroental Destek & Vital Gastro Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-86fc9c92f5,Petchef,86fc9c92f5,PetChef Gastroental Destek & Vital Gastro Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-26fd259340,Petchef,26fd259340,PetChef Gourmet Crunch Bites 3'lü Cips seti,PetChef,,,,0932201,3 adet,3,3,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-5ed37be9f9,Petchef,5ed37be9f9,PetChef Gourmet Crunch Bites 4’lü Cips seti,PetChef,,,,0932201,4 adet,4,4,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-51e369fb7d,Petchef,51e369fb7d,PetChef Gourmet Crunch Bites Füme Dana Ciğeri Köpek Ödül Cipsi (150 Gr),PetChef,,köpek,,0932201,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7af17568d6,Petchef,7af17568d6,PetChef Gourmet Crunch Bites Füme Hamsi Köpek Ödül Cipsi (150 Gr),PetChef,,köpek,,0932201,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-92697f2104,Petchef,92697f2104,PetChef Gourmet Crunch Bites Füme Hindi Ciğer Cips,PetChef,,,,0932201,,,,,,,ok,,"{""source"": ""name""}",2026-12-04,2026-12-04
+PETCHEF-2e63e3e13f,Petchef,2e63e3e13f,PetChef Gourmet Crunch Bites Füme Kalamar & Karides Cips (150 Gr),PetChef,,,,0932201,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3f943281a3,Petchef,3f943281a3,PetChef Gourmet Crunch Bites Füme Somon Balığı Köpek Ödül Cips (150 Gr),PetChef,,köpek,,0932201,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2a117284d0,Petchef,2a117284d0,PetChef Gourmet Crunch Bites Füme Tavuk Boyun Köpek Ödül Cipsi (150 Gr,PetChef,,köpek,,0932201,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-0e639c136a,Petchef,0e639c136a,PetChef Gourmet Crunch Bites Füme Tavuk Ciğeri Köpek Ödül Cipsi (150 Gr),PetChef,,köpek,,0932201,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8095cd37bf,Petchef,8095cd37bf,PetChef Gourmet Crunch Bites Füme Tavuk Fileto Köpek Ödül Cipsi (150 Gr),PetChef,,köpek,,0932201,150 g,,150,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ad36f8c917,Petchef,ad36f8c917,PetChef Green Paws & Green Vital Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-10c0e84964,Petchef,10c0e84964,PetChef Green Paws & Green Vital Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f510fe44bb,Petchef,f510fe44bb,PetChef Green Paws & Green Vital Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-dd25a1da3f,Petchef,dd25a1da3f,PetChef Green Paws & Green Vital Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-991c0f3fe5,Petchef,991c0f3fe5,PetChef Green Paws & Green Vital Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2cc809c783,Petchef,2cc809c783,PetChef Hindi Etli &Kestaneli Yılbaşı Yemeği 24 Adet,PetChef,,,,0932201,24 adet,24,24,adet,,,ok,,"{""source"": ""name""}",2026-11-27,2026-12-04
+PETCHEF-1a92cff719,Petchef,1a92cff719,PetChef Hindi Etli &Kestaneli Yılbaşı Yemeği 48 Adet,PetChef,,,,0932201,48 adet,48,48,adet,,,ok,,"{""source"": ""name""}",2026-11-27,2026-12-04
+PETCHEF-4c2ec9437d,Petchef,4c2ec9437d,PetChef Hindi Etli &Kestaneli Yılbaşı Yemeği 6 Adet,PetChef,,,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-11-27,2026-12-04
+PETCHEF-4ffaeb45d2,Petchef,4ffaeb45d2,PetChef Hindi Etli &Kestaneli Yılbaşı Yemeği 72 Adet,PetChef,,,,0932201,72 adet,72,72,adet,,,ok,,"{""source"": ""name""}",2026-11-27,2026-12-04
+PETCHEF-dc7384a14a,Petchef,dc7384a14a,PetChef Karaciğer Destek & Hepatic Vital Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f31b41c969,Petchef,f31b41c969,PetChef Karaciğer Destek & Hepatic Vital Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-faa40fa74c,Petchef,faa40fa74c,PetChef Karaciğer Destek & Hepatic Vital Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7f676a6ee2,Petchef,7f676a6ee2,PetChef Karaciğer Destek & Hepatic Vital Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-6d726d9583,Petchef,6d726d9583,PetChef Karaciğer Destek & Hepatic Vital Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-17788a82d5,Petchef,17788a82d5,PetChef Kardiyak Destek & Cardio Vital Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b57ce6c8d6,Petchef,b57ce6c8d6,PetChef Kardiyak Destek & Cardio Vital Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-0b34e21b6f,Petchef,0b34e21b6f,PetChef Kardiyak Destek & Cardio Vital Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-64e31f6704,Petchef,64e31f6704,PetChef Kardiyak Destek & Cardio Vital Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2dc233a7b0,Petchef,2dc233a7b0,PetChef Kardiyak Destek & Cardio Vital Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f8915bfd92,Petchef,f8915bfd92,PetChef Kısır Destek & Neutra Vital Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-af3eb207a3,Petchef,af3eb207a3,PetChef Kısır Destek & Neutra Vital Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-162abbb8ef,Petchef,162abbb8ef,PetChef Kısır Destek & Neutra Vital Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3c63530397,Petchef,3c63530397,PetChef Kısır Destek & Neutra Vital Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-763eeb1a1b,Petchef,763eeb1a1b,PetChef Kısır Destek & Neutra Vital Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-79c781702a,Petchef,79c781702a,PetChef Latte Köpek Porselen Mama Kasesi 17 Cm,PetChef,,köpek,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-99640ff8f7,Petchef,99640ff8f7,PetChef Luna Köpek Porselen Mama Kasesi 14 Cm,PetChef,,köpek,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-6ab0a6fa6e,Petchef,6ab0a6fa6e,PetChef Luna Köpek Porselen Mama Kasesi 17 Cm,PetChef,,köpek,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-75ddae5afc,Petchef,75ddae5afc,PetChef Metabolik Destek & Metabo Vital Cuisine 1.5 KG,PetChef,,,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-545a385ec9,Petchef,545a385ec9,PetChef Metabolik Destek & Metabo Vital Cuisine 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8797ced80e,Petchef,8797ced80e,PetChef Metabolik Destek & Metabo Vital Cuisine 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b216ffb00e,Petchef,b216ffb00e,PetChef Metabolik Destek & Metabo Vital Cuisine 3 KG,PetChef,,,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-4b17e9481d,Petchef,4b17e9481d,PetChef Metabolik Destek & Metabo Vital Cuisine 6 KG,PetChef,,,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-5096e548d4,Petchef,5096e548d4,PetChef Mocha Köpek Porselen Mama Kasesi 17 Cm,PetChef,,köpek,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-9d41b449ad,Petchef,9d41b449ad,PetChef Raw Barf (Çiğ) Chef'in Tadım Menüsü 12 KG,PetChef,,,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-4881a94966,Petchef,4881a94966,PetChef Raw Barf (Çiğ) Chef'in Tadım Menüsü 18 KG,PetChef,,,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-5ec8517945,Petchef,5ec8517945,PetChef Raw Barf (Çiğ) Chef'in Tadım Menüsü 24 KG,PetChef,,,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8697cee345,Petchef,8697cee345,"PetChef Raw Barf (Çiğ) Dana Etli, Enginarlı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8b37c34065,Petchef,8b37c34065,"PetChef Raw Barf (Çiğ) Dana Etli, Enginarlı Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-280c28039d,Petchef,280c28039d,"PetChef Raw Barf (Çiğ) Dana Etli, Enginarlı Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ed05a8b93c,Petchef,ed05a8b93c,"PetChef Raw Barf (Çiğ) Dana Etli, Enginarlı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-9853f0b8da,Petchef,9853f0b8da,"PetChef Raw Barf (Çiğ) Dana Etli, Enginarlı Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-4e7bc51c50,Petchef,4e7bc51c50,"PetChef Raw Barf (Çiğ) Dana Etli, Enginarlı Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1178f8c578,Petchef,1178f8c578,"PetChef Raw Barf (Çiğ) Dana Etli, Enginarlı Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-27a7836c8d,Petchef,27a7836c8d,PetChef Raw Barf (Çiğ) Hindi Etli Tarif Kedi 1.500 Gr (3x500 Gr),PetChef,,kedi,,0932201,1.5 g,,1.5,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-71bebfd493,Petchef,71bebfd493,"PetChef Raw Barf (Çiğ) Hindi Etli, Kuşkonmazlı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-afbe4c05d6,Petchef,afbe4c05d6,"PetChef Raw Barf (Çiğ) Hindi Etli, Kuşkonmazlı Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e2484acf73,Petchef,e2484acf73,"PetChef Raw Barf (Çiğ) Hindi Etli, Kuşkonmazlı Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-239f8a97f8,Petchef,239f8a97f8,"PetChef Raw Barf (Çiğ) Hindi Etli, Kuşkonmazlı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-83f53331ba,Petchef,83f53331ba,"PetChef Raw Barf (Çiğ) Hindi Etli, Kuşkonmazlı Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-7e18cfa4d3,Petchef,7e18cfa4d3,"PetChef Raw Barf (Çiğ) Hindi Etli, Kuşkonmazlı Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-466ee3699c,Petchef,466ee3699c,"PetChef Raw Barf (Çiğ) Hindi Etli, Kuşkonmazlı Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-61f8457cae,Petchef,61f8457cae,PetChef Raw Barf (Çiğ) Kuzu Etli Tarif Kedi 1.500 Gr (3x500 Gr),PetChef,,kedi,,0932201,1.5 g,,1.5,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-35aca7e1ca,Petchef,35aca7e1ca,"PetChef Raw Barf (Çiğ) Kuzu Etli, Balkabaklı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-6881e18f35,Petchef,6881e18f35,"PetChef Raw Barf (Çiğ) Kuzu Etli, Balkabaklı Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-28935e6dcc,Petchef,28935e6dcc,"PetChef Raw Barf (Çiğ) Kuzu Etli, Balkabaklı Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-61a0be3c0d,Petchef,61a0be3c0d,"PetChef Raw Barf (Çiğ) Kuzu Etli, Balkabaklı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a9bf5903d9,Petchef,a9bf5903d9,"PetChef Raw Barf (Çiğ) Kuzu Etli, Balkabaklı Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-93fb58c294,Petchef,93fb58c294,"PetChef Raw Barf (Çiğ) Kuzu Etli, Balkabaklı Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e09df81dc7,Petchef,e09df81dc7,"PetChef Raw Barf (Çiğ) Kuzu Etli, Balkabaklı Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-fab5df8601,Petchef,fab5df8601,PetChef Raw Barf (Çiğ) Somon Etli Tarif Kedi 1.500 Gr(3x 500 Gr),PetChef,,kedi,,0932201,1.5 g,,1.5,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-bb93d2fa65,Petchef,bb93d2fa65,"PetChef Raw Barf (Çiğ) Somon Etli, Rezeneli Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-44e677e085,Petchef,44e677e085,"PetChef Raw Barf (Çiğ) Somon Etli, Rezeneli Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1dd0ad35e8,Petchef,1dd0ad35e8,"PetChef Raw Barf (Çiğ) Somon Etli, Rezeneli Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-bce88e8daa,Petchef,bce88e8daa,"PetChef Raw Barf (Çiğ) Somon Etli, Rezeneli Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-44806bd9e7,Petchef,44806bd9e7,"PetChef Raw Barf (Çiğ) Somon Etli, Rezeneli Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3f1f9fa9d4,Petchef,3f1f9fa9d4,"PetChef Raw Barf (Çiğ) Somon Etli, Rezeneli Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-10e0c66ec6,Petchef,10e0c66ec6,"PetChef Raw Barf (Çiğ) Somon Etli, Rezeneli Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-53fef8a226,Petchef,53fef8a226,"PetChef Raw Barf (Çiğ) Surf&Turf Etli, Brokoli, Ananaslı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-803f3ea9ef,Petchef,803f3ea9ef,"PetChef Raw Barf (Çiğ) Surf&Turf Etli, Brokoli, Ananaslı Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e376b81801,Petchef,e376b81801,"PetChef Raw Barf (Çiğ) Surf&Turf Etli, Brokoli, Ananaslı Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-32abde784b,Petchef,32abde784b,"PetChef Raw Barf (Çiğ) Surf&Turf Etli, Brokoli, Ananaslı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-bfa3d6f875,Petchef,bfa3d6f875,"PetChef Raw Barf (Çiğ) Surf&Turf Etli, Brokoli, Ananaslı Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3e7e3fe4d8,Petchef,3e7e3fe4d8,"PetChef Raw Barf (Çiğ) Surf&Turf Etli, Brokoli, Ananaslı Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-49a0a8d845,Petchef,49a0a8d845,"PetChef Raw Barf (Çiğ) Surf&Turf Etli, Brokoli, Ananaslı Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-8da0ee7695,Petchef,8da0ee7695,PetChef Raw Barf (Çiğ) Tavuk Etli Tarif Kedi 1.500 Gr (3X500 Gr.),PetChef,,kedi,,0932201,1.5 g,,1.5,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ed7abe2abd,Petchef,ed7abe2abd,"PetChef Raw Barf (Çiğ) Tavuk Etli, Enginarlı Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f99840de67,Petchef,f99840de67,"PetChef Raw Barf (Çiğ) Tavuk Etli, Enginarlı Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b29205826b,Petchef,b29205826b,"PetChef Raw Barf (Çiğ) Tavuk Etli, Enginarlı Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-15248dcb3c,Petchef,15248dcb3c,"PetChef Raw Barf (Çiğ) Tavuk Etli, Enginarlı Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b4c477532a,Petchef,b4c477532a,"PetChef Raw Barf (Çiğ) Tavuk Etli, Enginarlı Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d0fe7c3118,Petchef,d0fe7c3118,"PetChef Raw Barf (Çiğ) Tavuk Etli, Enginarlı Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-495e4f7caa,Petchef,495e4f7caa,"PetChef Raw Barf (Çiğ) Tavuk Etli, Enginarlı Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2a42ce31e9,Petchef,2a42ce31e9,"PetChef Raw Barf (Çiğ) Tavşan Etli, Yeşil Fasulyeli Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e702a280db,Petchef,e702a280db,"PetChef Raw Barf (Çiğ) Tavşan Etli, Yeşil Fasulyeli Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e1072b5740,Petchef,e1072b5740,"PetChef Raw Barf (Çiğ) Tavşan Etli, Yeşil Fasulyeli Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ddc9ee7d50,Petchef,ddc9ee7d50,"PetChef Raw Barf (Çiğ) Tavşan Etli, Yeşil Fasulyeli Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-4cebf061dc,Petchef,4cebf061dc,"PetChef Raw Barf (Çiğ) Tavşan Etli, Yeşil Fasulyeli Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-0562e25a36,Petchef,0562e25a36,"PetChef Raw Barf (Çiğ) Tavşan Etli, Yeşil Fasulyeli Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-4a4d5f664a,Petchef,4a4d5f664a,"PetChef Raw Barf (Çiğ) Tavşan Etli, Yeşil Fasulyeli Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-9d471ad647,Petchef,9d471ad647,"PetChef Raw Barf (Çiğ) Ördek Etli Kale Otlu, Tarif Büyük Irk Köpek 12 KG",PetChef,,köpek,,0932201,12 kg,,12000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-682d296e05,Petchef,682d296e05,"PetChef Raw Barf (Çiğ) Ördek Etli Kale Otlu, Tarif Büyük Irk Köpek 18 KG",PetChef,,köpek,,0932201,18 kg,,18000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-549c2867f2,Petchef,549c2867f2,"PetChef Raw Barf (Çiğ) Ördek Etli Kale Otlu, Tarif Büyük Irk Köpek 24 KG",PetChef,,köpek,,0932201,24 kg,,24000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3df6886cb0,Petchef,3df6886cb0,"PetChef Raw Barf (Çiğ) Ördek Etli Kale Otlu, Tarif Büyük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-93e3b9d455,Petchef,93e3b9d455,"PetChef Raw Barf (Çiğ) Ördek Etli Kale Otlu, Tarif Küçük Irk Köpek 1.5 KG",PetChef,,köpek,,0932201,1.5 kg,,1500,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-74b4071d99,Petchef,74b4071d99,"PetChef Raw Barf (Çiğ) Ördek Etli Kale Otlu, Tarif Küçük Irk Köpek 3 KG",PetChef,,köpek,,0932201,3 kg,,3000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1e0badd94b,Petchef,1e0badd94b,"PetChef Raw Barf (Çiğ) Ördek Etli Kale Otlu, Tarif Küçük Irk Köpek 6 KG",PetChef,,köpek,,0932201,6 kg,,6000,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1534c512f7,Petchef,1534c512f7,PetChef Redüksiyon Chefin Tadım Menüsü (6 Adet),PetChef,,,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2e2f18eba1,Petchef,2e2f18eba1,PetChef Redüksiyon Chefin Tadım Menüsü 16 Adet,PetChef,,,,0932201,16 adet,16,16,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e1d3404fc6,Petchef,e1d3404fc6,PetChef Redüksiyon Chefin Tadım Menüsü 24 Adet,PetChef,,,,0932201,24 adet,24,24,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f7174798f2,Petchef,f7174798f2,PetChef Redüksiyon Chefin Tadım Menüsü 48 Adet,PetChef,,,,0932201,48 adet,48,48,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e8d3dd8e36,Petchef,e8d3dd8e36,PetChef Redüksiyon Chefin Tadım Menüsü 72 Adet,PetChef,,,,0932201,72 adet,72,72,adet,,,ok,,"{""source"": ""name""}",2026-11-30,2026-12-04
+PETCHEF-d9e354122f,Petchef,d9e354122f,PetChef Redüksiyon Sebzeli Dana Ratatouille Tarif 24 Adet,PetChef,,,,0932201,24 adet,24,24,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a1c95fa438,Petchef,a1c95fa438,PetChef Redüksiyon Sebzeli Dana Ratatouille Tarif 48 Adet,PetChef,,,,0932201,48 adet,48,48,adet,,,ok,,"{""source"": ""name""}",2026-11-22,2026-12-04
+PETCHEF-1271a19490,Petchef,1271a19490,PetChef Redüksiyon Sebzeli Dana Ratatouille Tarif 6 Adet,PetChef,,,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-96ae702845,Petchef,96ae702845,PetChef Redüksiyon Sebzeli Dana Ratatouille Tarif 72 Adet,PetChef,,,,0932201,72 adet,72,72,adet,,,ok,,"{""source"": ""name""}",2026-11-22,2026-12-04
+PETCHEF-1cddca6740,Petchef,1cddca6740,PetChef Redüksiyon Sebzeli Hindi Ratatouille Tarif 24 Adet,PetChef,,,,0932201,24 adet,24,24,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-5dfd4688ff,Petchef,5dfd4688ff,PetChef Redüksiyon Sebzeli Hindi Ratatouille Tarif 48 Adet,PetChef,,,,0932201,48 adet,48,48,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-cc8c402ddb,Petchef,cc8c402ddb,PetChef Redüksiyon Sebzeli Hindi Ratatouille Tarif 6 Adet,PetChef,,,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-efa0de73b3,Petchef,efa0de73b3,PetChef Redüksiyon Sebzeli Hindi Ratatouille Tarif 72 Adet,PetChef,,,,0932201,72 adet,72,72,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-aa55a52fdd,Petchef,aa55a52fdd,PetChef Redüksiyon Sebzeli Kuzu Ratatouille Tarif 24 Adet,PetChef,,,,0932201,24 adet,24,24,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-326550e197,Petchef,326550e197,PetChef Redüksiyon Sebzeli Kuzu Ratatouille Tarif 48 Adet,PetChef,,,,0932201,48 adet,48,48,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-83bd610c31,Petchef,83bd610c31,PetChef Redüksiyon Sebzeli Kuzu Ratatouille Tarif 6 Adet,PetChef,,,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-4df8f87930,Petchef,4df8f87930,PetChef Redüksiyon Sebzeli Kuzu Ratatouille Tarif 72 Adet,PetChef,,,,0932201,72 adet,72,72,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-63d52e0d0a,Petchef,63d52e0d0a,PetChef Redüksiyon Sebzeli Somon Ratatouille Tarif 24 Adet,PetChef,,,,0932201,24 adet,24,24,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-697eff1608,Petchef,697eff1608,PetChef Redüksiyon Sebzeli Somon Ratatouille Tarif 48 Adet,PetChef,,,,0932201,48 adet,48,48,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f5b9d22920,Petchef,f5b9d22920,PetChef Redüksiyon Sebzeli Somon Ratatouille Tarif 6 Adet,PetChef,,,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d528e0f6ab,Petchef,d528e0f6ab,PetChef Redüksiyon Sebzeli Somon Ratatouille Tarif 72 Adet,PetChef,,,,0932201,72 adet,72,72,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-f0495d4426,Petchef,f0495d4426,PetChef Redüksiyon Sebzeli Surf&Truf Ratatouille Tarif 24 Adet,PetChef,,,,0932201,24 adet,24,24,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-29123a448a,Petchef,29123a448a,PetChef Redüksiyon Sebzeli Surf&Truf Ratatouille Tarif 48 Adet,PetChef,,,,0932201,48 adet,48,48,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d00ad985ef,Petchef,d00ad985ef,PetChef Redüksiyon Sebzeli Surf&Truf Ratatouille Tarif 6 Adet,PetChef,,,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-c26e550744,Petchef,c26e550744,PetChef Redüksiyon Sebzeli Surf&Truf Ratatouille Tarif 72 Adet,PetChef,,,,0932201,72 adet,72,72,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-b52c676350,Petchef,b52c676350,PetChef Redüksiyon Sebzeli Tavuk Ratatouille Tarif 24 Adet,PetChef,,,,0932201,24 adet,24,24,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-374e887ade,Petchef,374e887ade,PetChef Redüksiyon Sebzeli Tavuk Ratatouille Tarif 48 Adet,PetChef,,,,0932201,48 adet,48,48,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1781f50694,Petchef,1781f50694,PetChef Redüksiyon Sebzeli Tavuk Ratatouille Tarif 6 Adet,PetChef,,,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-3012c9a3f5,Petchef,3012c9a3f5,PetChef Redüksiyon Sebzeli Tavuk Ratatouille Tarif 72 Adet,PetChef,,,,0932201,72 adet,72,72,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d6f3a79934,Petchef,d6f3a79934,PetChef Redüksiyon Sebzeli Tavşan Ratatouille Tarif 24 Adet,PetChef,,kemirgen,,0932201,24 adet,24,24,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d00adb9338,Petchef,d00adb9338,PetChef Redüksiyon Sebzeli Tavşan Ratatouille Tarif 48 Adet,PetChef,,kemirgen,,0932201,48 adet,48,48,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-d90a19c778,Petchef,d90a19c778,PetChef Redüksiyon Sebzeli Tavşan Ratatouille Tarif 6 Adet,PetChef,,kemirgen,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-37b5e618fe,Petchef,37b5e618fe,PetChef Redüksiyon Sebzeli Tavşan Ratatouille Tarif 72 Adet,PetChef,,kemirgen,,0932201,72 adet,72,72,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-43d7681ab6,Petchef,43d7681ab6,PetChef Redüksiyon Sebzeli Ördek Ratatouille Tarif 24 Adet,PetChef,,,,0932201,24 adet,24,24,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-ea8b2bfa82,Petchef,ea8b2bfa82,PetChef Redüksiyon Sebzeli Ördek Ratatouille Tarif 48 Adet,PetChef,,,,0932201,48 adet,48,48,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-246adeabfb,Petchef,246adeabfb,PetChef Redüksiyon Sebzeli Ördek Ratatouille Tarif 6 Adet,PetChef,,,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-927005ce6c,Petchef,927005ce6c,PetChef Redüksiyon Sebzeli Ördek Ratatouille Tarif 72 Adet,PetChef,,,,0932201,72 adet,72,72,adet,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-83fd66fbe9,Petchef,83fd66fbe9,PetChef Treat Cookies & Dana Etli Kurabiye (2 Adet x 100 Gr),PetChef,,,,0932201,100 g,,100,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-1b29940895,Petchef,1b29940895,PetChef Treat Cookies & Halloween Kurabiye (230 Gr),PetChef,,,,0932201,230 g,,230,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-11-25
+PETCHEF-c6e16ebc6a,Petchef,c6e16ebc6a,PetChef Treat Cookies & Relax Green Chia Kurabiye (2 Adet x 100 Gr),PetChef,,,,0932201,100 g,,100,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-40c631c9de,Petchef,40c631c9de,PetChef Treat Cookies & Somonlu Kurabiye (230 Gr),PetChef,,,,0932201,230 g,,230,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-e3ad2459af,Petchef,e3ad2459af,PetChef Treat Cookies & Vegan Fıstık Ezmeli & Muzlu Kurabiye (2 Adet x 100 Gr),PetChef,,,,0932201,100 g,,100,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-2de50d98be,Petchef,2de50d98be,PetChef Treat Cookies &Fit Moringa & Tavuklu Kurabiye (2 Adet x 100 Gr),PetChef,,,,0932201,100 g,,100,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-17c5767246,Petchef,17c5767246,PetChef Treat Cookies &Sebzeli Vegan Kurabiye (230 Gr),PetChef,,,,0932201,230 g,,230,g,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
+PETCHEF-a2ea444652,Petchef,a2ea444652,PetChef Yılbaşı Kurabiye Set (9 Adet),PetChef,,,,0932201,9 adet,9,9,adet,,,ok,,"{""source"": ""name""}",2026-11-27,2026-12-04
+PETCHEF-fe6a974210,Petchef,fe6a974210,PetChef Yılbaşı Pup Cake Set (6 Adet),PetChef,,,,0932201,6 adet,6,6,adet,,,ok,,"{""source"": ""name""}",2026-11-27,2026-12-04
+PETCHEF-9f829d7d06,Petchef,9f829d7d06,PetChef Çakıl Kedi Porselen Mama Kasesi 12 Cm,PetChef,,kedi,,0932204,,,,,,,ok,,"{""source"": ""name""}",2026-10-31,2026-12-04
