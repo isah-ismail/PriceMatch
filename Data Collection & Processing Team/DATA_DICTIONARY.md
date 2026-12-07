@@ -189,6 +189,8 @@ from the inflation study's daily files only (no requests); prices by `price_matc
 | `retailer` | One of the fifteen store names above |
 | `retailer_product_id` | The name as a link-style slug. One per name |
 | `brand` | Read from the start of the name, learned from these fifteen stores (see `scrapers/README.md`). Empty when no brand is found |
+| `name` | TasciYapi's names with broken Turkish letters (files of 2026-03 to 06: `KÄ±rmÄ±zÄ±`) are repaired (`Kırmızı`) |
+| `quality_status` | `exclude` for a name cut into unreadable bytes (`not_a_product: unreadable name`, one Hausmart name) |
 | `barcode`, `category`, `url`, `image_url` | Always empty: the daily files do not have them |
 | `price` (price files) | `1.130,10`, `2.200,00TL` and `255,00 TL` are read as `1130.1`, `2200.0`, `255.0`. `0,00 TL` and `N/A` get no row |
 
@@ -210,6 +212,7 @@ study's daily files only (no requests); prices by `price_match/build_price_sampl
 | `retailer` | One of the fourteen store names above |
 | `retailer_product_id` | The name as a link-style slug. One per name |
 | `brand` | The store's own brand at one-brand stores (IKEA, Jysk, Bellona, ...); elsewhere a known brand at the start of the name (see `scrapers/README.md`). Empty when none is found (most English Home and Vivense products) |
+| `name` | Chakra's names with broken Turkish letters (file of 2026-10-07: `KÄ±lÄ±f`) are repaired (`Kılıf`) |
 | `barcode`, `category`, `url`, `image_url` | Always empty: the daily files do not have them |
 | `quality_status` | `exclude` for Madame Coco's gift cards (`not_a_product: gift card`) |
 | `price` (price files) | `68.876,00 TL` (Istikbal) and `450,00` (Jysk) are read as `68876.0` and `450.0` |

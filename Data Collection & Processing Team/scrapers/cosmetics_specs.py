@@ -86,6 +86,11 @@ TOP_NEXT_SHARE = 0.9  # ... and no one of them follows it in 90% of its names
 NOT_A_BRAND = {"la", "le", "les", "the", "de", "dr", "dr.", "by", "mr", "miss", "my", "be", "so", "i", "a"}
 DATED = re.compile(r"_\d{4}-\d{2}-\d{2}\.csv$")
 BROKEN_PRICE_RE = re.compile(r',"\d+$')
+# UTF-8 read as a one-byte code page: "Ã‡" (Ç), "Ä±" (ı), "Åž" (ş). TasciYapi's files of 2026-03 to
+# 06 and Chakra's of 2026-10-07 have such names; the same product's later names are correct.
+MOJIBAKE_RE = re.compile(r"[ÃÄÅÂ][\x80-\xbf\u0100-\u02ff\u1e00-\u1eff\u2000-\u20ff]")
+# The code pages those files were read with; tried for each letter in this order.
+MOJIBAKE_CODE_PAGES = ("cp1252", "latin-1", "iso8859_10", "iso8859_14", "cp1250", "cp1257")
 
 log = logging.getLogger("cosmetics_specs")
 
@@ -98,13 +103,36 @@ def daily_files(folder, prefix, raw_prefix=None):
                   if (m := pattern.match(p.name)))
 
 
+def repair_mojibake(name):
+    """The name with UTF-8 read as a one-byte code page undone: 'KÄ±lÄ±f' -> 'Kılıf' (TasciYapi's
+    letters come from several code pages in one name: 'DÄąÅŸ' -> 'Dış'). A name without such
+    letters, or one that does not turn back into UTF-8, is returned as it is."""
+    if not MOJIBAKE_RE.search(name):
+        return name
+    raw = b""
+    for letter in name:
+        for code_page in MOJIBAKE_CODE_PAGES:
+            try:
+                raw += letter.encode(code_page)
+                break
+            except UnicodeEncodeError:
+                pass
+        else:
+            return name
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return name
+
+
 def daily_name(name):
     """A name as the daily file writes it, with HTML codes decoded (Watsons: 'Arm&amp;Hammer' ->
     'Arm&Hammer'). The price builder reads the daily file's names the same way, so they still join.
 
     Avon's files of 2026-10-01 to 10-03 put the lira part of the price inside the quoted name
-    ('Saç Serumu 30ml,"219' with 99 as the price); that part is cut off."""
-    return grocery.daily_name(BROKEN_PRICE_RE.sub("", html.unescape(name or "")))
+    ('Saç Serumu 30ml,"219' with 99 as the price); that part is cut off. Broken letters are
+    repaired (repair_mojibake()), so the product joins its correctly written name."""
+    return grocery.daily_name(repair_mojibake(BROKEN_PRICE_RE.sub("", html.unescape(name or ""))))
 
 
 def read_rows(path):
@@ -243,11 +271,17 @@ def build(retailer, files, find_brand, store_brand):
             last[name] = date
             info[name] = row
     rows, ids = [], Counter()
+    base_ids = {info[name]["id"] or slug(name) or "item" for name in first}
     for name in sorted(first):
         pid = info[name]["id"] or slug(name) or "item"
         ids[pid] += 1
         if ids[pid] > 1:          # two names with the same id ("Ruj 01" and "RUJ 01", or a renamed product)
-            pid = f"{pid}-{ids[pid]}"
+            n = ids[pid]
+            # the suffix must not be another name's id: Toyzz Shop's "... (Sarı-2)" is "...-sari-2"
+            while f"{pid}-{n}" in base_ids or f"{pid}-{n}" in ids:
+                n += 1
+            ids[f"{pid}-{n}"] += 1
+            pid = f"{pid}-{n}"
         rows.append({
             "retailer": retailer, "retailer_product_id": pid, "name": name,
             "brand": named_brand(retailer, name, store_brand) or find_brand(name), "tuik_code": info[name]["tuik"],

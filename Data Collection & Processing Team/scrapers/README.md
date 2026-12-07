@@ -447,9 +447,16 @@ the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean
    `first_seen` / `last_seen` are the first and last file that listed it, and `tuik_code` is the
    latest file's `sub_category_number`. Avon's files of 2026-10-01 to 10-03 put the lira part of the
    price inside the quoted name (`Saç Serumu 30ml,"219`, price `99`); that part is cut off the name.
+   Names whose Turkish letters were saved in a wrong code page are repaired (`repair_mojibake()`:
+   `KÄ±lÄ±f` → `Kılıf`, `DÄąÅŸ` → `Dış`), so they join the same product's correct name: TasciYapi's
+   files of 2026-03 to 06 and Chakra's of 2026-10-07 have such names. A name cut into unreadable
+   bytes (Hausmart's `Akfix FA013 Köpük 805 300mlLS…` of 2026-10-26) is excluded
+   (`not_a_product: unreadable name`).
 2. There is no id, so `retailer_product_id` is the name as a link-style slug
    (`Nivea Krem 100 ml` → `nivea-krem-100-ml`). One name gives one id, so every name links.
-   Where the daily file has the store's own id, that id is used instead.
+   Where the daily file has the store's own id, that id is used instead. Two names with the same
+   slug (`Ruj 01`, `RUJ 01`) get `-2`, `-3`, ...; a number that is already another name's id is
+   skipped (Toyzz Shop's `... (Sarı-2)` is `...-sari-2`, so `... - Sarı` becomes `...-sari-3`).
 3. `brand` is read from the start of the name, learned from the latest names of all 15 cosmetics
    stores in the study: the shortest start (one to three words) that begins names at two or more
    stores and is followed by at least four different words, none of them in 90% of its names
@@ -546,7 +553,7 @@ On 2026-12-04 (Bauhaus and Koçtaş 2026-12-05):
 | Nalburadam | 2,840 | 2,297 | 2,288 | 805 |
 | SanatYapi | 7,243 | 1,526 | 5,386 | 823 |
 | LoyaMakina | 1,639 | 1,605 | 1,009 | 182 |
-| TasciYapi | 2,012 | 1,457 | 821 | 447 |
+| TasciYapi | 1,739 | 1,457 | 743 | 373 |
 | Ereyon | 3,566 | 1,328 | 354 | 494 |
 | HanCivata | 1,142 | 1,068 | 279 | 255 |
 | Yapiyoz | 972 | 673 | 708 | 135 |
@@ -601,7 +608,7 @@ On 2026-12-04:
 | Store | Products in the spec file | Names in the latest file | With a brand | With a size |
 |---|---:|---:|---:|---:|
 | Bellona | 1,518 | 1,339 | 1,518 | 79 |
-| Chakra | 3,762 | 1,081 | 3,762 | 204 |
+| Chakra | 3,738 | 1,081 | 3,738 | 201 |
 | EnglishHome | 11,533 | 4,748 | 427 | 3,052 |
 | Ikea | 10,438 | 9,210 | 10,438 | 630 |
 | Istikbal | 1,350 | 1,293 | 1,350 | 85 |

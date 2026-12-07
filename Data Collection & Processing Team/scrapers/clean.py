@@ -34,6 +34,8 @@ NOT_A_PRODUCT = [
     # Product-card text some D&R files took for a name: "1 kişi favoriledi! Karl Marx Ast 699,00 TL",
     # "Elchin Safarli Ast Kargo Bedava Sepette 1.616,00 TL 1.516,00 TL".
     (re.compile(r"\bkisi favoriledi!|\bkargo bedava sepette\b"), "not_a_product: page text or campaign banner"),
+    # A name cut into unreadable bytes: Hausmart's "Akfix FA013 Köpük 805 300mlLS\x02�\x08���" (2026-10-26).
+    (re.compile(r"[�\x00-\x08\x0b\x0c\x0e-\x1f]"), "not_a_product: unreadable name"),
 ]
 
 # EAN-8, UPC-A, EAN-13, GTIN-14. Used by tech and grocery files alike.
