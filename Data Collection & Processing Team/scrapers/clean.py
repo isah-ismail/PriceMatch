@@ -31,6 +31,9 @@ NOT_A_PRODUCT = [
      "not_a_product: page text or campaign banner"),
     # Madame Coco's gift cards: "HEDİYE KARTI - Ev 1.000 TL (E-posta ile Anında Teslimat)".
     (re.compile(r"^hediye karti\b"), "not_a_product: gift card"),
+    # Product-card text some D&R files took for a name: "1 kişi favoriledi! Karl Marx Ast 699,00 TL",
+    # "Elchin Safarli Ast Kargo Bedava Sepette 1.616,00 TL 1.516,00 TL".
+    (re.compile(r"\bkisi favoriledi!|\bkargo bedava sepette\b"), "not_a_product: page text or campaign banner"),
 ]
 
 # EAN-8, UPC-A, EAN-13, GTIN-14. Used by tech and grocery files alike.

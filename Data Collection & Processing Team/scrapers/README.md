@@ -622,6 +622,51 @@ On 2026-12-04:
 | Vivense | 48,074 | 26,782 | 2,360 | 586 |
 | Jysk | 4,823 | 3,422 | 4,823 | 134 |
 
+## Hobby stores (books, stationery, toys, music, sports)
+
+**`hobby_specs.py` makes no requests.** Same code as the cosmetics, hardware and home goods stores
+(`cosmetics_specs.Category`), on eight stores of the inflation study's recreation folder
+(`<INFLATION_DATAS>/09_Recreation/<Store>/`). Files go to `data/hobby/clean/<store>_specs.csv`; a price
+joins through the name.
+
+| Store | Daily files | Store's id in the daily file |
+|---|---|---|
+| DR | `DR/dr_YYYY-MM-DD.csv` | `product_id` (`0002190575001`, the same ids as D&R's tech file) |
+| ToyzzShop | `ToyzzShop/toyzzshop_YYYY-MM-DD.csv` | none: the name as a slug |
+| ZuhalMuzik | `Zuhal_Muzik/zuhal_muzik_YYYY-MM-DD.csv` | none |
+| Decathlon | `Decathlon/decathlon_YYYY-MM-DD.csv` | `product_id` (a link path) and `product_url` |
+| Kitapyurdu | `Kitapyurdu/kitapyurdu_YYYY-MM-DD.csv` | none |
+| Sportive | `Sportive/sportive_YYYY-MM-DD.csv` | none |
+| Avansas | `Avansas/avansas_YYYY-MM-DD.csv` | none |
+| Korayspor | `Korayspor/korayspor_YYYY-MM-DD.csv` | none |
+
+D&R's recreation files hold its books, stationery and toys; its electronics are the tech file
+(`08_Communication/DR/`, `data/tech/`). Both use `DR` as `retailer`.
+
+What differs from the other daily-file stores:
+
+- **Brand.** Book titles start with everyday words many stores share (`Küçük Prens`, `Osmanlı Tarihi`,
+  `TYT Matematik`), so the brand is not learned from the names. It is a known brand at the start of the
+  name (`known_brands()`): `HOBBY_BRANDS` (toys: Lego, Barbie, Hot Wheels; stationery: Faber-Castell,
+  Lamy, Edding; Decathlon's own brands: Quechua, Domyos, Kiprun; music: Fender, Yamaha) and the tech
+  files' brands with ten or more products, minus `NOT_HOBBY_BRANDS`. Books have no brand (the daily
+  files do not give the publisher); Sportive's names leave out the brand (`Dri-Fit Erkek Siyah Antrenman Tayt`).
+- Some D&R files took product-card text for a name (`1 kişi favoriledi! Karl Marx Ast 699,00 TL`); those
+  rows are excluded (`not_a_product`). Short D&R names (`1984`, `Av`) are real book titles.
+
+On 2026-12-04:
+
+| Store | Products in the spec file | Names in the latest file | With a brand | With a size |
+|---|---:|---:|---:|---:|
+| DR | 139,417 | 110,745 | 1,892 | 858 |
+| ToyzzShop | 16,006 | 10,060 | 5,490 | 749 |
+| ZuhalMuzik | 4,734 | 4,681 | 1,167 | 79 |
+| Decathlon | 3,495 | 2,997 | 3,476 | 644 |
+| Kitapyurdu | 1,615 | 1,169 | 1 | 19 |
+| Sportive | 1,503 | 1,219 | 0 | 2 |
+| Avansas | 525 | 502 | 388 | 162 |
+| Korayspor | 8 | 8 | 0 | 3 |
+
 ## Shared code
 
 ### `common.py`: columns and saving

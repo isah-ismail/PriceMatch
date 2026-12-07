@@ -217,3 +217,23 @@ study's daily files only (no requests); prices by `price_match/build_price_sampl
 Raw daily files (`data/homegoods/raw/`): copied unchanged from `InflationItems/Datas/05_Furnishings/HomeGoods/<Store>/`
 by `homegoods_specs.py`, renamed `<store>_<date>.csv` where the study names them otherwise (Bellona, Chakra,
 LCW Home, Tchibo, Jysk). Columns `product_name`, `price`, `category_number`, `sub_category_number`.
+
+# Hobby store files: `data/hobby/`
+
+Hobby stores (DR, ToyzzShop, ZuhalMuzik, Decathlon, Kitapyurdu, Sportive, Avansas, Korayspor) use the
+grocery columns, in the same three folders, the same way as the cosmetics, hardware and home goods files.
+Written by `scrapers/hobby_specs.py` from the inflation study's daily files only (no requests); prices by
+`price_match/build_price_sample.py` (`cosmetics_match()` with the `data/hobby` folder).
+
+| Column | Hobby stores |
+|---|---|
+| `retailer` | One of the eight store names above (`DR` is D&R, as in the tech files) |
+| `retailer_product_id` | D&R: its `product_id` (`0002190575001`). Decathlon: its `product_id`, a link path. Elsewhere the name as a link-style slug |
+| `brand` | A known toy, stationery, sports or music brand at the start of the name (see `scrapers/README.md`). Empty for books |
+| `url` | Decathlon: the daily file's `product_url`. Empty elsewhere |
+| `barcode`, `category`, `image_url` | Always empty: the daily files do not have them |
+| `quality_status` | `exclude` for D&R's product-card text rows (`not_a_product`) |
+
+Raw daily files (`data/hobby/raw/`): copied unchanged from `InflationItems/Datas/09_Recreation/<Store>/` by
+`hobby_specs.py`. Columns `product_name`, `price`, `category_number`, `sub_category_number`; D&R adds
+`product_id`, Decathlon `product_id` and `product_url`.

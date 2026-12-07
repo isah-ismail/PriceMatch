@@ -143,6 +143,16 @@ def starts(name, n):
     return " ".join(brands.fold(w) for w in words[:n]) if len(words) >= n else ""
 
 
+def brands_in(categories, min_products):
+    """Brands with min_products or more products in the spec files of data/<category>/clean/."""
+    counts = Counter()
+    for category in categories:
+        for path in (common.DATA_DIR / category / "clean").glob("*_specs.csv"):
+            with open(path, newline="", encoding="utf-8-sig") as f:
+                counts.update(row["brand"] for row in csv.DictReader(f) if row.get("brand"))
+    return {b for b, n in counts.items() if n >= min_products}
+
+
 def known_brand_finder(known):
     """A function name -> the longest brand of known (one to three words) that starts the name,
     compared folded: 'Mudo Home Lismore Kase' -> 'Mudo Home' when 'Mudo Home' is known."""

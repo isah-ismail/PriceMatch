@@ -21,12 +21,9 @@ Output: data/homegoods/clean/<store>_specs.csv; the latest daily file is copied 
 data/homegoods/raw/<store>_<date>.csv.
 """
 
-import csv
 import sys
-from collections import Counter
 
 import brands
-import common
 import cosmetics_specs
 
 FOLDER = "05_Furnishings/HomeGoods"
@@ -58,13 +55,11 @@ def known_brands():
     brands are left out: their names (Eti, Golden, Fresh) start home goods names as plain words.
     Home goods names often start with a series name that several stores share ("Luna Baza",
     "Pure Pamuk Nevresim"), so a brand is not learned from the names as at the other stores."""
-    counts = Counter()
-    for path in [*common.DATA_DIR.glob("tech/clean/*_specs.csv"), *common.DATA_DIR.glob("construction/clean/*_specs.csv")]:
-        with open(path, newline="", encoding="utf-8-sig") as f:
-            counts.update(row["brand"] for row in csv.DictReader(f) if row.get("brand"))
-    known = {b for b, n in counts.items() if n >= MIN_PRODUCTS}
+    known = cosmetics_specs.brands_in(["tech", "construction"], MIN_PRODUCTS)
     known |= set(HOME_BRANDS) | set(HOMEGOODS.store_brand.values())
     return {b for b in known if brands.fold(b) not in NOT_HOME_BRANDS}
+
+
 HOMEGOODS = cosmetics_specs.Category("homegoods", {
     "Bellona": (f"{FOLDER}/Bellona", "Bellona", "bellona"),
     "Chakra": (f"{FOLDER}/Chakra", "chakra_all_categories", "chakra"),
