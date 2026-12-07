@@ -12,6 +12,7 @@ SPECS = TECH / "clean"
 OUT = TECH / "prices"
 GROCERY = TEAM_ROOT / "data/grocery"
 COSMETICS = TEAM_ROOT / "data/cosmetics"
+PET = TEAM_ROOT / "data/pet"
 LOGS = TEAM_ROOT / "logs"
 
 log = logging.getLogger("build_price_sample")
@@ -303,14 +304,14 @@ def cosmetics_price(price):
     return pd.to_numeric(text, errors= "coerce")
 
 
-def cosmetics_match(retailer, file_prefix):
-    # Same as grocery_match: the cosmetics daily files have no id either, so a price is linked
-    # through its name (scrapers/cosmetics_specs.py makes one id per name)
-    specs_file = COSMETICS / "clean" / f"{retailer.lower()}_specs.csv"
+def cosmetics_match(retailer, file_prefix, folder= COSMETICS):
+    # Same as grocery_match: the cosmetics and pet shop daily files are joined through the name too
+    # (scrapers/cosmetics_specs.py and pet_specs.py make one id per name)
+    specs_file = folder / "clean" / f"{retailer.lower()}_specs.csv"
     if not specs_file.exists():
-        log.warning("%s: no %s yet (run scrapers/cosmetics_specs.py first); skipped", retailer, specs_file.name)
+        log.warning("%s: no %s yet (run scrapers/%s_specs.py first); skipped", retailer, specs_file.name, folder.name)
         return
-    date, path = latest_raw_file(file_prefix, COSMETICS / "raw")
+    date, path = latest_raw_file(file_prefix, folder / "raw")
     log.info("%s %s %s", retailer, date, path.name)
 
     day = pd.read_csv(path, dtype= str, encoding= "utf-8-sig", usecols=["product_name", "price"])
@@ -337,7 +338,7 @@ def cosmetics_match(retailer, file_prefix):
     day = day.sort_values("price").drop_duplicates("listing_id")
     log.info("One price per product: %s", len(day))
 
-    save(day, retailer, date, COSMETICS / "prices", GROCERY_OUTPUT_COLUMNS)
+    save(day, retailer, date, folder / "prices", GROCERY_OUTPUT_COLUMNS)
 
 
 def main():
@@ -371,6 +372,15 @@ def main():
     cosmetics_match("Dermoeczanem", "dermoeczanem")
     cosmetics_match("Kozmela", "kozmela")
     cosmetics_match("BeymenBeauty", "beymen_beauty")
+    cosmetics_match("GoldenRose", "goldenrose")
+    cosmetics_match("Flormar", "flormar")
+    cosmetics_match("LOccitane", "LOccitane")
+    cosmetics_match("Pazarium", "pazarium")
+    cosmetics_match("Avon", "avon")
+
+    cosmetics_match("Petlebi", "petlebi", PET)
+    cosmetics_match("Petzzshop", "petzzshop", PET)
+    cosmetics_match("Petchef", "petchef", PET)
     log.info("Run finished")
 
 

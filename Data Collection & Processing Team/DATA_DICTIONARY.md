@@ -156,20 +156,38 @@ Copied unchanged from the inflation study (`InflationItems/Datas/01_Food/<Store>
 
 # Cosmetics files: `data/cosmetics/`
 
-Cosmetics stores (Gratis, Watsons, Rossmann, Eveshop, Dermomarket, Dermoeczanem, Kozmela, BeymenBeauty) use the grocery columns above,
+Cosmetics stores (Gratis, Watsons, Rossmann, Eveshop, Dermomarket, Dermoeczanem, Kozmela, BeymenBeauty, GoldenRose, Flormar, LOccitane, Pazarium, Avon) use the grocery columns above,
 in the same three folders. Written by `scrapers/cosmetics_specs.py` from the inflation study's daily
 files only (no requests); prices by `price_match/build_price_sample.py` (`cosmetics_match()`).
 Where they differ from the grocery files:
 
 | Column | Cosmetics |
 |---|---|
-| `retailer` | `Gratis`, `Watsons`, `Rossmann`, `Eveshop`, `Dermomarket`, `Dermoeczanem`, `Kozmela` or `BeymenBeauty` |
+| `retailer` | `Gratis`, `Watsons`, `Rossmann`, `Eveshop`, `Dermomarket`, `Dermoeczanem`, `Kozmela`, `BeymenBeauty`, `GoldenRose`, `Flormar`, `LOccitane`, `Pazarium` or `Avon` |
 | `retailer_product_id` | The daily files have no id: the name as a link-style slug (`nivea-krem-100-ml`). One per name |
-| `brand` | Read from the start of the name (the first words that begin names at two or more cosmetics stores, see `scrapers/README.md`). Empty when no brand is found; Eveshop names often leave it out. Kozmela: the brand its names end with (`... 50ml - Nivea`) |
-| `barcode`, `category`, `url`, `image_url` | Always empty: the daily files do not have them |
+| `brand` | Read from the start of the name (the first words that begin names at two or more cosmetics stores, see `scrapers/README.md`). Empty when no brand is found; Eveshop names often leave it out. Kozmela: the brand its names end with (`... 50ml - Nivea`). Golden Rose, Flormar, L'Occitane, Avon: the store's own brand |
+| `url` | Flormar: the daily file's link. Empty at the other stores |
+| `barcode`, `category`, `image_url` | Always empty: the daily files do not have them |
 | `attributes` | `{"source": "inflation study daily files"}` |
 | `first_seen` / `last_seen` | First and last daily file that listed the name |
 | `price` (price files) | Watsons' `1.234,90 ₺` is read as `1234.9`. A name listed twice in one day keeps the lower price |
 
 Raw daily files (`data/cosmetics/raw/`): copied unchanged from `InflationItems/Datas/13_Personal_Care/Cosmetics/<Store>/`
-by `cosmetics_specs.py`. Same columns as the grocery ones (`category_number` `13` = personal care).
+by `cosmetics_specs.py`. Same columns as the grocery ones (`category_number` `13` = personal care);
+Flormar's have `product_name`, `price` and `url` only.
+
+# Pet shop files: `data/pet/`
+
+Petlebi, Petzzshop and Petchef, with the same columns, folders and rules as the cosmetics files
+(`scrapers/pet_specs.py`; prices by `cosmetics_match()`). Where they differ:
+
+| Column | Pet shops |
+|---|---|
+| `retailer` | `Petlebi`, `Petzzshop` or `Petchef` |
+| `retailer_product_id` | Petlebi: the store's product id (`33250`). Petzzshop, Petchef: the name as a slug |
+| `brand` | Read from the start of the name, learned from the three stores. Petchef: `PetChef` |
+| `url` | Petlebi: the product's link. Empty at the other two |
+
+Raw daily files (`data/pet/raw/`): copied unchanged from `InflationItems/Datas/09_Recreation/<Store>/`
+by `pet_specs.py`. Columns `product_name`, `price`, `category_number` (`9` = recreation) and
+`sub_category_number`; Petlebi's also `product_id` and `product_url`.

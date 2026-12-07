@@ -25,6 +25,10 @@ NOT_A_PRODUCT = [
     (re.compile(r"\bkargo bedeli\b"), "not_a_product: shipping fee"),
     (re.compile(r"\bodeme jetonu\b"), "not_a_product: payment token"),
     (re.compile(r"\b(garanti|hizmet) paketi\b"), "not_a_product: warranty or service package"),
+    # Page text and campaign banners Avon's list picks up: "FİYAT", "Paylaş:", "%30'A VARAN İNDİRİM".
+    (re.compile(r"^(fiyat|paylas:?|tum firsatlar|aktif kampanyalar|avon'un favorileri)$"
+                r"|\bvaran indirim\b|%\d+ indirim$|\balisverise indirim\b|\bucretsiz kargo\b"),
+     "not_a_product: page text or campaign banner"),
 ]
 
 # EAN-8, UPC-A, EAN-13, GTIN-14. Used by tech and grocery files alike.

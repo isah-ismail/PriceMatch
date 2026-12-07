@@ -425,9 +425,10 @@ barcode for 6,847, a brand for 7,106 and a category for all.
 
 ## Cosmetics
 
-**`cosmetics_specs.py` makes no requests.** It builds the spec files of eight cosmetics stores from
+**`cosmetics_specs.py` makes no requests.** It builds the spec files of thirteen cosmetics stores from
 the inflation study's daily files (`<INFLATION_DATAS>/13_Personal_Care/Cosmetics/<Store>/`), which,
-like the grocery files, have only `product_name`, `price` and the two TÜİK codes. So the files use
+like the grocery files, have only `product_name`, `price` and the two TÜİK codes (Flormar: a link instead
+of the codes). So the files use
 the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean_row()`), go to
 `data/cosmetics/clean/<store>_specs.csv`, and a price joins through the name.
 
@@ -441,14 +442,21 @@ the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean
 | Dermoeczanem | `Dermoeczanem/dermoeczanem_YYYY-MM-DD.csv` | `product_name` |
 | Kozmela | `Kozmela/kozmela_YYYY-MM-DD.csv` | `product_name` |
 | BeymenBeauty | `BeymenBeauty/beymen_beauty_YYYY-MM-DD.csv` | `product_name` |
+| GoldenRose | `GoldenRose/goldenrose_YYYY-MM-DD.csv` | `product_name` |
+| Flormar | `Flormar/flormar_YYYY-MM-DD.csv` | `product_name` |
+| LOccitane | `LOccitane/LOccitane_YYYY-MM-DD.csv` | `product_name` |
+| Pazarium | `Pazarium/pazarium_YYYY-MM-DD.csv` | `product_name` |
+| Avon | `Avon/avon_YYYY-MM-DD.csv` | `product_name` |
 
 1. Every daily file of the store is read, oldest first, with HTML codes in names decoded (Watsons
    writes `Arm&amp;Hammer`; the name becomes `Arm&Hammer`, and the price builder reads the daily
    file the same way so it still joins). Each name seen once is a product;
    `first_seen` / `last_seen` are the first and last file that listed it, and `tuik_code` is the
-   latest file's `sub_category_number`.
+   latest file's `sub_category_number`. Avon's files of 2026-10-01 to 10-03 put the lira part of the
+   price inside the quoted name (`Saç Serumu 30ml,"219`, price `99`); that part is cut off the name.
 2. There is no id, so `retailer_product_id` is the name as a link-style slug
    (`Nivea Krem 100 ml` → `nivea-krem-100-ml`). One name gives one id, so every name links.
+   Where the daily file has the store's own id (Petlebi), that id is used instead.
 3. `brand` is read from the start of the name, learned from the latest names of all 15 cosmetics
    stores in the study: the shortest start (one to three words) that begins names at two or more
    stores and is followed by at least four different words, none of them in 90% of its names
@@ -456,9 +464,14 @@ the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean
    everyday words (`Duş`, `El`, `Saç`) or short words such as `La` and `The` are not brands. Best
    effort: some brands are found in two spellings (`L'Oréal` and `L'Oréal Paris`), and a brand
    that only one store sells is not found. Kozmela ends every name with ` - <brand>`
-   (`... Nemlendirici Krem 50ml - Nivea`), so its brand is taken from there.
+   (`... Nemlendirici Krem 50ml - Nivea`), so its brand is taken from there. Golden Rose, Flormar,
+   L'Occitane and Avon sell only their own brand and leave it out of the name
+   (`Dream Eyes Eyeliner - 416`), so their brand is the store's (`STORE_BRAND`).
 4. `size`, `pack_count`, `amount` and `base_unit` come from the name (`clean_grocery.pack_size`).
-   `barcode`, `category`, `url` and `image_url` stay empty: the daily files do not have them.
+   `url` is the daily file's link where it has one (Flormar, Petlebi). `barcode`, `category` and
+   `image_url` stay empty: the daily files do not have them.
+   Page text and campaign banners in Avon's list (`FİYAT`, `Paylaş:`, `%30'A VARAN İNDİRİM`) are
+   excluded (`not_a_product`), so they get no price.
 5. The latest daily file of each store is copied to `data/cosmetics/raw/`, where
    `price_match/build_price_sample.py` (`cosmetics_match()`) reads it. Watsons writes prices as
    `1.234,90 ₺`; the price builder reads that too. When a name is listed twice in one day with two prices
@@ -476,9 +489,40 @@ On 2026-12-05 (latest daily file → spec file):
 | Dermoeczanem | 11,686 | 11,282 | 10,281 | 9,923 |
 | Kozmela | 9,545 | 8,341 | 9,543 | 6,672 |
 | BeymenBeauty | 28,858 | 19,213 | 15,769 | 19,681 |
+| GoldenRose | 4,506 | 1,934 | 4,506 | 27 |
+| Flormar | 399 | 357 | 399 | 127 |
+| LOccitane | 795 | 369 | 795 | 9 |
+| Pazarium | 781 | 442 | 337 | 424 |
+| Avon | 1,255 | 488 | 1,255 | 769 |
 
 Eveshop names often leave the brand out (`Color Protect Saç Kremi 290 ml`), so few of them have
 one. Watsons' daily file has not changed since 2026-10-30, and 1,425 of its rows have no name.
+Golden Rose and L'Occitane names rarely give a size (`Longstay Liquid Matte Lipstick - 23`). Golden Rose
+renames many products, so its spec file keeps 4,506 names for 1,934 listed now.
+
+## Pet shops
+
+**`pet_specs.py` makes no requests.** It runs the same steps as `cosmetics_specs.py` for three pet
+shops in the inflation study (`<INFLATION_DATAS>/09_Recreation/<Store>/`), into `data/pet/clean/`,
+`data/pet/raw/` and (price builder) `data/pet/prices/`. Brands are learned from the three stores' names.
+
+| Store | Daily files | Join column in the daily file |
+|---|---|---|
+| Petlebi | `Petlebi/petlebi_YYYY-MM-DD.csv` (also `product_id`, `product_url`) | `product_name` |
+| Petzzshop | `Petzzshop/petzzshop_YYYY-MM-DD.csv` | `product_name` |
+| Petchef | `Petchef/petchef_YYYY-MM-DD.csv` | `product_name` |
+
+Petlebi's id and link become `retailer_product_id` and `url`. Petchef sells only its own brand
+(`PetChef`). On 2026-12-04:
+
+| Store | Products in the spec file | Names in the latest file | With a brand | With a size |
+|---|---:|---:|---:|---:|
+| Petlebi | 11,803 | 8,856 | 7,493 | 6,229 |
+| Petzzshop | 4,293 | 2,901 | 3,414 | 3,424 |
+| Petchef | 359 | 350 | 359 | 296 |
+
+81 brands are sold at both Petlebi and Petzzshop (Royal Canin, Pro Plan, N&D, M-Pets, ...).
+An aquarium pump's flow (`1500L/s`, `650 Lt/h`) is not read as its volume.
 
 ## Shared code
 
@@ -533,6 +577,7 @@ changed rules still finds it.
 |---|---|
 | Pack size from the name, written one way (`size`, `pack_count`, `amount`, `base_unit`) | `1000 Gr` → `1 kg` / 1000 g; `0,5 Lt` → `500 ml`; `6X200 ml` → `6 x 200 ml` / 6 / 1200 ml; `800 Gr 4'lü` → `800 g` / 4; `12'li` → `12 adet` |
 | A weight class is not a pack size: the end of a range is not read | Migros `Levrek 300/400 Kg` (one fish's weight) and `Meysu 1/5 lt` → no size, instead of `400 kg` and `5 L` |
+| A flow is not a pack size: a unit followed by a time is not read | Petlebi `Kafa Motoru 40W 2000L/s` and Petzzshop `650 Lt/h` → no size, instead of `2000 L` and `650 L` |
 | Size read from the product's own name where `name` is not it | Şehzade's shortened `... Kedi Maması 1,4..` → the whole name in `attributes["full_name"]`; Mopaş's `Molfix … 38'li 1 Adet` → `attributes["size_name"]`, without the sale unit `1 Adet` → `38 adet` |
 | Brand: one spelling across stores (`brands.py`) | `Dr.Oetker`, `Dr Oetker` → `Dr. Oetker`; `Caykur` → `Çaykur`; `KOMILI YAG` → `Komili` |
 | Brand in capitals: the name's spelling, else title case | A101 `SOFFİO` on "Soffio Pure Touch …" → `Soffio`; `ÜLKER` → `Ülker`; `KIWI` → `Kiwi` |
