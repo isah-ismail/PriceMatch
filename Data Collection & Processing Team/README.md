@@ -6,7 +6,7 @@ prices so the other teams get one file per store and day: what the product is, w
 buy it and what it costs.
 
 MVP stores: **Beymen** and **Pozitif**, plus **Samsung**, **Vatan**, **Xiaomi**, **Huawei** and **D&R**.
-Grocery stores: **Marketzade**, **Hakmar**, **Sarıyer**, **HappyCenter**, **İdeal**, **A101**, **Migros**,
+Grocery stores: **Marketzade**, **Hakmar**, **Sarıyer**, **HappyCenter**, **A101**, **Migros**,
 **Macrocenter**, **Mopaş**, **Şehzade**, **Başdaş**, **Gürmar** and **Çağrı** (in `data/grocery/`).
 Cosmetics stores: **Gratis**, **Watsons**, **Rossmann**, **Eveshop**, **Dermomarket**, **Dermoeczanem**, **Kozmela**,
 **BeymenBeauty**, **Golden Rose**, **Flormar**, **L'Occitane**, **Pazarium** and **Avon** (in `data/cosmetics/`).
@@ -60,7 +60,6 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   hakmar_specs.py    grocery: Hakmar's sitemap and product pages
   sariyer_specs.py   grocery: Sarıyer's category listings and product pages (GTIN, manufacturer)
   happycenter_specs.py  grocery: HappyCenter's aisle pages and product pages (brand)
-  ideal_specs.py     grocery: İdeal's category pages and product pages
   a101_specs.py      grocery: A101's product API (barcodes in the listing)
   migros_specs.py    grocery: Migros's product API + product details (barcode, ingredients)
   macrocenter_specs.py  grocery: Macrocenter, same API as Migros
@@ -90,7 +89,7 @@ data/                one folder per store category
     raw/             daily price files copied unchanged from the inflation study
     clean/           cleaned spec files, one per store
     prices/          price files: one per store and day
-  grocery/           Marketzade, Hakmar, Sarıyer, HappyCenter, İdeal, A101, Migros, Macrocenter, Mopaş, Şehzade, Başdaş, Gürmar, Çağrı (same three folders)
+  grocery/           Marketzade, Hakmar, Sarıyer, HappyCenter, A101, Migros, Macrocenter, Mopaş, Şehzade, Başdaş, Gürmar, Çağrı (same three folders)
   cosmetics/         Gratis, Watsons, Rossmann, Eveshop, Dermomarket, Dermoeczanem, Kozmela, BeymenBeauty, Golden Rose, Flormar, L'Occitane, Pazarium, Avon (same three folders, grocery columns)
   construction/      Bauhaus, Koçtaş, Nalburcuk, Afeks, Yapimaks, Nalburtek, Nalburadam, SanatYapi, LoyaMakina, TasciYapi, Ereyon, HanCivata, Yapıyoz, FiltaşYapı, Hausmart (same three folders, grocery columns)
   homegoods/         Bellona, Chakra, English Home, IKEA, İstikbal, Karaca, LCW Home, Madame Coco, MediaMarkt, OnlineKombi, Tchibo, Vestel, Vivense, Jysk (same three folders, grocery columns)
@@ -132,7 +131,6 @@ python scrapers/marketzade_specs.py         # grocery; ~29 requests, ~1 min
 python scrapers/hakmar_specs.py             # grocery; 1 request + one per new product (first run ~1,200, ~40 min)
 python scrapers/sariyer_specs.py            # grocery; ~350 requests + one per new product (first run ~6,300, ~2.5 h)
 python scrapers/happycenter_specs.py        # grocery; ~900 requests + one per new product (first run ~5,900, ~1 h)
-python scrapers/ideal_specs.py              # grocery; ~70 requests + one per new product (first run ~2,700, ~1 h)
 python scrapers/a101_specs.py               # grocery; ~17 requests, ~1 min
 python scrapers/migros_specs.py             # grocery; ~130 requests + one per new product (first run ~6,500, ~2 h)
 python scrapers/macrocenter_specs.py        # grocery; ~130 requests + one per new product (first run ~5,900, ~2 h)
@@ -169,9 +167,9 @@ them (`08_Communication/Beymen/beymen_<date>.csv`, `PozitifTeknoloji/pozitifTekn
 then run the price builder: it always uses the newest file in `data/tech/raw/` for each store.
 Grocery files go to `data/grocery/raw/` the same way (`01_Food/Marketzade/marketzade_<date>.csv`,
 `Hakmar/hakmar_<date>.csv`, `Sariyer/sariyer_<date>.csv`, `HappyCenter/happycenter_<date>.csv`,
-`Ideal/ideal_<date>.csv`, `A101/a101_<date>.csv`, `Migros/migros_<date>.csv`,
+`A101/a101_<date>.csv`, `Migros/migros_<date>.csv`,
 `Macrocenter/macrocenter_<date>.csv`, `Mopas/mopas_<date>.csv`, `sehzade/sehzade_<date>.csv`,
-`Basdas/basdas_<date>.csv`, `Gurmar/gurmar_prices_<date>.csv`, `Cagri/cagri_<date>.csv`; the older `sariyermarket_`, `ideal_prices_`,
+`Basdas/basdas_<date>.csv`, `Gurmar/gurmar_prices_<date>.csv`, `Cagri/cagri_<date>.csv`; the older `sariyermarket_`,
 `a101_kapida_` and `macrocenter_prices_` files stop at 2026-11-02).
 Cosmetics files need no copying: `cosmetics_specs.py` copies each store's latest daily file
 (`13_Personal_Care/Cosmetics/<Store>/<store>_<date>.csv`) to `data/cosmetics/raw/`.
@@ -291,8 +289,9 @@ both). Pozitif and Samsung share none: Pozitif sells mostly Apple, Samsung only 
   have only a header, so the latest one with prices is used.
 - **No brand at Şehzade.** Its site shows none, so match its products on barcode. Its listing
   (and daily file) also cuts long names short; the whole name is in `attributes`.
-- **No İdeal specs yet.** ideal.com.tr's TLS certificate expired on 2026-12-03, so
-  `ideal_specs.py` has not been run; `build_price_sample.py` skips İdeal until it has.
+- **İdeal is left out.** ideal.com.tr's TLS certificate expired on 2026-12-03, so its spec scraper
+  was never run, and the study's İdeal daily files stop that day. The scraper and the last daily
+  file are in `archive/ideal/`, with how to bring the store back.
 - **Huawei prices are "from" prices.** One price per product, the lowest across its colours and
   memory sizes, so `color`, `storage_gb` and `ram_gb` are filled only for products that come in
   one; the options are in `attributes`. Huawei's spec pages give a model number (`SCA-LX9`) for

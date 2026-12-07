@@ -105,7 +105,7 @@ Prices are in TL with a dot as the decimal separator.
 
 # Grocery files: `data/grocery/`
 
-Grocery stores (Marketzade, Hakmar, Sarıyer, HappyCenter, İdeal, A101, Migros, Macrocenter, Mopaş, Şehzade, Başdaş, Gürmar, Çağrı) have their own columns: colour, storage or RAM would always
+Grocery stores (Marketzade, Hakmar, Sarıyer, HappyCenter, A101, Migros, Macrocenter, Mopaş, Şehzade, Başdaş, Gürmar, Çağrı) have their own columns: colour, storage or RAM would always
 be empty, and products are matched across stores by barcode. The inflation study's grocery daily
 files have no product id, so prices are joined to products by **name**.
 
@@ -116,7 +116,7 @@ Written by the grocery scrapers and cleaned by `scrapers/grocery.py` on every sa
 | Column | Type | Meaning |
 |---|---|---|
 | `listing_id` | text | `<STORE>-<retailer_product_id>`, e.g. `MARKETZADE-10000`. One per store listing |
-| `retailer` | text | `Marketzade`, `Hakmar`, `Sariyer`, `HappyCenter`, `Ideal`, `A101`, `Migros`, `Macrocenter`, `Mopas`, `Sehzade`, `Basdas`, `Gurmar` or `Cagri` |
+| `retailer` | text | `Marketzade`, `Hakmar`, `Sariyer`, `HappyCenter`, `A101`, `Migros`, `Macrocenter`, `Mopas`, `Sehzade`, `Basdas`, `Gurmar` or `Cagri` |
 | `retailer_product_id` | text | The store's own product id. Migros and Macrocenter: the product code (sku), which also names its images |
 | `barcode` | text | EAN-13 / EAN-8 / UPC with a valid check digit, the key for matching across stores. Empty when the store gives none, or only its own code: produce PLUs and weighed-goods labels in GS1's in-store ranges (`2910259000004`) mean another product at another store. Marketzade: SKU or image file name; Hakmar, Sarıyer: product page; HappyCenter: image file name only (a reused picture can give a wrong one); A101: the product list's barcodes (the first manufacturer one; some products list several suppliers' barcodes, all in `attributes["barcodes"]`); Migros, Macrocenter: the product detail API (`attributes["page"]["barcodes"]`); Mopaş: the product page's `gtin13`; Şehzade: the product page; Başdaş: the store's product code (`stockCode`); Gürmar: product page, as Hakmar; Çağrı: the image file name (the last number) |
 | `name` | text | Exactly as the store's daily file writes it: the join key to the daily prices. Şehzade's listing (and daily file) cuts long names short (`... Kedi Maması 1,4..`); its whole name is in `attributes["full_name"]`, and `size` is read from that |

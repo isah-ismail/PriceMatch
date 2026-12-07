@@ -409,7 +409,6 @@ def main():
     grocery_match("Hakmar", "hakmar")
     grocery_match("Sariyer", "sariyer")
     grocery_match("HappyCenter", "happycenter")
-    grocery_match("Ideal", "ideal")
     grocery_match("A101", "a101")
     grocery_match("Migros", "migros")
     grocery_match("Macrocenter", "macrocenter")

@@ -24,7 +24,6 @@ Grocery stores save to `data/grocery/clean/<store>_specs.csv` with their own col
 | Hakmar (hakmarexpress.com.tr) | `hakmar_specs.py` | Sitemap and product pages (schema.org data + page payload) | 1 + one per new product | `product_name` |
 | Sarıyer (sariyermarket.com) | `sariyer_specs.py` | Category listings + product pages (GTIN) | ~350 + one per new product (first run ~6,300, ~2.5 h) | `product_name` |
 | HappyCenter (happycenter.com.tr) | `happycenter_specs.py` | Aisle pages + product pages (brand) | ~900 + one per new product (first run ~5,900, ~1 h) | `product_name` |
-| İdeal (ideal.com.tr) | `ideal_specs.py` | Category pages + product pages | ~70 + one per new product (first run ~2,700) | `product_name` |
 | A101 (a101.com.tr) | `a101_specs.py` | Product API (whole catalogue, barcodes) | ~17, ~1 min | `product_name` |
 | Migros (migros.com.tr) | `migros_specs.py` | Product API + product detail API (barcode) | ~150–300 + one per new product (first run ~7,200, ~2.3 h) | `product_name` |
 | Macrocenter (macrocenter.com.tr) | `macrocenter_specs.py` | Same API as Migros | ~170–340 + one per new product (first run ~7,400, ~2.3 h) | `product_name` |
@@ -230,7 +229,7 @@ with `saved_attributes()`, which lets a run reuse the pages earlier runs fetched
 The scrapers that read product pages keep everything the page says about the product in
 `attributes` (only prices, stock and ratings are left out), and fetch a page only for products
 in the latest daily file that have none yet. `--limit N` fetches at most N pages, `--refresh`
-fetches known products' pages again, and Sarıyer, HappyCenter, İdeal, Migros, Macrocenter,
+fetches known products' pages again, and Sarıyer, HappyCenter, Migros, Macrocenter,
 Mopaş and Şehzade have `--no-pages`.
 
 ### Marketzade
@@ -296,12 +295,6 @@ too), the breadcrumb, the description (usually empty) and the search tags. The s
 barcode field. `--offline` rebuilds the columns from the saved attributes without requests.
 On 2026-12-04: 5,966 products, 5,864 of 5,894 daily names (99.5%) linked to one product, a
 barcode for 1,561, a brand for 4,109 (the rest of the pages show none, or a supplier code that the cleaning removes).
-
-### İdeal
-
-No API: the cards are read from the top-level category pages (50 per page), like the study's
-daily scraper. A card gives the id (the end of `/urun/<slug>/<id>`), name, link and image. The
-product page is read for its schema.org `Product` data, breadcrumb and any property table.
 
 ### A101
 
