@@ -43,13 +43,17 @@ import grocery
 class Category:
     """A category of stores read from the daily files: where they are and where they go."""
 
-    def __init__(self, name, stores, learn_from=None, not_brands=()):
+    def __init__(self, name, stores, learn_from=None, not_brands=(), store_brand=None, known_brands=None):
         self.name = name                       # data/<name>/
         # retailer: (folder under Datas, daily file prefix[, prefix of the copy in raw/]). A prefix
         # with "{date}" is the whole file name ("{date}_Ereyonprices" for 2026-12-04_Ereyonprices.csv).
         self.stores = stores
         self.learn_from = learn_from           # folders whose names teach the brand finder; None: the stores'
         self.not_brands = set(not_brands)      # folded first words that start names but are no brand
+        self.store_brand = store_brand or {}   # retailer: its own brand, at stores that sell only that
+        # A function giving a set of brands: when set, a brand is one of these at the start of the name,
+        # and the brand finder is not used
+        self.known_brands = known_brands
         self.clean_dir = common.DATA_DIR / name / "clean"
         self.raw_dir = common.DATA_DIR / name / "raw"
 
@@ -69,11 +73,9 @@ COSMETICS = Category("cosmetics", {
     "LOccitane": (f"{COSMETICS_FOLDER}/LOccitane", "LOccitane"),
     "Pazarium": (f"{COSMETICS_FOLDER}/Pazarium", "pazarium"),
     "Avon": (f"{COSMETICS_FOLDER}/Avon", "avon"),
-}, learn_from=[COSMETICS_FOLDER])  # every cosmetics store in the study (15), not only these
-
-# Stores that sell only their own brand, whose names leave it out ("Dream Eyes Eyeliner - 416").
-STORE_BRAND = {"GoldenRose": "Golden Rose", "Flormar": "Flormar", "LOccitane": "L'Occitane",
-               "Avon": "Avon"}
+}, learn_from=[COSMETICS_FOLDER],  # every cosmetics store in the study (15), not only these
+   # Stores that sell only their own brand, whose names leave it out ("Dream Eyes Eyeliner - 416").
+   store_brand={"GoldenRose": "Golden Rose", "Flormar": "Flormar", "LOccitane": "L'Occitane", "Avon": "Avon"})
 
 MAX_BRAND_WORDS = 3
 MIN_NEXT_WORDS = 4   # a brand start is followed by at least 4 different words
@@ -141,6 +143,20 @@ def starts(name, n):
     return " ".join(brands.fold(w) for w in words[:n]) if len(words) >= n else ""
 
 
+def known_brand_finder(known):
+    """A function name -> the longest brand of known (one to three words) that starts the name,
+    compared folded: 'Mudo Home Lismore Kase' -> 'Mudo Home' when 'Mudo Home' is known."""
+    folded = {brands.fold(b) for b in known}
+
+    def find(name):
+        for n in range(MAX_BRAND_WORDS, 0, -1):
+            if len(name.split()) > n and starts(name, n) in folded:
+                return " ".join(name.split()[:n])
+        return ""
+
+    return find
+
+
 def brand_finder(names_per_store, not_brands=()):
     """A function name -> brand, learned from the names of all stores of the category.
 
@@ -187,18 +203,18 @@ def brand_finder(names_per_store, not_brands=()):
     return find
 
 
-def named_brand(retailer, name):
-    """The brand the store itself gives: its own at a one-brand store (STORE_BRAND), or the one
+def named_brand(retailer, name, store_brand):
+    """The brand the store itself gives: its own at a one-brand store (the category's store_brand), or the one
     Kozmela writes at the end of every name (' - <brand>': 'Nuxe Creme ... Bakım Seti - Nuxe' ->
     'Nuxe'). '' for the other stores."""
-    if retailer in STORE_BRAND:
-        return STORE_BRAND[retailer]
+    if retailer in store_brand:
+        return store_brand[retailer]
     if retailer == "Kozmela" and " - " in name:
         return name.rsplit(" - ", 1)[1].strip()
     return ""
 
 
-def build(retailer, files, find_brand):
+def build(retailer, files, find_brand, store_brand):
     """The store's spec rows from its daily files."""
     first, last, info = {}, {}, {}
     for date, path in files:
@@ -214,7 +230,7 @@ def build(retailer, files, find_brand):
             pid = f"{pid}-{ids[pid]}"
         rows.append({
             "retailer": retailer, "retailer_product_id": pid, "name": name,
-            "brand": named_brand(retailer, name) or find_brand(name), "tuik_code": info[name]["tuik"],
+            "brand": named_brand(retailer, name, store_brand) or find_brand(name), "tuik_code": info[name]["tuik"],
             "url": info[name]["url"],
             "attributes": '{"source": "inflation study daily files"}',
             "first_seen": first[name], "last_seen": last[name],
@@ -252,11 +268,14 @@ def main(category, selected):
             log.error("%s: no daily files in %s", retailer, common.INFLATION_DATAS / category.stores[retailer][0])
             raise SystemExit(1)
     latest = {r: read_rows(found[-1][1]) for r, found in files.items()}
-    find_brand = brand_finder(learning_names(category) if category.learn_from else latest, category.not_brands)
+    if category.known_brands:
+        find_brand = known_brand_finder(category.known_brands())
+    else:
+        find_brand = brand_finder(learning_names(category) if category.learn_from else latest, category.not_brands)
 
     for retailer in selected:
         date, latest_path = files[retailer][-1]
-        rows = build(retailer, files[retailer], find_brand)
+        rows = build(retailer, files[retailer], find_brand, category.store_brand)
         path, cleaned = save(category, retailer, rows, latest[retailer])
         raw = copy_latest_raw(category, retailer, date, latest_path)
         log.info("%s: %d products from %d daily files (%s to %s) -> %s; %d with a brand, %d with a size, "

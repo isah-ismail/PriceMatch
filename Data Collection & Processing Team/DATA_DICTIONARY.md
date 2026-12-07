@@ -196,3 +196,24 @@ Raw daily files (`data/construction/raw/`): copied unchanged from
 `InflationItems/Datas/05_Furnishings/ConstructionSuppliesMarkets/<Store>/` by `construction_specs.py`,
 renamed `<store>_<date>.csv` where the study names them otherwise (Yapimaks, Ereyon, FiltasYapi).
 Columns `product_name`, `price`, `category_number`, `sub_category_number` (`0` where the study gave none).
+
+# Home goods store files: `data/homegoods/`
+
+Home goods stores (Bellona, Chakra, EnglishHome, Ikea, Istikbal, Karaca, LCWHome, MadameCoco, MediaMarkt,
+OnlineKombi, Tchibo, Vestel, Vivense, Jysk) use the grocery columns, in the same three folders, the same
+way as the cosmetics and hardware store files. Written by `scrapers/homegoods_specs.py` from the inflation
+study's daily files only (no requests); prices by `price_match/build_price_sample.py`
+(`cosmetics_match()` with the `data/homegoods` folder).
+
+| Column | Home goods stores |
+|---|---|
+| `retailer` | One of the fourteen store names above |
+| `retailer_product_id` | The name as a link-style slug. One per name |
+| `brand` | The store's own brand at one-brand stores (IKEA, Jysk, Bellona, ...); elsewhere a known brand at the start of the name (see `scrapers/README.md`). Empty when none is found (most English Home and Vivense products) |
+| `barcode`, `category`, `url`, `image_url` | Always empty: the daily files do not have them |
+| `quality_status` | `exclude` for Madame Coco's gift cards (`not_a_product: gift card`) |
+| `price` (price files) | `68.876,00 TL` (Istikbal) and `450,00` (Jysk) are read as `68876.0` and `450.0` |
+
+Raw daily files (`data/homegoods/raw/`): copied unchanged from `InflationItems/Datas/05_Furnishings/HomeGoods/<Store>/`
+by `homegoods_specs.py`, renamed `<store>_<date>.csv` where the study names them otherwise (Bellona, Chakra,
+LCW Home, Tchibo, Jysk). Columns `product_name`, `price`, `category_number`, `sub_category_number`.

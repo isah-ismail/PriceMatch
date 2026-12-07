@@ -1,0 +1,949 @@
+﻿listing_id,retailer,retailer_product_id,barcode,name,brand,category,tuik_code,size,pack_count,amount,base_unit,url,image_url,quality_status,quality_reason,attributes,first_seen,last_seen
+TCHIBO-10-adet-led-yildiz,Tchibo,10-adet-led-yildiz,,10 Adet LED Yıldız,Tchibo,,0552203,10 adet,10,10,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-10-adet-temizlik-silgisi,Tchibo,10-adet-temizlik-silgisi,,10 Adet Temizlik Silgisi,Tchibo,,0,10 adet,10,10,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-10-adet-ucan-led-li-mum,Tchibo,10-adet-ucan-led-li-mum,,10 Adet Uçan LED'li Mum,Tchibo,,,10 adet,10,10,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-12-adet-atistirmalik-kurdani,Tchibo,12-adet-atistirmalik-kurdani,,12 Adet Atıştırmalık Kürdanı,Tchibo,,0,12 adet,12,12,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-17,2026-12-04
+TCHIBO-12-adet-led-li-kurecik,Tchibo,12-adet-led-li-kurecik,,12 Adet LED'li Kürecik,Tchibo,,0552203,12 adet,12,12,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-11-26
+TCHIBO-12-led-yilbasi-agaci-mumu,Tchibo,12-led-yilbasi-agaci-mumu,,12 LED Yılbaşı Ağacı Mumu,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-15,2026-10-16
+TCHIBO-12-mini-kek-kalibi,Tchibo,12-mini-kek-kalibi,,12 Mini Kek Kalıbı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-11
+TCHIBO-15-aroma-koruyucu-mandal,Tchibo,15-aroma-koruyucu-mandal,,15 Aroma Koruyucu Mandal,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-11
+TCHIBO-2-adet-kurulama-bezi,Tchibo,2-adet-kurulama-bezi,,2 ADET KURULAMA BEZİ,Tchibo,,0521307,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-adet-sebze-fircasi,Tchibo,2-adet-sebze-fircasi,,2 ADET SEBZE FIRÇASI,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-2-adet-bulasik-bezi,Tchibo,2-adet-bulasik-bezi,,2 Adet Bulaşık Bezi,Tchibo,,0561106,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-2-adet-bulasik-bezi-tutucu,Tchibo,2-adet-bulasik-bezi-tutucu,,2 Adet Bulaşık Bezi Tutucu,Tchibo,,0561106,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-adet-buzdolabi-duzenleme-kabi,Tchibo,2-adet-buzdolabi-duzenleme-kabi,,2 Adet Buzdolabı Düzenleme Kabı,Tchibo,,0531101,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-17
+TCHIBO-2-adet-buyuk-kil-sulama-yardimcisi,Tchibo,2-adet-buyuk-kil-sulama-yardimcisi,,2 Adet Büyük Kil Sulama Yardımcısı,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-cam-ve-ayna-temizlik-bezi,Tchibo,2-adet-cam-ve-ayna-temizlik-bezi,,2 Adet Cam ve Ayna Temizlik Bezi,Tchibo,,0561106,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-2-adet-duzenleme-kutusu,Tchibo,2-adet-duzenleme-kutusu,,2 Adet Düzenleme Kutusu,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-2-adet-duzenleyici,Tchibo,2-adet-duzenleyici,,2 Adet Düzenleyici,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-11
+TCHIBO-2-adet-ekstra-buyuk-camasir-filesi,Tchibo,2-adet-ekstra-buyuk-camasir-filesi,,2 Adet Ekstra Büyük Çamaşır Filesi,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-elbise-kilifi,Tchibo,2-adet-elbise-kilifi,,2 Adet Elbise Kılıfı,Tchibo,,0521905,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-2-adet-espresso-fincani,Tchibo,2-adet-espresso-fincani,,2 Adet Espresso Fincanı,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-29
+TCHIBO-2-adet-gardirop-duzenleyici,Tchibo,2-adet-gardirop-duzenleyici,,2 Adet Gardırop Düzenleyici,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-adet-gardirop-duzenleyici-kucuk,Tchibo,2-adet-gardirop-duzenleyici-kucuk,,"2 Adet Gardırop Düzenleyici, Küçük",Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-01,2026-11-22
+TCHIBO-2-adet-gardirop-duzenleyici-orta,Tchibo,2-adet-gardirop-duzenleyici-orta,,"2 Adet Gardırop Düzenleyici, Orta",Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-adet-gercek-mum-yuzeyli-led-mum,Tchibo,2-adet-gercek-mum-yuzeyli-led-mum,,2 Adet Gerçek Mum Yüzeyli LED Mum,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-16
+TCHIBO-2-adet-gider-temizleyici,Tchibo,2-adet-gider-temizleyici,,2 Adet Gider Temizleyici,Tchibo,,0561103,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-10-22
+TCHIBO-2-adet-gofre-pike-mutfak-bezi,Tchibo,2-adet-gofre-pike-mutfak-bezi,,2 Adet Gofre Pike Mutfak Bezi,Tchibo,,0521207,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-gunes-semsiyesi-askisi,Tchibo,2-adet-gunes-semsiyesi-askisi,,2 Adet Güneş Şemsiyesi Askısı,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-02
+TCHIBO-2-adet-havlu-lacivert-beyaz-cizgili,Tchibo,2-adet-havlu-lacivert-beyaz-cizgili,,"2 Adet Havlu, lacivert-beyaz çizgili",Tchibo,,0521307,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-05
+TCHIBO-2-adet-jersey-boyun-yastigi-kilifi-kirik-beyaz,Tchibo,2-adet-jersey-boyun-yastigi-kilifi-kirik-beyaz,,"2 Adet Jersey Boyun Yastığı Kılıfı, kırık beyaz",Tchibo,,0521209,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-2-adet-kahvalti-servis-tahtasi,Tchibo,2-adet-kahvalti-servis-tahtasi,,2 Adet Kahvaltı Servis Tahtası,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-12-04
+TCHIBO-2-adet-kanca,Tchibo,2-adet-kanca,,2 Adet Kanca,Tchibo,,0431109,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-kapakli-duzenleme-sandigi,Tchibo,2-adet-kapakli-duzenleme-sandigi,,2 Adet Kapaklı Düzenleme Sandığı,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-kapi-askisi,Tchibo,2-adet-kapi-askisi,,2 Adet Kapı Askısı,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-kase,Tchibo,2-adet-kase,,2 Adet Kase,Tchibo,,0540104,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-2-adet-katlanabilir-duzenleme-kutusu,Tchibo,2-adet-katlanabilir-duzenleme-kutusu,,2 Adet Katlanabilir Düzenleme Kutusu,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-adet-katlanabilir-duzenleyici-sandik,Tchibo,2-adet-katlanabilir-duzenleyici-sandik,,2 Adet Katlanabilir Düzenleyici Sandık,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-23
+TCHIBO-2-adet-kese,Tchibo,2-adet-kese,,2 Adet Kese,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-adet-kesme-tahtasi,Tchibo,2-adet-kesme-tahtasi,,2 Adet Kesme Tahtası,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-18,2026-11-24
+TCHIBO-2-adet-kil-sulama-yardimcisi,Tchibo,2-adet-kil-sulama-yardimcisi,,2 Adet Kil Sulama Yardımcısı,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-kirec-silgisi,Tchibo,2-adet-kirec-silgisi,,2 Adet Kireç Silgisi,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-18
+TCHIBO-2-adet-kirec-toplayici,Tchibo,2-adet-kirec-toplayici,,2 Adet Kireç Toplayıcı,Tchibo,,0431109,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-10-24
+TCHIBO-2-adet-kumas-tebesir-kalemi,Tchibo,2-adet-kumas-tebesir-kalemi,,2 Adet Kumaş Tebeşir Kalemi,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-2-adet-kurabiye-kutusu,Tchibo,2-adet-kurabiye-kutusu,,2 Adet Kurabiye Kutusu,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-kurdeleli-lastik-top,Tchibo,2-adet-kurdeleli-lastik-top,,2 Adet Kurdeleli Lastik Top,Tchibo,,0974009,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-14
+TCHIBO-2-adet-kurulama-bezi-2,Tchibo,2-adet-kurulama-bezi-2,,2 Adet Kurulama Bezi,Tchibo,,0521307,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-22
+TCHIBO-2-adet-kopek-oyuncagi,Tchibo,2-adet-kopek-oyuncagi,,2 Adet Köpek Oyuncağı,Tchibo,,0932204,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-2-adet-kopek-icin-isikli-oyun-topu,Tchibo,2-adet-kopek-icin-isikli-oyun-topu,,2 Adet Köpek İçin Işıklı Oyun Topu,Tchibo,,0932204,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-12-04
+TCHIBO-2-adet-kup-saklama-kabi,Tchibo,2-adet-kup-saklama-kabi,,2 Adet Küp Saklama Kabı,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-23,2026-12-04
+TCHIBO-2-adet-led-bahce-lambasi-buyuk,Tchibo,2-adet-led-bahce-lambasi-buyuk,,"2 Adet LED Bahçe Lambası, Büyük",Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-2-adet-led-bahce-lambasi-kucuk,Tchibo,2-adet-led-bahce-lambasi-kucuk,,"2 Adet LED Bahçe Lambası, Küçük",Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-2-adet-led-bahce-lambasi-buyuk-2,Tchibo,2-adet-led-bahce-lambasi-buyuk-2,,"2 Adet LED Bahçe Lambası, büyük",Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-14,2026-11-25
+TCHIBO-2-adet-led-bahce-lambasi-kucuk-2,Tchibo,2-adet-led-bahce-lambasi-kucuk-2,,"2 Adet LED Bahçe Lambası, küçük",Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-led-dolap-lambasi,Tchibo,2-adet-led-dolap-lambasi,,2 Adet LED Dolap Lambası,Tchibo,,0511116,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-led-isik-cubugu,Tchibo,2-adet-led-isik-cubugu,,2 Adet LED Işık Çubuğu,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-adet-led-isikli-anahtar,Tchibo,2-adet-led-isikli-anahtar,,2 Adet LED Işıklı Anahtar,Tchibo,,0431109,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-adet-led-isikli-nesne-cam,Tchibo,2-adet-led-isikli-nesne-cam,,"2 Adet LED Işıklı Nesne, Cam",Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-01
+TCHIBO-2-adet-led-kure-lamba,Tchibo,2-adet-led-kure-lamba,,2 Adet LED Küre Lamba,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-20
+TCHIBO-2-adet-led-mumluk-buyuk,Tchibo,2-adet-led-mumluk-buyuk,,"2 Adet LED Mumluk, Büyük",Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-10-05
+TCHIBO-2-adet-led-mumluk-kucuk,Tchibo,2-adet-led-mumluk-kucuk,,"2 Adet LED Mumluk, Küçük",Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-22
+TCHIBO-2-adet-led-outdoor-mum,Tchibo,2-adet-led-outdoor-mum,,2 Adet LED Outdoor Mum,Tchibo,,0561915,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-12-04
+TCHIBO-2-adet-led-ren-geyigi,Tchibo,2-adet-led-ren-geyigi,,2 Adet LED Ren Geyiği,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-adet-led-cok-islevli-lamba,Tchibo,2-adet-led-cok-islevli-lamba,,2 Adet LED Çok İşlevli Lamba,Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-28
+TCHIBO-2-adet-led-samdan-mum,Tchibo,2-adet-led-samdan-mum,,2 Adet LED Şamdan Mum,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-08
+TCHIBO-2-adet-led-li-ari,Tchibo,2-adet-led-li-ari,,2 Adet LED'li Arı,Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-25
+TCHIBO-2-adet-led-li-baston-seker-buyuk,Tchibo,2-adet-led-li-baston-seker-buyuk,,"2 Adet LED'li Baston Şeker, Büyük",Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-02
+TCHIBO-2-adet-led-li-dekoratif-dal,Tchibo,2-adet-led-li-dekoratif-dal,,2 Adet LED'li Dekoratif Dal,Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-21
+TCHIBO-2-adet-led-li-dekoratif-yildiz-kucuk,Tchibo,2-adet-led-li-dekoratif-yildiz-kucuk,,"2 Adet LED'li Dekoratif Yıldız, Küçük",Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-21
+TCHIBO-2-adet-led-li-dekoratif-yildiz-kucuk-2,Tchibo,2-adet-led-li-dekoratif-yildiz-kucuk-2,,"2 Adet LED'li Dekoratif Yıldız, küçük",Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-14,2026-05-29
+TCHIBO-2-adet-led-li-gercek-mum-cam-agaci,Tchibo,2-adet-led-li-gercek-mum-cam-agaci,,2 Adet LED'li Gerçek Mum Çam Ağacı,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-29
+TCHIBO-2-adet-led-li-gercek-mum-cam-agaci-kucuk,Tchibo,2-adet-led-li-gercek-mum-cam-agaci-kucuk,,"2 Adet LED'li Gerçek Mum Çam Ağacı, Küçük",Tchibo,,0921204,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-adet-led-li-gercek-mum-cam-agaci-kucuk-2,Tchibo,2-adet-led-li-gercek-mum-cam-agaci-kucuk-2,,"2 Adet LED'li Gerçek Mum Çam Ağacı, küçük",Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-adet-led-li-gercek-mum-cam,Tchibo,2-adet-led-li-gercek-mum-cam,,"2 Adet LED'li Gerçek Mum, Cam",Tchibo,,0561915,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-2-adet-led-li-gercek-mum-krem-rengi,Tchibo,2-adet-led-li-gercek-mum-krem-rengi,,"2 Adet LED'li Gerçek Mum, Krem Rengi",Tchibo,,0561915,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-01,2026-10-09
+TCHIBO-2-adet-led-li-gercek-mum-krem-rengi-2,Tchibo,2-adet-led-li-gercek-mum-krem-rengi-2,,"2 Adet LED'li Gerçek Mum, krem rengi",Tchibo,,0561915,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-15,2026-10-27
+TCHIBO-2-adet-led-li-gercek-mum-kirmizi,Tchibo,2-adet-led-li-gercek-mum-kirmizi,,"2 Adet LED'li Gerçek Mum, kırmızı",Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-13
+TCHIBO-2-adet-led-li-kokulu-mum,Tchibo,2-adet-led-li-kokulu-mum,,2 Adet LED'li Kokulu Mum,Tchibo,,0561915,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-2-adet-led-li-mantar-lamba,Tchibo,2-adet-led-li-mantar-lamba,,2 Adet LED'li Mantar Lamba,Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-23,2026-12-04
+TCHIBO-2-adet-led-li-mum-cam-kozalagi,Tchibo,2-adet-led-li-mum-cam-kozalagi,,2 Adet LED'li Mum Çam Kozalağı,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-adet-led-li-seramik-ev,Tchibo,2-adet-led-li-seramik-ev,,2 Adet LED'li Seramik Ev,Tchibo,,0431102,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-2-adet-led-li-seramik-melek,Tchibo,2-adet-led-li-seramik-melek,,2 Adet LED'li Seramik Melek,Tchibo,,0431102,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-2-adet-led-li-seramik-yildiz,Tchibo,2-adet-led-li-seramik-yildiz,,2 Adet LED'li Seramik Yıldız,Tchibo,,0431102,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-2-adet-led-li-tavsan,Tchibo,2-adet-led-li-tavsan,,2 Adet LED'li Tavşan,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-adet-leke-cikarici,Tchibo,2-adet-leke-cikarici,,2 Adet Leke Çıkarıcı,Tchibo,,0561101,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-2-adet-manyetik-klips,Tchibo,2-adet-manyetik-klips,,2 Adet Manyetik Klips,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-27
+TCHIBO-2-adet-mezura,Tchibo,2-adet-mezura,,2 Adet Mezura,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-07,2026-11-26
+TCHIBO-2-adet-mini-kek-kalibi,Tchibo,2-adet-mini-kek-kalibi,,2 Adet Mini Kek Kalıbı,Tchibo,,0540314,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-21,2026-12-04
+TCHIBO-2-adet-mutfak-bicagi,Tchibo,2-adet-mutfak-bicagi,,2 Adet Mutfak Bıçağı,Tchibo,,0540201,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-2-adet-mutfak-havlusu,Tchibo,2-adet-mutfak-havlusu,,2 Adet Mutfak Havlusu,Tchibo,,0521307,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-2-adet-oda-termometresi,Tchibo,2-adet-oda-termometresi,,2 Adet Oda Termometresi,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-20
+TCHIBO-2-adet-pasta-servis-tabagi,Tchibo,2-adet-pasta-servis-tabagi,,2 Adet Pasta Servis Tabağı,Tchibo,,0540104,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-poi-kurdelesi,Tchibo,2-adet-poi-kurdelesi,,2 Adet Poi Kurdelesi,Tchibo,,0974009,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-2-adet-pop-up-sunger,Tchibo,2-adet-pop-up-sunger,,2 Adet Pop-Up Sünger,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-17
+TCHIBO-2-adet-profesyonel-dayanikli-pisirme-mati,Tchibo,2-adet-profesyonel-dayanikli-pisirme-mati,,2 Adet Profesyonel Dayanıklı Pişirme Matı,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-2-adet-saklama-kabi-katlanabilir,Tchibo,2-adet-saklama-kabi-katlanabilir,,"2 Adet Saklama Kabı, katlanabilir",Tchibo,,0561902,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-05
+TCHIBO-2-adet-saklama-kutusu,Tchibo,2-adet-saklama-kutusu,,2 Adet Saklama Kutusu,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-04,2026-12-04
+TCHIBO-2-adet-saklama-sepeti,Tchibo,2-adet-saklama-sepeti,,2 Adet Saklama Sepeti,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-saklama-sepeti-kirik-beyaz-bakir-rengi,Tchibo,2-adet-saklama-sepeti-kirik-beyaz-bakir-rengi,,"2 Adet Saklama Sepeti, kırık beyaz-bakır rengi",Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-28
+TCHIBO-2-adet-saklama-cantasi,Tchibo,2-adet-saklama-cantasi,,2 Adet Saklama Çantası,Tchibo,,1329101,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-29,2026-11-04
+TCHIBO-2-adet-sedir-agaci-kesesi,Tchibo,2-adet-sedir-agaci-kesesi,,2 Adet Sedir Ağacı Kesesi,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-25
+TCHIBO-2-adet-servis-sepeti,Tchibo,2-adet-servis-sepeti,,2 Adet Servis Sepeti,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-11-13
+TCHIBO-2-adet-silikon-bulasik-pedi,Tchibo,2-adet-silikon-bulasik-pedi,,2 Adet Silikon Bulaşık Pedi,Tchibo,,0431109,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-adet-silikon-gider-suzgeci,Tchibo,2-adet-silikon-gider-suzgeci,,2 Adet Silikon Gider Süzgeci,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-2-adet-silikon-saklama-folyosu,Tchibo,2-adet-silikon-saklama-folyosu,,2 Adet Silikon Saklama Folyosu,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-2-adet-silikon-sunger,Tchibo,2-adet-silikon-sunger,,2 Adet Silikon Sünger,Tchibo,,0561106,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-su-topu,Tchibo,2-adet-su-topu,,2 Adet Su Topu,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-08,2026-10-08
+TCHIBO-2-adet-sutyen-yikama-filesi,Tchibo,2-adet-sutyen-yikama-filesi,,2 Adet Sütyen Yıkama Filesi,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-adet-tabak,Tchibo,2-adet-tabak,,2 Adet Tabak,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-16
+TCHIBO-2-adet-taze-tutan-kure,Tchibo,2-adet-taze-tutan-kure,,2 Adet Taze Tutan Küre,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-24
+TCHIBO-2-adet-temizlik-sungeri,Tchibo,2-adet-temizlik-sungeri,,2 Adet Temizlik Süngeri,Tchibo,,0561106,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-23,2026-12-04
+TCHIBO-2-adet-vanilyali-ay-kurabiye-pisirme-mati,Tchibo,2-adet-vanilyali-ay-kurabiye-pisirme-mati,,2 Adet Vanilyalı Ay Kurabiye Pişirme Matı,Tchibo,,0540314,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-2-adet-xl-camasir-filesi,Tchibo,2-adet-xl-camasir-filesi,,2 Adet XL Çamaşır Filesi,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-11-24
+TCHIBO-2-adet-yolculuk-icin-kirli-torbasi,Tchibo,2-adet-yolculuk-icin-kirli-torbasi,,2 Adet Yolculuk için Kirli Torbası,Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-adet-cabuk-kuruyan-mutfak-havlusu,Tchibo,2-adet-cabuk-kuruyan-mutfak-havlusu,,2 Adet Çabuk Kuruyan Mutfak Havlusu,Tchibo,,0521307,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-adet-camasir-filesi,Tchibo,2-adet-camasir-filesi,,2 Adet Çamaşır Filesi,Tchibo,,0,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-cekmece-duzenleme-kutusu,Tchibo,2-adet-cekmece-duzenleme-kutusu,,2 Adet Çekmece Düzenleme Kutusu,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-25
+TCHIBO-2-adet-cekmece-duzenleme-kutusu-orta-boy,Tchibo,2-adet-cekmece-duzenleme-kutusu-orta-boy,,"2 Adet Çekmece Düzenleme Kutusu, Orta Boy",Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-10
+TCHIBO-2-adet-cekmece-duzenleme-kutusu-buyuk-boy,Tchibo,2-adet-cekmece-duzenleme-kutusu-buyuk-boy,,"2 Adet Çekmece Düzenleme Kutusu, büyük boy",Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-25
+TCHIBO-2-adet-cekmece-duzenleme-kutusu-orta-boy-2,Tchibo,2-adet-cekmece-duzenleme-kutusu-orta-boy-2,,"2 Adet Çekmece Düzenleme Kutusu, orta boy",Tchibo,,,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-09
+TCHIBO-2-adet-ciftli-kanca,Tchibo,2-adet-ciftli-kanca,,2 Adet Çiftli Kanca,Tchibo,,0431109,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-12-02,2026-12-04
+TCHIBO-2-adet-cok-fonksiyonlu-led-lamba,Tchibo,2-adet-cok-fonksiyonlu-led-lamba,,2 Adet Çok Fonksiyonlu LED Lamba,Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-cok-islevli-elbise-askisi,Tchibo,2-adet-cok-islevli-elbise-askisi,,2 Adet Çok İşlevli Elbise Askısı,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-2-adet-olcu-kabi,Tchibo,2-adet-olcu-kabi,,2 Adet Ölçü Kabı,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-adet-universal-kablo-duzenleyici,Tchibo,2-adet-universal-kablo-duzenleyici,,2 Adet Üniversal Kablo Düzenleyici,Tchibo,,0540301,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-katli-etajer,Tchibo,2-katli-etajer,,2 Katlı Etajer,Tchibo,,0511116,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-katli-metal-raf,Tchibo,2-katli-metal-raf,,2 Katlı Metal Raf,Tchibo,,0511116,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-23,2026-12-04
+TCHIBO-2-kisilik-raclette-izgara,Tchibo,2-kisilik-raclette-izgara,,2 Kişilik Raclette Izgara,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-led-bahce-mesalesi-gri,Tchibo,2-led-bahce-mesalesi-gri,,"2 LED Bahçe Meşalesi, Gri",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-parcali-kopek-oyuncak-seti,Tchibo,2-parcali-kopek-oyuncak-seti,,2 Parçalı Köpek Oyuncak Seti,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-09-29
+TCHIBO-2-adet-led-li-dekoratif-yildiz-buyuk,Tchibo,2-adet-led-li-dekoratif-yildiz-buyuk,,"2 adet LED'li Dekoratif Yıldız, Büyük",Tchibo,,0552203,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-2-cift-toz-eldiveni,Tchibo,2-cift-toz-eldiveni,,2 Çift Toz Eldiveni,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-si-1-arada-ayna-silecegi,Tchibo,2-si-1-arada-ayna-silecegi,,2'si 1 Arada Ayna Sileceği,Tchibo,,0721201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-si-1-arada-banyo-havlusu-ve-panco,Tchibo,2-si-1-arada-banyo-havlusu-ve-panco,,2'si 1 Arada Banyo Havlusu ve Panço,Tchibo,,0521307,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-2-si-1-arada-battaniye-ve-yastik,Tchibo,2-si-1-arada-battaniye-ve-yastik,,2'si 1 Arada Battaniye ve Yastık,Tchibo,,0521206,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-12-04
+TCHIBO-2-si-1-arada-dekor-sisesi,Tchibo,2-si-1-arada-dekor-sisesi,,2'si 1 Arada Dekor Şişesi,Tchibo,,0540102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-28,2026-10-29
+TCHIBO-2-si-1-arada-dikis-sokucu,Tchibo,2-si-1-arada-dikis-sokucu,,2'si 1 Arada Dikiş Sökücü,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-si-1-arada-fayans-zemin-fircasi,Tchibo,2-si-1-arada-fayans-zemin-fircasi,,2'si 1 Arada Fayans Zemin Fırçası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-13
+TCHIBO-2-si-1-arada-firin-fircasi,Tchibo,2-si-1-arada-firin-fircasi,,2'si 1 Arada Fırın Fırçası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-2-si-1-arada-gider-fircasi,Tchibo,2-si-1-arada-gider-fircasi,,2'si 1 Arada Gider Fırçası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-2-si-1-arada-kamp-isik-zinciri,Tchibo,2-si-1-arada-kamp-isik-zinciri,,2'si 1 Arada Kamp Işık Zinciri,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-03
+TCHIBO-2-si-1-arada-kopek-oyun-topu,Tchibo,2-si-1-arada-kopek-oyun-topu,,2'si 1 Arada Köpek Oyun Topu,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-2-si-1-arada-led-cok-islevli-isik,Tchibo,2-si-1-arada-led-cok-islevli-isik,,2'si 1 Arada LED Çok İşlevli Işık,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-si-1-arada-oto-bocek-temizleme-sungeri,Tchibo,2-si-1-arada-oto-bocek-temizleme-sungeri,,2'si 1 Arada Oto Böcek Temizleme Süngeri,Tchibo,,0561106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-28
+TCHIBO-2-si-1-arada-piknik-cantasi,Tchibo,2-si-1-arada-piknik-cantasi,,2'si 1 Arada Piknik Çantası,Tchibo,,0922103,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-si-1-arada-sogutuculu-canta,Tchibo,2-si-1-arada-sogutuculu-canta,,2'si 1 Arada Soğutuculu Çanta,Tchibo,,1329101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-03
+TCHIBO-2-si-1-arada-temizlik-fircasi,Tchibo,2-si-1-arada-temizlik-fircasi,,2'si 1 Arada Temizlik Fırçası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-07
+TCHIBO-2-si-1-arada-tuy-bakim-eldiveni,Tchibo,2-si-1-arada-tuy-bakim-eldiveni,,2'si 1 Arada Tüy Bakım Eldiveni,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-2-si-1-arada-ufleyen-firca,Tchibo,2-si-1-arada-ufleyen-firca,,2'si 1 Arada Üfleyen Fırça,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-07,2026-11-09
+TCHIBO-2-si-1-arada-un-ve-meyve-suzgeci,Tchibo,2-si-1-arada-un-ve-meyve-suzgeci,,2'si 1 arada: Un ve Meyve Süzgeci,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-12-01
+TCHIBO-20-adet-bitki-mandali,Tchibo,20-adet-bitki-mandali,,20 Adet Bitki Mandalı,Tchibo,,0561915,20 adet,20,20,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-30
+TCHIBO-20-adet-kumas-klipsi,Tchibo,20-adet-kumas-klipsi,,20 Adet Kumaş Klipsi,Tchibo,,,20 adet,20,20,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-10-12
+TCHIBO-20-adet-camasir-mandali,Tchibo,20-adet-camasir-mandali,,20 Adet Çamaşır Mandalı,Tchibo,,0561915,20 adet,20,20,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-20-adet-corap-klipsi,Tchibo,20-adet-corap-klipsi,,20 Adet Çorap Klipsi,Tchibo,,,20 adet,20,20,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-13
+TCHIBO-3-adet-aski-kendinden-yapiskanli,Tchibo,3-adet-aski-kendinden-yapiskanli,,"3 Adet Askı, Kendinden Yapışkanlı",Tchibo,,0540301,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-12-04
+TCHIBO-3-adet-dolgulu-kurabiye-kalibi,Tchibo,3-adet-dolgulu-kurabiye-kalibi,,3 Adet Dolgulu Kurabiye Kalıbı,Tchibo,,,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-26
+TCHIBO-3-adet-ekstra-buyuk-makyaj-temizleme-pedi,Tchibo,3-adet-ekstra-buyuk-makyaj-temizleme-pedi,,3 Adet Ekstra Büyük Makyaj Temizleme Pedi,Tchibo,,0,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-10-26
+TCHIBO-3-adet-ekstra-buyuk-tekrar-kullanilabilen-makyaj-temizleme-pedi,Tchibo,3-adet-ekstra-buyuk-tekrar-kullanilabilen-makyaj-temizleme-pedi,,3 Adet Ekstra Büyük Tekrar Kullanılabilen Makyaj Temizleme Pedi,Tchibo,,,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-10
+TCHIBO-3-adet-emici-kurulama-bezi,Tchibo,3-adet-emici-kurulama-bezi,,3 Adet Emici Kurulama Bezi,Tchibo,,,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-07
+TCHIBO-3-adet-fonksiyonel-kurulama-bezi,Tchibo,3-adet-fonksiyonel-kurulama-bezi,,3 Adet Fonksiyonel Kurulama Bezi,Tchibo,,0521307,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-3-adet-kapakli-emaye-servis-ve-hazirlama-kasesi,Tchibo,3-adet-kapakli-emaye-servis-ve-hazirlama-kasesi,,3 Adet Kapaklı Emaye Servis ve Hazırlama Kasesi,Tchibo,,,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-08
+TCHIBO-3-adet-klipsli-kanca,Tchibo,3-adet-klipsli-kanca,,3 Adet Klipsli Kanca,Tchibo,,0431109,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-22
+TCHIBO-3-adet-kurulama-bezi,Tchibo,3-adet-kurulama-bezi,,3 Adet Kurulama Bezi,Tchibo,,0521307,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-3-adet-kopek-egitim-dugmesi,Tchibo,3-adet-kopek-egitim-dugmesi,,3 Adet Köpek Eğitim Düğmesi,Tchibo,,0932204,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-18
+TCHIBO-3-adet-led-li-motifli-tealight-mum,Tchibo,3-adet-led-li-motifli-tealight-mum,,3 Adet LED'li Motifli Tealight Mum,Tchibo,,0561915,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-3-adet-makyaj-temizleme-havlusu-yesil-rose-pembe-ve-bakir-rengi,Tchibo,3-adet-makyaj-temizleme-havlusu-yesil-rose-pembe-ve-bakir-rengi,,"3 Adet Makyaj Temizleme Havlusu, Yeşil, Rose Pembe ve Bakır Rengi",Tchibo,,0521307,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-3-adet-makyaj-temizleme-havlusu-yesil-rose-pembe-ve-bakir-rengi-2,Tchibo,3-adet-makyaj-temizleme-havlusu-yesil-rose-pembe-ve-bakir-rengi-2,,"3 Adet Makyaj Temizleme Havlusu, yeşil, rose pembe ve bakır rengi",Tchibo,,0521307,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-31
+TCHIBO-3-adet-mikrofiber-makyaj-temizleme-havlusu,Tchibo,3-adet-mikrofiber-makyaj-temizleme-havlusu,,3 Adet Mikrofiber Makyaj Temizleme Havlusu,Tchibo,,0561106,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-27
+TCHIBO-3-adet-mini-mutfak-aleti,Tchibo,3-adet-mini-mutfak-aleti,,3 Adet Mini Mutfak Aleti,Tchibo,,0540301,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-3-adet-mutfak-bicagi,Tchibo,3-adet-mutfak-bicagi,,3 Adet Mutfak Bıçağı,Tchibo,,0540201,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-30
+TCHIBO-3-adet-noel-motifli-kurabiye-kutusu,Tchibo,3-adet-noel-motifli-kurabiye-kutusu,,3 Adet Noel Motifli Kurabiye Kutusu,Tchibo,,,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-3-adet-otomatik-sulama-cubugu,Tchibo,3-adet-otomatik-sulama-cubugu,,3 Adet Otomatik Sulama Çubuğu,Tchibo,,0,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-3-adet-seyahat-duzenleme-cantasi,Tchibo,3-adet-seyahat-duzenleme-cantasi,,3 Adet Seyahat Düzenleme Çantası,Tchibo,,1329101,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-3-adet-silikon-tencere-koruyucu,Tchibo,3-adet-silikon-tencere-koruyucu,,3 Adet Silikon Tencere Koruyucu,Tchibo,,0540301,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-12-01,2026-12-04
+TCHIBO-3-adet-stantli-kesme-tahtasi,Tchibo,3-adet-stantli-kesme-tahtasi,,3 Adet Stantlı Kesme Tahtası,Tchibo,,0540301,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-3-adet-tekrar-kullanilabilen-xl-makyaj-temizleme-pedi-mavi-sari-ve-kahvere,Tchibo,3-adet-tekrar-kullanilabilen-xl-makyaj-temizleme-pedi-mavi-sari-ve-kahvere,,"3 Adet Tekrar Kullanılabilen XL Makyaj Temizleme Pedi, Mavi, Sarı ve Kahvere...",Tchibo,,,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-20
+TCHIBO-3-adet-uzatilabilir-cekmece-duzenleyici,Tchibo,3-adet-uzatilabilir-cekmece-duzenleyici,,3 Adet Uzatılabilir Çekmece Düzenleyici,Tchibo,,0540301,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-3-adet-ucan-led-li-mum,Tchibo,3-adet-ucan-led-li-mum,,3 Adet Uçan LED'li Mum,Tchibo,,0561915,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-3-adet-ucan-led-li-yildiz,Tchibo,3-adet-ucan-led-li-yildiz,,3 Adet Uçan LED'li Yıldız,Tchibo,,0552203,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-3-adet-vantuzlu-kanca,Tchibo,3-adet-vantuzlu-kanca,,3 Adet Vantuzlu Kanca,Tchibo,,,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-3-adet-olcu-kasigi,Tchibo,3-adet-olcu-kasigi,,3 Adet Ölçü Kaşığı,Tchibo,,0540301,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-12-04
+TCHIBO-3-adet-universal-temizlik-bezi,Tchibo,3-adet-universal-temizlik-bezi,,3 Adet Üniversal Temizlik Bezi,Tchibo,,0561106,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-3-basamakli-yuksek-saksi-tinus,Tchibo,3-basamakli-yuksek-saksi-tinus,,3 Basamaklı Yüksek Saksı »Tinus«,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-26
+TCHIBO-3-doz-olcegi,Tchibo,3-doz-olcegi,,3 Doz Ölçeği,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-16
+TCHIBO-3-led-li-outdoor-kazigi,Tchibo,3-led-li-outdoor-kazigi,,3 LED'li Outdoor Kazığı,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-3-mutfak-havlusu,Tchibo,3-mutfak-havlusu,,3 Mutfak Havlusu,Tchibo,,0521307,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-3-silikon-gida-saklama-kapagi,Tchibo,3-silikon-gida-saklama-kapagi,,3 Silikon Gıda Saklama Kapağı,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-17,2026-11-21
+TCHIBO-3-adet-led-li-dekoratif-yildiz-buyuk,Tchibo,3-adet-led-li-dekoratif-yildiz-buyuk,,"3 adet LED'li Dekoratif Yıldız, Büyük",Tchibo,,0552203,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-19
+TCHIBO-3-adet-led-li-dekoratif-yildiz-buyuk-2,Tchibo,3-adet-led-li-dekoratif-yildiz-buyuk-2,,"3 adet LED'li Dekoratif Yıldız, büyük",Tchibo,,0552203,3 adet,3,3,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-3-universal-temizlik-bezi,Tchibo,3-universal-temizlik-bezi,,3 Üniversal Temizlik Bezi,Tchibo,,0561106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-3-u-1-arada-ayakkabi-fircasi,Tchibo,3-u-1-arada-ayakkabi-fircasi,,3'ü 1 Arada Ayakkabı Fırçası,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-21,2026-12-04
+TCHIBO-3-u-1-arada-gider-fircasi,Tchibo,3-u-1-arada-gider-fircasi,,3'ü 1 Arada Gider Fırçası,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-3-u-1-arada-kavanoz-ve-sise-fircasi,Tchibo,3-u-1-arada-kavanoz-ve-sise-fircasi,,3'ü 1 Arada Kavanoz ve Şişe Fırçası,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-02
+TCHIBO-3-u-1-arada-kurabiye-aparati,Tchibo,3-u-1-arada-kurabiye-aparati,,3'ü 1 Arada Kurabiye Aparatı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-3-u-1-arada-merdane,Tchibo,3-u-1-arada-merdane,,3'ü 1 Arada Merdane,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-06
+TCHIBO-3-u-1-arada-yolculuk-duzenleme-cantasi,Tchibo,3-u-1-arada-yolculuk-duzenleme-cantasi,,3'ü 1 Arada Yolculuk Düzenleme Çantası,Tchibo,,1329101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-3-u-1-arada-universal-soyucu,Tchibo,3-u-1-arada-universal-soyucu,,3'ü 1 Arada Üniversal Soyucu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-11-24
+TCHIBO-3-u-1-arada-cam-silici,Tchibo,3-u-1-arada-cam-silici,,3'ü 1 arada Cam Silici,Tchibo,,0561106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-3-u-1-arada-led-yildiz,Tchibo,3-u-1-arada-led-yildiz,,3'ü 1 arada LED Yıldız,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-3-u-1-arada-led-yildiz-2,Tchibo,3-u-1-arada-led-yildiz-2,,3'ü 1 arada LED yıldız,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-30-adet-led-li-yilbasi-agaci-mumu,Tchibo,30-adet-led-li-yilbasi-agaci-mumu,,30 Adet LED'li Yılbaşı Ağacı Mumu,Tchibo,,0921204,30 adet,30,30,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-31
+TCHIBO-4-adet-amerikan-servis,Tchibo,4-adet-amerikan-servis,,4 Adet Amerikan Servis,Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-amerikan-servis-yuvarlak-yesil,Tchibo,4-adet-amerikan-servis-yuvarlak-yesil,,"4 Adet Amerikan Servis, Yuvarlak, Yeşil",Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-17
+TCHIBO-4-adet-amerikan-servis-yuvarlak-altin-rengi,Tchibo,4-adet-amerikan-servis-yuvarlak-altin-rengi,,"4 Adet Amerikan Servis, yuvarlak, altın rengi",Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-20
+TCHIBO-4-adet-amerikan-servis-yuvarlak-yesil-2,Tchibo,4-adet-amerikan-servis-yuvarlak-yesil-2,,"4 Adet Amerikan Servis, yuvarlak, yeşil",Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-4-adet-amerikan-servisi,Tchibo,4-adet-amerikan-servisi,,4 Adet Amerikan Servisi,Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-amerikan-servisi-altin-rengi,Tchibo,4-adet-amerikan-servisi-altin-rengi,,"4 Adet Amerikan Servisi, Altın Rengi",Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-23
+TCHIBO-4-adet-amerikan-servisi-gumus-rengi,Tchibo,4-adet-amerikan-servisi-gumus-rengi,,"4 Adet Amerikan Servisi, Gümüş Rengi",Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-23
+TCHIBO-4-adet-amerikan-servisi-kirmizi,Tchibo,4-adet-amerikan-servisi-kirmizi,,"4 Adet Amerikan Servisi, Kırmızı",Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-06
+TCHIBO-4-adet-amerikan-servisi-mavi-lila,Tchibo,4-adet-amerikan-servisi-mavi-lila,,"4 Adet Amerikan Servisi, Mavi-Lila",Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-4-adet-bbq-termometresi,Tchibo,4-adet-bbq-termometresi,,4 Adet BBQ Termometresi,Tchibo,,0,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-18
+TCHIBO-4-adet-buzdolabi-ayiricisi,Tchibo,4-adet-buzdolabi-ayiricisi,,4 Adet Buzdolabı Ayırıcısı,Tchibo,,0531101,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-18,2026-05-20
+TCHIBO-4-adet-buzdolabi-magneti,Tchibo,4-adet-buzdolabi-magneti,,4 Adet Buzdolabı Magneti,Tchibo,,0431109,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-4-adet-dekorlu-tatli-tabagi,Tchibo,4-adet-dekorlu-tatli-tabagi,,4 Adet Dekorlu Tatlı Tabağı,Tchibo,,0540104,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-4-adet-kahvalti-bicagi,Tchibo,4-adet-kahvalti-bicagi,,4 Adet Kahvaltı Bıçağı,Tchibo,,0,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-kahvalti-servis-tahtasi,Tchibo,4-adet-kahvalti-servis-tahtasi,,4 Adet Kahvaltı Servis Tahtası,Tchibo,,0540301,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-kapi-askisi,Tchibo,4-adet-kapi-askisi,,4 Adet Kapı Askısı,Tchibo,,0540301,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-11-25
+TCHIBO-4-adet-kapi-kancasi,Tchibo,4-adet-kapi-kancasi,,4 Adet Kapı Kancası,Tchibo,,0431109,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-4-adet-katlanabilir-duzenleyici-sandik,Tchibo,4-adet-katlanabilir-duzenleyici-sandik,,4 Adet Katlanabilir Düzenleyici Sandık,Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-4-adet-kasik,Tchibo,4-adet-kasik,,4 Adet Kaşık,Tchibo,,0540201,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-kesme-tahtasi,Tchibo,4-adet-kesme-tahtasi,,4 Adet Kesme Tahtası,Tchibo,,0540301,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-25
+TCHIBO-4-adet-kupa,Tchibo,4-adet-kupa,,4 Adet Kupa,Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-26
+TCHIBO-4-adet-led-gercek-bal-mumu-tealight-kirmizi,Tchibo,4-adet-led-gercek-bal-mumu-tealight-kirmizi,,"4 Adet LED Gerçek Bal Mumu Tealight, Kırmızı",Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-10-06
+TCHIBO-4-adet-led-tea-light-mum-sarj-istasyonu-ve-batarya-dahil,Tchibo,4-adet-led-tea-light-mum-sarj-istasyonu-ve-batarya-dahil,,"4 Adet LED Tea Light Mum, Şarj İstasyonu ve Batarya Dahil",Tchibo,,0561915,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-4-adet-led-li-gercek-mum-kalin-mum-sarjli,Tchibo,4-adet-led-li-gercek-mum-kalin-mum-sarjli,,"4 Adet LED'li Gerçek Mum Kalın Mum, Şarjlı",Tchibo,,0561915,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-11-24
+TCHIBO-4-adet-led-li-gercek-mum-kalin-mum-sarjli-2,Tchibo,4-adet-led-li-gercek-mum-kalin-mum-sarjli-2,,"4 Adet LED'li Gerçek Mum Kalın Mum, şarjlı",Tchibo,,0561915,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-25,2026-12-04
+TCHIBO-4-adet-led-li-gercek-mum-tealight,Tchibo,4-adet-led-li-gercek-mum-tealight,,4 Adet LED'li Gerçek Mum Tealight,Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-07
+TCHIBO-4-adet-led-li-gercek-mum-samdan-mumu-sarjli,Tchibo,4-adet-led-li-gercek-mum-samdan-mumu-sarjli,,"4 Adet LED'li Gerçek Mum Şamdan Mumu, Şarjlı",Tchibo,,0552203,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-11-24
+TCHIBO-4-adet-led-li-gercek-mum-samdan-mumu-sarjli-2,Tchibo,4-adet-led-li-gercek-mum-samdan-mumu-sarjli-2,,"4 Adet LED'li Gerçek Mum Şamdan Mumu, şarjlı",Tchibo,,0552203,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-25,2026-12-04
+TCHIBO-4-adet-led-li-gercek-mum-krem-rengi,Tchibo,4-adet-led-li-gercek-mum-krem-rengi,,"4 Adet LED'li Gerçek Mum, krem rengi",Tchibo,,0561915,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-21,2026-12-04
+TCHIBO-4-adet-led-li-gercek-mum-kirmizi,Tchibo,4-adet-led-li-gercek-mum-kirmizi,,"4 Adet LED'li Gerçek Mum, kırmızı",Tchibo,,0561915,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-masa-ortusu-tutucu,Tchibo,4-adet-masa-ortusu-tutucu,,4 Adet Masa Örtüsü Tutucu,Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-11
+TCHIBO-4-adet-omuz-guclendirmeli-kiyafet-askisi,Tchibo,4-adet-omuz-guclendirmeli-kiyafet-askisi,,4 Adet Omuz Güçlendirmeli Kıyafet Askısı,Tchibo,,0540301,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-4-adet-pamuklu-amerikan-servisi,Tchibo,4-adet-pamuklu-amerikan-servisi,,4 Adet Pamuklu Amerikan Servisi,Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-4-adet-piknik-tabagi,Tchibo,4-adet-piknik-tabagi,,4 Adet Piknik Tabağı,Tchibo,,0540104,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-4-adet-pisirme-mati,Tchibo,4-adet-pisirme-mati,,4 Adet Pişirme Matı,Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-11
+TCHIBO-4-adet-plastik-bardak,Tchibo,4-adet-plastik-bardak,,4 Adet Plastik Bardak,Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-20
+TCHIBO-4-adet-plastik-bardak-ve-surahi,Tchibo,4-adet-plastik-bardak-ve-surahi,,4 Adet Plastik Bardak ve Sürahi,Tchibo,,0561903,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-23
+TCHIBO-4-adet-plastik-kap,Tchibo,4-adet-plastik-kap,,4 Adet Plastik Kap,Tchibo,,0540301,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-25
+TCHIBO-4-adet-saklama-kabi,Tchibo,4-adet-saklama-kabi,,4 Adet Saklama Kabı,Tchibo,,0540301,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-4-adet-saklama-kutusu,Tchibo,4-adet-saklama-kutusu,,4 Adet Saklama Kutusu,Tchibo,,0540301,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-silikon-temizleme-topu,Tchibo,4-adet-silikon-temizleme-topu,,4 Adet Silikon Temizleme Topu,Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-10
+TCHIBO-4-adet-silinebilir-amerikan-servis,Tchibo,4-adet-silinebilir-amerikan-servis,,4 Adet Silinebilir Amerikan Servis,Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-13,2026-11-27
+TCHIBO-4-adet-tatli-tabagi,Tchibo,4-adet-tatli-tabagi,,4 Adet Tatlı Tabağı,Tchibo,,0540104,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-24
+TCHIBO-4-adet-taze-tutan-silikon-kapak,Tchibo,4-adet-taze-tutan-silikon-kapak,,4 Adet Taze Tutan Silikon Kapak,Tchibo,,0,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-10-26
+TCHIBO-4-adet-tereyagi-bicagi,Tchibo,4-adet-tereyagi-bicagi,,4 Adet Tereyağı Bıçağı,Tchibo,,0,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-yumurtalik,Tchibo,4-adet-yumurtalik,,4 Adet Yumurtalık,Tchibo,,0540104,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-22
+TCHIBO-4-adet-yuvarlak-amerikan-servisi,Tchibo,4-adet-yuvarlak-amerikan-servisi,,4 Adet Yuvarlak Amerikan Servisi,Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-yuvarlak-amerikan-servisi-kirmizi,Tchibo,4-adet-yuvarlak-amerikan-servisi-kirmizi,,"4 Adet Yuvarlak Amerikan Servisi, Kırmızı",Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-yuvarlak-amerikan-servisi-yesil,Tchibo,4-adet-yuvarlak-amerikan-servisi-yesil,,"4 Adet Yuvarlak Amerikan Servisi, Yeşil",Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-4-adet-yilbasi-susu,Tchibo,4-adet-yilbasi-susu,,4 Adet Yılbaşı Süsü,Tchibo,,0921204,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-camasir-makinesi-titresim-damperi,Tchibo,4-adet-camasir-makinesi-titresim-damperi,,4 Adet Çamaşır Makinesi Titreşim Damperi,Tchibo,,0531201,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-21,2026-12-04
+TCHIBO-4-adet-catal,Tchibo,4-adet-catal,,4 Adet Çatal,Tchibo,,0540201,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-29,2026-12-04
+TCHIBO-4-adet-universal-temizlik-bezi,Tchibo,4-adet-universal-temizlik-bezi,,4 Adet Üniversal Temizlik Bezi,Tchibo,,0561106,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-islemeli-pecete,Tchibo,4-adet-islemeli-pecete,,4 Adet İşlemeli Peçete,Tchibo,,0521905,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-08
+TCHIBO-4-adet-sarjli-led-li-gercek-mum,Tchibo,4-adet-sarjli-led-li-gercek-mum,,4 Adet Şarjlı LED'li Gerçek Mum,Tchibo,,,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-11
+TCHIBO-4-adet-saslik-sisi,Tchibo,4-adet-saslik-sisi,,4 Adet Şaşlık Şişi,Tchibo,,0,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-adet-sise-kapagi,Tchibo,4-adet-sise-kapagi,,4 Adet Şişe Kapağı,Tchibo,,0540102,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-18
+TCHIBO-4-kahvalti-tabagi,Tchibo,4-kahvalti-tabagi,,4 Kahvaltı Tabağı,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-23
+TCHIBO-4-kokulu-yilbasi-susu,Tchibo,4-kokulu-yilbasi-susu,,4 Kokulu Yılbaşı Süsü,Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-4-u-1-arada-saklama-kabi,Tchibo,4-u-1-arada-saklama-kabi,,4'ü 1 Arada Saklama Kabı,Tchibo,,0561902,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-14
+TCHIBO-5-adet-ekstra-ince-elbise-askisi,Tchibo,5-adet-ekstra-ince-elbise-askisi,,5 Adet Ekstra İnce Elbise Askısı,Tchibo,,0540301,5 adet,5,5,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-5-adet-led-li-baston-seker-kucuk,Tchibo,5-adet-led-li-baston-seker-kucuk,,"5 Adet LED'li Baston Şeker, Küçük",Tchibo,,0552203,5 adet,5,5,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-5-adet-temizlik-bezi,Tchibo,5-adet-temizlik-bezi,,5 Adet Temizlik Bezi,Tchibo,,0561106,5 adet,5,5,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-5-i-1-arada-manikur-pedikur-seti,Tchibo,5-i-1-arada-manikur-pedikur-seti,,5'i 1 Arada Manikür-Pedikür Seti,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-18
+TCHIBO-6-adet-aroma-klipsi,Tchibo,6-adet-aroma-klipsi,,6 Adet Aroma Klipsi,Tchibo,,0,6 adet,6,6,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-6-adet-bardak-isareti,Tchibo,6-adet-bardak-isareti,,6 Adet Bardak İşareti,Tchibo,,0540102,6 adet,6,6,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-22
+TCHIBO-6-adet-kendinden-yapiskanli-kablo-tutucu,Tchibo,6-adet-kendinden-yapiskanli-kablo-tutucu,,6 Adet Kendinden Yapışkanlı Kablo Tutucu,Tchibo,,,6 adet,6,6,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-18,2026-05-20
+TCHIBO-6-adet-led-li-gercek-mum-tealight-sarjli,Tchibo,6-adet-led-li-gercek-mum-tealight-sarjli,,"6 Adet LED'li Gerçek Mum Tealight, Şarjlı",Tchibo,,0561915,6 adet,6,6,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-11-24
+TCHIBO-6-adet-led-li-gercek-mum-tealight-sarjli-2,Tchibo,6-adet-led-li-gercek-mum-tealight-sarjli-2,,"6 Adet LED'li Gerçek Mum Tealight, şarjlı",Tchibo,,0561915,6 adet,6,6,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-25,2026-12-04
+TCHIBO-6-adet-silikon-serit,Tchibo,6-adet-silikon-serit,,6 Adet Silikon Şerit,Tchibo,,0431109,6 adet,6,6,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-16,2026-11-08
+TCHIBO-6-adet-yolculuk-icin-ayakkabi-ve-camasir-torbasi,Tchibo,6-adet-yolculuk-icin-ayakkabi-ve-camasir-torbasi,,6 Adet Yolculuk için Ayakkabı ve Çamaşır Torbası,Tchibo,,0540301,6 adet,6,6,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-6-adet-yumurta-kasigi,Tchibo,6-adet-yumurta-kasigi,,6 Adet Yumurta Kaşığı,Tchibo,,,6 adet,6,6,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-14
+TCHIBO-6-aroma-klipsi,Tchibo,6-aroma-klipsi,,6 Aroma Klipsi,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-12-04
+TCHIBO-6-si-1-arada-mutfak-rende-seti,Tchibo,6-si-1-arada-mutfak-rende-seti,,6`sı 1 Arada Mutfak Rende Seti,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-26
+TCHIBO-7-adet-led-li-galaksi-kristal-kure,Tchibo,7-adet-led-li-galaksi-kristal-kure,,7 Adet LED'li Galaksi Kristal Küre,Tchibo,,0552203,7 adet,7,7,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-12-03,2026-12-04
+TCHIBO-8-adet-ekstra-ince-kiyafet-askisi,Tchibo,8-adet-ekstra-ince-kiyafet-askisi,,8 Adet Ekstra İnce Kıyafet Askısı,Tchibo,,0540301,8 adet,8,8,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-8-adet-kaydirmaz-ped,Tchibo,8-adet-kaydirmaz-ped,,8 Adet Kaydırmaz Ped,Tchibo,,,8 adet,8,8,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-17
+TCHIBO-8-adet-saklama-kutusu,Tchibo,8-adet-saklama-kutusu,,8 Adet Saklama Kutusu,Tchibo,,0540301,8 adet,8,8,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-8-parcali-tohum-ekme-seti,Tchibo,8-parcali-tohum-ekme-seti,,8 Parçalı Tohum Ekme Seti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-akilli-telefon-ve-tablet-tutucu-gri,Tchibo,akilli-telefon-ve-tablet-tutucu-gri,,"Akıllı Telefon ve Tablet Tutucu, Gri",Tchibo,,0819201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-al-gotur-atistirmalik-kutusu,Tchibo,al-gotur-atistirmalik-kutusu,,Al-Götür Atıştırmalık Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-al-gotur-musli-kabi,Tchibo,al-gotur-musli-kabi,,Al-Götür Müsli Kabı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-23,2026-12-04
+TCHIBO-alarmli-saat,Tchibo,alarmli-saat,,Alarmlı Saat,Tchibo,,1321105,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-12-03,2026-12-04
+TCHIBO-alpaka-bulasik-fircasi,Tchibo,alpaka-bulasik-fircasi,,Alpaka Bulaşık Fırçası,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-altin-yaldizli-jumbo-kupa,Tchibo,altin-yaldizli-jumbo-kupa,,Altın Yaldızlı Jumbo Kupa,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-05
+TCHIBO-araba-temizleme-eldiveni,Tchibo,araba-temizleme-eldiveni,,Araba Temizleme Eldiveni,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-01
+TCHIBO-aralik-fircasi,Tchibo,aralik-fircasi,,Aralık Fırçası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-03
+TCHIBO-arac-hizli-sarj-aleti,Tchibo,arac-hizli-sarj-aleti,,Araç Hızlı Şarj Aleti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-arka-koltuk-duzenleyici,Tchibo,arka-koltuk-duzenleyici,,Arka Koltuk Düzenleyici,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-24
+TCHIBO-arkadan-aydinlatmali-calar-saat,Tchibo,arkadan-aydinlatmali-calar-saat,,Arkadan Aydınlatmalı Çalar Saat,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-20
+TCHIBO-askilik,Tchibo,askilik,,Askılık,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-asilabilir-dus-rafi,Tchibo,asilabilir-dus-rafi,,Asılabilir Duş Rafı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-atlama-ipi,Tchibo,atlama-ipi,,Atlama İpi,Tchibo,,0922102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-atistirmalik-tabagi,Tchibo,atistirmalik-tabagi,,Atıştırmalık Tabağı,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-12-04
+TCHIBO-ayakkabi-icin-yikama-filesi,Tchibo,ayakkabi-icin-yikama-filesi,,Ayakkabı İçin Yıkama Filesi,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-ayakli-dar-raf,Tchibo,ayakli-dar-raf,,Ayaklı Dar Raf,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-18
+TCHIBO-ayakli-led-li-buyutec,Tchibo,ayakli-led-li-buyutec,,Ayaklı LED'li Büyüteç,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-ayarlanabilir-raf,Tchibo,ayarlanabilir-raf,,Ayarlanabilir Raf,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-07
+TCHIBO-ayarlanabilir-sirtli-tik-yuksek-sandalye,Tchibo,ayarlanabilir-sirtli-tik-yuksek-sandalye,,Ayarlanabilir Sırtlı Tik Yüksek Sandalye,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-11
+TCHIBO-aydinlatmali-elbise-askisi,Tchibo,aydinlatmali-elbise-askisi,,Aydınlatmalı Elbise Askısı,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-aydinlatmali-yuzen-gunes-enerjili-fiskiye,Tchibo,aydinlatmali-yuzen-gunes-enerjili-fiskiye,,Aydınlatmalı Yüzen Güneş Enerjili Fıskiye,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-28
+TCHIBO-acik-hava-masa-ortusu-normal-boy,Tchibo,acik-hava-masa-ortusu-normal-boy,,"Açık Hava Masa Örtüsü, Normal Boy",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-asamali-duzenleyici,Tchibo,asamali-duzenleyici,,Aşamalı Düzenleyici,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-bbq-balik-izgara-teli,Tchibo,bbq-balik-izgara-teli,,BBQ Balık Izgara Teli,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-27
+TCHIBO-bbq-burger-izgara-teli,Tchibo,bbq-burger-izgara-teli,,BBQ Burger Izgara Teli,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-24
+TCHIBO-baharat-saklama-kutusu,Tchibo,baharat-saklama-kutusu,,Baharat Saklama Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-baharatlik-ve-baharat-kavanozlari,Tchibo,baharatlik-ve-baharat-kavanozlari,,Baharatlık ve Baharat Kavanozları,Tchibo,,0540102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-29,2026-12-04
+TCHIBO-bahce-aleti-seti,Tchibo,bahce-aleti-seti,,Bahçe Aleti Seti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-25
+TCHIBO-bahce-aletleri-kemeri,Tchibo,bahce-aletleri-kemeri,,Bahçe Aletleri Kemeri,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-13
+TCHIBO-bahce-atiklari-cantasi,Tchibo,bahce-atiklari-cantasi,,Bahçe Atıkları Çantası,Tchibo,,1329101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-bahce-derz-temizleme-fircasi,Tchibo,bahce-derz-temizleme-fircasi,,Bahçe Derz Temizleme Fırçası,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-bahce-dizligi,Tchibo,bahce-dizligi,,Bahçe Dizliği,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-bahce-eldiveni,Tchibo,bahce-eldiveni,,Bahçe Eldiveni,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-16,2026-12-04
+TCHIBO-bahce-makasi-seti,Tchibo,bahce-makasi-seti,,Bahçe Makası Seti,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-17
+TCHIBO-bahce-masasi-leira-katlanir,Tchibo,bahce-masasi-leira-katlanir,,"Bahçe Masası »Leira«, katlanır",Tchibo,,0511102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-25
+TCHIBO-bahce-sulama-kabi,Tchibo,bahce-sulama-kabi,,Bahçe Sulama Kabı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-26
+TCHIBO-bambu-tereyagi-kabi,Tchibo,bambu-tereyagi-kabi,,Bambu Tereyağı Kabı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-20
+TCHIBO-bank,Tchibo,bank,,Bank,Tchibo,,0511105,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-01
+TCHIBO-banyo-duvar-saati,Tchibo,banyo-duvar-saati,,Banyo Duvar Saati,Tchibo,,1321105,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-25
+TCHIBO-banyo-duzenleme-kabi,Tchibo,banyo-duzenleme-kabi,,Banyo Düzenleme Kabı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-23
+TCHIBO-banyo-havlusu-lacivert-beyaz-cizgili,Tchibo,banyo-havlusu-lacivert-beyaz-cizgili,,"Banyo Havlusu, Lacivert-Beyaz Çizgili",Tchibo,,0521307,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-11
+TCHIBO-banyo-paspasi-40-x-70-cm,Tchibo,banyo-paspasi-40-x-70-cm,,"Banyo Paspası, 40 x 70 cm",Tchibo,,0521904,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-30
+TCHIBO-banyo-paspasi-60-x-100-cm,Tchibo,banyo-paspasi-60-x-100-cm,,"Banyo Paspası, 60 x 100 cm",Tchibo,,0521904,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-29
+TCHIBO-banyo-radyosu,Tchibo,banyo-radyosu,,Banyo Radyosu,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-banyo-silecegi,Tchibo,banyo-silecegi,,Banyo Sileceği,Tchibo,,0561106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-basamakli-tabure-kaucuk,Tchibo,basamakli-tabure-kaucuk,,"Basamaklı Tabure, Kauçuk",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-26
+TCHIBO-baskili-runner-masa-ortusu,Tchibo,baskili-runner-masa-ortusu,,Baskılı Runner Masa Örtüsü,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-14
+TCHIBO-batik-seritli-masa-kosucu,Tchibo,batik-seritli-masa-kosucu,,Batik Şeritli Masa Koşucu,Tchibo,,0511102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-23
+TCHIBO-batik-seritli-runner,Tchibo,batik-seritli-runner,,Batik Şeritli Runner,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-baton-kek-kalibi,Tchibo,baton-kek-kalibi,,Baton Kek Kalıbı,Tchibo,,0540314,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-23,2026-12-04
+TCHIBO-battaniye,Tchibo,battaniye,,Battaniye,Tchibo,,0521206,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-15,2026-12-04
+TCHIBO-baza-duzenleyici,Tchibo,baza-duzenleyici,,Baza Düzenleyici,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-27,2026-12-04
+TCHIBO-beslenme-kutusu-seti-mavi,Tchibo,beslenme-kutusu-seti-mavi,,"Beslenme Kutusu Seti, Mavi",Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-beslenme-kutusu-seti-pembe,Tchibo,beslenme-kutusu-seti-pembe,,"Beslenme Kutusu Seti, Pembe",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-06
+TCHIBO-bisiklet-icin-akilli-telefon-tutucu,Tchibo,bisiklet-icin-akilli-telefon-tutucu,,Bisiklet İçin Akıllı Telefon Tutucu,Tchibo,,0713001,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-biskuvi-damgasi-seti,Tchibo,biskuvi-damgasi-seti,,Bisküvi Damgası Seti,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-bitki-mati,Tchibo,bitki-mati,,Bitki Matı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-boyun-destek-yastigi,Tchibo,boyun-destek-yastigi,,Boyun Destek Yastığı,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-buhar-efektli-led-li-yilbasi-treni,Tchibo,buhar-efektli-led-li-yilbasi-treni,,Buhar Efektli LED'li Yılbaşı Treni,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-bulasik-makinesi-pas-onleyici,Tchibo,bulasik-makinesi-pas-onleyici,,Bulaşık Makinesi Pas Önleyici,Tchibo,,0531106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-bulasik-seti,Tchibo,bulasik-seti,,Bulaşık Seti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-09
+TCHIBO-buzdolabi-klipsli-tup-sikacagi,Tchibo,buzdolabi-klipsli-tup-sikacagi,,Buzdolabı Klipsli Tüp Sıkacağı,Tchibo,,0531101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-27
+TCHIBO-buzdolabi-icin-sise-tutucu,Tchibo,buzdolabi-icin-sise-tutucu,,Buzdolabı İçin Şişe Tutucu,Tchibo,,0531101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-bolmeli-duzenleme-kutusu,Tchibo,bolmeli-duzenleme-kutusu,,Bölmeli Düzenleme Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-buyuk-boy-led-li-seramik-melek,Tchibo,buyuk-boy-led-li-seramik-melek,,Büyük Boy LED'li Seramik Melek,Tchibo,,0431102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-buyuk-gider-suzgeci,Tchibo,buyuk-gider-suzgeci,,Büyük Gider Süzgeci,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-buyuk-katlanabilir-duzenleme-kutusu,Tchibo,buyuk-katlanabilir-duzenleme-kutusu,,Büyük Katlanabilir Düzenleme Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-03
+TCHIBO-buyuk-kurulama-bezi-ekstra-emici,Tchibo,buyuk-kurulama-bezi-ekstra-emici,,"Büyük Kurulama Bezi, Ekstra Emici",Tchibo,,0521307,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-buyuk-parlatma-bezi,Tchibo,buyuk-parlatma-bezi,,Büyük Parlatma Bezi,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-cam-elyafi-takviyeli-dayanikli-pisirme-mati,Tchibo,cam-elyafi-takviyeli-dayanikli-pisirme-mati,,Cam Elyafı Takviyeli Dayanıklı Pişirme Matı,Tchibo,,0540314,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-31
+TCHIBO-cam-silecegi,Tchibo,cam-silecegi,,Cam Sileceği,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-15
+TCHIBO-cam-ve-aynalar-icin-sihirli-bez,Tchibo,cam-ve-aynalar-icin-sihirli-bez,,Cam ve Aynalar için Sihirli Bez,Tchibo,,0561106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-cam-ve-sise-acacagi,Tchibo,cam-ve-sise-acacagi,,Cam ve Şişe Açacağı,Tchibo,,0540102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-03
+TCHIBO-camdan-led-li-doner-dekoratif-agac-buyuk,Tchibo,camdan-led-li-doner-dekoratif-agac-buyuk,,"Camdan LED'li Döner Dekoratif Ağaç, Büyük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-camdan-led-li-doner-dekoratif-agac-kucuk,Tchibo,camdan-led-li-doner-dekoratif-agac-kucuk,,"Camdan LED'li Döner Dekoratif Ağaç, Küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-camdan-led-li-doner-dekoratif-agac-buyuk-2,Tchibo,camdan-led-li-doner-dekoratif-agac-buyuk-2,,"Camdan LED'li Döner Dekoratif Ağaç, büyük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-14,2026-05-29
+TCHIBO-camdan-led-li-doner-dekoratif-agac-kucuk-2,Tchibo,camdan-led-li-doner-dekoratif-agac-kucuk-2,,"Camdan LED'li Döner Dekoratif Ağaç, küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-cep-ucurtmasi,Tchibo,cep-ucurtmasi,,Cep Uçurtması,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-23,2026-12-04
+TCHIBO-cepli-kopek-havlusu,Tchibo,cepli-kopek-havlusu,,Cepli Köpek Havlusu,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-diy-boncuk-seti,Tchibo,diy-boncuk-seti,,DIY Boncuk Seti,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-10-16
+TCHIBO-dalgali-kenarli-tabak,Tchibo,dalgali-kenarli-tabak,,Dalgalı Kenarlı Tabak,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-dalgali-kesici,Tchibo,dalgali-kesici,,Dalgalı Kesici,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-28,2026-12-04
+TCHIBO-dayanikli-pisirme-mati,Tchibo,dayanikli-pisirme-mati,,Dayanıklı Pişirme Matı,Tchibo,,0540314,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-dekoratif-girlant,Tchibo,dekoratif-girlant,,Dekoratif Girlant,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-12
+TCHIBO-dekoratif-halkali-2-adet-led-cubuk-mum,Tchibo,dekoratif-halkali-2-adet-led-cubuk-mum,,Dekoratif Halkalı 2 Adet LED Çubuk Mum,Tchibo,,0561915,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-dekoratif-suni-post,Tchibo,dekoratif-suni-post,,Dekoratif Suni Post,Tchibo,,0511401,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-07,2026-12-04
+TCHIBO-dekorlu-jumbo-kupa,Tchibo,dekorlu-jumbo-kupa,,Dekorlu Jumbo Kupa,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-deniz-simidi-kaplumbaga,Tchibo,deniz-simidi-kaplumbaga,,Deniz Simidi »Kaplumbağa«,Tchibo,,0922103,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-deniz-temali-fayans-cikartmasi,Tchibo,deniz-temali-fayans-cikartmasi,,Deniz Temalı Fayans Çıkartması,Tchibo,,0431102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-03
+TCHIBO-derz-temizleme-fircasi,Tchibo,derz-temizleme-fircasi,,Derz Temizleme Fırçası,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-derz-temizleme-fircasi-yumusak-sert,Tchibo,derz-temizleme-fircasi-yumusak-sert,,"Derz Temizleme Fırçası, yumuşak/sert",Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-12-04
+TCHIBO-deterjan-dispenseri-ve-sunger-tutucu,Tchibo,deterjan-dispenseri-ve-sunger-tutucu,,Deterjan Dispenseri ve Sünger Tutucu,Tchibo,,0561101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-deterjan-kutusu,Tchibo,deterjan-kutusu,,Deterjan Kutusu,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-09-29
+TCHIBO-dijital-kasik-tarti,Tchibo,dijital-kasik-tarti,,Dijital Kaşık Tartı,Tchibo,,0540201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-09
+TCHIBO-dijital-kasik-terazisi,Tchibo,dijital-kasik-terazisi,,Dijital Kaşık Terazisi,Tchibo,,0540201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-dijital-mutfak-tartisi,Tchibo,dijital-mutfak-tartisi,,Dijital Mutfak Tartısı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-dijital-nem-olcer,Tchibo,dijital-nem-olcer,,Dijital Nem Ölçer,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-dikis-kutusu,Tchibo,dikis-kutusu,,Dikiş Kutusu,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-12
+TCHIBO-dikis-makinesi-cantasi,Tchibo,dikis-makinesi-cantasi,,Dikiş Makinesi Çantası,Tchibo,,1329101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-25
+TCHIBO-dikis-ipligi-seti,Tchibo,dikis-ipligi-seti,,Dikiş İpliği Seti,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-21
+TCHIBO-disko-topu-buyuk,Tchibo,disko-topu-buyuk,,"Disko Topu, Büyük",Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-12-03,2026-12-04
+TCHIBO-diz-yastigi,Tchibo,diz-yastigi,,Diz Yastığı,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-22
+TCHIBO-duvar-sticker-aydinlik-evren,Tchibo,duvar-sticker-aydinlik-evren,,Duvar Sticker »Aydınlık Evren«,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-12-04
+TCHIBO-dus-paspasi,Tchibo,dus-paspasi,,Duş Paspası,Tchibo,,0521904,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-donebilen-duzenleyici,Tchibo,donebilen-duzenleyici,,Dönebilen Düzenleyici,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-doner-etajer,Tchibo,doner-etajer,,Döner Etajer,Tchibo,,0511116,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-doner-tepsi,Tchibo,doner-tepsi,,Döner Tepsi,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-doseme-ve-tekstil-fircasi,Tchibo,doseme-ve-tekstil-fircasi,,Döşeme ve Tekstil Fırçası,Tchibo,,0431102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-dis-mekan-led-armaturu,Tchibo,dis-mekan-led-armaturu,,Dış Mekan LED Armatürü,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-27
+TCHIBO-dis-mekan-led-li-dekoratif-yildiz,Tchibo,dis-mekan-led-li-dekoratif-yildiz,,Dış Mekan LED'li Dekoratif Yıldız,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-13
+TCHIBO-ekmek-pisirme-kabi,Tchibo,ekmek-pisirme-kabi,,Ekmek Pişirme Kabı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-ekstra-buyuk-kurulama-bezi,Tchibo,ekstra-buyuk-kurulama-bezi,,Ekstra Büyük Kurulama Bezi,Tchibo,,0521307,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-29,2026-12-04
+TCHIBO-el-gecirme-bolmeli-kopek-havlusu,Tchibo,el-gecirme-bolmeli-kopek-havlusu,,El Geçirme Bölmeli Köpek Havlusu,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-04,2026-12-04
+TCHIBO-el-supurgesi-ve-faras,Tchibo,el-supurgesi-ve-faras,,El Süpürgesi ve Faraş,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-13
+TCHIBO-elektrikli-ark-cakmagi,Tchibo,elektrikli-ark-cakmagi,,Elektrikli Ark Çakmağı,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-elektrikli-baharat-degirmeni,Tchibo,elektrikli-baharat-degirmeni,,Elektrikli Baharat Değirmeni,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-22
+TCHIBO-elektrikli-kozmetik-tiras-makinesi,Tchibo,elektrikli-kozmetik-tiras-makinesi,,Elektrikli Kozmetik Tıraş Makinesi,Tchibo,,1311101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-elektrikli-mini-tiras-makinesi,Tchibo,elektrikli-mini-tiras-makinesi,,Elektrikli Mini Tıraş Makinesi,Tchibo,,1311101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-elektrikli-nasir-torpusu,Tchibo,elektrikli-nasir-torpusu,,Elektrikli Nasır Törpüsü,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-elektrikli-profesyonel-temizlik-fircasi,Tchibo,elektrikli-profesyonel-temizlik-fircasi,,Elektrikli Profesyonel Temizlik Fırçası,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-elektrikli-supurge-basligi,Tchibo,elektrikli-supurge-basligi,,Elektrikli Süpürge Başlığı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-10
+TCHIBO-elektrikli-temizlik-fircasi,Tchibo,elektrikli-temizlik-fircasi,,Elektrikli Temizlik Fırçası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-elektrikli-tuz-veya-baharat-degirmeni,Tchibo,elektrikli-tuz-veya-baharat-degirmeni,,Elektrikli Tuz veya Baharat Değirmeni,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-elektrikli-usb-cakmak,Tchibo,elektrikli-usb-cakmak,,Elektrikli USB Çakmak,Tchibo,,0819201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-elektrikli-yer-silici,Tchibo,elektrikli-yer-silici,,Elektrikli Yer Silici,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-elektrikli-yuz-epilatoru,Tchibo,elektrikli-yuz-epilatoru,,Elektrikli Yüz Epilatörü,Tchibo,,1311104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-11-28
+TCHIBO-elma-oyucu,Tchibo,elma-oyucu,,Elma Oyucu,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-05
+TCHIBO-elma-ve-uzum-seti,Tchibo,elma-ve-uzum-seti,,Elma ve Üzüm Seti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-elma-kabak-kopek-oyuncagi,Tchibo,elma-kabak-kopek-oyuncagi,,Elma-Kabak Köpek Oyuncağı,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-20
+TCHIBO-emaye-baton-kalip,Tchibo,emaye-baton-kalip,,Emaye Baton Kalıp,Tchibo,,0431101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-emaye-izgara-kabi,Tchibo,emaye-izgara-kabi,,Emaye Izgara Kabı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-emaye-izgara-tepsisi,Tchibo,emaye-izgara-tepsisi,,Emaye Izgara Tepsisi,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-emaye-kase,Tchibo,emaye-kase,,Emaye Kase,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-17,2026-12-04
+TCHIBO-emaye-pisirme-kabi,Tchibo,emaye-pisirme-kabi,,Emaye Pişirme Kabı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-11-13
+TCHIBO-emaye-kase-2,Tchibo,emaye-kase-2,,Emaye kase,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-14,2026-11-16
+TCHIBO-emici-kurulama-bezi,Tchibo,emici-kurulama-bezi,,Emici Kurulama Bezi,Tchibo,,0521307,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-emniyet-kemeri-yastigi,Tchibo,emniyet-kemeri-yastigi,,Emniyet Kemeri Yastığı,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-entegre-kollu-yumusak-battaniye,Tchibo,entegre-kollu-yumusak-battaniye,,Entegre Kollu Yumuşak Battaniye,Tchibo,,0521206,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-esnek-gider-fircasi,Tchibo,esnek-gider-fircasi,,Esnek Gider Fırçası,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-28
+TCHIBO-esnek-kancali-ve-tabanli-duvar-rafi,Tchibo,esnek-kancali-ve-tabanli-duvar-rafi,,Esnek Kancalı ve Tabanlı Duvar Rafı,Tchibo,,0511116,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-21
+TCHIBO-esnek-meyve-ve-sebze-fircasi,Tchibo,esnek-meyve-ve-sebze-fircasi,,Esnek Meyve ve Sebze Fırçası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-esnek-toz-toplayici,Tchibo,esnek-toz-toplayici,,Esnek Toz Toplayıcı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-esnek-sise-fircasi,Tchibo,esnek-sise-fircasi,,Esnek Şişe Fırçası,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-etiketlik,Tchibo,etiketlik,,Etiketlik,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-eviye-duzenleyici,Tchibo,eviye-duzenleyici,,Eviye Düzenleyici,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-12-04
+TCHIBO-file-buzdolabi-cantasi,Tchibo,file-buzdolabi-cantasi,,File Buzdolabı Çantası,Tchibo,,0531101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-frizbi,Tchibo,frizbi,,Frizbi,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-06
+TCHIBO-gevrek-ekmek-merdanesi,Tchibo,gevrek-ekmek-merdanesi,,Gevrek Ekmek Merdanesi,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-06
+TCHIBO-gider-suzgeci,Tchibo,gider-suzgeci,,Gider Süzgeci,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-gider-suzgeci-ve-tipasi,Tchibo,gider-suzgeci-ve-tipasi,,Gider Süzgeci ve Tıpası,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-gider-suzgeci-tipa,Tchibo,gider-suzgeci-tipa,,Gider Süzgeci/Tıpa,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-gunes-enerjili-bilyeli-isik-zinciri,Tchibo,gunes-enerjili-bilyeli-isik-zinciri,,Güneş Enerjili Bilyeli Işık Zinciri,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-12-02
+TCHIBO-gunes-enerjili-cam-fener,Tchibo,gunes-enerjili-cam-fener,,Güneş Enerjili Cam Fener,Tchibo,,0531306,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-26
+TCHIBO-gunes-enerjili-isik-zinciri-sterne,Tchibo,gunes-enerjili-isik-zinciri-sterne,,"Güneş Enerjili Işık Zinciri ""Sterne""",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-26
+TCHIBO-gunes-enerjili-outdoor-lamba-agac,Tchibo,gunes-enerjili-outdoor-lamba-agac,,"Güneş Enerjili Outdoor Lamba ""Ağaç""",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-23
+TCHIBO-gunes-enerjili-outdoor-lamba-karaca,Tchibo,gunes-enerjili-outdoor-lamba-karaca,,"Güneş Enerjili Outdoor Lamba ""Karaca""",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-gunes-enerjili-outdoor-lamba-yildiz-s,Tchibo,gunes-enerjili-outdoor-lamba-yildiz-s,,"Güneş Enerjili Outdoor Lamba ""Yıldız"", S",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-25
+TCHIBO-hafizali-sungerli-bel-yastigi,Tchibo,hafizali-sungerli-bel-yastigi,,Hafızalı Süngerli Bel Yastığı,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-hamur-fircasi,Tchibo,hamur-fircasi,,Hamur Fırçası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-23
+TCHIBO-hamur-spatulasi,Tchibo,hamur-spatulasi,,Hamur Spatulası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-16
+TCHIBO-hareket-sensorlu-led-dis-mekan-lambasi,Tchibo,hareket-sensorlu-led-dis-mekan-lambasi,,Hareket Sensörlü LED Dış Mekan Lambası,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-hareket-sensorlu-led-isik-seridi,Tchibo,hareket-sensorlu-led-isik-seridi,,Hareket Sensörlü LED Işık Şeridi,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-18,2026-11-24
+TCHIBO-hareket-sensorlu-cok-fonksiyonlu-mini-led-isik,Tchibo,hareket-sensorlu-cok-fonksiyonlu-mini-led-isik,,Hareket Sensörlü Çok Fonksiyonlu Mini LED Işık,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-22
+TCHIBO-hasir-sepet,Tchibo,hasir-sepet,,Hasır Sepet,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-12-04
+TCHIBO-havlu-dus-paspasi-antrasit,Tchibo,havlu-dus-paspasi-antrasit,,"Havlu Duş Paspası, Antrasit",Tchibo,,0521904,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-13
+TCHIBO-havlu-dus-paspasi-deniz-mavisi,Tchibo,havlu-dus-paspasi-deniz-mavisi,,"Havlu Duş Paspası, Deniz Mavisi",Tchibo,,0521307,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-13
+TCHIBO-havlu-dus-paspasi-antrasit-2,Tchibo,havlu-dus-paspasi-antrasit-2,,"Havlu Duş Paspası, antrasit",Tchibo,,0521904,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-10-28
+TCHIBO-hayvan-tuyu-fircasi,Tchibo,hayvan-tuyu-fircasi,,Hayvan Tüyü Fırçası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-hindistan-cevizi-paspas,Tchibo,hindistan-cevizi-paspas,,Hindistan Cevizi Paspas,Tchibo,,0511401,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-11-26
+TCHIBO-hindistan-cevizi-paspasi,Tchibo,hindistan-cevizi-paspasi,,Hindistan Cevizi Paspası,Tchibo,,0511401,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-isitmali-kirpik-kivirici,Tchibo,isitmali-kirpik-kivirici,,Isıtmalı Kirpik Kıvırıcı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-11-22
+TCHIBO-izgarali-hamur-rulosu,Tchibo,izgarali-hamur-rulosu,,Izgaralı Hamur Rulosu,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-16
+TCHIBO-isik-demetli-led-yildiz,Tchibo,isik-demetli-led-yildiz,,Işık Demetli LED Yıldız,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-03
+TCHIBO-isildayan-kopek-tasmasi-ucu,Tchibo,isildayan-kopek-tasmasi-ucu,,Işıldayan Köpek Tasması Ucu,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-30
+TCHIBO-isildayan-taslar,Tchibo,isildayan-taslar,,Işıldayan Taşlar,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-isildayan-cakil-taslari,Tchibo,isildayan-cakil-taslari,,Işıldayan Çakıl Taşları,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-jakar-banyo-havlusu-antrasit,Tchibo,jakar-banyo-havlusu-antrasit,,"Jakar Banyo Havlusu, antrasit",Tchibo,,0521307,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-jakar-masa-ortusu-kirmizi-buyuk-boy,Tchibo,jakar-masa-ortusu-kirmizi-buyuk-boy,,"Jakar Masa Örtüsü, kırmızı, büyük boy",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-15,2026-10-22
+TCHIBO-jakar-masa-ortusu-yesil-buyuk-boy,Tchibo,jakar-masa-ortusu-yesil-buyuk-boy,,"Jakar Masa Örtüsü, yeşil, büyük boy",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-21,2026-12-04
+TCHIBO-jakar-runner-kirik-beyaz,Tchibo,jakar-runner-kirik-beyaz,,"Jakar Runner, Kırık Beyaz",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-30
+TCHIBO-jakar-runner-kirmizi,Tchibo,jakar-runner-kirmizi,,"Jakar Runner, kırmızı",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-jakar-runner-yesil,Tchibo,jakar-runner-yesil,,"Jakar Runner, yeşil",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-06,2026-12-03
+TCHIBO-jumbo-hurc,Tchibo,jumbo-hurc,,Jumbo Hurç,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-jumbo-nevresim-cantasi,Tchibo,jumbo-nevresim-cantasi,,Jumbo Nevresim Çantası,Tchibo,,0521208,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-10
+TCHIBO-jumbo-sikistirma-hurcu,Tchibo,jumbo-sikistirma-hurcu,,Jumbo Sıkıştırma Hurcu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-katlanabilir-koruyucu-kapak,Tchibo,katlanabilir-koruyucu-kapak,,KATLANABİLİR KORUYUCU KAPAK,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-12-01
+TCHIBO-kablosuz-sarjli-uv-dezenfeksiyon-kutusu,Tchibo,kablosuz-sarjli-uv-dezenfeksiyon-kutusu,,Kablosuz Şarjlı UV Dezenfeksiyon Kutusu,Tchibo,,0819201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-22
+TCHIBO-kadife-noel-corabi,Tchibo,kadife-noel-corabi,,Kadife Noel Çorabı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-30
+TCHIBO-kadin-bornoz,Tchibo,kadin-bornoz,,Kadın Bornoz,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-26
+TCHIBO-kaliteli-dus-paspasi-antrasit,Tchibo,kaliteli-dus-paspasi-antrasit,,"Kaliteli Duş Paspası, antrasit",Tchibo,,0521904,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-10-26
+TCHIBO-kalici-pisirme-mati,Tchibo,kalici-pisirme-mati,,Kalıcı Pişirme Matı,Tchibo,,0540314,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-11-05
+TCHIBO-kamping-isik-zinciri-ve-isildak,Tchibo,kamping-isik-zinciri-ve-isildak,,Kamping Işık Zinciri ve Işıldak,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-19,2026-12-04
+TCHIBO-kapakli-kelepceli-kalip,Tchibo,kapakli-kelepceli-kalip,,Kapaklı Kelepçeli Kalıp,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-18
+TCHIBO-kapi-askisi,Tchibo,kapi-askisi,,Kapı Askısı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-05
+TCHIBO-kapi-kancasi,Tchibo,kapi-kancasi,,Kapı Kancası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-15
+TCHIBO-kapi-ustu-camasir-torbasi,Tchibo,kapi-ustu-camasir-torbasi,,Kapı Üstü Çamaşır Torbası,Tchibo,,0431106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-kar-tanesi-desenli-cay-suzgeci,Tchibo,kar-tanesi-desenli-cay-suzgeci,,Kar Tanesi Desenli Çay Süzgeci,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-23,2026-12-04
+TCHIBO-karistirma-kasesi,Tchibo,karistirma-kasesi,,Karıştırma Kasesi,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-18
+TCHIBO-kase,Tchibo,kase,,Kase,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-11-25
+TCHIBO-kase-seti,Tchibo,kase-seti,,Kase Seti,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-22
+TCHIBO-katlanabilen-mini-koruyucu-kapak,Tchibo,katlanabilen-mini-koruyucu-kapak,,Katlanabilen Mini Koruyucu Kapak,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-katlanabilir-ayakkabi-cantasi,Tchibo,katlanabilir-ayakkabi-cantasi,,Katlanabilir Ayakkabı Çantası,Tchibo,,1329101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-25
+TCHIBO-katlanabilir-bagaj-kutusu,Tchibo,katlanabilir-bagaj-kutusu,,Katlanabilir Bagaj Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-22
+TCHIBO-katlanabilir-beslenme-kutusu,Tchibo,katlanabilir-beslenme-kutusu,,Katlanabilir Beslenme Kutusu,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-katlanabilir-bulasiklik,Tchibo,katlanabilir-bulasiklik,,Katlanabilir Bulaşıklık,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-10-30
+TCHIBO-katlanabilir-duzenleme-kutusu-alcak,Tchibo,katlanabilir-duzenleme-kutusu-alcak,,"Katlanabilir Düzenleme Kutusu, Alçak",Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-katlanabilir-duzenleme-kutusu-buyuk-boy,Tchibo,katlanabilir-duzenleme-kutusu-buyuk-boy,,"Katlanabilir Düzenleme Kutusu, Büyük Boy",Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-katlanabilir-duzenleme-kutusu-kucuk-boy,Tchibo,katlanabilir-duzenleme-kutusu-kucuk-boy,,"Katlanabilir Düzenleme Kutusu, Küçük Boy",Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-katlanabilir-duzenleme-kutusu-orta-boy,Tchibo,katlanabilir-duzenleme-kutusu-orta-boy,,"Katlanabilir Düzenleme Kutusu, Orta Boy",Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-katlanabilir-duzenleme-kutusu-yuksek,Tchibo,katlanabilir-duzenleme-kutusu-yuksek,,"Katlanabilir Düzenleme Kutusu, Yüksek",Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-katlanabilir-kek-kalibi,Tchibo,katlanabilir-kek-kalibi,,Katlanabilir Kek Kalıbı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-11
+TCHIBO-katlanabilir-kesme-tahtasi,Tchibo,katlanabilir-kesme-tahtasi,,Katlanabilir Kesme Tahtası,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-katlanabilir-koruyucu-kapak-2,Tchibo,katlanabilir-koruyucu-kapak-2,,Katlanabilir Koruyucu Kapak,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-24
+TCHIBO-katlanabilir-mama-kabi,Tchibo,katlanabilir-mama-kabi,,Katlanabilir Mama Kabı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-katlanabilir-resim-cercevesi,Tchibo,katlanabilir-resim-cercevesi,,Katlanabilir Resim Çerçevesi,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-17
+TCHIBO-katlanabilir-salata-kasesi,Tchibo,katlanabilir-salata-kasesi,,Katlanabilir Salata Kasesi,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-katlanabilir-silikon-muffin-kalibi,Tchibo,katlanabilir-silikon-muffin-kalibi,,Katlanabilir Silikon Muffin Kalıbı,Tchibo,,0540314,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-23
+TCHIBO-katlanabilir-temizlik-kovasi,Tchibo,katlanabilir-temizlik-kovasi,,Katlanabilir Temizlik Kovası,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-katlanabilir-temizlik-malzemeleri-kovasi,Tchibo,katlanabilir-temizlik-malzemeleri-kovasi,,Katlanabilir Temizlik Malzemeleri Kovası,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-katlanabilir-yemek-kutusu,Tchibo,katlanabilir-yemek-kutusu,,Katlanabilir Yemek Kutusu,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-11,2026-10-16
+TCHIBO-katlanabilir-camasir-ve-bulasik-sepeti,Tchibo,katlanabilir-camasir-ve-bulasik-sepeti,,Katlanabilir Çamaşır ve Bulaşık Sepeti,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-13
+TCHIBO-katlanabilir-cop-kovasi,Tchibo,katlanabilir-cop-kovasi,,Katlanabilir Çöp Kovası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-10-11
+TCHIBO-katli-sunum-standi,Tchibo,katli-sunum-standi,,Katlı Sunum Standı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kavanoz-ve-sise-acacagi,Tchibo,kavanoz-ve-sise-acacagi,,Kavanoz ve Şişe Açacağı,Tchibo,,0540102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-29,2026-12-01
+TCHIBO-kaymaz-altlik,Tchibo,kaymaz-altlik,,Kaymaz Altlık,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-kazima-aleti,Tchibo,kazima-aleti,,Kazıma Aleti,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-17
+TCHIBO-kaziyicili-bulasik-fircasi,Tchibo,kaziyicili-bulasik-fircasi,,Kazıyıcılı Bulaşık Fırçası,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-kaziyicili-firin-fircasi,Tchibo,kaziyicili-firin-fircasi,,Kazıyıcılı Fırın Fırçası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kedi-oyun-rulosu,Tchibo,kedi-oyun-rulosu,,Kedi Oyun Rulosu,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kedi-oyuncagi,Tchibo,kedi-oyuncagi,,Kedi Oyuncağı,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kedi-oyuncagi-cingirak,Tchibo,kedi-oyuncagi-cingirak,,Kedi Oyuncağı »Çıngırak«,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-kenarli-dayanikli-pisirme-mati,Tchibo,kenarli-dayanikli-pisirme-mati,,Kenarlı Dayanıklı Pişirme Matı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-16
+TCHIBO-kendinden-yapiskanli-supurge-tutucu,Tchibo,kendinden-yapiskanli-supurge-tutucu,,Kendinden Yapışkanlı Süpürge Tutucu,Tchibo,,0531401,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-10-24
+TCHIBO-kesilmez-eldiven,Tchibo,kesilmez-eldiven,,Kesilmez Eldiven,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kesme-tahtali-ekmek-kutusu,Tchibo,kesme-tahtali-ekmek-kutusu,,Kesme Tahtalı Ekmek Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-23
+TCHIBO-kibrit-copu-seklinde-elektrikli-usb-cakmak,Tchibo,kibrit-copu-seklinde-elektrikli-usb-cakmak,,Kibrit Çöpü Şeklinde Elektrikli USB Çakmak,Tchibo,,0819201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-19,2026-12-04
+TCHIBO-kompakt-outdoor-aleti,Tchibo,kompakt-outdoor-aleti,,Kompakt Outdoor Aleti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kozmetik-duzenleyici,Tchibo,kozmetik-duzenleyici,,Kozmetik Düzenleyici,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-11-03
+TCHIBO-krema-sikma-uclari-seti,Tchibo,krema-sikma-uclari-seti,,Krema Sıkma Uçları Seti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-20,2026-11-22
+TCHIBO-kulplu-outdoor-kopek-battaniyesi,Tchibo,kulplu-outdoor-kopek-battaniyesi,,Kulplu Outdoor Köpek Battaniyesi,Tchibo,,0521206,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-14
+TCHIBO-kumas-makasi-seti,Tchibo,kumas-makasi-seti,,Kumaş Makası Seti,Tchibo,,0974009,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-kumas-tebesiri,Tchibo,kumas-tebesiri,,Kumaş Tebeşiri,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-kumas-orgulu-yemek-sandalyesi,Tchibo,kumas-orgulu-yemek-sandalyesi,,Kumaş Örgülü Yemek Sandalyesi,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-kumas-orgulu-ve-yuvarlak-sirtlikli-yemek-sandalyesi,Tchibo,kumas-orgulu-ve-yuvarlak-sirtlikli-yemek-sandalyesi,,Kumaş Örgülü ve Yuvarlak Sırtlıklı Yemek Sandalyesi,Tchibo,,0511105,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-07
+TCHIBO-kurabiye-merdanesi,Tchibo,kurabiye-merdanesi,,Kurabiye Merdanesi,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-23
+TCHIBO-kurabiye-porsiyonlayici,Tchibo,kurabiye-porsiyonlayici,,Kurabiye Porsiyonlayıcı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-05
+TCHIBO-kutu-saksi,Tchibo,kutu-saksi,,Kutu Saksı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-14,2026-05-29
+TCHIBO-kuskonmaz-ve-sebze-soyacagi,Tchibo,kuskonmaz-ve-sebze-soyacagi,,Kuşkonmaz ve Sebze Soyacağı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-kopek-atma-oyuncagi-ve-su-oyuncagi,Tchibo,kopek-atma-oyuncagi-ve-su-oyuncagi,,Köpek Atma Oyuncağı ve Su Oyuncağı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-kopek-battaniyesi,Tchibo,kopek-battaniyesi,,Köpek Battaniyesi,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-04,2026-12-04
+TCHIBO-kopek-dis-bakim-ve-firlatma-oyuncagi,Tchibo,kopek-dis-bakim-ve-firlatma-oyuncagi,,Köpek Diş Bakım ve Fırlatma Oyuncağı,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-kopek-frizbisi,Tchibo,kopek-frizbisi,,Köpek Frizbisi,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kopek-fulari,Tchibo,kopek-fulari,,Köpek Fuları,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-09-29
+TCHIBO-kopek-kazagi,Tchibo,kopek-kazagi,,Köpek Kazağı,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-kopek-oyun-halati,Tchibo,kopek-oyun-halati,,Köpek Oyun Halatı,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-16,2026-12-04
+TCHIBO-kopek-oyuncagi,Tchibo,kopek-oyuncagi,,Köpek Oyuncağı,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-kopek-oyuncagi-kemik,Tchibo,kopek-oyuncagi-kemik,,"Köpek Oyuncağı ""Kemik""",Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-kopek-oyuncagi-baston-seker,Tchibo,kopek-oyuncagi-baston-seker,,Köpek Oyuncağı »Baston Şeker«,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kopek-oyuncagi-halat,Tchibo,kopek-oyuncagi-halat,,Köpek Oyuncağı »Halat«,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-26
+TCHIBO-kopek-oyuncagi-kemik-2,Tchibo,kopek-oyuncagi-kemik-2,,Köpek Oyuncağı »Kemik«,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kopek-oyuncagi-misir,Tchibo,kopek-oyuncagi-misir,,Köpek Oyuncağı »Mısır«,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-kopek-papyonu,Tchibo,kopek-papyonu,,Köpek Papyonu,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-12-03,2026-12-04
+TCHIBO-kopek-tasmasi,Tchibo,kopek-tasmasi,,Köpek Tasması,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-kopek-zeka-oyuncagi,Tchibo,kopek-zeka-oyuncagi,,Köpek Zeka Oyuncağı,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-10-28
+TCHIBO-kopekler-icin-4-adet-top,Tchibo,kopekler-icin-4-adet-top,,Köpekler için 4 Adet Top,Tchibo,,0932204,4 adet,4,4,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kopekler-icin-halat-oyuncak,Tchibo,kopekler-icin-halat-oyuncak,,Köpekler için Halat Oyuncak,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kopekler-icin-odul-mamali-oyuncak,Tchibo,kopekler-icin-odul-mamali-oyuncak,,Köpekler için Ödül Mamalı Oyuncak,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-16
+TCHIBO-kopekler-icin-halatli-oyuncak-orumcek,Tchibo,kopekler-icin-halatli-oyuncak-orumcek,,Köpekler İçin Halatlı Oyuncak »Örümcek«,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-14,2026-12-04
+TCHIBO-kopekler-icin-isikli-oyun-toplari,Tchibo,kopekler-icin-isikli-oyun-toplari,,Köpekler İçin Işıklı Oyun Topları,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-17,2026-12-04
+TCHIBO-kuvet-paspasi,Tchibo,kuvet-paspasi,,Küvet Paspası,Tchibo,,0511401,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kucuk-ekmek-kalibi-perforeli,Tchibo,kucuk-ekmek-kalibi-perforeli,,"Küçük Ekmek Kalıbı, Perforeli",Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-23
+TCHIBO-kucuk-led-masa-lambasi,Tchibo,kucuk-led-masa-lambasi,,Küçük LED Masa Lambası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-13
+TCHIBO-kucuk-taki-kutusu,Tchibo,kucuk-taki-kutusu,,Küçük Takı Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kirlent,Tchibo,kirlent,,Kırlent,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-kisa-tuylu-pet-fircasi,Tchibo,kisa-tuylu-pet-fircasi,,Kısa Tüylü Pet Fırçası,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-kiskacli-led-lamba,Tchibo,kiskacli-led-lamba,,Kıskaçlı LED Lamba,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-lcd-alarmli-saat,Tchibo,lcd-alarmli-saat,,LCD Alarmlı Saat,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-08
+TCHIBO-lcd-yazi-tableti,Tchibo,lcd-yazi-tableti,,LCD Yazı Tableti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-ampul-isik-zinciri,Tchibo,led-ampul-isik-zinciri,,LED Ampul Işık Zinciri,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-17
+TCHIBO-led-asma-dekor,Tchibo,led-asma-dekor,,LED Asma Dekor,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-02
+TCHIBO-led-cam-kure,Tchibo,led-cam-kure,,LED Cam Küre,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-dekoratif-dal-pampas-otu,Tchibo,led-dekoratif-dal-pampas-otu,,LED Dekoratif Dal »Pampas Otu«,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-10
+TCHIBO-led-dekoratif-figur-geyik,Tchibo,led-dekoratif-figur-geyik,,"LED Dekoratif Figür, Geyik",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-21
+TCHIBO-led-dekoratif-midye,Tchibo,led-dekoratif-midye,,LED Dekoratif Midye,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-led-duvar-ve-tavan-lambasi,Tchibo,led-duvar-ve-tavan-lambasi,,LED Duvar ve Tavan Lambası,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-26
+TCHIBO-led-dis-mekan-zinciri-halat,Tchibo,led-dis-mekan-zinciri-halat,,LED Dış Mekan Zinciri »Halat«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-led-gece-lambasi,Tchibo,led-gece-lambasi,,LED Gece Lambası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-05-18
+TCHIBO-led-gece-lambasi-priz-usb,Tchibo,led-gece-lambasi-priz-usb,,"LED Gece Lambası, Priz, USB",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-gercek-mum-tealight,Tchibo,led-gercek-mum-tealight,,LED Gerçek Mum Tealight,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-girlant,Tchibo,led-girlant,,LED Girlant,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-led-isik-perdesi,Tchibo,led-isik-perdesi,,LED Işık Perdesi,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-isik-zinciri,Tchibo,led-isik-zinciri,,LED Işık Zinciri,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-led-isik-zinciri-ampuller,Tchibo,led-isik-zinciri-ampuller,,LED Işık Zinciri »Ampuller«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-isik-zinciri-kagit-yildizlar,Tchibo,led-isik-zinciri-kagit-yildizlar,,LED Işık Zinciri »Kağıt Yıldızlar«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-isik-zinciri-palamutlar,Tchibo,led-isik-zinciri-palamutlar,,LED Işık Zinciri »Palamutlar«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-28,2026-12-04
+TCHIBO-led-isik-zinciri-cicekler,Tchibo,led-isik-zinciri-cicekler,,LED Işık Zinciri »Çiçekler«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-22
+TCHIBO-led-isik-zinciri-oluklu-toplar,Tchibo,led-isik-zinciri-oluklu-toplar,,"LED Işık Zinciri, Oluklu Toplar",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-03
+TCHIBO-led-isik-zinciri-yanardoner-yildizlar,Tchibo,led-isik-zinciri-yanardoner-yildizlar,,"LED Işık Zinciri, Yanardöner Yıldızlar",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-led-isik-zinciri-yanardoner-yildizli,Tchibo,led-isik-zinciri-yanardoner-yildizli,,"LED Işık Zinciri, Yanardöner Yıldızlı",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-isik-zinciri-yanardoner-yildizlar-2,Tchibo,led-isik-zinciri-yanardoner-yildizlar-2,,"LED Işık Zinciri, yanardöner yıldızlar",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-isikli-dal,Tchibo,led-isikli-dal,,LED Işıklı Dal,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-29
+TCHIBO-led-isikli-dal-yapraklar,Tchibo,led-isikli-dal-yapraklar,,LED Işıklı Dal »Yapraklar«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-16,2026-11-16
+TCHIBO-led-isikli-dallar,Tchibo,led-isikli-dallar,,LED Işıklı Dallar,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-02
+TCHIBO-led-isikli-girlant-dis-mekan,Tchibo,led-isikli-girlant-dis-mekan,,"LED Işıklı Girlant, Dış Mekan",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-01
+TCHIBO-led-isikli-girlant-dis-mekan-2,Tchibo,led-isikli-girlant-dis-mekan-2,,"LED Işıklı Girlant, dış mekan",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-isikli-kopek-tasmasi,Tchibo,led-isikli-kopek-tasmasi,,LED Işıklı Köpek Tasması,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-24
+TCHIBO-led-kapi-susu,Tchibo,led-kapi-susu,,LED Kapı Süsü,Tchibo,,0431106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-24
+TCHIBO-led-kar-kuresi,Tchibo,led-kar-kuresi,,LED Kar Küresi,Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-kayan-yildiz,Tchibo,led-kayan-yildiz,,LED Kayan Yıldız,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-22
+TCHIBO-led-kureli-isik-zinciri,Tchibo,led-kureli-isik-zinciri,,LED Küreli Işık Zinciri,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-led-makyaj-aynasi,Tchibo,led-makyaj-aynasi,,LED Makyaj Aynası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-12
+TCHIBO-led-mikro-isik-zinciri,Tchibo,led-mikro-isik-zinciri,,LED Mikro Işık Zinciri,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-led-mikro-isik-zinciri-midye,Tchibo,led-mikro-isik-zinciri-midye,,LED Mikro Işık Zinciri »Midye«,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-05
+TCHIBO-led-mikro-isik-zinciri-cilek,Tchibo,led-mikro-isik-zinciri-cilek,,LED Mikro Işık Zinciri »Çilek«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-25
+TCHIBO-led-mikro-isik-zinciri-damlalar,Tchibo,led-mikro-isik-zinciri-damlalar,,"LED Mikro Işık Zinciri, Damlalar",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-mikro-isik-zinciri-findikkiran,Tchibo,led-mikro-isik-zinciri-findikkiran,,"LED Mikro Işık Zinciri, Fındıkkıran",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-mikro-isik-zinciri-yildizlar,Tchibo,led-mikro-isik-zinciri-yildizlar,,"LED Mikro Işık Zinciri, Yıldızlar",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-27,2026-12-04
+TCHIBO-led-okuma-lambasi,Tchibo,led-okuma-lambasi,,LED Okuma Lambası,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-okuma-lambasi-ayi,Tchibo,led-okuma-lambasi-ayi,,"LED Okuma Lambası ""Ayı""",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-26
+TCHIBO-led-outdoor-fener,Tchibo,led-outdoor-fener,,LED Outdoor Fener,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-outdoor-metal-halka,Tchibo,led-outdoor-metal-halka,,LED Outdoor Metal Halka,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-pencere-resimleri,Tchibo,led-pencere-resimleri,,LED Pencere Resimleri,Tchibo,,0431106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-03
+TCHIBO-led-yildiz-buyuk,Tchibo,led-yildiz-buyuk,,"LED Yıldız, Büyük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-28
+TCHIBO-led-yildiz-kucuk,Tchibo,led-yildiz-kucuk,,"LED Yıldız, Küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-29
+TCHIBO-led-yildiz-buyuk-2,Tchibo,led-yildiz-buyuk-2,,"LED Yıldız, büyük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-yildiz-kucuk-2,Tchibo,led-yildiz-kucuk-2,,"LED Yıldız, küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-16,2026-05-29
+TCHIBO-led-yildiz-28-cm,Tchibo,led-yildiz-28-cm,,"LED Yıldız, Ø 28 cm",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-yildiz-40-cm,Tchibo,led-yildiz-40-cm,,"LED Yıldız, Ø 40 cm",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-02
+TCHIBO-led-yildizli-perde,Tchibo,led-yildizli-perde,,LED Yıldızlı Perde,Tchibo,,0521101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-07
+TCHIBO-led-calisma-isigi,Tchibo,led-calisma-isigi,,LED Çalışma Işığı,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-cam-agaci-kucuk,Tchibo,led-cam-agaci-kucuk,,"LED Çam Ağacı, Küçük",Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-led-cam-agaci-orta,Tchibo,led-cam-agaci-orta,,"LED Çam Ağacı, Orta",Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-led-cam-agaci-kucuk-2,Tchibo,led-cam-agaci-kucuk-2,,"LED Çam Ağacı, küçük",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-cam-agaci-orta-2,Tchibo,led-cam-agaci-orta-2,,"LED Çam Ağacı, orta",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-cember,Tchibo,led-cember,,LED Çember,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-29
+TCHIBO-led-sise-lambasi-candle,Tchibo,led-sise-lambasi-candle,,LED Şişe Lambası »Candle«,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-li-anahtarlik-ucu-astronot,Tchibo,led-li-anahtarlik-ucu-astronot,,LED'li Anahtarlık Ucu »Astronot«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-led-li-boncuklu-mikro-isik-zinciri,Tchibo,led-li-boncuklu-mikro-isik-zinciri,,LED'li Boncuklu Mikro Işık Zinciri,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-12-02
+TCHIBO-led-li-cam-kure-yapraklar,Tchibo,led-li-cam-kure-yapraklar,,LED'li Cam Küre »Yapraklar«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-23,2026-12-04
+TCHIBO-led-li-cam-yildiz,Tchibo,led-li-cam-yildiz,,LED'li Cam Yıldız,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-cimbiz-seti,Tchibo,led-li-cimbiz-seti,,LED'li Cımbız Seti,Tchibo,,1312022,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-06
+TCHIBO-led-li-dekor-cam-kure-doner-fonksiyonlu,Tchibo,led-li-dekor-cam-kure-doner-fonksiyonlu,,"LED'li Dekor Cam Küre, Döner Fonksiyonlu",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-dekoratif-bant,Tchibo,led-li-dekoratif-bant,,LED'li Dekoratif Bant,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-li-dekoratif-bant-yildizlar,Tchibo,led-li-dekoratif-bant-yildizlar,,"LED'li Dekoratif Bant, Yıldızlar",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-dekoratif-bant-cizgili,Tchibo,led-li-dekoratif-bant-cizgili,,"LED'li Dekoratif Bant, Çizgili",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-25,2026-12-04
+TCHIBO-led-li-dekoratif-figur-yildiz,Tchibo,led-li-dekoratif-figur-yildiz,,LED'li Dekoratif Figür »Yıldız«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-dekoratif-yildiz,Tchibo,led-li-dekoratif-yildiz,,LED'li Dekoratif Yıldız,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-led-li-dekoratif-yildiz-kucuk,Tchibo,led-li-dekoratif-yildiz-kucuk,,"LED'li Dekoratif Yıldız, Küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-dekoratif-yildiz-kucuk-2,Tchibo,led-li-dekoratif-yildiz-kucuk-2,,"LED'li Dekoratif Yıldız, küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-dus-kapani,Tchibo,led-li-dus-kapani,,LED'li Düş Kapanı,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-25
+TCHIBO-led-li-dis-mekan-cam-agaci-yakl-75-cm,Tchibo,led-li-dis-mekan-cam-agaci-yakl-75-cm,,"LED'li Dış Mekan Çam Ağacı, yakl. 75 cm",Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-ev-zencefilli-kurabiye,Tchibo,led-li-ev-zencefilli-kurabiye,,"LED'li Ev ""Zencefilli Kurabiye""",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-fanus-magic-flame,Tchibo,led-li-fanus-magic-flame,,LED'li Fanus »Magic Flame«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-gercek-mum-balkabagi,Tchibo,led-li-gercek-mum-balkabagi,,LED'li Gerçek Mum Balkabağı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-29
+TCHIBO-led-li-gercek-mum-tavsan,Tchibo,led-li-gercek-mum-tavsan,,LED'li Gerçek Mum Tavşan,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-gercek-mum-cam-agaci-buyuk,Tchibo,led-li-gercek-mum-cam-agaci-buyuk,,"LED'li Gerçek Mum Çam Ağacı, Büyük",Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-led-li-gercek-mum-cam-agaci-buyuk-2,Tchibo,led-li-gercek-mum-cam-agaci-buyuk-2,,"LED'li Gerçek Mum Çam Ağacı, büyük",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-li-gercek-mum-cicek,Tchibo,led-li-gercek-mum-cicek,,LED'li Gerçek Mum Çiçek,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-led-li-halat,Tchibo,led-li-halat,,LED'li Halat,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-12-03,2026-12-04
+TCHIBO-led-li-isik-perdesi-yildizlar,Tchibo,led-li-isik-perdesi-yildizlar,,"LED'li Işık Perdesi ""Yıldızlar""",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-05
+TCHIBO-led-li-isik-perdesi-uzun,Tchibo,led-li-isik-perdesi-uzun,,"LED'li Işık Perdesi, Uzun",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-14,2026-11-18
+TCHIBO-led-li-isik-perdesi-yildizlar-kisa,Tchibo,led-li-isik-perdesi-yildizlar-kisa,,"LED'li Işık Perdesi, Yıldızlar, Kısa",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-12
+TCHIBO-led-li-isik-perdesi-yildizlar-kisa-2,Tchibo,led-li-isik-perdesi-yildizlar-kisa-2,,"LED'li Işık Perdesi, Yıldızlar, kısa",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-li-isik-perdesi-uzun-2,Tchibo,led-li-isik-perdesi-uzun-2,,"LED'li Işık Perdesi, uzun",Tchibo,,0521101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-li-isik-zinciri-elmas,Tchibo,led-li-isik-zinciri-elmas,,LED'li Işık Zinciri »Elmas«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-14,2026-12-04
+TCHIBO-led-li-isik-zinciri-halat,Tchibo,led-li-isik-zinciri-halat,,LED'li Işık Zinciri »Halat«,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-10-15
+TCHIBO-led-li-kozmetik-aynasi-ekstra-5-kat-buyutmeli,Tchibo,led-li-kozmetik-aynasi-ekstra-5-kat-buyutmeli,,"LED'li Kozmetik Aynası, Ekstra 5 Kat Büyütmeli",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-li-kum-saati,Tchibo,led-li-kum-saati,,LED'li Kum Saati,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-kopek-tasmasi,Tchibo,led-li-kopek-tasmasi,,LED'li Köpek Tasması,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-07
+TCHIBO-led-li-koy,Tchibo,led-li-koy,,LED'li Köy,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-kizakli-ren-geyigi,Tchibo,led-li-kizakli-ren-geyigi,,LED'li Kızaklı Ren Geyiği,Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-21,2026-11-18
+TCHIBO-led-li-mantar-lamba,Tchibo,led-li-mantar-lamba,,LED'li Mantar Lamba,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-23,2026-12-04
+TCHIBO-led-li-metal-agac,Tchibo,led-li-metal-agac,,LED'li Metal Ağaç,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-li-noel-elfi-buyuk,Tchibo,led-li-noel-elfi-buyuk,,"LED'li Noel Elfi, Büyük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-led-li-noel-elfi-kucuk,Tchibo,led-li-noel-elfi-kucuk,,"LED'li Noel Elfi, Küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-10,2026-11-18
+TCHIBO-led-li-noel-elfi-buyuk-2,Tchibo,led-li-noel-elfi-buyuk-2,,"LED'li Noel Elfi, büyük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-li-noel-takvimi,Tchibo,led-li-noel-takvimi,,LED'li Noel Takvimi,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-pin-oyunu,Tchibo,led-li-pin-oyunu,,LED'li Pin Oyunu,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-sarkit-sterne,Tchibo,led-li-sarkit-sterne,,"LED'li Sarkıt ""Sterne""",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-led-li-serpme-susleme-10-yildiz,Tchibo,led-li-serpme-susleme-10-yildiz,,"LED'li Serpme Süsleme, 10 Yıldız",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-21,2026-12-04
+TCHIBO-led-li-serpme-susleme-12-kure,Tchibo,led-li-serpme-susleme-12-kure,,"LED'li Serpme Süsleme, 12 Küre",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-19,2026-12-04
+TCHIBO-led-li-takvim-santa,Tchibo,led-li-takvim-santa,,LED'li Takvim »Santa«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-usb-isik-zinciri,Tchibo,led-li-usb-isik-zinciri,,LED'li USB Işık Zinciri,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-yastik-baston-seker,Tchibo,led-li-yastik-baston-seker,,LED'li Yastık »Baston Şeker«,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-yilbasi-agaci-tepe-susu-projeksiyonlu,Tchibo,led-li-yilbasi-agaci-tepe-susu-projeksiyonlu,,"LED'li Yılbaşı Ağacı Tepe Süsü, Projeksiyonlu",Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-yilbasi-elfi-oturan-figur,Tchibo,led-li-yilbasi-elfi-oturan-figur,,LED'li Yılbaşı Elfi »Oturan Figür«,Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-02
+TCHIBO-led-li-yilbasi-takvimi,Tchibo,led-li-yilbasi-takvimi,,LED'li Yılbaşı Takvimi,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-yilbasi-takvimi-tren,Tchibo,led-li-yilbasi-takvimi-tren,,LED'li Yılbaşı Takvimi »Tren«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-yilbasi-treni,Tchibo,led-li-yilbasi-treni,,LED'li Yılbaşı Treni,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-yildiz-aksesuar,Tchibo,led-li-yildiz-aksesuar,,LED'li Yıldız Aksesuar,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-li-yildiz-isigi-projektoru,Tchibo,led-li-yildiz-isigi-projektoru,,LED'li Yıldız Işığı Projektörü,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-cam-girlant,Tchibo,led-li-cam-girlant,,LED'li Çam Girlant,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-24
+TCHIBO-led-li-orgu-bere,Tchibo,led-li-orgu-bere,,LED'li Örgü Bere,Tchibo,,0313110,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-led-li-sise-mantari,Tchibo,led-li-sise-mantari,,LED'li Şişe Mantarı,Tchibo,,0540102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-12-03,2026-12-04
+TCHIBO-led-isikli-kuyruk,Tchibo,led-isikli-kuyruk,,Led Işıklı Kuyruk,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-led-mikro-isik-zinciri-damla,Tchibo,led-mikro-isik-zinciri-damla,,Led Mikro Işık Zinciri »Damla«,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-22
+TCHIBO-led-mikro-isik-zinciri-yildizlar-2,Tchibo,led-mikro-isik-zinciri-yildizlar-2,,Led Mikro Işık Zinciri »Yıldızlar«,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-09-30
+TCHIBO-led-mikro-isik-zinciri-cam-agaci,Tchibo,led-mikro-isik-zinciri-cam-agaci,,"Led Mikro Işık Zinciri, Çam Ağacı",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-siluet-stern,Tchibo,led-siluet-stern,,"Led Siluet ""Stern""",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-16
+TCHIBO-led-yildiz-3d-outdoor-buyuk,Tchibo,led-yildiz-3d-outdoor-buyuk,,"Led Yıldız, 3D, Outdoor, Büyük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-28
+TCHIBO-led-yildiz-3d-outdoor-kucuk,Tchibo,led-yildiz-3d-outdoor-kucuk,,"Led Yıldız, 3D, Outdoor, Küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-led-yildiz-3d-outdoor-buyuk-2,Tchibo,led-yildiz-3d-outdoor-buyuk-2,,"Led Yıldız, 3D, Outdoor, büyük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-led-yildiz-3d-outdoor-kucuk-2,Tchibo,led-yildiz-3d-outdoor-kucuk-2,,"Led Yıldız, 3D, Outdoor, küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-limon-kokulu-mum,Tchibo,limon-kokulu-mum,,Limon Kokulu Mum,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-limon-sikacagi,Tchibo,limon-sikacagi,,Limon Sıkacağı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-lounge-sandalyesi,Tchibo,lounge-sandalyesi,,Lounge Sandalyesi,Tchibo,,0511105,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-makrame-duvar-kilimi,Tchibo,makrame-duvar-kilimi,,Makrame Duvar Kilimi,Tchibo,,0511401,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-14,2026-11-07
+TCHIBO-malzeme-arabasi,Tchibo,malzeme-arabasi,,Malzeme Arabası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-malzeme-kutusu-plastik,Tchibo,malzeme-kutusu-plastik,,"Malzeme Kutusu, Plastik",Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-26
+TCHIBO-malzeme-standi,Tchibo,malzeme-standi,,Malzeme Standı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-22
+TCHIBO-mama-kabi-altligi,Tchibo,mama-kabi-altligi,,Mama Kabı Altlığı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-mandal-torbasi,Tchibo,mandal-torbasi,,Mandal Torbası,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-mandalli-led-isik-zinciri,Tchibo,mandalli-led-isik-zinciri,,Mandallı LED Işık Zinciri,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-06
+TCHIBO-manikur-ve-pedikur-aleti,Tchibo,manikur-ve-pedikur-aleti,,Manikür ve Pedikür Aleti,Tchibo,,1311104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-24
+TCHIBO-manuel-coklu-dograyici,Tchibo,manuel-coklu-dograyici,,Manuel Çoklu Doğrayıcı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-23,2026-12-04
+TCHIBO-marmelat-ve-bal-kasigi,Tchibo,marmelat-ve-bal-kasigi,,Marmelat ve Bal Kaşığı,Tchibo,,0540201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-masa-ortusu-140-x-180-cm,Tchibo,masa-ortusu-140-x-180-cm,,"Masa Örtüsü, 140 x 180 cm",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-masa-ortusu-145-x-255-cm,Tchibo,masa-ortusu-145-x-255-cm,,"Masa Örtüsü, 145 x 255 cm",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-matara,Tchibo,matara,,Matara,Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-08
+TCHIBO-matara-dinozor,Tchibo,matara-dinozor,,Matara »Dinozor«,Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-matara-unicorn,Tchibo,matara-unicorn,,Matara »Unicorn«,Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-matara-mavi,Tchibo,matara-mavi,,"Matara, Mavi",Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-matara-pembe,Tchibo,matara-pembe,,"Matara, Pembe",Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-matara-timsah-baskili-bej,Tchibo,matara-timsah-baskili-bej,,"Matara, Timsah Baskılı Bej",Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-06
+TCHIBO-merdane,Tchibo,merdane,,Merdane,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-09
+TCHIBO-metal-bulasik-malzemesi-standi,Tchibo,metal-bulasik-malzemesi-standi,,Metal Bulaşık Malzemesi Standı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-metal-kase,Tchibo,metal-kase,,Metal Kase,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-metal-kutuda-dikis-seti,Tchibo,metal-kutuda-dikis-seti,,Metal Kutuda Dikiş Seti,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-metal-led-li-dis-mekan-yildizi,Tchibo,metal-led-li-dis-mekan-yildizi,,Metal LED'li Dış Mekan Yıldızı,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-metal-sehpa-cn3-acik-beyaz,Tchibo,metal-sehpa-cn3-acik-beyaz,,"Metal Sehpa »CN3«, Açık, Beyaz",Tchibo,,0511116,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-28
+TCHIBO-metal-tepsi-bakir-rengi,Tchibo,metal-tepsi-bakir-rengi,,"Metal Tepsi, Bakır Rengi",Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-09
+TCHIBO-metal-tepsi-bakir-rengi-2,Tchibo,metal-tepsi-bakir-rengi-2,,"Metal Tepsi, bakır rengi",Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-midyeli-led-isik-zinciri,Tchibo,midyeli-led-isik-zinciri,,Midyeli LED Işık Zinciri,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-13
+TCHIBO-mikro-isik-zincirli-gercek-bal-mumu-led-mum,Tchibo,mikro-isik-zincirli-gercek-bal-mumu-led-mum,,Mikro Işık Zincirli Gerçek Bal Mumu LED Mum,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-mikrofiber-makyaj-havlusu,Tchibo,mikrofiber-makyaj-havlusu,,Mikrofiber Makyaj Havlusu,Tchibo,,0521307,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-26
+TCHIBO-mikrofiber-sac-havlusu,Tchibo,mikrofiber-sac-havlusu,,Mikrofiber Saç Havlusu,Tchibo,,0561106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-19,2026-12-04
+TCHIBO-mini-ampullu-led-isik-zinciri-renkli,Tchibo,mini-ampullu-led-isik-zinciri-renkli,,"Mini Ampullü LED Işık Zinciri, Renkli",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-20
+TCHIBO-mini-disko-topu,Tchibo,mini-disko-topu,,Mini Disko Topu,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-mini-firin-kaliplari,Tchibo,mini-firin-kaliplari,,Mini Fırın Kalıpları,Tchibo,,0531108,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-11-24
+TCHIBO-mini-poset-kapatici-sarjli,Tchibo,mini-poset-kapatici-sarjli,,"Mini Poşet Kapatıcı, Şarjlı",Tchibo,,0532102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-mini-soguk-tutan-canta,Tchibo,mini-soguk-tutan-canta,,Mini Soğuk Tutan Çanta,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-mini-sogutucu-canta,Tchibo,mini-sogutucu-canta,,Mini Soğutucu Çanta,Tchibo,,0922103,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-motifli-perde,Tchibo,motifli-perde,,Motifli Perde,Tchibo,,0521101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-mucize-bez,Tchibo,mucize-bez,,Mucize Bez,Tchibo,,0561106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-mutfak-bicagi,Tchibo,mutfak-bicagi,,Mutfak Bıçağı,Tchibo,,0540201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-mutfak-zamanlayici,Tchibo,mutfak-zamanlayici,,Mutfak Zamanlayıcı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-07,2026-11-19
+TCHIBO-mutfak-onlugu,Tchibo,mutfak-onlugu,,Mutfak Önlüğü,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-miknatisli-silikon-klipsler,Tchibo,miknatisli-silikon-klipsler,,Mıknatıslı Silikon Klipsler,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-25
+TCHIBO-miknatisli-ignedenlik,Tchibo,miknatisli-ignedenlik,,Mıknatıslı İğnedenlik,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-10-27
+TCHIBO-narenciye-sikacagi,Tchibo,narenciye-sikacagi,,Narenciye Sıkacağı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-noel-muzigi-calan-kapi-paspasi-sensoru,Tchibo,noel-muzigi-calan-kapi-paspasi-sensoru,,Noel Müziği Çalan Kapı Paspası Sensörü,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-12
+TCHIBO-okuma-yastigi,Tchibo,okuma-yastigi,,Okuma Yastığı,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-10-24
+TCHIBO-okuma-yastigi-2,Tchibo,okuma-yastigi-2,,Okuma yastığı,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-07,2026-12-04
+TCHIBO-oluklu-led-kure,Tchibo,oluklu-led-kure,,Oluklu LED Küre,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-organik-pamuklu-jakar-masa-ortusu-buyuk-boy,Tchibo,organik-pamuklu-jakar-masa-ortusu-buyuk-boy,,"Organik Pamuklu Jakar Masa Örtüsü, Büyük Boy",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-12-04
+TCHIBO-organik-pamuklu-jakar-masa-ortusu-normal-boy,Tchibo,organik-pamuklu-jakar-masa-ortusu-normal-boy,,"Organik Pamuklu Jakar Masa Örtüsü, Normal Boy",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-11,2026-12-04
+TCHIBO-organik-pamuklu-masa-ortusu-buyuk-boy,Tchibo,organik-pamuklu-masa-ortusu-buyuk-boy,,"Organik Pamuklu Masa Örtüsü, Büyük Boy",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-27
+TCHIBO-organik-pamuklu-masa-ortusu-normal-boy,Tchibo,organik-pamuklu-masa-ortusu-normal-boy,,"Organik Pamuklu Masa Örtüsü, Normal Boy",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-16
+TCHIBO-organik-pamuklu-serit-ortu,Tchibo,organik-pamuklu-serit-ortu,,Organik Pamuklu Şerit Örtü,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-16
+TCHIBO-organik-pamuklu-serit-ortu-tamami-baskili,Tchibo,organik-pamuklu-serit-ortu-tamami-baskili,,"Organik Pamuklu Şerit Örtü, Tamamı Baskılı",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-otomobil-tablet-tutucu,Tchibo,otomobil-tablet-tutucu,,Otomobil Tablet Tutucu,Tchibo,,0819201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-12-04
+TCHIBO-oturma-minderi,Tchibo,oturma-minderi,,Oturma Minderi,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-16,2026-05-18
+TCHIBO-outdoor-kopek-battaniyesi,Tchibo,outdoor-kopek-battaniyesi,,Outdoor Köpek Battaniyesi,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-12-04
+TCHIBO-outdoor-led-li-agac-buyuk,Tchibo,outdoor-led-li-agac-buyuk,,"Outdoor LED'li Ağaç, büyük",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-26
+TCHIBO-outdoor-led-li-agac-orta,Tchibo,outdoor-led-li-agac-orta,,"Outdoor LED'li Ağaç, orta",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-17,2026-11-17
+TCHIBO-oval-mayalandirma-sepeti,Tchibo,oval-mayalandirma-sepeti,,Oval Mayalandırma Sepeti,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-pamuklu-masa-ortusu,Tchibo,pamuklu-masa-ortusu,,Pamuklu Masa Örtüsü,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-pamuklu-masa-ortusu-90-x-90-cm,Tchibo,pamuklu-masa-ortusu-90-x-90-cm,,"Pamuklu Masa Örtüsü, 90 x 90 cm",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-10-13
+TCHIBO-pamuklu-runner-masa-ortusu,Tchibo,pamuklu-runner-masa-ortusu,,Pamuklu Runner Masa Örtüsü,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-11-24
+TCHIBO-parmak-gitari,Tchibo,parmak-gitari,,Parmak Gitarı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-12-04
+TCHIBO-paslanmaz-celik-barbeku-masasi,Tchibo,paslanmaz-celik-barbeku-masasi,,Paslanmaz Çelik Barbekü Maşası,Tchibo,,0531108,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-24
+TCHIBO-paslanmaz-celik-firin-cercevesi,Tchibo,paslanmaz-celik-firin-cercevesi,,Paslanmaz Çelik Fırın Çerçevesi,Tchibo,,0531108,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-06
+TCHIBO-paslanmaz-celik-huni-seti,Tchibo,paslanmaz-celik-huni-seti,,Paslanmaz Çelik Huni Seti,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-12-02,2026-12-04
+TCHIBO-paspas,Tchibo,paspas,,Paspas,Tchibo,,0511401,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-16,2026-11-23
+TCHIBO-pasta-spatulasi,Tchibo,pasta-spatulasi,,Pasta Spatulası,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-pastaci-kalemi,Tchibo,pastaci-kalemi,,Pastacı Kalemi,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-pelus-kopek-oyuncagi-ari-buyuk,Tchibo,pelus-kopek-oyuncagi-ari-buyuk,,"Pelüş Köpek Oyuncağı »Arı«, Büyük",Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-pelus-kopek-oyuncagi-ari-kucuk,Tchibo,pelus-kopek-oyuncagi-ari-kucuk,,"Pelüş Köpek Oyuncağı »Arı«, Küçük",Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-29
+TCHIBO-pelus-kopek-oyuncagi-fuchs,Tchibo,pelus-kopek-oyuncagi-fuchs,,Pelüş Köpek Oyuncağı »Fuchs«,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-pelus-kopek-oyuncagi-rakun,Tchibo,pelus-kopek-oyuncagi-rakun,,Pelüş Köpek Oyuncağı »Rakun«,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-10
+TCHIBO-pelus-kopek-oyuncagi-ren-geyigi,Tchibo,pelus-kopek-oyuncagi-ren-geyigi,,Pelüş Köpek Oyuncağı »Ren Geyiği«,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-pelus-kopek-oyuncagi-sosis-kopek,Tchibo,pelus-kopek-oyuncagi-sosis-kopek,,Pelüş Köpek Oyuncağı »Sosis Köpek«,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-12-04
+TCHIBO-pelus-kopek-oyuncagi-ordek,Tchibo,pelus-kopek-oyuncagi-ordek,,Pelüş Köpek Oyuncağı »Ördek«,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-17
+TCHIBO-pelus-kirlent-ekose-50-x-50-cm,Tchibo,pelus-kirlent-ekose-50-x-50-cm,,"Pelüş Kırlent, Ekose, 50 x 50 cm",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-26,2026-12-04
+TCHIBO-pelus-kirlent-yazili-50-x-50-cm,Tchibo,pelus-kirlent-yazili-50-x-50-cm,,"Pelüş Kırlent, Yazılı, 50 x 50 cm",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-26,2026-12-04
+TCHIBO-pelus-lastik-top-kuzu,Tchibo,pelus-lastik-top-kuzu,,Pelüş Lastik Top »Kuzu«,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-29
+TCHIBO-peynir-dilimleyici,Tchibo,peynir-dilimleyici,,Peynir Dilimleyici,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-23,2026-12-04
+TCHIBO-piknik-tabagi-2-li-set,Tchibo,piknik-tabagi-2-li-set,,"Piknik Tabağı, 2'li Set",Tchibo,,0540104,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-11-06
+TCHIBO-piknik-catal-bicak-takimi,Tchibo,piknik-catal-bicak-takimi,,Piknik Çatal Bıçak Takımı,Tchibo,,0540201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-30
+TCHIBO-pisirme-yardimcilari-seti,Tchibo,pisirme-yardimcilari-seti,,Pişirme Yardımcıları Seti,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-plaj-topu-seti,Tchibo,plaj-topu-seti,,Plaj Topu Seti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-11-24
+TCHIBO-plastik-suzgec-cilek,Tchibo,plastik-suzgec-cilek,,Plastik Süzgeç »Çilek«,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-portmanto,Tchibo,portmanto,,Portmanto,Tchibo,,0511116,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-potpurili-yildiz,Tchibo,potpurili-yildiz,,Potpurili Yıldız,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-02
+TCHIBO-prizli-ve-usb-c-girisli-led-gece-lambasi,Tchibo,prizli-ve-usb-c-girisli-led-gece-lambasi,,Prizli ve USB-C Girişli LED Gece Lambası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-14
+TCHIBO-projektorlu-led-li-gercek-mum,Tchibo,projektorlu-led-li-gercek-mum,,Projektörlü LED'li Gerçek Mum,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-rafli-paravan-modulu-elin,Tchibo,rafli-paravan-modulu-elin,,Raflı Paravan Modülü »Elin«,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-rahatlama-yastigi,Tchibo,rahatlama-yastigi,,Rahatlama Yastığı,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-rahatlama-yastigi-ada-cayi-yesili,Tchibo,rahatlama-yastigi-ada-cayi-yesili,,"Rahatlama Yastığı, ada çayı yeşili",Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-09-30
+TCHIBO-reflektorlu-tasma-kordonu,Tchibo,reflektorlu-tasma-kordonu,,Reflektörlü Tasma Kordonu,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-renforce-cok-islevli-ortu,Tchibo,renforce-cok-islevli-ortu,,Renforcé Çok İşlevli Örtü,Tchibo,,0521206,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-22
+TCHIBO-runner-masa-ortusu,Tchibo,runner-masa-ortusu,,Runner Masa Örtüsü,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-ruzgar-cani,Tchibo,ruzgar-cani,,Rüzgar Çanı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-saklama-kutusu,Tchibo,saklama-kutusu,,Saklama Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-23,2026-12-04
+TCHIBO-saksi-dogal-renk,Tchibo,saksi-dogal-renk,,"Saksı, doğal renk",Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-salata-kurutma-torbasi,Tchibo,salata-kurutma-torbasi,,Salata Kurutma Torbası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-10
+TCHIBO-seperator-saksi-tinus,Tchibo,seperator-saksi-tinus,,Seperatör Saksı »Tinus«,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-23
+TCHIBO-seramik-tepsi,Tchibo,seramik-tepsi,,Seramik Tepsi,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-26
+TCHIBO-servis-kasesi,Tchibo,servis-kasesi,,Servis Kasesi,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-servis-tabagi,Tchibo,servis-tabagi,,Servis Tabağı,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-servis-tepsisi,Tchibo,servis-tepsisi,,Servis Tepsisi,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-30
+TCHIBO-sesli-elf,Tchibo,sesli-elf,,Sesli Elf,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-02
+TCHIBO-seyahat-yatagi-seti,Tchibo,seyahat-yatagi-seti,,Seyahat Yatağı Seti,Tchibo,,0511111,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-12-04
+TCHIBO-silikon-firin-kalibi-tannenbaume,Tchibo,silikon-firin-kalibi-tannenbaume,,"Silikon Fırın Kalıbı ""Tannenbäume""",Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-silikon-kurutma-mati,Tchibo,silikon-kurutma-mati,,Silikon Kurutma Matı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-15
+TCHIBO-silikon-musluk-rafi,Tchibo,silikon-musluk-rafi,,Silikon Musluk Rafı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-silindir-yastik,Tchibo,silindir-yastik,,Silindir Yastık,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-silinebilen-masa-ortusu-90-x-90-cm,Tchibo,silinebilen-masa-ortusu-90-x-90-cm,,"Silinebilen Masa Örtüsü, 90 x 90 cm",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-silinebilir-masa-ortusu,Tchibo,silinebilir-masa-ortusu,,Silinebilir Masa Örtüsü,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-12-04
+TCHIBO-silinebilir-masa-ortusu-yakl-90-x-90-cm,Tchibo,silinebilir-masa-ortusu-yakl-90-x-90-cm,,"Silinebilir Masa Örtüsü, yakl. 90 x 90 cm",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-11,2026-12-04
+TCHIBO-silinebilir-masa-ortusu-yakl-90-x-90-cm-turuncu,Tchibo,silinebilir-masa-ortusu-yakl-90-x-90-cm-turuncu,,"Silinebilir Masa Örtüsü, yakl. 90 x 90 cm, Turuncu",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-12
+TCHIBO-silinebilir-masa-ortusu-yakl-90-x-90-cm-cizgili,Tchibo,silinebilir-masa-ortusu-yakl-90-x-90-cm-cizgili,,"Silinebilir Masa Örtüsü, yakl. 90 x 90 cm, Çizgili",Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-11,2026-11-11
+TCHIBO-solar-fener-kucuk,Tchibo,solar-fener-kucuk,,"Solar Fener, Küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-26
+TCHIBO-solar-lamba-kurbaga,Tchibo,solar-lamba-kurbaga,,Solar-Lamba »Kurbağa«,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-11
+TCHIBO-sosluk,Tchibo,sosluk,,Sosluk,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-24
+TCHIBO-sogutucu-akulu-salata-kasesi,Tchibo,sogutucu-akulu-salata-kasesi,,Soğutucu Akülü Salata Kasesi,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-sogutucu-sepet,Tchibo,sogutucu-sepet,,Soğutucu Sepet,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-spor-frizbi,Tchibo,spor-frizbi,,Spor Frizbi,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-21
+TCHIBO-su-gecirmez-akilli-telefon-kilifi,Tchibo,su-gecirmez-akilli-telefon-kilifi,,Su Geçirmez Akıllı Telefon Kılıfı,Tchibo,,0819201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-24
+TCHIBO-sulama-kabi-eklentisi,Tchibo,sulama-kabi-eklentisi,,Sulama Kabı Eklentisi,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-sungerlik,Tchibo,sungerlik,,Süngerlik,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-10-25
+TCHIBO-surpriz-kek-kalibi,Tchibo,surpriz-kek-kalibi,,Sürpriz Kek Kalıbı,Tchibo,,0540314,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-24
+TCHIBO-sus,Tchibo,sus,,Süs,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-27
+TCHIBO-susleme-seti,Tchibo,susleme-seti,,Süsleme seti,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-15,2026-10-16
+TCHIBO-sut-kopurtucu,Tchibo,sut-kopurtucu,,Süt Köpürtücü,Tchibo,,0532201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-18
+TCHIBO-suzgec-seti,Tchibo,suzgec-seti,,Süzgeç Seti,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-01
+TCHIBO-suzgecli-saklama-kutusu,Tchibo,suzgecli-saklama-kutusu,,Süzgeçli Saklama Kutusu,Tchibo,,0561902,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-18,2026-05-18
+TCHIBO-tabak-stern,Tchibo,tabak-stern,,"Tabak ""Stern""",Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-taki-saklama-kutusu,Tchibo,taki-saklama-kutusu,,Takı Saklama Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-tasima-kapakli-baton-kalip,Tchibo,tasima-kapakli-baton-kalip,,Taşıma Kapaklı Baton Kalıp,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-tasima-kapakli-firin-tepsisi,Tchibo,tasima-kapakli-firin-tepsisi,,Taşıma Kapaklı Fırın Tepsisi,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-tasima-kapakli-tart-kalibi,Tchibo,tasima-kapakli-tart-kalibi,,Taşıma Kapaklı Tart Kalıbı,Tchibo,,0540314,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-29,2026-12-04
+TCHIBO-tasima-kapakli-yuvarlak-kelepceli-kalip,Tchibo,tasima-kapakli-yuvarlak-kelepceli-kalip,,Taşıma Kapaklı Yuvarlak Kelepçeli Kalıp,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-tasinabilir-kahvalti-kabi,Tchibo,tasinabilir-kahvalti-kabi,,Taşınabilir Kahvaltı Kabı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-tasinabilir-termos-bardak,Tchibo,tasinabilir-termos-bardak,,Taşınabilir Termos Bardak,Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-tasinabilir-termos-kap,Tchibo,tasinabilir-termos-kap,,Taşınabilir Termos Kap,Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-18,2026-12-04
+TCHIBO-tasinabilir-yemek-kabi,Tchibo,tasinabilir-yemek-kabi,,Taşınabilir Yemek Kabı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-25
+TCHIBO-tasinabilir-yemek-kutusu,Tchibo,tasinabilir-yemek-kutusu,,Taşınabilir Yemek Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-19,2026-11-24
+TCHIBO-tasinabilir-yogurt-kabi,Tchibo,tasinabilir-yogurt-kabi,,Taşınabilir Yoğurt Kabı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-02
+TCHIBO-tasinabilir-ince-beslenme-kutusu,Tchibo,tasinabilir-ince-beslenme-kutusu,,Taşınabilir İnce Beslenme Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-19,2026-12-04
+TCHIBO-tasinabilir-ic-camasiri-duzenleyici,Tchibo,tasinabilir-ic-camasiri-duzenleyici,,Taşınabilir İç Çamaşırı Düzenleyici,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-25
+TCHIBO-teddy-kirlent-kilifi,Tchibo,teddy-kirlent-kilifi,,Teddy Kırlent Kılıfı,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-06,2026-11-04
+TCHIBO-teddy-yumusak-battaniye,Tchibo,teddy-yumusak-battaniye,,Teddy Yumuşak Battaniye,Tchibo,,0521206,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-teleskopik-suzgec,Tchibo,teleskopik-suzgec,,Teleskopik Süzgeç,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-23,2026-12-04
+TCHIBO-teleskopik-toz-toplayici,Tchibo,teleskopik-toz-toplayici,,Teleskopik Toz Toplayıcı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-teleskopik-yan-ayna-temizleyici,Tchibo,teleskopik-yan-ayna-temizleyici,,Teleskopik Yan Ayna Temizleyici,Tchibo,,0561103,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-temizlik-bezi-seti,Tchibo,temizlik-bezi-seti,,Temizlik Bezi Seti,Tchibo,,0561106,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-temizlik-fircalari-seti,Tchibo,temizlik-fircalari-seti,,Temizlik Fırçaları Seti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-teneke-cay-poseti-kutusu,Tchibo,teneke-cay-poseti-kutusu,,Teneke Çay Poşeti Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-24
+TCHIBO-tepsi,Tchibo,tepsi,,Tepsi,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-09
+TCHIBO-termoslu-sosluk,Tchibo,termoslu-sosluk,,Termoslu Sosluk,Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-24
+TCHIBO-to-go-termal-kap,Tchibo,to-go-termal-kap,,To-Go Termal Kap,Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-to-go-yogurt-kabi,Tchibo,to-go-yogurt-kabi,,To-go Yoğurt Kabı,Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-04,2026-12-04
+TCHIBO-top-firlatici,Tchibo,top-firlatici,,Top Fırlatıcı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-12-02,2026-12-04
+TCHIBO-toplama-hazneli-sise-acacagi,Tchibo,toplama-hazneli-sise-acacagi,,Toplama Hazneli Şişe Açacağı,Tchibo,,0540102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-12-04
+TCHIBO-toplama-kabi-bulunan-mini-rende,Tchibo,toplama-kabi-bulunan-mini-rende,,Toplama Kabı Bulunan Mini Rende,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-toplama-kapli-universal-soyucu,Tchibo,toplama-kapli-universal-soyucu,,Toplama Kaplı Üniversal Soyucu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-12-04
+TCHIBO-torpido-duzenleyici,Tchibo,torpido-duzenleyici,,Torpido Düzenleyici,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-tutamakli-kap-buyuk,Tchibo,tutamakli-kap-buyuk,,"Tutamaklı Kap, Büyük",Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-14,2026-11-24
+TCHIBO-tutamakli-kap-kucuk,Tchibo,tutamakli-kap-kucuk,,"Tutamaklı Kap, Küçük",Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-25
+TCHIBO-tutamakli-to-go-kapi-buyuk,Tchibo,tutamakli-to-go-kapi-buyuk,,"Tutamaklı To-Go Kapı, Büyük",Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-tutamakli-to-go-kapi-kucuk,Tchibo,tutamakli-to-go-kapi-kucuk,,"Tutamaklı To-Go Kapı, Küçük",Tchibo,,0540316,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-tutkal-tabancasi,Tchibo,tutkal-tabancasi,,Tutkal Tabancası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-tuzluk-ve-karabiberlik,Tchibo,tuzluk-ve-karabiberlik,,Tuzluk ve Karabiberlik,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-10-24
+TCHIBO-tup-sikici,Tchibo,tup-sikici,,TÜP SIKICI,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-05
+TCHIBO-tuy-temizleme-cihazi,Tchibo,tuy-temizleme-cihazi,,Tüy Temizleme Cihazı,Tchibo,,0532901,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-ultrasonik-temizleyici,Tchibo,ultrasonik-temizleyici,,Ultrasonik Temizleyici,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-vakumlu-2-adet-kanca,Tchibo,vakumlu-2-adet-kanca,,Vakumlu 2 Adet Kanca,Tchibo,,0431109,2 adet,2,2,adet,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-valiz-duzenleyici-canta,Tchibo,valiz-duzenleyici-canta,,Valiz Düzenleyici Çanta,Tchibo,,1329101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-vazo-seti,Tchibo,vazo-seti,,Vazo Seti,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-vidali-gunes-semsiyesi-tutacagi,Tchibo,vidali-gunes-semsiyesi-tutacagi,,Vidalı Güneş Şemsiyesi Tutacağı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-xl-banyo-havlusu,Tchibo,xl-banyo-havlusu,,XL Banyo Havlusu,Tchibo,,0521307,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-16
+TCHIBO-xl-buz-kalibi,Tchibo,xl-buz-kalibi,,XL Buz Kalıbı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-23
+TCHIBO-xl-kupa,Tchibo,xl-kupa,,XL Kupa,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-11-01
+TCHIBO-xl-kopek-gogus-tasmasi,Tchibo,xl-kopek-gogus-tasmasi,,XL Köpek Göğüs Tasması,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-23
+TCHIBO-xl-piknik-ortusu,Tchibo,xl-piknik-ortusu,,XL Piknik Örtüsü,Tchibo,,0922103,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-xl-profesyonel-dayanikli-pisirme-mati,Tchibo,xl-profesyonel-dayanikli-pisirme-mati,,XL Profesyonel Dayanıklı Pişirme Matı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-15
+TCHIBO-yassi-beslenme-kutusu,Tchibo,yassi-beslenme-kutusu,,Yassı Beslenme Kutusu,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-18
+TCHIBO-yassi-eviye-suzgeci,Tchibo,yassi-eviye-suzgeci,,Yassı Eviye Süzgeci,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-23
+TCHIBO-yatak-masasi,Tchibo,yatak-masasi,,Yatak Masası,Tchibo,,0511111,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-07
+TCHIBO-yer-kaplamayan-narenciye-sikacagi,Tchibo,yer-kaplamayan-narenciye-sikacagi,,Yer Kaplamayan Narenciye Sıkacağı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-22
+TCHIBO-yer-kaplamayan-patates-ezici-katlanabilir,Tchibo,yer-kaplamayan-patates-ezici-katlanabilir,,"Yer Kaplamayan Patates Ezici, Katlanabilir",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-05
+TCHIBO-yer-paspasi,Tchibo,yer-paspasi,,Yer Paspası,Tchibo,,0511401,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-21
+TCHIBO-yetistiriciler-icin-sulama-kabi,Tchibo,yetistiriciler-icin-sulama-kabi,,Yetiştiriciler İçin Sulama Kabı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-yetistirme-seti-microgreens,Tchibo,yetistirme-seti-microgreens,,Yetiştirme Seti »Microgreens«,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-11-22
+TCHIBO-yolculuk-calar-saati,Tchibo,yolculuk-calar-saati,,Yolculuk Çalar Saati,Tchibo,,1321105,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-11-22
+TCHIBO-yumurta-acici,Tchibo,yumurta-acici,,Yumurta Açıcı,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-yumusak-battaniye-150-x-200-cm,Tchibo,yumusak-battaniye-150-x-200-cm,,"Yumuşak Battaniye, 150 x 200 cm",Tchibo,,0521206,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-yuvarlak-bicakli-kumas-kesici,Tchibo,yuvarlak-bicakli-kumas-kesici,,Yuvarlak Bıçaklı Kumaş Kesici,Tchibo,,0540201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-13
+TCHIBO-yikanabilir-tiftik-rulosu,Tchibo,yikanabilir-tiftik-rulosu,,Yıkanabilir Tiftik Rulosu,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-yilbasi-agaci-ortusu,Tchibo,yilbasi-agaci-ortusu,,Yılbaşı Ağacı Örtüsü,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-27,2026-10-27
+TCHIBO-yilbasi-muzigi-calan-kapi-paspasi-sensoru,Tchibo,yilbasi-muzigi-calan-kapi-paspasi-sensoru,,Yılbaşı Müziği Çalan Kapı Paspası Sensörü,Tchibo,,0511401,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-13,2026-11-08
+TCHIBO-yilbasi-corabi,Tchibo,yilbasi-corabi,,Yılbaşı Çorabı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-16,2026-05-18
+TCHIBO-yildiz-aksesuar,Tchibo,yildiz-aksesuar,,Yıldız Aksesuar,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-yildiz-kurabiye-firin-mati,Tchibo,yildiz-kurabiye-firin-mati,,Yıldız Kurabiye Fırın Matı,Tchibo,,0531108,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-24
+TCHIBO-yildiz-kurabiye-kalibi,Tchibo,yildiz-kurabiye-kalibi,,Yıldız Kurabiye Kalıbı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-12-04
+TCHIBO-yildizli-ve-renk-degistiren-led-li-gunes-enerjili-kure-lamba-kucuk,Tchibo,yildizli-ve-renk-degistiren-led-li-gunes-enerjili-kure-lamba-kucuk,,"Yıldızlı ve Renk Değiştiren LED'li Güneş Enerjili Küre Lamba, Küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-yildizli-ve-renk-degistiren-led-li-gunes-enerjili-kure-lamba-kucuk-2,Tchibo,yildizli-ve-renk-degistiren-led-li-gunes-enerjili-kure-lamba-kucuk-2,,"Yıldızlı ve Renk Değiştiren LED'li Güneş Enerjili Küre Lamba, küçük",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-ziplayan-su-topu,Tchibo,ziplayan-su-topu,,Zıplayan Su Topu,Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-ziplayan-top-seti,Tchibo,ziplayan-top-seti,,Zıplayan Top Seti,Tchibo,,0921204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-24,2026-10-24
+TCHIBO-pamuklu-cocuk-mutfak-onlugu,Tchibo,pamuklu-cocuk-mutfak-onlugu,,pamuklu Çocuk Mutfak Önlüğü,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-22
+TCHIBO-cam-agaci-seklinde-tabak,Tchibo,cam-agaci-seklinde-tabak,,Çam Ağacı Şeklinde Tabak,Tchibo,,0540102,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-camasir-sepetli-dolap,Tchibo,camasir-sepetli-dolap,,Çamaşır Sepetli Dolap,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-14
+TCHIBO-canli-dekoratif-aski,Tchibo,canli-dekoratif-aski,,Çanlı Dekoratif Askı,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-29
+TCHIBO-caydanlik,Tchibo,caydanlik,,Çaydanlık,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-06
+TCHIBO-cekmece-duzenleyici-seti,Tchibo,cekmece-duzenleyici-seti,,Çekmece Düzenleyici Seti,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-cerceveli-dayanikli-pisirme-mati,Tchibo,cerceveli-dayanikli-pisirme-mati,,Çerçeveli Dayanıklı Pişirme Matı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-13
+TCHIBO-cift-tarafli-bahce-capasi,Tchibo,cift-tarafli-bahce-capasi,,Çift Taraflı Bahçe Çapası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-11-27
+TCHIBO-cift-tarafli-kopek-fulari,Tchibo,cift-tarafli-kopek-fulari,,Çift Taraflı Köpek Fuları,Tchibo,,0932204,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-cift-yonlu-kareli-pelus-battaniye-mavi,Tchibo,cift-yonlu-kareli-pelus-battaniye-mavi,,"Çift Yönlü Kareli Pelüş Battaniye, mavi",Tchibo,,0521206,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-12-03
+TCHIBO-cift-yonlu-pelus-battaniye-kirmizi,Tchibo,cift-yonlu-pelus-battaniye-kirmizi,,"Çift Yönlü Pelüş Battaniye, Kırmızı",Tchibo,,0521206,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-26,2026-12-04
+TCHIBO-cift-yonlu-pelus-battaniye-lacivert,Tchibo,cift-yonlu-pelus-battaniye-lacivert,,"Çift Yönlü Pelüş Battaniye, Lacivert",Tchibo,,0521206,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-26,2026-12-04
+TCHIBO-cikolatali-kurabiye-seti,Tchibo,cikolatali-kurabiye-seti,,Çikolatalı Kurabiye Seti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-cizme-askisi,Tchibo,cizme-askisi,,Çizme Askısı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-cicek-baskili-bardak-icinde-led-li-gercek-mum,Tchibo,cicek-baskili-bardak-icinde-led-li-gercek-mum,,Çiçek Baskılı Bardak İçinde LED'li Gerçek Mum,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-cicek-desenli-latte-fincani-xl,Tchibo,cicek-desenli-latte-fincani-xl,,Çiçek Desenli Latte Fincanı XL,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-16,2026-11-25
+TCHIBO-cicek-desenli-xl-kahve-kupasi,Tchibo,cicek-desenli-xl-kahve-kupasi,,Çiçek Desenli XL Kahve Kupası,Tchibo,,0540104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-22
+TCHIBO-cocuk,Tchibo,cocuk,,Çocuk,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-17
+TCHIBO-cocuk-mutfak-onlugu,Tchibo,cocuk-mutfak-onlugu,,Çocuk Mutfak Önlüğü,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-11-07
+TCHIBO-cok-amacli-bbq-aleti,Tchibo,cok-amacli-bbq-aleti,,Çok Amaçlı BBQ Aleti,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-cok-amacli-bicak,Tchibo,cok-amacli-bicak,,Çok Amaçlı Bıçak,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-22
+TCHIBO-cok-amacli-duzenleyici,Tchibo,cok-amacli-duzenleyici,,Çok Amaçlı Düzenleyici,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-cok-amacli-kepce,Tchibo,cok-amacli-kepce,,Çok Amaçlı Kepçe,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-05
+TCHIBO-cok-amacli-cevirici,Tchibo,cok-amacli-cevirici,,Çok Amaçlı Çevirici,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-11-17
+TCHIBO-cok-fonksiyonlu-kasik,Tchibo,cok-fonksiyonlu-kasik,,Çok Fonksiyonlu Kaşık,Tchibo,,0540201,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-29
+TCHIBO-cok-fonksiyonlu-led-lamba,Tchibo,cok-fonksiyonlu-led-lamba,,Çok Fonksiyonlu LED Lamba,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-cok-fonksiyonlu-pisirme-kasigi,Tchibo,cok-fonksiyonlu-pisirme-kasigi,,Çok Fonksiyonlu Pişirme Kaşığı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-05
+TCHIBO-cok-fonksiyonlu-rahatlama-yastigi,Tchibo,cok-fonksiyonlu-rahatlama-yastigi,,Çok Fonksiyonlu Rahatlama Yastığı,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-11-03
+TCHIBO-cok-islevli-sarjli-led-lamba,Tchibo,cok-islevli-sarjli-led-lamba,,Çok İşlevli Şarjlı LED Lamba,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-citcit-seti,Tchibo,citcit-seti,,Çıtçıt Seti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-10-24
+TCHIBO-olcu-kabi,Tchibo,olcu-kabi,,Ölçü Kabı,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-06
+TCHIBO-universal-temizleme-fircasi,Tchibo,universal-temizleme-fircasi,,Üniversal Temizleme Fırçası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-29
+TCHIBO-universal-cop-kovasi,Tchibo,universal-cop-kovasi,,Üniversal Çöp Kovası,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-10-15
+TCHIBO-uretim-ve-yetistirme-istasyonu,Tchibo,uretim-ve-yetistirme-istasyonu,,Üretim ve Yetiştirme İstasyonu,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-10-23
+TCHIBO-utu-masasi-kilifi,Tchibo,utu-masasi-kilifi,,Ütü Masası Kılıfı,Tchibo,,0532901,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-ikili-guclu-firca-seti,Tchibo,ikili-guclu-firca-seti,,İkili Güçlü Fırça Seti,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-iri-kir-ve-ayakkabi-tabani-temizleme-fircasi,Tchibo,iri-kir-ve-ayakkabi-tabani-temizleme-fircasi,,İri Kir ve Ayakkabı Tabanı Temizleme Fırçası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-09
+TCHIBO-izleyicili-akilli-tsa-kilit,Tchibo,izleyicili-akilli-tsa-kilit,,İzleyicili Akıllı TSA Kilit,Tchibo,,0431109,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-11,2026-11-23
+TCHIBO-ic-ice-gecirilebilir-saklama-kutusu,Tchibo,ic-ice-gecirilebilir-saklama-kutusu,,İç İçe Geçirilebilir Saklama Kutusu,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-29
+TCHIBO-sans-kurbagasi,Tchibo,sans-kurbagasi,,Şans Kurbağası,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-sarap-sogutma-cubugu,Tchibo,sarap-sogutma-cubugu,,Şarap Soğutma Çubuğu,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-11-22
+TCHIBO-sarjli-led-duvar-lambasi,Tchibo,sarjli-led-duvar-lambasi,,Şarjlı LED Duvar Lambası,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-12-04
+TCHIBO-sarjli-led-isik-zinciri-yildizlar,Tchibo,sarjli-led-isik-zinciri-yildizlar,,"Şarjlı LED Işık Zinciri ""Yıldızlar""",Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-12,2026-12-04
+TCHIBO-sarjli-led-masa-lambasi,Tchibo,sarjli-led-masa-lambasi,,Şarjlı LED Masa Lambası,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-sarjli-led-mini-okuma-lambasi,Tchibo,sarjli-led-mini-okuma-lambasi,,Şarjlı LED Mini Okuma Lambası,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-11-11
+TCHIBO-sarjli-mandalli-led-lamba,Tchibo,sarjli-mandalli-led-lamba,,Şarjlı Mandallı LED Lamba,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-29,2026-12-04
+TCHIBO-sarjli-masa-lambasi-seti,Tchibo,sarjli-masa-lambasi-seti,,Şarjlı Masa Lambası Seti,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-02,2026-12-04
+TCHIBO-sarjli-masa-supurgesi,Tchibo,sarjli-masa-supurgesi,,Şarjlı Masa Süpürgesi,Tchibo,,0531401,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-09-30,2026-12-04
+TCHIBO-sarjli-outdoor-led-masa-lambasi-fener,Tchibo,sarjli-outdoor-led-masa-lambasi-fener,,Şarjlı Outdoor LED Masa Lambası »Fener«,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-05-20
+TCHIBO-sarjli-yuz-epilasyon-aleti,Tchibo,sarjli-yuz-epilasyon-aleti,,Şarjlı Yüz Epilasyon Aleti,Tchibo,,1311104,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-11-24
+TCHIBO-sarjli-ve-led-aydinlatmali-yuzen-gunes-enerjili-fiskiye,Tchibo,sarjli-ve-led-aydinlatmali-yuzen-gunes-enerjili-fiskiye,,Şarjlı ve LED Aydınlatmalı Yüzen Güneş Enerjili Fıskiye,Tchibo,,0552203,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-24
+TCHIBO-sarki-soyleyen-noel-kuresi,Tchibo,sarki-soyleyen-noel-kuresi,,Şarkı Söyleyen Noel Küresi,Tchibo,,0,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-17,2026-12-04
+TCHIBO-semsiye-tutucu,Tchibo,semsiye-tutucu,,Şemsiye Tutucu,Tchibo,,1329101,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-27
+TCHIBO-serit-ortu,Tchibo,serit-ortu,,Şerit Örtü,Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-05,2026-10-09
+TCHIBO-serit-ortu-buyuk-boy,Tchibo,serit-ortu-buyuk-boy,,"Şerit Örtü, Büyük Boy",Tchibo,,,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-12,2026-05-13
+TCHIBO-sise-fircasi,Tchibo,sise-fircasi,,Şişe Fırçası,Tchibo,,0561915,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-05-10,2026-12-04
+TCHIBO-sise-sogutucu-kilif,Tchibo,sise-sogutucu-kilif,,Şişe Soğutucu Kılıf,Tchibo,,0521905,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-22,2026-11-23
+TCHIBO-sise-tipasi,Tchibo,sise-tipasi,,Şişe Tıpası,Tchibo,,0540301,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-11-11,2026-11-18
+TCHIBO-sisirilebilir-plaj-yastigi,Tchibo,sisirilebilir-plaj-yastigi,,Şişirilebilir Plaj Yastığı,Tchibo,,0521209,,,,,,,ok,,"{""source"": ""inflation study daily files""}",2026-10-12,2026-12-04

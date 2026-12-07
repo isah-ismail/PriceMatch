@@ -14,6 +14,7 @@ OUT = TECH / "prices"
 GROCERY = TEAM_ROOT / "data/grocery"
 COSMETICS = TEAM_ROOT / "data/cosmetics"
 CONSTRUCTION = TEAM_ROOT / "data/construction"
+HOMEGOODS = TEAM_ROOT / "data/homegoods"
 PET = TEAM_ROOT / "data/pet"
 LOGS = TEAM_ROOT / "logs"
 
@@ -441,6 +442,12 @@ def main():
                                   ("HanCivata", "han_civata"), ("Yapiyoz", "yapiyoz"),
                                   ("FiltasYapi", "filtasyapi"), ("Hausmart", "hausmart")]:
         cosmetics_match(retailer, file_prefix, CONSTRUCTION)
+    for retailer, file_prefix in [("Bellona", "bellona"), ("Chakra", "chakra"), ("EnglishHome", "englishhome"),
+                                  ("Ikea", "ikea"), ("Istikbal", "istikbal"), ("Karaca", "karaca"),
+                                  ("LCWHome", "lcwhome"), ("MadameCoco", "madamecoco"), ("MediaMarkt", "mediamarkt"),
+                                  ("OnlineKombi", "onlinekombi"), ("Tchibo", "tchibo"), ("Vestel", "vestel"),
+                                  ("Vivense", "vivense"), ("Jysk", "jysk")]:
+        cosmetics_match(retailer, file_prefix, HOMEGOODS)
     log.info("Run finished")
 
 

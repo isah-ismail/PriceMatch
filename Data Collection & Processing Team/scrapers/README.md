@@ -466,7 +466,7 @@ the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean
    that only one store sells is not found. Kozmela ends every name with ` - <brand>`
    (`... Nemlendirici Krem 50ml - Nivea`), so its brand is taken from there. Golden Rose, Flormar,
    L'Occitane and Avon sell only their own brand and leave it out of the name
-   (`Dream Eyes Eyeliner - 416`), so their brand is the store's (`STORE_BRAND`).
+   (`Dream Eyes Eyeliner - 416`), so their brand is the store's (`store_brand` in `COSMETICS`).
 4. `size`, `pack_count`, `amount` and `base_unit` come from the name (`clean_grocery.pack_size`).
    `url` is the daily file's link where it has one (Flormar). `barcode`, `category` and
    `image_url` stay empty: the daily files do not have them.
@@ -559,6 +559,68 @@ On 2026-12-04 (Bauhaus and Koçtaş 2026-12-05):
 | Yapiyoz | 972 | 673 | 708 | 135 |
 | FiltasYapi | 303 | 291 | 87 | 37 |
 | Hausmart | 485 | 237 | 382 | 66 |
+
+## Home goods stores (ev eşyası)
+
+**`homegoods_specs.py` makes no requests.** Same code as the cosmetics and hardware stores
+(`cosmetics_specs.Category`), on fourteen home goods stores in the inflation study
+(`<INFLATION_DATAS>/05_Furnishings/HomeGoods/<Store>/`): furniture, textiles, kitchenware and home
+appliances. One product per name, the name as a slug for the id, size from the name, grocery columns,
+a price that joins through the name. Files go to `data/homegoods/clean/<store>_specs.csv`.
+
+| Store | Daily files | Copy in `data/homegoods/raw/` |
+|---|---|---|
+| Bellona | `Bellona/Bellona_YYYY-MM-DD.csv` | `bellona_YYYY-MM-DD.csv` |
+| Chakra | `Chakra/chakra_all_categories_YYYY-MM-DD.csv` | `chakra_YYYY-MM-DD.csv` |
+| EnglishHome | `EnglishHome/englishhome_YYYY-MM-DD.csv` | same name |
+| Ikea | `Ikea/ikea_YYYY-MM-DD.csv` | same name |
+| Istikbal | `Istikbal/istikbal_YYYY-MM-DD.csv` | same name |
+| Karaca | `Karaca/karaca_YYYY-MM-DD.csv` | same name |
+| LCWHome | `LCW Home/lcw_home - YYYY-MM-DD.csv` | `lcwhome_YYYY-MM-DD.csv` |
+| MadameCoco | `MadameCoco/madamecoco_YYYY-MM-DD.csv` | same name |
+| MediaMarkt | `MediaMarkt/mediamarkt_YYYY-MM-DD.csv` | same name |
+| OnlineKombi | `OnlineKombi/onlinekombi_YYYY-MM-DD.csv` | same name |
+| Tchibo | `Tchibo/tchibo_ev_yasam_YYYY-MM-DD.csv` | `tchibo_YYYY-MM-DD.csv` |
+| Vestel | `Vestel/vestel_YYYY-MM-DD.csv` | same name |
+| Vivense | `Vivense/vivense_YYYY-MM-DD.csv` | same name |
+| Jysk | `jysk/jysk_prices_YYYY-MM-DD.csv` | `jysk_YYYY-MM-DD.csv` |
+
+Armut, in the same folder, is left out: it lists service offers (`Çamaşır makinesi tamiri | İstanbul`),
+not products. LCW Home's first eleven files (`lcwhome_<date>.csv`, 2026-05-11 to 05-24) are not read.
+
+What differs from cosmetics and hardware:
+
+- **Brand.** Home goods names often start with a series name that several stores share (`Luna Baza`,
+  `Pure Pamuk Nevresim`, IKEA's `SPRUTTIG giysi askısı`), so the brand is not learned from the names.
+  - Stores that sell only their own brand get it (`store_brand`: Bellona, Chakra, IKEA, İstikbal,
+    LCW Home, Madame Coco, Tchibo, Vestel, Jysk).
+  - At the others the brand is a known brand at the start of the name (`known_brands()`): the brands of
+    the tech and hardware spec files with three or more products, plus `HOME_BRANDS` (Karaca, Mudo Home,
+    Emsan, Bella Maison, ...), minus `NOT_HOME_BRANDS`, brand names home goods names use as plain words
+    (`Golden`, `Kale`, `Deluxe`). Grocery and cosmetics brands are not used (`Eti`, `Fresh`).
+  - So a brand found is nearly always right, but many products have none: English Home's own products
+    and most of Vivense's makers.
+- Madame Coco's gift cards (`HEDİYE KARTI - Ev 1.000 TL`) are excluded (`not_a_product: gift card`).
+- Istikbal writes prices as `68.876,00 TL`, Jysk as `450,00`; `cosmetics_price()` reads both.
+
+On 2026-12-04:
+
+| Store | Products in the spec file | Names in the latest file | With a brand | With a size |
+|---|---:|---:|---:|---:|
+| Bellona | 1,518 | 1,339 | 1,518 | 79 |
+| Chakra | 3,762 | 1,081 | 3,762 | 204 |
+| EnglishHome | 11,533 | 4,748 | 427 | 3,052 |
+| Ikea | 10,438 | 9,210 | 10,438 | 630 |
+| Istikbal | 1,350 | 1,293 | 1,350 | 85 |
+| Karaca | 36,506 | 19,564 | 22,513 | 10,337 |
+| LCWHome | 4,366 | 1,674 | 4,366 | 1,175 |
+| MadameCoco | 7,572 | 3,692 | 7,572 | 1,314 |
+| MediaMarkt | 655 | 493 | 501 | 355 |
+| OnlineKombi | 85 | 85 | 50 | 0 |
+| Tchibo | 948 | 440 | 948 | 232 |
+| Vestel | 309 | 306 | 309 | 181 |
+| Vivense | 48,074 | 26,782 | 2,360 | 586 |
+| Jysk | 4,823 | 3,422 | 4,823 | 134 |
 
 ## Shared code
 

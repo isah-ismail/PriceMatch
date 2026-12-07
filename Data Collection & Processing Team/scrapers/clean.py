@@ -29,6 +29,8 @@ NOT_A_PRODUCT = [
     (re.compile(r"^(fiyat|paylas:?|tum firsatlar|aktif kampanyalar|avon'un favorileri)$"
                 r"|\bvaran indirim\b|%\d+ indirim$|\balisverise indirim\b|\bucretsiz kargo\b"),
      "not_a_product: page text or campaign banner"),
+    # Madame Coco's gift cards: "HEDİYE KARTI - Ev 1.000 TL (E-posta ile Anında Teslimat)".
+    (re.compile(r"^hediye karti\b"), "not_a_product: gift card"),
 ]
 
 # EAN-8, UPC-A, EAN-13, GTIN-14. Used by tech and grocery files alike.
