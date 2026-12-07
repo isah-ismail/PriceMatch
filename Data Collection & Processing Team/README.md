@@ -17,6 +17,8 @@ Home goods stores (ev eşyası): **Bellona**, **Chakra**, **English Home**, **IK
 **Madame Coco**, **MediaMarkt**, **OnlineKombi**, **Tchibo**, **Vestel**, **Vivense** and **Jysk** (in `data/homegoods/`).
 Hobby stores (books, stationery, toys, music, sports): **D&R**, **Toyzz Shop**, **Zuhal Müzik**, **Decathlon**,
 **Kitapyurdu**, **Sportive**, **Avansas** and **Korayspor** (in `data/hobby/`).
+Health product stores (lenses, medicines, medical aids, glasses): **LensMarket**, **LensOptik**, **LensOptikal**,
+**Lensci**, **Selçuk Ecza**, **Medikalcim**, **Baymedikal**, **Poylin** and **Gözüm Optik** (in `data/health/`).
 
 ## How the data flows
 
@@ -73,6 +75,7 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   construction_specs.py hardware/DIY: no requests; the 15 yapı market stores, same way as cosmetics
   homegoods_specs.py home goods: no requests; the 14 ev eşyası stores, same way as cosmetics
   hobby_specs.py     hobby: no requests; the 8 book, stationery, toy and sports stores, same way
+  health_specs.py    health: no requests; the 9 lens, pharmacy, medical aid and optician stores, same way
   beymen_specs.py    no requests: reads the names in the inflation study's daily files
   common.py          columns, merge-and-save, paths
   clean.py           shared cleaning rules (barcode, listing_id, not-a-product); re-cleans every file
@@ -92,6 +95,7 @@ data/                one folder per store category
   construction/      Bauhaus, Koçtaş, Nalburcuk, Afeks, Yapimaks, Nalburtek, Nalburadam, SanatYapi, LoyaMakina, TasciYapi, Ereyon, HanCivata, Yapıyoz, FiltaşYapı, Hausmart (same three folders, grocery columns)
   homegoods/         Bellona, Chakra, English Home, IKEA, İstikbal, Karaca, LCW Home, Madame Coco, MediaMarkt, OnlineKombi, Tchibo, Vestel, Vivense, Jysk (same three folders, grocery columns)
   hobby/             D&R, Toyzz Shop, Zuhal Müzik, Decathlon, Kitapyurdu, Sportive, Avansas, Korayspor (same three folders, grocery columns)
+  health/            LensMarket, LensOptik, LensOptikal, Lensci, Selçuk Ecza, Medikalcim, Baymedikal, Poylin, Gözüm Optik (same three folders, grocery columns)
 DATA_DICTIONARY.md   every column of every file
 ```
 
@@ -141,6 +145,7 @@ python scrapers/cosmetics_specs.py          # cosmetics; no requests; reads ever
 python scrapers/construction_specs.py       # hardware/DIY; no requests; the 15 stores' daily files, copies the latest to data/construction/raw/
 python scrapers/homegoods_specs.py          # home goods; no requests; the 14 stores' daily files, copies the latest to data/homegoods/raw/
 python scrapers/hobby_specs.py              # hobby; no requests; the 8 stores' daily files, copies the latest to data/hobby/raw/
+python scrapers/health_specs.py             # health; no requests; the 9 stores' daily files, copies the latest to data/health/raw/
 python price_match/build_price_sample.py    # seconds
 ```
 
@@ -173,7 +178,8 @@ Cosmetics files need no copying: `cosmetics_specs.py` copies each store's latest
 Hardware store files need no copying either: `construction_specs.py` copies each store's latest daily
 file (`05_Furnishings/ConstructionSuppliesMarkets/<Store>/`) to `data/construction/raw/<store>_<date>.csv`, and
 `homegoods_specs.py` those of `05_Furnishings/HomeGoods/<Store>/` to `data/homegoods/raw/<store>_<date>.csv`,
-and `hobby_specs.py` those of `09_Recreation/<Store>/` to `data/hobby/raw/`.
+`hobby_specs.py` those of `09_Recreation/<Store>/` to `data/hobby/raw/`, and `health_specs.py` those of
+`06_Health/<Store>/` to `data/health/raw/`.
 
 Copy only the days you need. The whole inflation study's data is about 4 GB.
 

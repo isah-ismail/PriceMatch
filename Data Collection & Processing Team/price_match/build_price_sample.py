@@ -16,6 +16,7 @@ COSMETICS = TEAM_ROOT / "data/cosmetics"
 CONSTRUCTION = TEAM_ROOT / "data/construction"
 HOMEGOODS = TEAM_ROOT / "data/homegoods"
 HOBBY = TEAM_ROOT / "data/hobby"
+HEALTH = TEAM_ROOT / "data/health"
 PET = TEAM_ROOT / "data/pet"
 LOGS = TEAM_ROOT / "logs"
 
@@ -453,6 +454,10 @@ def main():
                                   ("Decathlon", "decathlon"), ("Kitapyurdu", "kitapyurdu"), ("Sportive", "sportive"),
                                   ("Avansas", "avansas"), ("Korayspor", "korayspor")]:
         cosmetics_match(retailer, file_prefix, HOBBY)
+    for retailer, file_prefix in [("LensMarket", "lensmarket"), ("LensOptik", "lensoptik"), ("LensOptikal", "lensoptikal"),
+                                  ("Lensci", "lensci"), ("SelcukEcza", "selcuk_ecza"), ("Medikalcim", "medikalcim"),
+                                  ("Baymedikal", "baymedikal"), ("Poylin", "poylin"), ("GozumOptik", "gozumoptik")]:
+        cosmetics_match(retailer, file_prefix, HEALTH)
     log.info("Run finished")
 
 

@@ -237,3 +237,21 @@ Written by `scrapers/hobby_specs.py` from the inflation study's daily files only
 Raw daily files (`data/hobby/raw/`): copied unchanged from `InflationItems/Datas/09_Recreation/<Store>/` by
 `hobby_specs.py`. Columns `product_name`, `price`, `category_number`, `sub_category_number`; D&R adds
 `product_id`, Decathlon `product_id` and `product_url`.
+
+# Health product store files: `data/health/`
+
+Health product stores (LensMarket, LensOptik, LensOptikal, Lensci, SelcukEcza, Medikalcim, Baymedikal, Poylin,
+GozumOptik) use the grocery columns, in the same three folders, the same way as the other daily-file stores.
+Written by `scrapers/health_specs.py` from the inflation study's daily files only (no requests); prices by
+`price_match/build_price_sample.py` (`cosmetics_match()` with the `data/health` folder).
+
+| Column | Health product stores |
+|---|---|
+| `retailer` | One of the nine store names above |
+| `retailer_product_id` | The name as a link-style slug. One per name |
+| `brand` | A known lens, medical aid or pharmacy brand; lens brands also later in the name (`1 Day Acuvue Moist` -> `Acuvue`). Empty for medicines and glasses frames |
+| `size`, `amount`, `base_unit` | From the name. For medicines this is the dose (`2 MG` -> `0.002 g`), not the pack |
+| `barcode`, `category`, `url`, `image_url` | Always empty: the daily files do not have them |
+
+Raw daily files (`data/health/raw/`): copied unchanged from `InflationItems/Datas/06_Health/<Store>/` by
+`health_specs.py`. Columns `product_name`, `price`, `category_number` (`06` = health), `sub_category_number`.

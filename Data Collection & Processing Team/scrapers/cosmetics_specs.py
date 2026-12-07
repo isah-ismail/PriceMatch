@@ -43,7 +43,8 @@ import grocery
 class Category:
     """A category of stores read from the daily files: where they are and where they go."""
 
-    def __init__(self, name, stores, learn_from=None, not_brands=(), store_brand=None, known_brands=None):
+    def __init__(self, name, stores, learn_from=None, not_brands=(), store_brand=None, known_brands=None,
+                 brands_anywhere=()):
         self.name = name                       # data/<name>/
         # retailer: (folder under Datas, daily file prefix[, prefix of the copy in raw/]). A prefix
         # with "{date}" is the whole file name ("{date}_Ereyonprices" for 2026-12-04_Ereyonprices.csv).
@@ -54,6 +55,7 @@ class Category:
         # A function giving a set of brands: when set, a brand is one of these at the start of the name,
         # and the brand finder is not used
         self.known_brands = known_brands
+        self.brands_anywhere = brands_anywhere  # known brands also looked for after the name's first word
         self.clean_dir = common.DATA_DIR / name / "clean"
         self.raw_dir = common.DATA_DIR / name / "raw"
 
@@ -153,15 +155,23 @@ def brands_in(categories, min_products):
     return {b for b, n in counts.items() if n >= min_products}
 
 
-def known_brand_finder(known):
+def known_brand_finder(known, anywhere=()):
     """A function name -> the longest brand of known (one to three words) that starts the name,
-    compared folded: 'Mudo Home Lismore Kase' -> 'Mudo Home' when 'Mudo Home' is known."""
+    compared folded: 'Mudo Home Lismore Kase' -> 'Mudo Home' when 'Mudo Home' is known.
+    Brands in anywhere are also found later in the name, the first one from the left
+    ('1 Day Acuvue Moist' -> 'Acuvue')."""
     folded = {brands.fold(b) for b in known}
+    folded_anywhere = {brands.fold(b) for b in anywhere}
 
     def find(name):
+        words = name.split()
         for n in range(MAX_BRAND_WORDS, 0, -1):
-            if len(name.split()) > n and starts(name, n) in folded:
-                return " ".join(name.split()[:n])
+            if len(words) > n and starts(name, n) in folded:
+                return " ".join(words[:n])
+        for i in range(1, len(words)):
+            for n in range(MAX_BRAND_WORDS, 0, -1):
+                if " ".join(brands.fold(w) for w in words[i:i + n]) in folded_anywhere and i + n <= len(words):
+                    return " ".join(words[i:i + n])
         return ""
 
     return find
@@ -279,7 +289,7 @@ def main(category, selected):
             raise SystemExit(1)
     latest = {r: read_rows(found[-1][1]) for r, found in files.items()}
     if category.known_brands:
-        find_brand = known_brand_finder(category.known_brands())
+        find_brand = known_brand_finder(category.known_brands(), category.brands_anywhere)
     else:
         find_brand = brand_finder(learning_names(category) if category.learn_from else latest, category.not_brands)
 

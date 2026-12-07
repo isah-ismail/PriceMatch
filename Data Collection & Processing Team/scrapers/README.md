@@ -667,6 +667,54 @@ On 2026-12-04:
 | Avansas | 525 | 502 | 388 | 162 |
 | Korayspor | 8 | 8 | 0 | 3 |
 
+## Health product stores (lenses, medicines, medical aids, glasses)
+
+**`health_specs.py` makes no requests.** Same code as the other daily-file stores
+(`cosmetics_specs.Category`), on nine stores of the inflation study's health folder
+(`<INFLATION_DATAS>/06_Health/<Store>/`). The daily files have only the name, price and TÜİK codes:
+one product per name, the name as a slug for the id, a price that joins through the name. Files go to
+`data/health/clean/<store>_specs.csv`. The other folders under `06_Health` are services (hospital,
+laboratory and therapy fees), not products, and are left out.
+
+| Store | Daily files | Sells |
+|---|---|---|
+| LensMarket | `LensMarket/lensmarket_YYYY-MM-DD.csv` | contact lenses, solutions |
+| LensOptik | `LensOptik/lensoptik_YYYY-MM-DD.csv` | contact lenses, solutions |
+| LensOptikal | `LensOptikal/lensoptikal_YYYY-MM-DD.csv` | contact lenses, solutions |
+| Lensci | `Lensci/lensci_YYYY-MM-DD.csv` | contact lenses, solutions |
+| SelcukEcza | `Selcukecza/selcuk_ecza_YYYY-MM-DD.csv` | medicines, medical nutrition |
+| Medikalcim | `Medikalcim/medikalcim_YYYY-MM-DD.csv` | wheelchairs, walkers, canes |
+| Baymedikal | `Baymedikal/baymedikal_YYYY-MM-DD.csv` | wheelchairs, patient beds |
+| Poylin | `Poylin/poylin_YYYY-MM-DD.csv` | wheelchairs, canes (Poylin's own) |
+| GozumOptik | `GozumOptik/gozumoptik_YYYY-MM-DD.csv` | glasses frames |
+
+The lens stores' first files (`<Store>-YYYY-MM-DD.csv`, 2026-10-16 to 10-24) are not read.
+
+What differs from the other daily-file stores:
+
+- **Brand.** A known brand (`HEALTH_BRANDS`) at the start of the name. Lens names often put the brand
+  after a word (`1 Day Acuvue Moist`), so lens brands (`LENS_BRANDS`: Acuvue, Air Optix,
+  Biofinity, Dailies, Labella, ...) are also found later in the name (`brands_anywhere`). The four lens stores
+  sell the same lenses, so these products can be compared across them. Selçuk Ecza's medicines get no brand:
+  the name is the medicine (`AMOKLAVIN BID 400 MG 70 ML SUS`). Gözüm Optik's frames are model codes
+  (`RXO0RX8422`) and get no brand either.
+- **Size.** For a medicine the size is read from the dose (`INSOVEF 2 MG 30 TB.` -> `0.002 g`), not the pack.
+  A model code ending in `L` can be read as litres (`Baston Asa KY910L` -> `910 L`), as at the hardware stores.
+
+On 2026-12-04:
+
+| Store | Products in the spec file | Names in the latest file | With a brand | With a size |
+|---|---:|---:|---:|---:|
+| LensMarket | 137 | 136 | 110 | 15 |
+| LensOptik | 179 | 176 | 146 | 32 |
+| LensOptikal | 103 | 103 | 82 | 14 |
+| Lensci | 63 | 63 | 44 | 12 |
+| SelcukEcza | 5,880 | 5,679 | 133 | 4,906 |
+| Medikalcim | 675 | 662 | 239 | 33 |
+| Baymedikal | 574 | 568 | 501 | 72 |
+| Poylin | 155 | 155 | 141 | 1 |
+| GozumOptik | 32 | 30 | 0 | 0 |
+
 ## Shared code
 
 ### `common.py`: columns and saving
