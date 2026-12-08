@@ -6,6 +6,9 @@
 
     if (!menu || !toggle || !panel) return;
 
+    panel.style.maxHeight = "70vh";
+    panel.style.overflowY = "auto";
+
     const backdrop = document.createElement("button");
     backdrop.className = "category-backdrop";
     backdrop.type = "button";
@@ -29,6 +32,7 @@
     function categoryLink(category, child = false) {
         const link = document.createElement("a");
         link.className = child ? "category-option category-option-child" : "category-option";
+        if (child) link.style.paddingLeft = "30px";
         link.href = "search.html?category_id=" + encodeURIComponent(category.category_id) +
             "&category_name=" + encodeURIComponent(category.name);
 
