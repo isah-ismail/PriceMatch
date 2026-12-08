@@ -7,7 +7,7 @@ window.PRICE_MATCH_API_BASE = window.PRICE_MATCH_API_BASE || "";
 
 const PriceMatchAPI = (() => {
     const baseUrl = () => {
-        const configured = String(window.PRICE_MATCH_API_BASE || "").trim().replace(/\\/+$/, "");
+        const configured = String(window.PRICE_MATCH_API_BASE || "").trim().replace(/\/+$/, "");
         if (!configured) throw new Error("The product service address has not been configured yet.");
         return configured;
     };
