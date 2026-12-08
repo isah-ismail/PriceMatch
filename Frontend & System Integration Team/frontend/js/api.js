@@ -74,7 +74,7 @@ const PriceMatchAPI = (() => {
             price: first(offer, ["price", "latest_price", "current_price"]),
             currency: first(offer, ["currency"]) || "TRY",
             product_url: first(offer, ["product_url", "source_url", "url"]),
-            in_stock: first(offer, ["in_stock", "available"]),
+            in_stock: first(offer, ["in_stock", "available"]) ?? (offer.stock_status === "in_stock" ? true : offer.stock_status === "out_of_stock" ? false : null),
             stock_status: first(offer, ["stock_status"]) || (offer.in_stock === true ? "in_stock" : offer.in_stock === false ? "out_of_stock" : "unknown"),
             price_date: first(offer, ["price_date", "observed_at", "last_updated"]),
             price_source: first(offer, ["price_source", "source"]),
