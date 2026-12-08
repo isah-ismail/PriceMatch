@@ -3,11 +3,25 @@
     const toggle = document.getElementById("categoryToggle");
     const panel = document.getElementById("categoryPanel");
     const options = panel?.querySelector(".category-options");
-
-    if (!menu || !toggle || !panel) return;
+    if (!menu || !toggle || !panel || !options) return;
 
     panel.style.maxHeight = "70vh";
     panel.style.overflowY = "auto";
+
+    const catalog = [
+        ["Food", "🥫"], ["Alcohol & Tobacco", "🍷"], ["Clothing", "👕"],
+        ["Housing", "🏠"], ["Furnishings", "🛋️"], ["Health", "🩺"],
+        ["Transport", "🚗"], ["Communication", "📱"], ["Recreation", "🎾"],
+        ["Education", "📚"], ["Restaurants", "🍽️"], ["Insurance", "🛡️"],
+        ["Personal Care", "🧴"]
+    ];
+
+    const status = document.createElement("p");
+    status.className = "category-load-error";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    status.hidden = true;
+    options.after(status);
 
     const backdrop = document.createElement("button");
     backdrop.className = "category-backdrop";
@@ -17,75 +31,75 @@
     backdrop.hidden = true;
     document.body.insertBefore(backdrop, document.body.firstChild);
 
-    const links = () => Array.from(panel.querySelectorAll("a[href]"));
+    const focusableOptions = () => Array.from(panel.querySelectorAll(".category-option"));
     const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
 
     function setOpen(open, focusTarget) {
         toggle.setAttribute("aria-expanded", String(open));
         panel.hidden = !open;
         backdrop.hidden = !open;
-        if (open && focusTarget === "first") links()[0]?.focus();
-        else if (open && focusTarget === "last") links().at(-1)?.focus();
+        if (open && focusTarget === "first") focusableOptions()[0]?.focus();
+        else if (open && focusTarget === "last") focusableOptions().at(-1)?.focus();
         else if (!open && focusTarget === "toggle") toggle.focus();
     }
 
-    function categoryLink(category, child = false) {
-        const link = document.createElement("a");
-        link.className = child ? "category-option category-option-child" : "category-option";
-        if (child) link.style.paddingLeft = "30px";
-        link.href = "search.html?category_id=" + encodeURIComponent(category.category_id) +
-            "&category_name=" + encodeURIComponent(category.name);
+    function normalizedName(value) {
+        return String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase("en").replace(/[^a-z0-9]+/g, " ").trim();
+    }
+
+    function makeOption(name, iconName, apiCategory) {
+        const option = document.createElement(apiCategory ? "a" : "button");
+        option.className = "category-option";
+        if (apiCategory) {
+            // Use only IDs returned by GET /api/v1/categories.
+            option.href = "search.html?category_id=" + encodeURIComponent(apiCategory.category_id) +
+                "&category_name=" + encodeURIComponent(name);
+        } else {
+            option.type = "button";
+            option.setAttribute("aria-describedby", "categoryStatus");
+            option.addEventListener("click", () => {
+                status.id = "categoryStatus";
+                status.textContent = name + " is listed, but filtering will work after its API category is mapped.";
+                status.hidden = false;
+            });
+        }
 
         const icon = document.createElement("span");
         icon.className = "category-option-icon";
         icon.setAttribute("aria-hidden", "true");
-        icon.textContent = child ? "↳" : "🛍️";
-
+        icon.textContent = iconName;
         const copy = document.createElement("span");
         copy.className = "category-option-copy";
-        const name = document.createElement("strong");
-        name.textContent = category.name;
-        const count = document.createElement("small");
-        count.textContent = Number(category.product_count || 0).toLocaleString("tr-TR") + " products";
-        copy.append(name, count);
-
+        const label = document.createElement("strong");
+        label.textContent = name;
+        const detail = document.createElement("small");
+        detail.textContent = apiCategory ? "Browse products" : "Filtering not connected yet";
+        copy.append(label, detail);
         const arrow = document.createElement("span");
         arrow.className = "category-option-arrow";
         arrow.setAttribute("aria-hidden", "true");
-        arrow.textContent = "↗";
-        link.append(icon, copy, arrow);
-        return link;
+        arrow.textContent = apiCategory ? "↗" : "·";
+        option.append(icon, copy, arrow);
+        return option;
     }
 
     async function loadCategories() {
-        if (!options || typeof PriceMatchAPI === "undefined" || !PriceMatchAPI.categories) return;
-        options.replaceChildren();
-        try {
-            const categories = await PriceMatchAPI.categories();
-            const parents = categories.filter(category => category.parent_category_id === null || category.parent_category_id === undefined);
-            if (!parents.length) throw new Error("No categories were returned.");
-
-            const childrenByParent = new Map();
-            categories.filter(category => category.parent_category_id !== null && category.parent_category_id !== undefined)
-                .forEach(category => {
-                    const parentId = String(category.parent_category_id);
-                    if (!childrenByParent.has(parentId)) childrenByParent.set(parentId, []);
-                    childrenByParent.get(parentId).push(category);
-                });
-
-            parents.forEach(parent => {
-                options.appendChild(categoryLink(parent));
-                (childrenByParent.get(String(parent.category_id)) || []).forEach(child => {
-                    options.appendChild(categoryLink(child, true));
-                });
-            });
-        } catch {
-            const message = document.createElement("p");
-            message.className = "category-load-error";
-            message.setAttribute("role", "status");
-            message.textContent = "Categories are temporarily unavailable.";
-            options.replaceChildren(message);
+        let apiCategories = [];
+        if (typeof PriceMatchAPI !== "undefined" && PriceMatchAPI.categories) {
+            try {
+                apiCategories = await PriceMatchAPI.categories();
+            } catch {
+                // The static catalog remains usable when the API is not configured or reachable.
+            }
         }
+        const parents = apiCategories.filter(category =>
+            category.parent_category_id === null || category.parent_category_id === undefined
+        );
+        const byName = new Map(parents.map(category => [normalizedName(category.name), category]));
+        options.replaceChildren(...catalog.map(([name, iconName]) =>
+            makeOption(name, iconName, byName.get(normalizedName(name)))
+        ));
     }
 
     toggle.addEventListener("click", () => setOpen(!isOpen()));
@@ -107,12 +121,12 @@
             setOpen(false, "toggle");
             return;
         }
-        const menuLinks = links();
-        const currentIndex = menuLinks.indexOf(document.activeElement);
-        if (currentIndex === -1 || !["ArrowDown", "ArrowUp"].includes(event.key)) return;
+        const optionsInMenu = focusableOptions();
+        const index = optionsInMenu.indexOf(document.activeElement);
+        if (index < 0 || !["ArrowDown", "ArrowUp"].includes(event.key)) return;
         event.preventDefault();
-        const direction = event.key === "ArrowDown" ? 1 : -1;
-        menuLinks[(currentIndex + direction + menuLinks.length) % menuLinks.length].focus();
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        optionsInMenu[(index + step + optionsInMenu.length) % optionsInMenu.length].focus();
     });
     backdrop.addEventListener("click", () => setOpen(false));
     document.addEventListener("pointerdown", event => {
