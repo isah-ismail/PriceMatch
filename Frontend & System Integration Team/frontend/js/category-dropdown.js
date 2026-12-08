@@ -53,11 +53,12 @@
         else if (!open && focusTarget === "toggle") toggle.focus();
     }
 
-    function categoryUrl(categoryId) {
+    function categoryUrl(categoryId, categoryName) {
         const script = document.querySelector('script[src*="category-dropdown"]');
         const frontendRoot = script ? new URL("../", script.src) : new URL("./", window.location.href);
         const url = new URL("pages/search.html", frontendRoot);
         url.searchParams.set("category_id", String(categoryId));
+        url.searchParams.set("category_name", categoryName);
         return url.href;
     }
 
@@ -89,7 +90,7 @@
         row.className = "category-option-row";
         const link = document.createElement("a");
         link.className = "category-option";
-        link.href = categoryUrl(category.category_id);
+        link.href = categoryUrl(category.category_id, category.name);
         link.setAttribute("role", "menuitem");
         link.style.setProperty("--category-depth", String(Math.min(depth, 3)));
         const icon = document.createElement("span");
