@@ -1,12 +1,16 @@
 /*
- * Configure this value before deployment when the API host changes.
- * Example: window.PRICE_MATCH_API_BASE = "http://87.248.157.119:8000/api/v1";
- * No credentials are stored in frontend code.
+ * The deployed service address is supplied at deployment time by a small
+ * config script that sets window.PRICE_MATCH_API_BASE to the API /api/v1 URL.
+ * Do not put the database host or credentials in this file.
  */
-window.PRICE_MATCH_API_BASE = window.PRICE_MATCH_API_BASE || "http://87.248.157.119:8000/api/v1";
+window.PRICE_MATCH_API_BASE = window.PRICE_MATCH_API_BASE || "";
 
 const PriceMatchAPI = (() => {
-    const baseUrl = () => window.PRICE_MATCH_API_BASE.replace(/\/+$/, "");
+    const baseUrl = () => {
+        const configured = String(window.PRICE_MATCH_API_BASE || "").trim().replace(/\\/+$/, "");
+        if (!configured) throw new Error("The product service address has not been configured yet.");
+        return configured;
+    };
 
     async function get(path, params = {}) {
         const url = new URL(baseUrl() + path);
@@ -21,11 +25,18 @@ const PriceMatchAPI = (() => {
             throw new Error("PriceMatch could not reach the product service. Check the API address and server connection.");
         }
         if (!response.ok) {
-            if (response.status === 401 || response.status === 403) {
-                throw new Error("The product service requires access that is not configured yet.");
+            let apiMessage = "";
+            try {
+                const payload = await response.json();
+                apiMessage = payload?.error?.message || "";
+            } catch {
+                // The service may return an empty or non-JSON error response.
             }
-            if (response.status === 404) throw new Error("The requested product or API route was not found.");
-            throw new Error("The product service returned an error (HTTP " + response.status + "). Please try again later.");
+            if (response.status === 401 || response.status === 403) {
+                throw new Error(apiMessage || "The product service requires access that is not configured yet.");
+            }
+            if (response.status === 404) throw new Error(apiMessage || "The requested product or API route was not found.");
+            throw new Error(apiMessage || "The product service returned an error (HTTP " + response.status + "). Please try again later.");
         }
         try {
             return await response.json();
@@ -64,6 +75,7 @@ const PriceMatchAPI = (() => {
             currency: first(offer, ["currency"]) || "TRY",
             product_url: first(offer, ["product_url", "source_url", "url"]),
             in_stock: first(offer, ["in_stock", "available"]),
+            stock_status: first(offer, ["stock_status"]) || (offer.in_stock === true ? "in_stock" : offer.in_stock === false ? "out_of_stock" : "unknown"),
             price_date: first(offer, ["price_date", "observed_at", "last_updated"]),
             price_source: first(offer, ["price_source", "source"]),
             is_lowest: offer.is_lowest === true
@@ -84,6 +96,7 @@ const PriceMatchAPI = (() => {
             variant: first(product, ["variant", "variant_name", "specification"]),
             image_url: first(product, ["image_url", "image"]),
             lowest_price: first(product, ["lowest_price", "min_price", "latest_price"]),
+            stock_status: first(product, ["stock_status"]),
             currency: first(product, ["currency"]) || "TRY",
             offers: offers.map(normalizeOffer),
             offer_count: first(product, ["offer_count", "listing_count"]) ?? offers.length,
@@ -106,7 +119,7 @@ const PriceMatchAPI = (() => {
     async function search({ query = "", categoryId = "", limit = 24, offset = 0, sort = "relevance" } = {}) {
         const pageSize = Math.min(100, Math.max(1, Number(limit) || 24));
         const page = Math.floor((Math.max(0, Number(offset) || 0) / pageSize)) + 1;
-        const numericCategoryId = /^\d+$/.test(String(categoryId)) ? Number(categoryId) : undefined;
+        const numericCategoryId = /^\\d+$/.test(String(categoryId)) ? Number(categoryId) : undefined;
         const payload = await get("/products", { q: query, category_id: numericCategoryId, page, page_size: pageSize, sort });
         return {
             products: itemsFrom(payload).map(normalizeProduct),
