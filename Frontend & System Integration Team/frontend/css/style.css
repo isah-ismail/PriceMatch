@@ -1103,3 +1103,16 @@ footer p {
         left: clamp(-165px, calc(16px - 50vw), -120px);
     }
 }
+
+
+/* Keep the static category options visually consistent with the linked options. */
+.category-option button,
+button.category-option {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+}
