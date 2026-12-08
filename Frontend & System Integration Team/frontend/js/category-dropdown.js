@@ -26,42 +26,61 @@
         else if (!open && focusTarget === "toggle") toggle.focus();
     }
 
+    function categoryLink(category, child = false) {
+        const link = document.createElement("a");
+        link.className = child ? "category-option category-option-child" : "category-option";
+        link.href = "search.html?category_id=" + encodeURIComponent(category.category_id) +
+            "&category_name=" + encodeURIComponent(category.name);
+
+        const icon = document.createElement("span");
+        icon.className = "category-option-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = child ? "↳" : "🛍️";
+
+        const copy = document.createElement("span");
+        copy.className = "category-option-copy";
+        const name = document.createElement("strong");
+        name.textContent = category.name;
+        const count = document.createElement("small");
+        count.textContent = Number(category.product_count || 0).toLocaleString("tr-TR") + " products";
+        copy.append(name, count);
+
+        const arrow = document.createElement("span");
+        arrow.className = "category-option-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↗";
+        link.append(icon, copy, arrow);
+        return link;
+    }
+
     async function loadCategories() {
         if (!options || typeof PriceMatchAPI === "undefined" || !PriceMatchAPI.categories) return;
+        options.replaceChildren();
         try {
             const categories = await PriceMatchAPI.categories();
-            const parentCategories = categories.filter(category => category.parent_category_id === null);
-            if (!parentCategories.length) return;
+            const parents = categories.filter(category => category.parent_category_id === null || category.parent_category_id === undefined);
+            if (!parents.length) throw new Error("No categories were returned.");
 
-            options.replaceChildren();
-            parentCategories.forEach(category => {
-                const link = document.createElement("a");
-                link.className = "category-option";
-                link.href = "search.html?category_id=" + encodeURIComponent(category.category_id) +
-                    "&category_name=" + encodeURIComponent(category.name);
+            const childrenByParent = new Map();
+            categories.filter(category => category.parent_category_id !== null && category.parent_category_id !== undefined)
+                .forEach(category => {
+                    const parentId = String(category.parent_category_id);
+                    if (!childrenByParent.has(parentId)) childrenByParent.set(parentId, []);
+                    childrenByParent.get(parentId).push(category);
+                });
 
-                const icon = document.createElement("span");
-                icon.className = "category-option-icon";
-                icon.setAttribute("aria-hidden", "true");
-                icon.textContent = "🛍️";
-
-                const copy = document.createElement("span");
-                copy.className = "category-option-copy";
-                const name = document.createElement("strong");
-                name.textContent = category.name;
-                const count = document.createElement("small");
-                count.textContent = Number(category.product_count || 0).toLocaleString("tr-TR") + " products";
-                copy.append(name, count);
-
-                const arrow = document.createElement("span");
-                arrow.className = "category-option-arrow";
-                arrow.setAttribute("aria-hidden", "true");
-                arrow.textContent = "↗";
-                link.append(icon, copy, arrow);
-                options.appendChild(link);
+            parents.forEach(parent => {
+                options.appendChild(categoryLink(parent));
+                (childrenByParent.get(String(parent.category_id)) || []).forEach(child => {
+                    options.appendChild(categoryLink(child, true));
+                });
             });
         } catch {
-            // Keep the authored fallback links if the catalog service is unavailable.
+            const message = document.createElement("p");
+            message.className = "category-load-error";
+            message.setAttribute("role", "status");
+            message.textContent = "Categories are temporarily unavailable.";
+            options.replaceChildren(message);
         }
     }
 
