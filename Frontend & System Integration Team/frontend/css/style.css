@@ -1129,6 +1129,10 @@ button.category-option {
     list-style: none;
 }
 
+.category-children[hidden] {
+    display: none;
+}
+
 .category-tree-item {
     min-width: 0;
 }
