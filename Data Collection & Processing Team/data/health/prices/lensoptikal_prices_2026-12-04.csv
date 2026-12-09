@@ -1,53 +1,53 @@
 ﻿listing_id,retailer,retailer_product_id,date,price,currency,name,brand,barcode,size,amount,base_unit,url
-LENSOPTIKAL-1-day-acuvue-moist-30-lu-kutu,LensOptikal,1-day-acuvue-moist-30-lu-kutu,2026-12-04,1099.9,TRY,1 Day Acuvue Moist 30 lu Kutu,Acuvue,,30 adet,30,adet,
-LENSOPTIKAL-1-day-acuvue-moist-for-astigmatism,LensOptikal,1-day-acuvue-moist-for-astigmatism,2026-12-04,1259.9,TRY,1 Day Acuvue Moist for Astigmatism,Acuvue,,,,,
-LENSOPTIKAL-1-day-acuvue-moist-multifocal,LensOptikal,1-day-acuvue-moist-multifocal,2026-12-04,1499.9,TRY,1 Day Acuvue Moist Multifocal,Acuvue,,,,,
+LENSOPTIKAL-1-day-acuvue-moist-30-lu-kutu,LensOptikal,1-day-acuvue-moist-30-lu-kutu,2026-12-04,1099.9,TRY,1 Day Acuvue Moist 30 lu Kutu,Acuvue,00733905579011,30 adet,30,adet,https://lensoptikal.com/urun/1-day-acuvue-moist-30-lu-kutu/
+LENSOPTIKAL-1-day-acuvue-moist-for-astigmatism,LensOptikal,1-day-acuvue-moist-for-astigmatism,2026-12-04,1259.9,TRY,1 Day Acuvue Moist for Astigmatism,Acuvue,00733905242519,,,,https://lensoptikal.com/urun/1-day-acuvue-moist-for-astigmatism/
+LENSOPTIKAL-1-day-acuvue-moist-multifocal,LensOptikal,1-day-acuvue-moist-multifocal,2026-12-04,1499.9,TRY,1 Day Acuvue Moist Multifocal,Acuvue,00733905391361,,,,https://lensoptikal.com/urun/1-day-acuvue-moist-multifocal/
 LENSOPTIKAL-acuvue-abiliti-1-day,LensOptikal,acuvue-abiliti-1-day,2026-12-04,1699.9,TRY,Acuvue Abiliti 1-Day,Acuvue,,,,,
-LENSOPTIKAL-acuvue-oasys,LensOptikal,acuvue-oasys,2026-12-04,1199.9,TRY,Acuvue Oasys,Acuvue,,,,,
-LENSOPTIKAL-acuvue-oasys-1-day,LensOptikal,acuvue-oasys-1-day,2026-12-04,1399.9,TRY,Acuvue Oasys 1 Day,Acuvue,,,,,
-LENSOPTIKAL-acuvue-oasys-1-day-90-li-kutu,LensOptikal,acuvue-oasys-1-day-90-li-kutu,2026-12-04,4159.9,TRY,Acuvue Oasys 1 Day 90 lı Kutu,Acuvue,,90 adet,90,adet,
-LENSOPTIKAL-acuvue-oasys-1-day-for-astigmatism,LensOptikal,acuvue-oasys-1-day-for-astigmatism,2026-12-04,1659.9,TRY,Acuvue Oasys 1-Day for Astigmatism,Acuvue,,,,,
-LENSOPTIKAL-acuvue-oasys-for-astigmatism,LensOptikal,acuvue-oasys-for-astigmatism,2026-12-04,1699.9,TRY,Acuvue Oasys For Astigmatism,Acuvue,,,,,
-LENSOPTIKAL-acuvue-oasys-max-1-day,LensOptikal,acuvue-oasys-max-1-day,2026-12-04,1589.9,TRY,Acuvue Oasys Max 1-Day,Acuvue,,,,,
+LENSOPTIKAL-acuvue-oasys,LensOptikal,acuvue-oasys,2026-12-04,1199.9,TRY,Acuvue Oasys,Acuvue,00733905364242,,,,https://lensoptikal.com/urun/acuvue-oasys/
+LENSOPTIKAL-acuvue-oasys-1-day,LensOptikal,acuvue-oasys-1-day,2026-12-04,1399.9,TRY,Acuvue Oasys 1 Day,Acuvue,00733905818684,,,,https://lensoptikal.com/urun/acuvue-oasys-1-day-gunluk-lens/
+LENSOPTIKAL-acuvue-oasys-1-day-90-li-kutu,LensOptikal,acuvue-oasys-1-day-90-li-kutu,2026-12-04,4159.9,TRY,Acuvue Oasys 1 Day 90 lı Kutu,Acuvue,00733905851155,90 adet,90,adet,https://lensoptikal.com/urun/acuvue-oasys-1-day-90-li-kutu/
+LENSOPTIKAL-acuvue-oasys-1-day-for-astigmatism,LensOptikal,acuvue-oasys-1-day-for-astigmatism,2026-12-04,1659.9,TRY,Acuvue Oasys 1-Day for Astigmatism,Acuvue,00888290070534,,,,https://lensoptikal.com/urun/acuvue-oasys-1-day-for-astigmatism/
+LENSOPTIKAL-acuvue-oasys-for-astigmatism,LensOptikal,acuvue-oasys-for-astigmatism,2026-12-04,1699.9,TRY,Acuvue Oasys For Astigmatism,Acuvue,00733905323652,,,,https://lensoptikal.com/urun/acuvue-oasys-for-astigmatism/
+LENSOPTIKAL-acuvue-oasys-max-1-day,LensOptikal,acuvue-oasys-max-1-day,2026-12-04,1589.9,TRY,Acuvue Oasys Max 1-Day,Acuvue,00888290913367,,,,https://lensoptikal.com/urun/acuvue-oasys-max-1-day/
 LENSOPTIKAL-acuvue-oasys-max-1-day-for-astigmatism,LensOptikal,acuvue-oasys-max-1-day-for-astigmatism,2026-12-04,1899.9,TRY,Acuvue Oasys Max 1-Day for Astigmatism,Acuvue,,,,,
-LENSOPTIKAL-acuvue-oasys-max-1-day-multifocal,LensOptikal,acuvue-oasys-max-1-day-multifocal,2026-12-04,1999.9,TRY,Acuvue Oasys Max 1-Day Multifocal,Acuvue,,,,,
+LENSOPTIKAL-acuvue-oasys-max-1-day-multifocal,LensOptikal,acuvue-oasys-max-1-day-multifocal,2026-12-04,1999.9,TRY,Acuvue Oasys Max 1-Day Multifocal,Acuvue,00888290918645,,,,https://lensoptikal.com/urun/acuvue-oasys-max-1-day-multifocal/
 LENSOPTIKAL-acuvue-oasys-max-1-day-multifocal-for-astigmatism,LensOptikal,acuvue-oasys-max-1-day-multifocal-for-astigmatism,2026-12-04,2299.9,TRY,Acuvue Oasys Max 1-Day Multifocal for Astigmatism,Acuvue,,,,,
-LENSOPTIKAL-acuvue-oasys-multifocal,LensOptikal,acuvue-oasys-multifocal,2026-12-04,2099.9,TRY,Acuvue Oasys Multifocal,Acuvue,,,,,
-LENSOPTIKAL-acuvue-revitalens-solusyon-360-ml,LensOptikal,acuvue-revitalens-solusyon-360-ml,2026-12-04,399.9,TRY,Acuvue RevitaLens Solüsyon 360 ml,Acuvue,,360 ml,360,ml,
+LENSOPTIKAL-acuvue-oasys-multifocal,LensOptikal,acuvue-oasys-multifocal,2026-12-04,2099.9,TRY,Acuvue Oasys Multifocal,Acuvue,00888290752676,,,,https://lensoptikal.com/urun/acuvue-oasys-multifocal/
+LENSOPTIKAL-acuvue-revitalens-solusyon-360-ml,LensOptikal,acuvue-revitalens-solusyon-360-ml,2026-12-04,399.9,TRY,Acuvue RevitaLens Solüsyon 360 ml,Acuvue,05050474106048,360 ml,360,ml,https://lensoptikal.com/urun/acuvue-revitalens-solusyon-360-ml/
 LENSOPTIKAL-adore-bi-tone-numarali-renkli-lens,LensOptikal,adore-bi-tone-numarali-renkli-lens,2026-12-04,1300.0,TRY,Adore Bi Tone Numaralı Renkli Lens,Adore,,,,,
 LENSOPTIKAL-adore-bi-tone-numarasiz,LensOptikal,adore-bi-tone-numarasiz,2026-12-04,1300.0,TRY,Adore Bi Tone Numarasız,Adore,,,,,
 LENSOPTIKAL-adore-dare-tone-numarali,LensOptikal,adore-dare-tone-numarali,2026-12-04,1300.0,TRY,Adore Dare Tone Numaralı,Adore,,,,,
 LENSOPTIKAL-adore-dare-tone-numarasiz,LensOptikal,adore-dare-tone-numarasiz,2026-12-04,1300.0,TRY,Adore Dare Tone Numarasız,Adore,,,,,
 LENSOPTIKAL-adore-tri-tone-numarali,LensOptikal,adore-tri-tone-numarali,2026-12-04,1300.0,TRY,Adore Tri Tone Numaralı,Adore,,,,,
 LENSOPTIKAL-adore-tri-tone-numarasiz,LensOptikal,adore-tri-tone-numarasiz,2026-12-04,1300.0,TRY,Adore Tri Tone Numarasız,Adore,,,,,
-LENSOPTIKAL-air-optix-colors-numarali,LensOptikal,air-optix-colors-numarali,2026-12-04,899.9,TRY,Air Optix Colors (Numaralı),Air Optix,,,,,
-LENSOPTIKAL-air-optix-colors-numarasiz,LensOptikal,air-optix-colors-numarasiz,2026-12-04,899.9,TRY,Air optix colors numarasız,Air Optix,,,,,
-LENSOPTIKAL-air-optix-night-and-day-aqua,LensOptikal,air-optix-night-and-day-aqua,2026-12-04,2199.9,TRY,Air Optix Night and Day Aqua,Air Optix,,,,,
-LENSOPTIKAL-air-optix-plus-hydraglyde,LensOptikal,air-optix-plus-hydraglyde,2026-12-04,1099.9,TRY,Air Optix Plus Hydraglyde,Air Optix,,,,,
-LENSOPTIKAL-air-optix-plus-hydraglyde-for-astigmatism,LensOptikal,air-optix-plus-hydraglyde-for-astigmatism,2026-12-04,1699.9,TRY,Air Optix Plus Hydraglyde For Astigmatism,Air Optix,,,,,
-LENSOPTIKAL-air-optix-plus-hydraglyde-multifocal,LensOptikal,air-optix-plus-hydraglyde-multifocal,2026-12-04,2799.9,TRY,Air Optix Plus HydraGlyde Multifocal,Air Optix,,,,,
-LENSOPTIKAL-bausch-and-lomb-ultra,LensOptikal,bausch-and-lomb-ultra,2026-12-04,1200.0,TRY,Bausch and Lomb Ultra,,,,,,
-LENSOPTIKAL-bausch-lomb-ultra-multifocal,LensOptikal,bausch-lomb-ultra-multifocal,2026-12-04,2099.9,TRY,Bausch + Lomb Ultra Multifocal,,,,,,
-LENSOPTIKAL-biofinity,LensOptikal,biofinity,2026-12-04,1599.9,TRY,Biofinity,,,,,,
-LENSOPTIKAL-biofinity-multifocal,LensOptikal,biofinity-multifocal,2026-12-04,3399.9,TRY,Biofinity Multifocal,Biofinity,,,,,
-LENSOPTIKAL-biofinity-toric,LensOptikal,biofinity-toric,2026-12-04,2099.9,TRY,Biofinity Toric,Biofinity,,,,,
-LENSOPTIKAL-biofinity-xr-toric,LensOptikal,biofinity-xr-toric,2026-12-04,5699.9,TRY,Biofinity XR Toric,Biofinity,,,,,
-LENSOPTIKAL-biofinity-xr-yuksek-numara,LensOptikal,biofinity-xr-yuksek-numara,2026-12-04,2599.9,TRY,Biofinity XR Yüksek Numara,Biofinity,,,,,
-LENSOPTIKAL-biomedics-55-uv-evolution,LensOptikal,biomedics-55-uv-evolution,2026-12-04,1119.9,TRY,Biomedics 55 Uv Evolution,Biomedics,,,,,
-LENSOPTIKAL-biotrue-lens-solusyonu-300-ml,LensOptikal,biotrue-lens-solusyonu-300-ml,2026-12-04,499.0,TRY,Biotrue Lens Solüsyonu 300 ML,Biotrue,,300 ml,300,ml,
-LENSOPTIKAL-biotrue-nemlendirici-goz-damlasi,LensOptikal,biotrue-nemlendirici-goz-damlasi,2026-12-04,599.9,TRY,Biotrue Nemlendirici Göz Damlası,Biotrue,,,,,
-LENSOPTIKAL-biotrue-one-day,LensOptikal,biotrue-one-day,2026-12-04,1099.9,TRY,Biotrue One Day,Biotrue,,,,,
-LENSOPTIKAL-biotrue-solusyon-100-ml,LensOptikal,biotrue-solusyon-100-ml,2026-12-04,319.0,TRY,Biotrue Solüsyon 100 ML,Biotrue,,100 ml,100,ml,
-LENSOPTIKAL-contact-day-30-compatic,LensOptikal,contact-day-30-compatic,2026-12-04,2199.9,TRY,Contact Day 30 Compatic,,,,,,
+LENSOPTIKAL-air-optix-colors-numarali,LensOptikal,air-optix-colors-numarali,2026-12-04,899.9,TRY,Air Optix Colors (Numaralı),Air Optix,00033362008315,,,,https://lensoptikal.com/urun/air-optix-colors-numarali-renkli-lens/
+LENSOPTIKAL-air-optix-colors-numarasiz,LensOptikal,air-optix-colors-numarasiz,2026-12-04,899.9,TRY,Air optix colors numarasız,Air Optix,00033362010080,,,,https://lensoptikal.com/urun/air-optix-colors-numarasiz/
+LENSOPTIKAL-air-optix-night-and-day-aqua,LensOptikal,air-optix-night-and-day-aqua,2026-12-04,2199.9,TRY,Air Optix Night and Day Aqua,Air Optix,00846566946556,,,,https://lensoptikal.com/urun/air-optix-night-and-day-aqua/
+LENSOPTIKAL-air-optix-plus-hydraglyde,LensOptikal,air-optix-plus-hydraglyde,2026-12-04,1099.9,TRY,Air Optix Plus Hydraglyde,Air Optix,00846566917587,,,,https://lensoptikal.com/urun/air-optix-plus-hydraglyde/
+LENSOPTIKAL-air-optix-plus-hydraglyde-for-astigmatism,LensOptikal,air-optix-plus-hydraglyde-for-astigmatism,2026-12-04,1699.9,TRY,Air Optix Plus Hydraglyde For Astigmatism,Air Optix,00730822000727,,,,https://lensoptikal.com/urun/air-optix-plus-hydraglyde-for-astigmatism/
+LENSOPTIKAL-air-optix-plus-hydraglyde-multifocal,LensOptikal,air-optix-plus-hydraglyde-multifocal,2026-12-04,2799.9,TRY,Air Optix Plus HydraGlyde Multifocal,Air Optix,00846566927548,,,,https://lensoptikal.com/urun/air-optix-plus-hydraglyde-multifocal/
+LENSOPTIKAL-bausch-and-lomb-ultra,LensOptikal,bausch-and-lomb-ultra,2026-12-04,1200.0,TRY,Bausch and Lomb Ultra,,00785811314798,,,,https://lensoptikal.com/urun/bausch-and-lomb-ultra/
+LENSOPTIKAL-bausch-lomb-ultra-multifocal,LensOptikal,bausch-lomb-ultra-multifocal,2026-12-04,2099.9,TRY,Bausch + Lomb Ultra Multifocal,,00785811451417,,,,https://lensoptikal.com/urun/ultra-multifocal/
+LENSOPTIKAL-biofinity,LensOptikal,biofinity,2026-12-04,1599.9,TRY,Biofinity,,00829196662683,,,,https://lensoptikal.com/urun/biofinity-lens/
+LENSOPTIKAL-biofinity-multifocal,LensOptikal,biofinity-multifocal,2026-12-04,3399.9,TRY,Biofinity Multifocal,Biofinity,00885409748056,,,,https://lensoptikal.com/urun/biofinity-multifocal/
+LENSOPTIKAL-biofinity-toric,LensOptikal,biofinity-toric,2026-12-04,2099.9,TRY,Biofinity Toric,Biofinity,00829196759864,,,,https://lensoptikal.com/urun/biofinity-toric/
+LENSOPTIKAL-biofinity-xr-toric,LensOptikal,biofinity-xr-toric,2026-12-04,5699.9,TRY,Biofinity XR Toric,Biofinity,00889071061741,,,,https://lensoptikal.com/urun/biofinity-xr-toric/
+LENSOPTIKAL-biofinity-xr-yuksek-numara,LensOptikal,biofinity-xr-yuksek-numara,2026-12-04,2599.9,TRY,Biofinity XR Yüksek Numara,Biofinity,00829196398902,,,,https://lensoptikal.com/urun/biofinity-xr-yuksek-numara/
+LENSOPTIKAL-biomedics-55-uv-evolution,LensOptikal,biomedics-55-uv-evolution,2026-12-04,1119.9,TRY,Biomedics 55 Uv Evolution,Biomedics,00824442699857,,,,https://lensoptikal.com/urun/biomedics-55-uv-evolution/
+LENSOPTIKAL-biotrue-lens-solusyonu-300-ml,LensOptikal,biotrue-lens-solusyonu-300-ml,2026-12-04,499.0,TRY,Biotrue Lens Solüsyonu 300 ML,Biotrue,07391899237121,300 ml,300,ml,https://lensoptikal.com/urun/biotrue-300-ml/
+LENSOPTIKAL-biotrue-nemlendirici-goz-damlasi,LensOptikal,biotrue-nemlendirici-goz-damlasi,2026-12-04,599.9,TRY,Biotrue Nemlendirici Göz Damlası,Biotrue,04030571007920,,,,https://lensoptikal.com/urun/biotrue-nemlendirici-goz-damlasi/
+LENSOPTIKAL-biotrue-one-day,LensOptikal,biotrue-one-day,2026-12-04,1099.9,TRY,Biotrue One Day,Biotrue,00785810067671,,,,https://lensoptikal.com/urun/biotrue-one-day/
+LENSOPTIKAL-biotrue-solusyon-100-ml,LensOptikal,biotrue-solusyon-100-ml,2026-12-04,319.0,TRY,Biotrue Solüsyon 100 ML,Biotrue,07391899237121,100 ml,100,ml,https://lensoptikal.com/urun/biotrue-solusyon-100-ml/
+LENSOPTIKAL-contact-day-30-compatic,LensOptikal,contact-day-30-compatic,2026-12-04,2199.9,TRY,Contact Day 30 Compatic,,04044497486127,,,,https://lensoptikal.com/urun/contact-day-30/
 LENSOPTIKAL-contact-day-30-compatic-toric,LensOptikal,contact-day-30-compatic-toric,2026-12-04,2999.9,TRY,Contact Day 30 Compatic Toric,,,,,,
 LENSOPTIKAL-contact-day-30-compatic-yuksek-numara,LensOptikal,contact-day-30-compatic-yuksek-numara,2026-12-04,2449.9,TRY,Contact Day 30 Compatic (Yüksek Numara),,,,,,
-LENSOPTIKAL-contact-day-one,LensOptikal,contact-day-one,2026-12-04,2550.0,TRY,Contact Day One,,,,,,
-LENSOPTIKAL-contact-life,LensOptikal,contact-life,2026-12-04,2299.9,TRY,Contact Life,,,,,,
+LENSOPTIKAL-contact-day-one,LensOptikal,contact-day-one,2026-12-04,2550.0,TRY,Contact Day One,,04044497093981,,,,https://lensoptikal.com/urun/contact-day-one/
+LENSOPTIKAL-contact-life,LensOptikal,contact-life,2026-12-04,2299.9,TRY,Contact Life,,04044497799708,,,,https://lensoptikal.com/urun/contact-life/
 LENSOPTIKAL-contact-life-toric,LensOptikal,contact-life-toric,2026-12-04,2999.9,TRY,Contact Life Toric,,,,,,
-LENSOPTIKAL-dailies-aqua-comfort-plus-30-lu-kutu,LensOptikal,dailies-aqua-comfort-plus-30-lu-kutu,2026-12-04,1099.9,TRY,Dailies Aqua Comfort Plus 30 lu kutu,Dailies,,30 adet,30,adet,
-LENSOPTIKAL-dailies-total-1,LensOptikal,dailies-total-1,2026-12-04,1699.9,TRY,Dailies Total 1,Dailies,,,,,
+LENSOPTIKAL-dailies-aqua-comfort-plus-30-lu-kutu,LensOptikal,dailies-aqua-comfort-plus-30-lu-kutu,2026-12-04,1099.9,TRY,Dailies Aqua Comfort Plus 30 lu kutu,Dailies,00730821988361,30 adet,30,adet,https://lensoptikal.com/urun/dailies-aqua-comfort-plus-30-lu-kutu/
+LENSOPTIKAL-dailies-total-1,LensOptikal,dailies-total-1,2026-12-04,1699.9,TRY,Dailies Total 1,Dailies,00630175507563,,,,https://lensoptikal.com/urun/dailies-total-1/
 LENSOPTIKAL-desio-attitude-monthly-1-tone-numarasiz,LensOptikal,desio-attitude-monthly-1-tone-numarasiz,2026-12-04,1700.0,TRY,Desio Attitude Monthly 1 Tone Numarasız,Desio,,,,,
-LENSOPTIKAL-desio-attitude-quarterly-2-tone-astigmatli-renkli-lens,LensOptikal,desio-attitude-quarterly-2-tone-astigmatli-renkli-lens,2026-12-04,4200.0,TRY,Desio Attitude Quarterly 2 Tone Astigmatlı Renkli Lens,Desio,,,,,
+LENSOPTIKAL-desio-attitude-quarterly-2-tone-astigmatli-renkli-lens,LensOptikal,desio-attitude-quarterly-2-tone-astigmatli-renkli-lens,2026-12-04,4200.0,TRY,Desio Attitude Quarterly 2 Tone Astigmatlı Renkli Lens,Desio,08057003012556,,,,https://lensoptikal.com/urun/desio-attitude-quarterly-2-tone-astigmatli-renkli-lens/
 LENSOPTIKAL-desio-attitude-quarterly-2-tone-numarali,LensOptikal,desio-attitude-quarterly-2-tone-numarali,2026-12-04,2300.0,TRY,Desio Attitude Quarterly 2 Tone Numaralı,Desio,,,,,
 LENSOPTIKAL-desio-attitude-quarterly-2-tone-numarasiz,LensOptikal,desio-attitude-quarterly-2-tone-numarasiz,2026-12-04,2300.0,TRY,Desio Attitude Quarterly 2 Tone Numarasız,Desio,,,,,
 LENSOPTIKAL-desio-attitude-quarterly-3-tone-astigmatli-renkli-lens,LensOptikal,desio-attitude-quarterly-3-tone-astigmatli-renkli-lens,2026-12-04,4200.0,TRY,Desio Attitude Quarterly 3 Tone Astigmatlı Renkli Lens,Desio,,,,,
@@ -61,7 +61,7 @@ LENSOPTIKAL-desio-sensual-beauty-numarasiz,LensOptikal,desio-sensual-beauty-numa
 LENSOPTIKAL-desio-two-shades-of-grey-astigmatli-renkli-lens,LensOptikal,desio-two-shades-of-grey-astigmatli-renkli-lens,2026-12-04,3800.0,TRY,Desio Two Shades Of Grey Astigmatlı Renkli Lens,Desio,,,,,
 LENSOPTIKAL-desio-two-shades-of-grey-numarali,LensOptikal,desio-two-shades-of-grey-numarali,2026-12-04,2100.0,TRY,Desio Two Shades Of Grey Numaralı,Desio,,,,,
 LENSOPTIKAL-desio-two-shades-of-grey-numarasiz,LensOptikal,desio-two-shades-of-grey-numarasiz,2026-12-04,2100.0,TRY,Desio Two Shades Of Grey Numarasız,Desio,,,,,
-LENSOPTIKAL-el-amore-renkli-numarali-amore-series-6-aylik,LensOptikal,el-amore-renkli-numarali-amore-series-6-aylik,2026-12-04,1999.0,TRY,El Amore Renkli Numarali Amore Series 6 Aylık,,,,,,
+LENSOPTIKAL-el-amore-renkli-numarali-amore-series-6-aylik,LensOptikal,el-amore-renkli-numarali-amore-series-6-aylik,2026-12-04,1999.0,TRY,El Amore Renkli Numarali Amore Series 6 Aylık,,08682843538821,,,,https://lensoptikal.com/urun/el-amore-renkli-numarali-amore-series-6-aylik-kullanimli/
 LENSOPTIKAL-el-amore-renkli-numarali-retro-serisi,LensOptikal,el-amore-renkli-numarali-retro-serisi,2026-12-04,1999.0,TRY,El Amore Renkli Numaralı Retro Serisi,,,,,,
 LENSOPTIKAL-el-amore-renkli-numarasiz-amore-series,LensOptikal,el-amore-renkli-numarasiz-amore-series,2026-12-04,1999.0,TRY,El Amore Renkli Numarasız Amore Series,,,,,,
 LENSOPTIKAL-el-amore-renkli-numarasiz-retro-serisi,LensOptikal,el-amore-renkli-numarasiz-retro-serisi,2026-12-04,1999.0,TRY,El Amore Renkli Numarasız Retro Serisi,,,,,,
@@ -74,31 +74,31 @@ LENSOPTIKAL-labella-premium-haresiz-aylik-numarasiz,LensOptikal,labella-premium-
 LENSOPTIKAL-labella-real-hareli-numarali,LensOptikal,labella-real-hareli-numarali,2026-12-04,1499.0,TRY,Labella Real Hareli Numaralı,Labella,,,,,
 LENSOPTIKAL-labella-real-hareli-numarasiz,LensOptikal,labella-real-hareli-numarasiz,2026-12-04,1499.0,TRY,Labella Real Hareli Numarasız,Labella,,,,,
 LENSOPTIKAL-lacelle-renkli-lens,LensOptikal,lacelle-renkli-lens,2026-12-04,869.9,TRY,Lacelle Renkli Lens,Lacelle,,,,,
-LENSOPTIKAL-myday-30-lu-kutu,LensOptikal,myday-30-lu-kutu,2026-12-04,1599.9,TRY,MyDay 30 lu kutu,MyDay,,30 adet,30,adet,
-LENSOPTIKAL-myday-multifocal,LensOptikal,myday-multifocal,2026-12-04,2299.9,TRY,Myday Multifocal,Myday,,,,,
-LENSOPTIKAL-myday-toric,LensOptikal,myday-toric,2026-12-04,2299.9,TRY,MyDay Toric,MyDay,,,,,
+LENSOPTIKAL-myday-30-lu-kutu,LensOptikal,myday-30-lu-kutu,2026-12-04,1599.9,TRY,MyDay 30 lu kutu,MyDay,00829196393358,30 adet,30,adet,https://lensoptikal.com/urun/myday-30-lu-kutu/
+LENSOPTIKAL-myday-multifocal,LensOptikal,myday-multifocal,2026-12-04,2299.9,TRY,Myday Multifocal,Myday,00195071909618,,,,https://lensoptikal.com/urun/myday-multifocal/
+LENSOPTIKAL-myday-toric,LensOptikal,myday-toric,2026-12-04,2299.9,TRY,MyDay Toric,MyDay,00190717170001,,,,https://lensoptikal.com/urun/myday-toric/
 LENSOPTIKAL-optimity-comfort,LensOptikal,optimity-comfort,2026-12-04,1199.9,TRY,Optimity Comfort,Optimity,,,,,
 LENSOPTIKAL-optimity-pro,LensOptikal,optimity-pro,2026-12-04,1399.9,TRY,Optimity Pro,Optimity,,,,,
-LENSOPTIKAL-precision-1,LensOptikal,precision-1,2026-12-04,1199.9,TRY,Precision 1,,,,,,
-LENSOPTIKAL-proclear,LensOptikal,proclear,2026-12-04,1199.9,TRY,Proclear,,,,,,
-LENSOPTIKAL-proclear-1-day,LensOptikal,proclear-1-day,2026-12-04,1199.9,TRY,Proclear 1 day,Proclear,,,,,
-LENSOPTIKAL-purevision-2-hd,LensOptikal,purevision-2-hd,2026-12-04,1199.9,TRY,Purevision 2 Hd,PureVision,,,,,
-LENSOPTIKAL-purevision-2-multifocal,LensOptikal,purevision-2-multifocal,2026-12-04,2199.9,TRY,PureVision 2 multifocal,PureVision,,,,,
+LENSOPTIKAL-precision-1,LensOptikal,precision-1,2026-12-04,1199.9,TRY,Precision 1,,00730822254199,,,,https://lensoptikal.com/urun/precision-1/
+LENSOPTIKAL-proclear,LensOptikal,proclear,2026-12-04,1199.9,TRY,Proclear,,00707482347134,,,,https://lensoptikal.com/urun/proclear/
+LENSOPTIKAL-proclear-1-day,LensOptikal,proclear-1-day,2026-12-04,1199.9,TRY,Proclear 1 day,Proclear,00824442849382,,,,https://lensoptikal.com/urun/proclear-1-day/
+LENSOPTIKAL-purevision-2-hd,LensOptikal,purevision-2-hd,2026-12-04,1199.9,TRY,Purevision 2 Hd,PureVision,00785811038281,,,,https://lensoptikal.com/urun/purevision-2-hd/
+LENSOPTIKAL-purevision-2-multifocal,LensOptikal,purevision-2-multifocal,2026-12-04,2199.9,TRY,PureVision 2 multifocal,PureVision,00785811185138,,,,https://lensoptikal.com/urun/purevision-2-multifocal/
 LENSOPTIKAL-renk-korlugu-lensi-rainbow-kromatik,LensOptikal,renk-korlugu-lensi-rainbow-kromatik,2026-12-04,8919.9,TRY,Renk Körlüğü Lensi Rainbow Kromatik,Rainbow,,,,,
-LENSOPTIKAL-renu-advanced-360-ml,LensOptikal,renu-advanced-360-ml,2026-12-04,499.0,TRY,Renu Advanced 360 ml,ReNu,,360 ml,360,ml,
-LENSOPTIKAL-renu-multi-plus-100-ml,LensOptikal,renu-multi-plus-100-ml,2026-12-04,289.9,TRY,Renu Multi Plus 100 ml,ReNu,,100 ml,100,ml,
-LENSOPTIKAL-renu-multi-plus-360ml,LensOptikal,renu-multi-plus-360ml,2026-12-04,449.9,TRY,Renu Multi Plus 360ml,ReNu,,360 ml,360,ml,
+LENSOPTIKAL-renu-advanced-360-ml,LensOptikal,renu-advanced-360-ml,2026-12-04,499.0,TRY,Renu Advanced 360 ml,ReNu,07391899847344,360 ml,360,ml,https://lensoptikal.com/urun/renu-advanced-360-ml/
+LENSOPTIKAL-renu-multi-plus-100-ml,LensOptikal,renu-multi-plus-100-ml,2026-12-04,289.9,TRY,Renu Multi Plus 100 ml,ReNu,07391899847320,100 ml,100,ml,https://lensoptikal.com/urun/renu-multi-plus-100ml/
+LENSOPTIKAL-renu-multi-plus-360ml,LensOptikal,renu-multi-plus-360ml,2026-12-04,449.9,TRY,Renu Multi Plus 360ml,ReNu,07391899847344,360 ml,360,ml,https://lensoptikal.com/urun/renu-multi-plus-360ml/
 LENSOPTIKAL-retinax-cok-amacli-solusyon-60-ml,LensOptikal,retinax-cok-amacli-solusyon-60-ml,2026-12-04,299.0,TRY,Retinax Çok Amaçlı Solüsyon 60 ml,,,60 ml,60,ml,
-LENSOPTIKAL-soflens-59,LensOptikal,soflens-59,2026-12-04,1099.0,TRY,Soflens 59,SofLens,,,,,
-LENSOPTIKAL-soflens-for-astigmatism,LensOptikal,soflens-for-astigmatism,2026-12-04,1699.9,TRY,SofLens for Astigmatism,SofLens,,,,,
-LENSOPTIKAL-systane-hydration-goz-damlasi,LensOptikal,systane-hydration-goz-damlasi,2026-12-04,699.9,TRY,Systane Hydration Göz Damlası,Systane,,,,,
-LENSOPTIKAL-total-30,LensOptikal,total-30,2026-12-04,1649.9,TRY,TOTAL 30,,,,,,
-LENSOPTIKAL-total-30-for-astigmatism,LensOptikal,total-30-for-astigmatism,2026-12-04,2499.9,TRY,Total 30 For Astigmatism,,,,,,
-LENSOPTIKAL-ultra-for-astigmatism,LensOptikal,ultra-for-astigmatism,2026-12-04,1699.9,TRY,Ultra for Astigmatism,,,,,,
+LENSOPTIKAL-soflens-59,LensOptikal,soflens-59,2026-12-04,1099.0,TRY,Soflens 59,SofLens,00785810980192,,,,https://lensoptikal.com/urun/soflens-59/
+LENSOPTIKAL-soflens-for-astigmatism,LensOptikal,soflens-for-astigmatism,2026-12-04,1699.9,TRY,SofLens for Astigmatism,SofLens,00785810211340,,,,https://lensoptikal.com/urun/soflens-for-astigmatism/
+LENSOPTIKAL-systane-hydration-goz-damlasi,LensOptikal,systane-hydration-goz-damlasi,2026-12-04,699.9,TRY,Systane Hydration Göz Damlası,Systane,300652510026,,,,https://lensoptikal.com/urun/systane-hydration/
+LENSOPTIKAL-total-30,LensOptikal,total-30,2026-12-04,1649.9,TRY,TOTAL 30,,00730822289740,,,,https://lensoptikal.com/urun/total30/
+LENSOPTIKAL-total-30-for-astigmatism,LensOptikal,total-30-for-astigmatism,2026-12-04,2499.9,TRY,Total 30 For Astigmatism,,00730822374910,,,,https://lensoptikal.com/urun/total-30-for-astigmatism/
+LENSOPTIKAL-ultra-for-astigmatism,LensOptikal,ultra-for-astigmatism,2026-12-04,1699.9,TRY,Ultra for Astigmatism,,00785811555870,,,,https://lensoptikal.com/urun/ultra-for-astigmatism/
 LENSOPTIKAL-ultra-one-day,LensOptikal,ultra-one-day,2026-12-04,1199.9,TRY,Ultra One Day,,,,,,
-LENSOPTIKAL-wohlk-aufbewahrung-sert-lens-solusyonu,LensOptikal,wohlk-aufbewahrung-sert-lens-solusyonu,2026-12-04,799.0,TRY,Wöhlk Aufbewahrung Sert Lens Solüsyonu,Wöhlk,,,,,
-LENSOPTIKAL-wohlk-lipid-reinegung-deposit-cleaner,LensOptikal,wohlk-lipid-reinegung-deposit-cleaner,2026-12-04,919.9,TRY,Wöhlk Lipid Reinegung Deposit Cleaner,Wöhlk,,,,,
+LENSOPTIKAL-wohlk-aufbewahrung-sert-lens-solusyonu,LensOptikal,wohlk-aufbewahrung-sert-lens-solusyonu,2026-12-04,799.0,TRY,Wöhlk Aufbewahrung Sert Lens Solüsyonu,Wöhlk,04044497596161,,,,https://lensoptikal.com/urun/wohlk-aufbewahrung-sert-lens-solusyonu/
+LENSOPTIKAL-wohlk-lipid-reinegung-deposit-cleaner,LensOptikal,wohlk-lipid-reinegung-deposit-cleaner,2026-12-04,919.9,TRY,Wöhlk Lipid Reinegung Deposit Cleaner,Wöhlk,04044497093189,,,,https://lensoptikal.com/urun/wohlk-lipid-reinegung-deposit-cleaner/
 LENSOPTIKAL-wohlk-peroxid-360-ml,LensOptikal,wohlk-peroxid-360-ml,2026-12-04,919.9,TRY,Wöhlk Peroxid 360 ml,Wöhlk,,360 ml,360,ml,
-LENSOPTIKAL-wohlk-reinigung,LensOptikal,wohlk-reinigung,2026-12-04,799.9,TRY,Wöhlk Reinigung,Wöhlk,,,,,
+LENSOPTIKAL-wohlk-reinigung,LensOptikal,wohlk-reinigung,2026-12-04,799.9,TRY,Wöhlk Reinigung,Wöhlk,04044497596154,,,,https://lensoptikal.com/urun/wohlk-reinigung/
 LENSOPTIKAL-wohlk-saline-360-ml,LensOptikal,wohlk-saline-360-ml,2026-12-04,799.0,TRY,Wöhlk Saline 360 ml,Wöhlk,,360 ml,360,ml,
-LENSOPTIKAL-zeiss-all-in-one-advance-360ml,LensOptikal,zeiss-all-in-one-advance-360ml,2026-12-04,799.9,TRY,Zeiss All İn One Advance 360ml,Zeiss,,360 ml,360,ml,
+LENSOPTIKAL-zeiss-all-in-one-advance-360ml,LensOptikal,zeiss-all-in-one-advance-360ml,2026-12-04,799.9,TRY,Zeiss All İn One Advance 360ml,Zeiss,04044497596215,360 ml,360,ml,https://lensoptikal.com/urun/zeiss-all-in-one-advance-360ml/

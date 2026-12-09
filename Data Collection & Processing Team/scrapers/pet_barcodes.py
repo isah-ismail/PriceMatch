@@ -30,7 +30,7 @@ DELAY = 1.0
 
 BARCODE_RES = [
     re.compile(r'"gtin\d*"\s*:\s*"(\d{8,14})"', re.IGNORECASE),                  # schema.org data
-    re.compile(r"Barkod\s*:?\s*(?:<[^>]+>\s*)*(\d{8,14})", re.IGNORECASE),        # the page's spec list
+    re.compile(r"Barkod(?:[\s:]|<[^>]*>|&nbsp;)*(\d{8,14})", re.IGNORECASE),         # the page's spec list
 ]
 IMAGE_RE = re.compile(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', re.IGNORECASE)
 

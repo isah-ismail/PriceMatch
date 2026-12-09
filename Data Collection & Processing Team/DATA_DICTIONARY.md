@@ -166,8 +166,9 @@ Where they differ from the grocery files:
 | `retailer` | `Gratis`, `Watsons`, `Rossmann`, `Eveshop`, `Dermomarket`, `Dermoeczanem`, `Kozmela`, `BeymenBeauty`, `GoldenRose`, `Flormar`, `LOccitane`, `Pazarium` or `Avon` |
 | `retailer_product_id` | The daily files have no id: the name as a link-style slug (`nivea-krem-100-ml`). One per name |
 | `brand` | Read from the start of the name (the first words that begin names at two or more cosmetics stores, see `scrapers/README.md`). Empty when no brand is found; Eveshop names often leave it out. Kozmela: the brand its names end with (`... 50ml - Nivea`). Golden Rose, Flormar, L'Occitane, Avon: the store's own brand |
-| `url` | Flormar: the daily file's link. Empty at the other stores |
-| `barcode`, `category`, `image_url` | Always empty: the daily files do not have them |
+| `url` | Flormar: the daily file's link. Dermoeczanem, Dermomarket, Eveshop, GoldenRose, Kozmela, LOccitane: the product page a barcode came from. Empty otherwise |
+| `barcode` | Dermoeczanem, Dermomarket, Eveshop, GoldenRose, Kozmela, LOccitane: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages). Empty at the other stores, and for names no page matched |
+| `category`, `image_url` | Always empty: the daily files do not have them |
 | `attributes` | `{"source": "inflation study daily files"}` |
 | `first_seen` / `last_seen` | First and last daily file that listed the name |
 | `price` (price files) | Watsons' `1.234,90 ₺` is read as `1234.9`. A name listed twice in one day keeps the lower price |
@@ -191,7 +192,8 @@ from the inflation study's daily files only (no requests); prices by `price_matc
 | `brand` | Read from the start of the name, learned from these fifteen stores (see `scrapers/README.md`). Empty when no brand is found |
 | `name` | TasciYapi's names with broken Turkish letters (files of 2026-03 to 06: `KÄ±rmÄ±zÄ±`) are repaired (`Kırmızı`) |
 | `quality_status` | `exclude` for a name cut into unreadable bytes (`not_a_product: unreadable name`, one Hausmart name) |
-| `barcode`, `category`, `url`, `image_url` | Always empty: the daily files do not have them |
+| `barcode`, `url` | Ereyon, Hausmart: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages); `url` is that page. Empty at the other stores (Yapimaks follows when its pages are fetched) |
+| `category`, `image_url` | Always empty: the daily files do not have them |
 | `price` (price files) | `1.130,10`, `2.200,00TL` and `255,00 TL` are read as `1130.1`, `2200.0`, `255.0`. `0,00 TL` and `N/A` get no row |
 
 Raw daily files (`data/construction/raw/`): copied unchanged from
@@ -213,7 +215,8 @@ study's daily files only (no requests); prices by `price_match/build_price_sampl
 | `retailer_product_id` | The name as a link-style slug. One per name |
 | `brand` | The store's own brand at one-brand stores (IKEA, Jysk, Bellona, ...); elsewhere a known brand at the start of the name (see `scrapers/README.md`). Empty when none is found (most English Home and Vivense products) |
 | `name` | Chakra's names with broken Turkish letters (file of 2026-10-07: `KÄ±lÄ±f`) are repaired (`Kılıf`) |
-| `barcode`, `category`, `url`, `image_url` | Always empty: the daily files do not have them |
+| `barcode`, `url` | Karaca, MediaMarkt: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages); `url` is that page. Empty at the other stores |
+| `category`, `image_url` | Always empty: the daily files do not have them |
 | `quality_status` | `exclude` for Madame Coco's gift cards (`not_a_product: gift card`) |
 | `price` (price files) | `68.876,00 TL` (Istikbal) and `450,00` (Jysk) are read as `68876.0` and `450.0` |
 
@@ -233,8 +236,9 @@ Written by `scrapers/hobby_specs.py` from the inflation study's daily files only
 | `retailer` | One of the eight store names above (`DR` is D&R, as in the tech files) |
 | `retailer_product_id` | D&R: its `product_id` (`0002190575001`). Decathlon: its `product_id`, a link path. Elsewhere the name as a link-style slug |
 | `brand` | A known toy, stationery, sports or music brand at the start of the name (see `scrapers/README.md`). Empty for books |
-| `url` | Decathlon: the daily file's `product_url`. Empty elsewhere |
-| `barcode`, `category`, `image_url` | Always empty: the daily files do not have them |
+| `url` | Decathlon: the daily file's `product_url`. Kitapyurdu, ZuhalMuzik: the product page a barcode came from |
+| `barcode` | Kitapyurdu, ZuhalMuzik: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages) (Kitapyurdu: the ISBN) |
+| `category`, `image_url` | Always empty: the daily files do not have them |
 | `quality_status` | `exclude` for D&R's product-card text rows (`not_a_product`) |
 
 Raw daily files (`data/hobby/raw/`): copied unchanged from `InflationItems/Datas/09_Recreation/<Store>/` by
@@ -254,7 +258,27 @@ Written by `scrapers/health_specs.py` from the inflation study's daily files onl
 | `retailer_product_id` | The name as a link-style slug. One per name |
 | `brand` | A known lens, medical aid or pharmacy brand; lens brands also later in the name (`1 Day Acuvue Moist` -> `Acuvue`). Empty for medicines and glasses frames |
 | `size`, `amount`, `base_unit` | From the name. For medicines this is the dose (`2 MG` -> `0.002 g`), not the pack |
-| `barcode`, `category`, `url`, `image_url` | Always empty: the daily files do not have them |
+| `barcode`, `url` | LensMarket, LensOptik, LensOptikal, Lensci, Baymedikal, GozumOptik: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages); `url` is that page. Few lens names get one: a lens page has many strengths and one barcode. Empty at the other stores |
+| `category`, `image_url` | Always empty: the daily files do not have them |
 
 Raw daily files (`data/health/raw/`): copied unchanged from `InflationItems/Datas/06_Health/<Store>/` by
 `health_specs.py`. Columns `product_name`, `price`, `category_number` (`06` = health), `sub_category_number`.
+
+# Pet product store files: `data/pet/`
+
+Pet stores (Petlebi, Petzzshop, Petchef, TemizMama) use the grocery columns plus `animal` and `image_url`, in
+the same three folders. Written by `scrapers/petlebi_specs.py`, `petzzshop_specs.py`, `petchef_specs.py` and
+`temizmama_specs.py` from the inflation study's daily files; prices by `price_match/build_price_sample.py`
+(`pet_match()`).
+
+| Column | Pet stores |
+|---|---|
+| `retailer_product_id` | Petlebi: its `product_id`. Others: md5 of the name, first 10 characters |
+| `brand` | A known pet brand at the start of the name (`pet.BRANDS`). Empty when none is found |
+| `animal` | `kedi`, `köpek`, `kuş`, `balık`, `kemirgen`, ... from the name (Petzzshop also from its link); empty when unclear |
+| `barcode` | EAN-13 (a UPC-12 keeps its 12 digits: add a leading `0` to compare). Petlebi 8,505 of 8,856 priced, Petzzshop 1,372 of 2,901, empty at Petchef and TemizMama |
+| `url`, `image_url` | The product page and its main image. Petlebi: the price files carry both for every product; Petzzshop: only where a barcode page was matched |
+| `size`, `amount`, `base_unit` | Pack size as written, its total in `g`, `ml` or pieces, and the unit |
+
+Raw daily files (`data/pet/raw/`): copied unchanged from `InflationItems/Datas/09_Recreation/<Store>/`. Columns
+`product_name`, `price`, `category_number`, `sub_category_number`; Petlebi adds `product_id` and `product_url`.

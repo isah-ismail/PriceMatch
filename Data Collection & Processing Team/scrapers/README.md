@@ -468,8 +468,9 @@ the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean
    L'Occitane and Avon sell only their own brand and leave it out of the name
    (`Dream Eyes Eyeliner - 416`), so their brand is the store's (`store_brand` in `COSMETICS`).
 4. `size`, `pack_count`, `amount` and `base_unit` come from the name (`clean_grocery.pack_size`).
-   `url` is the daily file's link where it has one (Flormar). `barcode`, `category` and
-   `image_url` stay empty: the daily files do not have them.
+   `url` is the daily file's link where it has one (Flormar). `barcode` (and its page as `url`)
+   comes from the store's product page where `store_barcodes.py` fetched it (see Barcodes from
+   product pages below). `category` and `image_url` stay empty: the daily files do not have them.
    Page text and campaign banners in Avon's list (`FİYAT`, `Paylaş:`, `%30'A VARAN İNDİRİM`) are
    excluded (`not_a_product`), so they get no price.
 5. The latest daily file of each store is copied to `data/cosmetics/raw/`, where
@@ -715,6 +716,79 @@ On 2026-12-04:
 | Poylin | 155 | 155 | 141 | 1 |
 | GozumOptik | 32 | 30 | 0 | 0 |
 
+## Barcodes from product pages (`store_barcodes.py`)
+
+The daily files of the cosmetics, hardware, home goods, hobby and health stores have no barcode, so a
+product could only be matched across stores by its name. Nineteen of these stores show the barcode on
+their product pages, and `store_barcodes.py` reads it from there:
+
+| Category | Stores |
+|---|---|
+| Cosmetics | Dermoeczanem, Dermomarket, Eveshop, GoldenRose, Kozmela, LOccitane |
+| Hardware and DIY | Ereyon, Hausmart, Yapimaks |
+| Home goods | Karaca, MediaMarkt |
+| Hobby | ZuhalMuzik, Kitapyurdu |
+| Health | LensMarket, LensOptik, LensOptikal, Lensci, Baymedikal, GozumOptik |
+
+1. **Links.** The store's sitemap gives the product links (`data/<category>/clean/<store>_urls.json`).
+   For big stores only the links whose slug equals a spec name's slug are kept (`--discover` reads
+   the sitemap again).
+2. **Pages.** Each product page is opened once, one page a second (Eveshop: one every two seconds,
+   it stopped answering at one a second), and saved in `data/<category>/clean/<store>_pages.json`:
+   the page's barcode, its name (JSON-LD `Product`) and its heading. The barcode is the JSON-LD
+   `gtin`/`gtin13`, Shopify's `barcode`, a `Barkod` line, `ean` or `isbn`. A page with two or more
+   different valid barcodes (colour or strength variants) gives none. A barcode must pass
+   `clean.barcode()` (check digit, no in-store range). The script is resumable: it saves every 100
+   pages, skips saved pages on the next run and stops a store after five failed pages in a row.
+3. **Matching** (`cosmetics_specs.page_barcodes()`, run when the spec file is written). A page goes to
+   the spec name whose slug equals the page's link slug, its name or its heading; only if none fits,
+   the link without the store's id at its end (`-p12345`). Kozmela names also match without their
+   ` - <brand>` end. A slug two names share, a page that fits two names, and a name two pages give
+   different barcodes are left out: no guessing. The matched page also fills `url`.
+
+```
+python scrapers/store_barcodes.py --all              # links (first time), pages, then the spec files
+python scrapers/store_barcodes.py Karaca Eveshop     # some stores only
+python scrapers/store_barcodes.py --all --apply-only # no requests: only write the spec files again
+python scrapers/store_barcodes.py Kozmela --limit 20 # a test on 20 pages
+```
+
+After it, run `price_match/build_price_sample.py` so the price files carry the barcodes.
+
+On 2026-12-09 (Yapimaks still being fetched, so it has none yet):
+
+| Store | Pages | With a barcode | Priced products | With a barcode |
+|---|---:|---:|---:|---:|
+| Dermoeczanem | 9,749 | 9,500 | 11,282 | 9,440 |
+| Dermomarket | 11,155 | 10,888 | 12,681 | 10,514 |
+| Eveshop | 7,654 | 5,317 | 8,210 | 5,221 |
+| GoldenRose | 1,936 | 1,932 | 1,934 | 1,776 |
+| Kozmela | 15,556 | 15,332 | 8,341 | 8,072 |
+| LOccitane | 461 | 396 | 369 | 247 |
+| Ereyon | 3,658 | 6 | 1,328 | 2 |
+| Hausmart | 287 | 216 | 237 | 181 |
+| Karaca | 23,226 | 20,920 | 19,564 | 10,503 |
+| MediaMarkt | 325 | 204 | 493 | 181 |
+| Kitapyurdu | 2,316 | 2,226 | 1,169 | 806 |
+| ZuhalMuzik | 4,031 | 723 | 4,681 | 707 |
+| Baymedikal | 805 | 481 | 568 | 382 |
+| GozumOptik | 74 | 64 | 30 | 7 |
+| Lensci | 110 | 49 | 63 | 48 |
+| LensMarket | 199 | 121 | 136 | 111 |
+| LensOptik | 398 | 17 | 176 | 17 |
+| LensOptikal | 232 | 62 | 103 | 58 |
+
+48,273 of these stores' 71,365 priced products have a barcode. Ereyon's pages rarely show one, and lens
+pages show one barcode for many strengths, so they give few. A few barcodes belong to two spec names: mostly
+one product renamed (`Bialetti Moka Express 4 Cup`, `Bialetti Moka Pot Express 4 Cup`), sometimes a page
+shared by colours (Hausmart's sinks), so check the name before accepting a cross-store match.
+
+The other stores of these categories were checked on 2026-12-08: Flormar, Rossmann, Afeks, HanCivata,
+Nalburtek, Chakra, EnglishHome, Ikea, Istikbal, MadameCoco, Tchibo, Vivense, Avansas, Medikalcim and Poylin
+show no barcode on their pages. Twenty-two (Gratis, Watsons, Bauhaus, Koctas, DR's site, Decathlon, ...)
+gave no product page to a plain request and are not checked yet. Korayspor shows barcodes but its eight
+names match no page. Selçuk Ecza's list page has a barcode column that is not read yet.
+
 ## Shared code
 
 ### `common.py`: columns and saving
@@ -820,3 +894,27 @@ not in the list are kept as written. When two stores spell a brand differently, 
 2. Save with `common.merge_and_save("<Store>", rows)`. `listing_id` and cleaning are added for you.
 3. In `price_match/build_price_sample.py`, copy `samsung_match()` to `<store>_match()`, change
    the file prefix and the id column, call it from `main()`, and copy a daily file into `data/tech/raw/`.
+
+## Pet products (Petlebi, Petzzshop, Petchef, TemizMama)
+
+Four stores of the inflation study's recreation folder (`<INFLATION_DATAS>/09_Recreation/<Store>/`, TÜİK
+`0932xxx`). The spec scrapers make no requests; `pet.py` holds the shared code (brand list, animal, pack size).
+Files: `data/pet/clean/<store>_specs.csv`, prices in `data/pet/prices/` (`pet_match()` in `build_price_sample.py`),
+the latest daily file copied to `data/pet/raw/`.
+
+| Store | Join between price and spec | Barcode |
+|---|---|---|
+| Petlebi | `product_id` (daily files from 2026-11-06 have `product_id` and `product_url`) | `pet_barcodes.py`: product page (JSON-LD `gtin`, else the "Barkod" line); 8,505 of 8,856 priced products |
+| Petzzshop | the name (md5 of the whitespace-collapsed name) | `petzzshop_barcodes.py`: its sitemap, then the product pages; 1,372 of 2,901 priced products |
+| Petchef, TemizMama | the name | none: own-brand products, a barcode would not match another store |
+
+- **Petzzshop barcodes.** A Petzzshop page is a product family and its spec names add a size
+  (`... 35 Gr Small`), so a page is matched to the spec names that equal its heading or start with it. A page is
+  used only when exactly one spec name fits. Families with several sizes are skipped, because the page shows the
+  barcode of one size and the script cannot tell which. Those products have an empty `barcode`.
+- **Cross-store matching.** Normalise a 12-digit UPC to EAN-13 by adding a leading `0` before comparing. On
+  2026-12-04 Petlebi and Petzzshop share 739 barcodes among their priced products. 116 Petlebi barcodes belong to
+  more than one Petlebi product (bundles, sizes), so check the name and `amount` before accepting a match.
+- Both barcode scrapers are resumable (their page cache is `data/pet/clean/*_pages.json`), wait one second
+  between pages and stop after five failed pages in a row. `--limit N` tests on N pages; `--apply-only` makes no
+  request and only copies the cache into the spec file.

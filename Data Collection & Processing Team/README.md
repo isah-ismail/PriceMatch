@@ -19,6 +19,8 @@ Hobby stores (books, stationery, toys, music, sports): **D&R**, **Toyzz Shop**, 
 **Kitapyurdu**, **Sportive**, **Avansas** and **Korayspor** (in `data/hobby/`).
 Health product stores (lenses, medicines, medical aids, glasses): **LensMarket**, **LensOptik**, **LensOptikal**,
 **Lensci**, **Selçuk Ecza**, **Medikalcim**, **Baymedikal**, **Poylin** and **Gözüm Optik** (in `data/health/`).
+Pet product stores: **Petlebi**, **Petzzshop**, **Petchef** and **TemizMama** (in `data/pet/`). Petlebi and Petzzshop sell the
+same brands, so their products are matched by `barcode`.
 
 ## How the data flows
 
@@ -75,6 +77,9 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   homegoods_specs.py home goods: no requests; the 14 ev eşyası stores, same way as cosmetics
   hobby_specs.py     hobby: no requests; the 8 book, stationery, toy and sports stores, same way
   health_specs.py    health: no requests; the 9 lens, pharmacy, medical aid and optician stores, same way
+  pet.py             pet: shared code (brand, animal, size, spec file) of the four pet store scrapers
+  petlebi_specs.py, petzzshop_specs.py, petchef_specs.py, temizmama_specs.py   pet: no requests; the study's daily files
+  pet_barcodes.py, petzzshop_barcodes.py   pet: barcode and image from the product pages of Petlebi and Petzzshop (requests)
   beymen_specs.py    no requests: reads the names in the inflation study's daily files
   common.py          columns, merge-and-save, paths
   clean.py           shared cleaning rules (barcode, listing_id, not-a-product); re-cleans every file
@@ -95,6 +100,7 @@ data/                one folder per store category
   homegoods/         Bellona, Chakra, English Home, IKEA, İstikbal, Karaca, LCW Home, Madame Coco, MediaMarkt, OnlineKombi, Tchibo, Vestel, Vivense, Jysk (same three folders, grocery columns)
   hobby/             D&R, Toyzz Shop, Zuhal Müzik, Decathlon, Kitapyurdu, Sportive, Avansas, Korayspor (same three folders, grocery columns)
   health/            LensMarket, LensOptik, LensOptikal, Lensci, Selçuk Ecza, Medikalcim, Baymedikal, Poylin, Gözüm Optik (same three folders, grocery columns)
+  pet/               Petlebi, Petzzshop, Petchef, TemizMama (same three folders; adds `animal`, `barcode` and `image_url`)
 DATA_DICTIONARY.md   every column of every file
 ```
 
@@ -144,6 +150,9 @@ python scrapers/construction_specs.py       # hardware/DIY; no requests; the 15 
 python scrapers/homegoods_specs.py          # home goods; no requests; the 14 stores' daily files, copies the latest to data/homegoods/raw/
 python scrapers/hobby_specs.py              # hobby; no requests; the 8 stores' daily files, copies the latest to data/hobby/raw/
 python scrapers/health_specs.py             # health; no requests; the 9 stores' daily files, copies the latest to data/health/raw/
+python scrapers/petlebi_specs.py --datas <Datas folder>   # pet; no requests; also petzzshop_specs.py, petchef_specs.py, temizmama_specs.py
+python scrapers/pet_barcodes.py             # pet; one request per Petlebi product without a barcode (~1.5 s each, resumable)
+python scrapers/petzzshop_barcodes.py --discover   # pet; Petzzshop's sitemap, then without --discover its ~7,600 pages (~2 h, resumable)
 python price_match/build_price_sample.py    # seconds
 ```
 

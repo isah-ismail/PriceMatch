@@ -1,64 +1,64 @@
 ﻿listing_id,retailer,retailer_product_id,date,price,currency,name,brand,barcode,size,amount,base_unit,url
-LENSCI-1-day-acuvue-abiliti-miyopi-cocuklar-icin,Lensci,1-day-acuvue-abiliti-miyopi-cocuklar-icin,2026-12-04,1634.9,TRY,1-Day Acuvue Abiliti Miyopi (Çocuklar İçin),Acuvue,,,,,
-LENSCI-1-day-acuvue-moist,Lensci,1-day-acuvue-moist,2026-12-04,999.9,TRY,1-Day Acuvue Moist,Acuvue,,,,,
-LENSCI-1-day-acuvue-moist-for-astigmatism,Lensci,1-day-acuvue-moist-for-astigmatism,2026-12-04,1189.9,TRY,1-Day Acuvue Moist For Astigmatism,Acuvue,,,,,
-LENSCI-1-day-acuvue-moist-multifocal-uzak-yakin-bir-arada,Lensci,1-day-acuvue-moist-multifocal-uzak-yakin-bir-arada,2026-12-04,1424.9,TRY,1-Day Acuvue Moist Multifocal (Uzak-Yakın Bir Arada),Acuvue,,,,,
-LENSCI-1-day-acuvue-trueye,Lensci,1-day-acuvue-trueye,2026-12-04,1269.9,TRY,1-Day Acuvue TruEye,Acuvue,,,,,
+LENSCI-1-day-acuvue-abiliti-miyopi-cocuklar-icin,Lensci,1-day-acuvue-abiliti-miyopi-cocuklar-icin,2026-12-04,1634.9,TRY,1-Day Acuvue Abiliti Miyopi (Çocuklar İçin),Acuvue,193377154725,,,,https://www.lensci.com/1-day-acuvue-abiliti-miyopi
+LENSCI-1-day-acuvue-moist,Lensci,1-day-acuvue-moist,2026-12-04,999.9,TRY,1-Day Acuvue Moist,Acuvue,733905579042,,,,https://www.lensci.com/1-day-acuvue-moist
+LENSCI-1-day-acuvue-moist-for-astigmatism,Lensci,1-day-acuvue-moist-for-astigmatism,2026-12-04,1189.9,TRY,1-Day Acuvue Moist For Astigmatism,Acuvue,888290437573,,,,https://www.lensci.com/1-day-acuvue-moist-for-astigmatism
+LENSCI-1-day-acuvue-moist-multifocal-uzak-yakin-bir-arada,Lensci,1-day-acuvue-moist-multifocal-uzak-yakin-bir-arada,2026-12-04,1424.9,TRY,1-Day Acuvue Moist Multifocal (Uzak-Yakın Bir Arada),Acuvue,733905392665,,,,https://www.lensci.com/1-day-acuvue-moist-multifocal
+LENSCI-1-day-acuvue-trueye,Lensci,1-day-acuvue-trueye,2026-12-04,1269.9,TRY,1-Day Acuvue TruEye,Acuvue,733905855306,,,,https://www.lensci.com/1-day-acuvue-trueye
 LENSCI-1-day-oasys-max-toric-astigmatli,Lensci,1-day-oasys-max-toric-astigmatli,2026-12-04,2234.9,TRY,1-Day Oasys Max Toric (Astigmatlı),,,,,,
-LENSCI-acuvue-oasys,Lensci,acuvue-oasys,2026-12-04,1234.9,TRY,Acuvue Oasys,Acuvue,,,,,
-LENSCI-acuvue-oasys-1-day-with-hydraluxe,Lensci,acuvue-oasys-1-day-with-hydraluxe,2026-12-04,1384.9,TRY,Acuvue Oasys 1-Day with HydraLuxe,Acuvue,,,,,
-LENSCI-acuvue-oasys-max-1-day,Lensci,acuvue-oasys-max-1-day,2026-12-04,1524.9,TRY,Acuvue Oasys Max 1-Day,Acuvue,,,,,
-LENSCI-acuvue-oasys-max-1-day-multifocal,Lensci,acuvue-oasys-max-1-day-multifocal,2026-12-04,2199.9,TRY,Acuvue Oasys Max 1-Day Multifocal,Acuvue,,,,,
-LENSCI-acuvue-oasys-max-1-day-multifocal-toric,Lensci,acuvue-oasys-max-1-day-multifocal-toric,2026-12-04,2249.9,TRY,Acuvue Oasys Max 1-Day Multifocal Toric,Acuvue,,,,,
-LENSCI-acuvue-oasys-multifocal-uzak-yakin-bir-arada,Lensci,acuvue-oasys-multifocal-uzak-yakin-bir-arada,2026-12-04,2084.9,TRY,Acuvue Oasys Multifocal (Uzak-Yakın Bir Arada),Acuvue,,,,,
-LENSCI-acuvue-oasys-toric-astigmatli,Lensci,acuvue-oasys-toric-astigmatli,2026-12-04,1734.9,TRY,Acuvue Oasys Toric (Astigmatlı),Acuvue,,,,,
+LENSCI-acuvue-oasys,Lensci,acuvue-oasys,2026-12-04,1234.9,TRY,Acuvue Oasys,Acuvue,733905646522,,,,https://www.lensci.com/acuvue-oasys
+LENSCI-acuvue-oasys-1-day-with-hydraluxe,Lensci,acuvue-oasys-1-day-with-hydraluxe,2026-12-04,1384.9,TRY,Acuvue Oasys 1-Day with HydraLuxe,Acuvue,733905819735,,,,https://www.lensci.com/1-day-acuvue
+LENSCI-acuvue-oasys-max-1-day,Lensci,acuvue-oasys-max-1-day,2026-12-04,1524.9,TRY,Acuvue Oasys Max 1-Day,Acuvue,888290915736,,,,https://www.lensci.com/acuvue-oasys-max-1-day
+LENSCI-acuvue-oasys-max-1-day-multifocal,Lensci,acuvue-oasys-max-1-day-multifocal,2026-12-04,2199.9,TRY,Acuvue Oasys Max 1-Day Multifocal,Acuvue,888290920044,,,,https://www.lensci.com/acuvue-oasys-max-1-day-multifocal
+LENSCI-acuvue-oasys-max-1-day-multifocal-toric,Lensci,acuvue-oasys-max-1-day-multifocal-toric,2026-12-04,2249.9,TRY,Acuvue Oasys Max 1-Day Multifocal Toric,Acuvue,888290915736,,,,https://www.lensci.com/acuvue-oasys-max-1-day-multifocal-toric
+LENSCI-acuvue-oasys-multifocal-uzak-yakin-bir-arada,Lensci,acuvue-oasys-multifocal-uzak-yakin-bir-arada,2026-12-04,2084.9,TRY,Acuvue Oasys Multifocal (Uzak-Yakın Bir Arada),Acuvue,888290753505,,,,https://www.lensci.com/oasys-multifocal-uzak-yakin-bir-arada
+LENSCI-acuvue-oasys-toric-astigmatli,Lensci,acuvue-oasys-toric-astigmatli,2026-12-04,1734.9,TRY,Acuvue Oasys Toric (Astigmatlı),Acuvue,733905922763,,,,https://www.lensci.com/acuvue-oasys-toric
 LENSCI-acuvue-revita-360-ml-solusyon,Lensci,acuvue-revita-360-ml-solusyon,2026-12-04,270.0,TRY,Acuvue Revita 360 ML Solüsyon,Acuvue,,360 ml,360,ml,
-LENSCI-air-optix-colors-renkli-lens,Lensci,air-optix-colors-renkli-lens,2026-12-04,939.9,TRY,Air Optix Colors Renkli Lens,Air Optix,,,,,
-LENSCI-air-optix-colors-renkli-lens-numarasiz,Lensci,air-optix-colors-renkli-lens-numarasiz,2026-12-04,939.9,TRY,Air Optix Colors Renkli Lens Numarasız,Air Optix,,,,,
-LENSCI-air-optix-night-day-aqua,Lensci,air-optix-night-day-aqua,2026-12-04,2199.9,TRY,Air Optix Night & Day Aqua,Air Optix,,,,,
-LENSCI-air-optix-night-day-aqua-numarasiz,Lensci,air-optix-night-day-aqua-numarasiz,2026-12-04,2199.9,TRY,Air Optix Night & Day Aqua Numarasız,Air Optix,,,,,
-LENSCI-air-optix-plus-hydraglyde,Lensci,air-optix-plus-hydraglyde,2026-12-04,1179.9,TRY,Air Optix Plus HydraGlyde,Air Optix,,,,,
-LENSCI-air-optix-plus-hydraglyde-for-astigmatism,Lensci,air-optix-plus-hydraglyde-for-astigmatism,2026-12-04,1734.9,TRY,Air Optix Plus HydraGlyde for Astigmatism,Air Optix,,,,,
-LENSCI-air-optix-plus-hydraglyde-multifocal,Lensci,air-optix-plus-hydraglyde-multifocal,2026-12-04,2799.9,TRY,Air Optix Plus Hydraglyde Multifocal,Air Optix,,,,,
-LENSCI-bausch-lomb-ultra,Lensci,bausch-lomb-ultra,2026-12-04,1164.9,TRY,Bausch+Lomb ULTRA,Bausch+Lomb,,,,,
-LENSCI-bausch-lomb-ultra-for-astigmatism,Lensci,bausch-lomb-ultra-for-astigmatism,2026-12-04,1699.9,TRY,Bausch + Lomb ULTRA for Astigmatism,,,,,,
-LENSCI-bausch-lomb-ultra-multifocal-uzak-yakin-bir-arada,Lensci,bausch-lomb-ultra-multifocal-uzak-yakin-bir-arada,2026-12-04,2079.9,TRY,Bausch + Lomb ULTRA Multifocal (Uzak-Yakın Bir Arada),,,,,,
+LENSCI-air-optix-colors-renkli-lens,Lensci,air-optix-colors-renkli-lens,2026-12-04,939.9,TRY,Air Optix Colors Renkli Lens,Air Optix,876767334357,,,,https://www.lensci.com/air-optix-colors
+LENSCI-air-optix-colors-renkli-lens-numarasiz,Lensci,air-optix-colors-renkli-lens-numarasiz,2026-12-04,939.9,TRY,Air Optix Colors Renkli Lens Numarasız,Air Optix,846566838264,,,,https://www.lensci.com/air-optix-colors-numarasiz
+LENSCI-air-optix-night-day-aqua,Lensci,air-optix-night-day-aqua,2026-12-04,2199.9,TRY,Air Optix Night & Day Aqua,Air Optix,846566947584,,,,https://www.lensci.com/air-optix-night-day-aqua
+LENSCI-air-optix-night-day-aqua-numarasiz,Lensci,air-optix-night-day-aqua-numarasiz,2026-12-04,2199.9,TRY,Air Optix Night & Day Aqua Numarasız,Air Optix,846566947584,,,,https://www.lensci.com/air-optix-night-day-aqua-numarasiz
+LENSCI-air-optix-plus-hydraglyde,Lensci,air-optix-plus-hydraglyde,2026-12-04,1179.9,TRY,Air Optix Plus HydraGlyde,Air Optix,846566917891,,,,https://www.lensci.com/air-optix-plus-hydraglyde
+LENSCI-air-optix-plus-hydraglyde-for-astigmatism,Lensci,air-optix-plus-hydraglyde-for-astigmatism,2026-12-04,1734.9,TRY,Air Optix Plus HydraGlyde for Astigmatism,Air Optix,730822164139,,,,https://www.lensci.com/air-optix-plus-hydraglyde-toric-astigmatli-lens
+LENSCI-air-optix-plus-hydraglyde-multifocal,Lensci,air-optix-plus-hydraglyde-multifocal,2026-12-04,2799.9,TRY,Air Optix Plus Hydraglyde Multifocal,Air Optix,846566934492,,,,https://www.lensci.com/air-optix-plus-hydraglyde-multifocal
+LENSCI-bausch-lomb-ultra,Lensci,bausch-lomb-ultra,2026-12-04,1164.9,TRY,Bausch+Lomb ULTRA,Bausch+Lomb,785812139994,,,,https://www.lensci.com/ultra
+LENSCI-bausch-lomb-ultra-for-astigmatism,Lensci,bausch-lomb-ultra-for-astigmatism,2026-12-04,1699.9,TRY,Bausch + Lomb ULTRA for Astigmatism,,785811772109,,,,https://www.lensci.com/bausch-lomb-ultra-for-astigmatism-3
+LENSCI-bausch-lomb-ultra-multifocal-uzak-yakin-bir-arada,Lensci,bausch-lomb-ultra-multifocal-uzak-yakin-bir-arada,2026-12-04,2079.9,TRY,Bausch + Lomb ULTRA Multifocal (Uzak-Yakın Bir Arada),,785811452568,,,,https://www.lensci.com/ulta-ast2-multifocal-uzak-yakin-bir-arada
 LENSCI-bio-true-100-ml-solusyon,Lensci,bio-true-100-ml-solusyon,2026-12-04,390.0,TRY,Bio True 100 ML Solüsyon,,,100 ml,100,ml,
-LENSCI-bio-true-300ml-solusyon,Lensci,bio-true-300ml-solusyon,2026-12-04,475.0,TRY,Bio True 300ml Solüsyon,,,300 ml,300,ml,
-LENSCI-bio-true-300ml-solusyon-2-adet,Lensci,bio-true-300ml-solusyon-2-adet,2026-12-04,849.0,TRY,Bio True 300ml Solüsyon - 2 Adet,,,300 ml,300,ml,
+LENSCI-bio-true-300ml-solusyon,Lensci,bio-true-300ml-solusyon,2026-12-04,475.0,TRY,Bio True 300ml Solüsyon,,7391899856131,300 ml,300,ml,https://www.lensci.com/bio-true-300ml-solusyon-2
+LENSCI-bio-true-300ml-solusyon-2-adet,Lensci,bio-true-300ml-solusyon-2-adet,2026-12-04,849.0,TRY,Bio True 300ml Solüsyon - 2 Adet,,7391899856131,300 ml,300,ml,https://www.lensci.com/bio-true-300ml-solusyon-4
 LENSCI-bio-true-nemlendirici-goz-damlasi,Lensci,bio-true-nemlendirici-goz-damlasi,2026-12-04,399.9,TRY,Bio True Nemlendirici Göz Damlası,,,,,,
-LENSCI-biotrue-oneday,Lensci,biotrue-oneday,2026-12-04,1029.9,TRY,BioTrue ONEday,Biotrue,,,,,
+LENSCI-biotrue-oneday,Lensci,biotrue-oneday,2026-12-04,1029.9,TRY,BioTrue ONEday,Biotrue,785811511210,,,,https://www.lensci.com/biotrue-oneday
 LENSCI-boston-simplus-multi-action-sert-lens-solusyonu,Lensci,boston-simplus-multi-action-sert-lens-solusyonu,2026-12-04,599.9,TRY,Boston Simplus Multi-Action Sert Lens Solüsyonu,,,,,,
-LENSCI-contact-day-30-compatic,Lensci,contact-day-30-compatic,2026-12-04,2139.9,TRY,Contact Day 30 Compatic,,,,,,
-LENSCI-contact-day-30-compatic-yuksek-numara,Lensci,contact-day-30-compatic-yuksek-numara,2026-12-04,2295.9,TRY,Contact Day 30 Compatic (Yüksek Numara),,,,,,
-LENSCI-dailies-aqua-comfort-30-plus,Lensci,dailies-aqua-comfort-30-plus,2026-12-04,979.9,TRY,Dailies Aqua Comfort 30 Plus,Dailies,,,,,
-LENSCI-dailies-total-1,Lensci,dailies-total-1,2026-12-04,1629.9,TRY,Dailies Total 1,Dailies,,,,,
-LENSCI-freshlook-colorblends-hareli-renkli-lens-numarali,Lensci,freshlook-colorblends-hareli-renkli-lens-numarali,2026-12-04,999.9,TRY,Freshlook ColorBlends (Hareli) Renkli Lens Numaralı,Freshlook,,,,,
-LENSCI-freshlook-colorblends-hareli-renkli-lens-numarasiz,Lensci,freshlook-colorblends-hareli-renkli-lens-numarasiz,2026-12-04,999.9,TRY,Freshlook ColorBlends (Hareli) Renkli Lens Numarasız,Freshlook,,,,,
+LENSCI-contact-day-30-compatic,Lensci,contact-day-30-compatic,2026-12-04,2139.9,TRY,Contact Day 30 Compatic,,4048081697326,,,,https://www.lensci.com/contact-day-30
+LENSCI-contact-day-30-compatic-yuksek-numara,Lensci,contact-day-30-compatic-yuksek-numara,2026-12-04,2295.9,TRY,Contact Day 30 Compatic (Yüksek Numara),,4048081697326,,,,https://www.lensci.com/contact-day-30-yuksek-numara
+LENSCI-dailies-aqua-comfort-30-plus,Lensci,dailies-aqua-comfort-30-plus,2026-12-04,979.9,TRY,Dailies Aqua Comfort 30 Plus,Dailies,846566845460,,,,https://www.lensci.com/dailies-aqua-comfort-30
+LENSCI-dailies-total-1,Lensci,dailies-total-1,2026-12-04,1629.9,TRY,Dailies Total 1,Dailies,630175507969,,,,https://www.lensci.com/dailies-total-1
+LENSCI-freshlook-colorblends-hareli-renkli-lens-numarali,Lensci,freshlook-colorblends-hareli-renkli-lens-numarali,2026-12-04,999.9,TRY,Freshlook ColorBlends (Hareli) Renkli Lens Numaralı,Freshlook,730821992658,,,,https://www.lensci.com/freshlook-colorblends-hareli-numarali
+LENSCI-freshlook-colorblends-hareli-renkli-lens-numarasiz,Lensci,freshlook-colorblends-hareli-renkli-lens-numarasiz,2026-12-04,999.9,TRY,Freshlook ColorBlends (Hareli) Renkli Lens Numarasız,Freshlook,730821992375,,,,https://www.lensci.com/freshlook-colorblends-hareli-numarasiz
 LENSCI-go-anti-bugu-bugu-onleyici-mendil,Lensci,go-anti-bugu-bugu-onleyici-mendil,2026-12-04,35.0,TRY,GO ANTİ-BUĞU Buğu Önleyici Mendil,,,,,,
 LENSCI-go-clean-gozluk-temizleme-seti,Lensci,go-clean-gozluk-temizleme-seti,2026-12-04,50.0,TRY,GO CLEAN GÖZLÜK TEMİZLEME SETİ,,,,,,
-LENSCI-lacelle-renkli-lens-numarali,Lensci,lacelle-renkli-lens-numarali,2026-12-04,729.9,TRY,Lacelle Renkli Lens Numaralı,Lacelle,,,,,
-LENSCI-lacelle-renkli-lens-numarasiz,Lensci,lacelle-renkli-lens-numarasiz,2026-12-04,729.9,TRY,Lacelle Renkli Lens Numarasız,Lacelle,,,,,
+LENSCI-lacelle-renkli-lens-numarali,Lensci,lacelle-renkli-lens-numarali,2026-12-04,729.9,TRY,Lacelle Renkli Lens Numaralı,Lacelle,8809666448247,,,,https://www.lensci.com/lacelle-renkli-lens-numarali
+LENSCI-lacelle-renkli-lens-numarasiz,Lensci,lacelle-renkli-lens-numarasiz,2026-12-04,729.9,TRY,Lacelle Renkli Lens Numarasız,Lacelle,8809666447929,,,,https://www.lensci.com/lacelle-renkli-lens-numarasiz
 LENSCI-lens-kabi,Lensci,lens-kabi,2026-12-04,29.0,TRY,Lens Kabı,,,,,,
-LENSCI-lens-takma-aparati-ve-cimbizi,Lensci,lens-takma-aparati-ve-cimbizi,2026-12-04,75.0,TRY,Lens Takma Aparatı ve Cımbızı,,,,,,
-LENSCI-oasys-1-day-with-hydraluxe-toric-astigmatli,Lensci,oasys-1-day-with-hydraluxe-toric-astigmatli,2026-12-04,1624.9,TRY,Oasys 1-Day with HydraLuxe Toric (Astigmatlı),,,,,,
-LENSCI-precision1-30pk,Lensci,precision1-30pk,2026-12-04,1129.9,TRY,PRECISION1 30PK,Precision1,,,,,
-LENSCI-purevision-2-hd,Lensci,purevision-2-hd,2026-12-04,1179.9,TRY,PureVision 2 HD,PureVision,,,,,
+LENSCI-lens-takma-aparati-ve-cimbizi,Lensci,lens-takma-aparati-ve-cimbizi,2026-12-04,75.0,TRY,Lens Takma Aparatı ve Cımbızı,,3210018776300,,,,https://www.lensci.com/lens-takma-aparati-cimbizi
+LENSCI-oasys-1-day-with-hydraluxe-toric-astigmatli,Lensci,oasys-1-day-with-hydraluxe-toric-astigmatli,2026-12-04,1624.9,TRY,Oasys 1-Day with HydraLuxe Toric (Astigmatlı),,888290091492,,,,https://www.lensci.com/acuvue-oasys-1-day-with-hydraluxe-toric-astigmatli-lens
+LENSCI-precision1-30pk,Lensci,precision1-30pk,2026-12-04,1129.9,TRY,PRECISION1 30PK,Precision1,730822254533,,,,https://www.lensci.com/precision1-30pk
+LENSCI-purevision-2-hd,Lensci,purevision-2-hd,2026-12-04,1179.9,TRY,PureVision 2 HD,PureVision,785812142017,,,,https://www.lensci.com/purevision-2-hd
 LENSCI-purevision-2-hd-6pk,Lensci,purevision-2-hd-6pk,2026-12-04,1179.9,TRY,PureVision 2 HD 6PK,PureVision,,,,,
 LENSCI-purevision-2-multifocal-uzak-yakin-bir-arada,Lensci,purevision-2-multifocal-uzak-yakin-bir-arada,2026-12-04,1909.9,TRY,Purevision 2 Multifocal (Uzak-Yakın Bir Arada),PureVision,,,,,
 LENSCI-renu-100ml-solusyon-2-adet,Lensci,renu-100ml-solusyon-2-adet,2026-12-04,599.0,TRY,ReNu 100ml Solüsyon - 2 Adet,ReNu,,100 ml,100,ml,
-LENSCI-renu-360ml-solusyon,Lensci,renu-360ml-solusyon,2026-12-04,449.0,TRY,ReNu 360ml Solüsyon,ReNu,,360 ml,360,ml,
+LENSCI-renu-360ml-solusyon,Lensci,renu-360ml-solusyon,2026-12-04,449.0,TRY,ReNu 360ml Solüsyon,ReNu,7391899856322,360 ml,360,ml,https://www.lensci.com/renu-360ml-solusyon
 LENSCI-renu-advanced-100-ml,Lensci,renu-advanced-100-ml,2026-12-04,370.0,TRY,RENU ADVANCED 100 ML,ReNu,,100 ml,100,ml,
 LENSCI-renu-advanced-360-ml,Lensci,renu-advanced-360-ml,2026-12-04,475.0,TRY,RENU ADVANCED 360 Ml,ReNu,,360 ml,360,ml,
 LENSCI-renu-multiplus-100-ml-solusyon,Lensci,renu-multiplus-100-ml-solusyon,2026-12-04,370.0,TRY,Renu Multiplus 100 ML Solüsyon,ReNu,,100 ml,100,ml,
-LENSCI-sert-lens-vantuzu,Lensci,sert-lens-vantuzu,2026-12-04,685.9,TRY,Sert Lens Vantuzu,,,,,,
-LENSCI-soflens-66-toric-astigmatli-lens,Lensci,soflens-66-toric-astigmatli-lens,2026-12-04,1729.9,TRY,Soflens 66 Toric (Astigmatlı lens),SofLens,,,,,
-LENSCI-soflens-comfort-soflens-59,Lensci,soflens-comfort-soflens-59,2026-12-04,1119.9,TRY,Soflens Comfort (Soflens 59),SofLens,,,,,
-LENSCI-total-30,Lensci,total-30,2026-12-04,1579.9,TRY,Total 30,,,,,,
+LENSCI-sert-lens-vantuzu,Lensci,sert-lens-vantuzu,2026-12-04,685.9,TRY,Sert Lens Vantuzu,,3210008710444,,,,https://www.lensci.com/sert-lens-vantuzu
+LENSCI-soflens-66-toric-astigmatli-lens,Lensci,soflens-66-toric-astigmatli-lens,2026-12-04,1729.9,TRY,Soflens 66 Toric (Astigmatlı lens),SofLens,785810829675,,,,https://www.lensci.com/soflens-66-toric
+LENSCI-soflens-comfort-soflens-59,Lensci,soflens-comfort-soflens-59,2026-12-04,1119.9,TRY,Soflens Comfort (Soflens 59),SofLens,785810980338,,,,https://www.lensci.com/soflens-comfort-soflens-59
+LENSCI-total-30,Lensci,total-30,2026-12-04,1579.9,TRY,Total 30,,730822287913,,,,https://www.lensci.com/total-30
 LENSCI-total-30-toric,Lensci,total-30-toric,2026-12-04,2449.9,TRY,Total 30 Toric,,,,,,
-LENSCI-ultra-oneday,Lensci,ultra-oneday,2026-12-04,1099.9,TRY,Ultra Oneday,,,,,,
-LENSCI-wohlk-aufbewahrung-120-ml-sert-lens-solusyonu,Lensci,wohlk-aufbewahrung-120-ml-sert-lens-solusyonu,2026-12-04,685.9,TRY,Wöhlk Aufbewahrung 120 ML Sert Lens Solüsyonu,Wöhlk,,120 ml,120,ml,
-LENSCI-wohlk-lipidreinigung-30-ml,Lensci,wohlk-lipidreinigung-30-ml,2026-12-04,689.9,TRY,WÖHLK LIPIDREINIGUNG 30 ML,Wöhlk,,30 ml,30,ml,
-LENSCI-wohlk-reinigung-sert-lens-temizleme-sutu,Lensci,wohlk-reinigung-sert-lens-temizleme-sutu,2026-12-04,685.9,TRY,Wöhlk Reinigung Sert Lens Temizleme Sütü,Wöhlk,,,,,
-LENSCI-wohlk-saline,Lensci,wohlk-saline,2026-12-04,685.9,TRY,Wöhlk Saline,Wöhlk,,,,,
-LENSCI-zeiss-all-in-one-advance-360ml,Lensci,zeiss-all-in-one-advance-360ml,2026-12-04,685.9,TRY,ZEISS All In One Advance 360ml.,Zeiss,,360 ml,360,ml,
+LENSCI-ultra-oneday,Lensci,ultra-oneday,2026-12-04,1099.9,TRY,Ultra Oneday,,196527096081,,,,https://www.lensci.com/ultra-oneday-30-pk
+LENSCI-wohlk-aufbewahrung-120-ml-sert-lens-solusyonu,Lensci,wohlk-aufbewahrung-120-ml-sert-lens-solusyonu,2026-12-04,685.9,TRY,Wöhlk Aufbewahrung 120 ML Sert Lens Solüsyonu,Wöhlk,8435080007656,120 ml,120,ml,https://www.lensci.com/wohlk-perfect-120ml-sert-lens-solusyonu
+LENSCI-wohlk-lipidreinigung-30-ml,Lensci,wohlk-lipidreinigung-30-ml,2026-12-04,689.9,TRY,WÖHLK LIPIDREINIGUNG 30 ML,Wöhlk,8435080008103,30 ml,30,ml,https://www.lensci.com/wohlk-lipidreinigung
+LENSCI-wohlk-reinigung-sert-lens-temizleme-sutu,Lensci,wohlk-reinigung-sert-lens-temizleme-sutu,2026-12-04,685.9,TRY,Wöhlk Reinigung Sert Lens Temizleme Sütü,Wöhlk,8435080007885,,,,https://www.lensci.com/wohlk-reinigung-sert-lens-temizleme-sutu
+LENSCI-wohlk-saline,Lensci,wohlk-saline,2026-12-04,685.9,TRY,Wöhlk Saline,Wöhlk,8435080007878,,,,https://www.lensci.com/wohlk-saline
+LENSCI-zeiss-all-in-one-advance-360ml,Lensci,zeiss-all-in-one-advance-360ml,2026-12-04,685.9,TRY,ZEISS All In One Advance 360ml.,Zeiss,8719214646844,360 ml,360,ml,https://www.lensci.com/zeiss-all-in-one-advance-360ml

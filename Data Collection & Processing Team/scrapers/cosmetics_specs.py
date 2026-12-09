@@ -19,10 +19,13 @@ not-a-product):
   otherwise read from the start of the name (see brand_finder()). Best effort, as for Beymen and
   Xiaomi; Eveshop names often leave the brand out, so few Eveshop products have one.
 - size, pack_count, amount, base_unit: from the name (clean_grocery.pack_size): "200 ml", "50 g".
-- url: the daily file's link, when it has one (Flormar).
+- url: the daily file's link, when it has one (Flormar); else the product page's link where
+  store_barcodes.py found one.
+- barcode: from the store's product page, where store_barcodes.py fetched it (see page_barcodes());
+  else empty: the daily files do not have it.
 - tuik_code: the latest daily file's sub_category_number.
 - first_seen / last_seen: the first and last daily file that listed the name.
-- barcode, category, image_url: empty; the daily files do not have them.
+- category, image_url: empty; the daily files do not have them.
 
 Run: python scrapers/cosmetics_specs.py            (all cosmetics stores)
      python scrapers/cosmetics_specs.py Gratis     (one store)
@@ -30,6 +33,7 @@ Run: python scrapers/cosmetics_specs.py            (all cosmetics stores)
 
 import csv
 import html
+import json
 import logging
 import re
 import sys
@@ -167,6 +171,59 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", brands.fold(name)).strip("-")
 
 
+# A store's own number or code at the end of a link: "...-yagi-400-ml-16605", "...-p2032",
+# "...-urun606", "...-27diw015i26", "...-000000000001000585".
+URL_ID_RE = re.compile(r"-(?:p|urun)?\d+$|-[a-z0-9]*\d[a-z0-9]*$")
+
+
+def url_slugs(url, exact_only=False):
+    """Slugs a product link may give its name: its last two path parts, as slugs, and (unless
+    exact_only) the same without a trailing store id. '/kitap/heidi/677063.html' -> {'heidi', ...}."""
+    path = re.sub(r"[?#].*$", "", html.unescape(url)).rstrip("/")
+    parts = [p for p in path.split("/")[3:] if p][-2:]
+    slugs = {slug(re.sub(r"\.html?$", "", p)) for p in parts}
+    if not exact_only:
+        slugs |= {URL_ID_RE.sub("", s) for s in slugs}
+    return {s for s in slugs if s}
+
+
+def name_keys(retailer, name):
+    """Slugs a product page may give this name. Kozmela's names end with ' - <brand>', its pages not."""
+    keys = {slug(name)}
+    if retailer == "Kozmela" and " - " in name:
+        keys.add(slug(name.rsplit(" - ", 1)[0]))
+    return keys - {""}
+
+
+def page_barcodes(category, retailer, names):
+    """{name: (barcode, link)} from data/<category>/clean/<retailer>_pages.json (store_barcodes.py).
+
+    A page goes to the name whose slug is the page's name, heading or link (the link with the
+    store's id cut off only when nothing else matches). A slug that two names share, a page that
+    fits two names, and a name that two pages give different barcodes are left out: no guessing."""
+    path = category.clean_dir / f"{retailer.lower()}_pages.json"
+    if not path.exists():
+        return {}
+    pages = json.loads(path.read_text(encoding="utf-8"))
+    names_per_key = defaultdict(set)
+    for name in names:
+        for key in name_keys(retailer, name):
+            names_per_key[key].add(name)
+    unique = {key: next(iter(found)) for key, found in names_per_key.items() if len(found) == 1}
+
+    found = defaultdict(dict)  # name: {barcode: link}
+    for url, page in sorted(pages.items()):
+        if not page.get("barcode"):
+            continue
+        exact = url_slugs(url, exact_only=True) | {slug(page.get("name", "")), slug(page.get("h1", ""))}
+        hits = {unique[k] for k in exact if k in unique}
+        if not hits:
+            hits = {unique[k] for k in url_slugs(url) if k in unique}
+        if len(hits) == 1:
+            found[hits.pop()].setdefault(page["barcode"], url)
+    return {name: next(iter(codes.items())) for name, codes in found.items() if len(codes) == 1}
+
+
 def starts(name, n):
     """The first n words of a name, folded for comparing: 'Golden Rose Ruj' -> 'golden rose'."""
     words = name.split()
@@ -296,9 +353,13 @@ def save(category, retailer, rows, latest_rows):
     """Write data/<category>/clean/<retailer>_specs.csv (cleaned like the grocery files)."""
     category.clean_dir.mkdir(parents=True, exist_ok=True)
     path = category.clean_dir / f"{retailer.lower()}_specs.csv"
+    from_pages = page_barcodes(category, retailer, [row["name"] for row in rows])
     for row in rows:
         if row["name"] in latest_rows:
             row["tuik_code"] = latest_rows[row["name"]]["tuik"]
+        if row["name"] in from_pages:
+            row["barcode"], link = from_pages[row["name"]]
+            row["url"] = row.get("url") or link
         for field in grocery.GROCERY_FIELDS:
             row.setdefault(field, "")
     return path, grocery.write_specs(path, rows)
@@ -333,9 +394,10 @@ def main(category, selected):
         path, cleaned = save(category, retailer, rows, latest[retailer])
         raw = copy_latest_raw(category, retailer, date, latest_path)
         log.info("%s: %d products from %d daily files (%s to %s) -> %s; %d with a brand, %d with a size, "
-                 "%d excluded; latest daily file %s (%d names)", retailer, len(cleaned), len(files[retailer]),
-                 files[retailer][0][0], date, path.name, sum(1 for r in cleaned if r["brand"]),
-                 sum(1 for r in cleaned if r["size"]), sum(1 for r in cleaned if r["quality_status"] != "ok"),
+                 "%d with a barcode, %d excluded; latest daily file %s (%d names)", retailer, len(cleaned),
+                 len(files[retailer]), files[retailer][0][0], date, path.name,
+                 sum(1 for r in cleaned if r["brand"]), sum(1 for r in cleaned if r["size"]),
+                 sum(1 for r in cleaned if r["barcode"]), sum(1 for r in cleaned if r["quality_status"] != "ok"),
                  raw.name, len(latest[retailer]))
 
 
