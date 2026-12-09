@@ -15,7 +15,22 @@ let currentTotal = null;
 
 function displayProducts() {
     productGrid.replaceChildren();
-    currentProducts.forEach(product => productGrid.appendChild(createProductCard(product)));
+    const sortedProducts = [...currentProducts];
+    if (sortSelect?.value === "low" || sortSelect?.value === "high") {
+        sortedProducts.sort((a, b) => {
+            const aPrice = a.lowest_price === null || a.lowest_price === undefined || a.lowest_price === ""
+                ? null : Number(a.lowest_price);
+            const bPrice = b.lowest_price === null || b.lowest_price === undefined || b.lowest_price === ""
+                ? null : Number(b.lowest_price);
+            const aValid = Number.isFinite(aPrice);
+            const bValid = Number.isFinite(bPrice);
+            if (!aValid && !bValid) return 0;
+            if (!aValid) return 1;
+            if (!bValid) return -1;
+            return sortSelect.value === "low" ? aPrice - bPrice : bPrice - aPrice;
+        });
+    }
+    sortedProducts.forEach(product => productGrid.appendChild(createProductCard(product)));
     emptyState.hidden = currentProducts.length > 0;
     if (resultsCount) resultsCount.textContent = currentTotal !== null
         ? currentTotal + " products found · showing " + currentProducts.length
@@ -65,7 +80,7 @@ if (searchForm) {
         window.location.href = destination.toString();
     });
 }
-sortSelect?.addEventListener("change", loadProducts);
+sortSelect?.addEventListener("change", displayProducts);
 retryButton?.addEventListener("click", loadProducts);
 
 if (productGrid) loadProducts();
