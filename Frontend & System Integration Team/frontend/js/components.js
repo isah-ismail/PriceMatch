@@ -1,4 +1,5 @@
 function formatPrice(price, currency = "TRY") {
+    if (typeof window.pmFormatPrice === "function") return window.pmFormatPrice(price, currency);
     if (price === null || price === undefined || price === "") return "Price unavailable";
     const amount = Number(price);
     if (!Number.isFinite(amount)) return String(price);
@@ -41,18 +42,48 @@ function createProductCard(product) {
 
     const details = document.createElement("div");
     details.className = "product-details";
+    const favorite = document.createElement("button");
+    favorite.className = "favorite-toggle";
+    favorite.type = "button";
+    favorite.textContent = "♡";
+    favorite.setAttribute("aria-label", window.pmT?.("Add to favorites") || "Add to favorites");
+    favorite.setAttribute("aria-pressed", "false");
+    if (window.pmFavoriteIds?.has(String(product.product_id))) {
+        favorite.textContent = "♥";
+        favorite.setAttribute("aria-pressed", "true");
+        favorite.setAttribute("aria-label", window.pmT?.("Remove favorite") || "Remove favorite");
+    }
+    favorite.addEventListener("click", async () => {
+        favorite.disabled = true;
+        try {
+            const removing = favorite.getAttribute("aria-pressed") === "true";
+            if (removing) await PriceMatchAPI.removeFavorite(product.product_id);
+            else await PriceMatchAPI.addFavorite(product.product_id);
+            favorite.setAttribute("aria-pressed", String(!removing));
+            favorite.textContent = removing ? "♡" : "♥";
+            window.pmFavoriteIds?.[removing ? "delete" : "add"](String(product.product_id));
+            favorite.setAttribute("aria-label", window.pmT?.(removing ? "Add to favorites" : "Remove favorite") || (removing ? "Add to favorites" : "Remove favorite"));
+            if (document.body.dataset.favoritesPage === "true" && removing) {
+                card.remove();
+                if (!productGrid?.children.length && emptyState) emptyState.hidden = false;
+            }
+        } catch (error) {
+            window.alert(window.pmT?.(error.message) || window.pmT?.("Favorite could not be updated. Please try again.") || "Favorite could not be updated. Please try again.");
+        } finally { favorite.disabled = false; }
+    });
     const category = document.createElement("span");
-    category.className = "product-category";
-    category.textContent = product.category?.name || "Product";
+    category.className = "product-category api-source-text";
+    category.textContent = product.category?.name || (window.pmT?.("Product") || "Product");
     const name = document.createElement("h3");
-    name.textContent = product.name || "Unnamed product";
+    name.className = "api-source-text";
+    name.textContent = product.name || (window.pmT?.("Unnamed product") || "Unnamed product");
     const brand = document.createElement("p");
-    brand.className = "product-brand";
-    brand.textContent = product.brand?.name ? "Brand: " + product.brand.name : "Brand not specified";
+    brand.className = "product-brand api-source-text";
+    brand.textContent = product.brand?.name ? (window.pmT?.("Brand: ") || "Brand: ") + product.brand.name : (window.pmT?.("Brand not specified") || "Brand not specified");
 
     const attributes = document.createElement("div");
     attributes.className = "product-attributes product-attributes-compact";
-    [product.model && "Model: " + product.model, product.variant && "Variant: " + product.variant]
+    [product.model && (window.pmT?.("Model: ") || "Model: ") + product.model, product.variant && (window.pmT?.("Variant: ") || "Variant: ") + product.variant]
         .filter(Boolean).forEach(value => {
             const attribute = document.createElement("span");
             attribute.textContent = value;
@@ -62,22 +93,24 @@ function createProductCard(product) {
     const price = document.createElement("div");
     price.className = "product-price";
     const label = document.createElement("span");
-    label.textContent = "Latest recorded price";
+    label.textContent = window.pmT?.("Latest recorded price") || "Latest recorded price";
     const value = document.createElement("strong");
     value.textContent = formatPrice(product.lowest_price, product.currency);
     price.append(label, value);
 
     const storeCount = document.createElement("p");
     storeCount.className = "store-count";
-    storeCount.textContent = (Number(product.offer_count) || 0) + " offers from " +
-        (Number(product.retailer_count) || 0) + " sellers";
+    const offerWord = Number(product.offer_count) === 1 ? " offer" : " offers";
+    const sellerWord = Number(product.retailer_count) === 1 ? " seller" : " sellers";
+    storeCount.textContent = (Number(product.offer_count) || 0) + (window.pmT?.(offerWord) || offerWord) +
+        (window.pmT?.(" from ") || " from ") + (Number(product.retailer_count) || 0) + (window.pmT?.(sellerWord) || sellerWord);
 
     const link = document.createElement("a");
     link.className = "compare-button";
     link.href = "product.html?id=" + encodeURIComponent(product.product_id);
-    link.textContent = "Compare sellers →";
+    link.textContent = window.pmT?.("Compare sellers →") || "Compare sellers →";
 
-    details.append(category, name, brand);
+    details.append(favorite, category, name, brand);
     if (attributes.childElementCount) details.appendChild(attributes);
     details.append(price, storeCount, link);
     card.append(image, details);
@@ -96,10 +129,10 @@ function createOfferCard(offer) {
 
     const details = document.createElement("div");
     const name = document.createElement("h3");
+    name.className = "api-source-text";
     name.textContent = offer.retailer?.name || "Retailer";
     const description = document.createElement("p");
-    description.textContent = offer.in_stock === true ? "Availability confirmed" :
-        offer.in_stock === false ? "Out of stock" : "Availability unknown";
+    description.textContent = window.pmT?.(offer.in_stock === true ? "Availability confirmed" : offer.in_stock === false ? "Out of stock" : "Availability unknown") || (offer.in_stock === true ? "Availability confirmed" : offer.in_stock === false ? "Out of stock" : "Availability unknown");
     details.append(name, description);
     store.append(icon, details);
 
@@ -107,7 +140,7 @@ function createOfferCard(offer) {
     offerDetails.className = "offer-details";
     const badge = document.createElement("span");
     badge.className = "offer-badge";
-    badge.textContent = offer.is_lowest ? "LOWEST RECORDED" : "RECORDED OFFER";
+    badge.textContent = window.pmT?.(offer.is_lowest ? "LOWEST RECORDED" : "RECORDED OFFER") || (offer.is_lowest ? "LOWEST RECORDED" : "RECORDED OFFER");
     const price = document.createElement("strong");
     price.className = "offer-price";
     price.textContent = formatPrice(offer.price, offer.currency);
@@ -119,7 +152,7 @@ function createOfferCard(offer) {
         source.className = "offer-source";
         const date = observed ? new Date(observed) : null;
         const dateLabel = date && !Number.isNaN(date.valueOf())
-            ? "Recorded " + new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium" }).format(date)
+            ? (window.pmT?.("Recorded ") || "Recorded ") + new Intl.DateTimeFormat(window.pmLanguage?.() === "ar" ? "ar" : window.pmLanguage?.() === "en" ? "en-GB" : "tr-TR", { dateStyle: "medium" }).format(date)
             : "";
         source.textContent = [dateLabel, offer.price_source].filter(Boolean).join(" · ");
         offerDetails.appendChild(source);
@@ -134,7 +167,7 @@ function createOfferCard(offer) {
                 link.href = url.toString();
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
-                link.textContent = "Visit retailer";
+                link.textContent = window.pmT?.("Visit retailer") || "Visit retailer";
                 offerDetails.appendChild(link);
             }
         } catch {

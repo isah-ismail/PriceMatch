@@ -120,7 +120,7 @@ const PriceMatchAPI = (() => {
         const pageSize = Math.min(100, Math.max(1, Number(limit) || 24));
         const page = Math.floor((Math.max(0, Number(offset) || 0) / pageSize)) + 1;
         const numericCategoryId = /^\d+$/.test(String(categoryId)) ? Number(categoryId) : undefined;
-        const payload = await get("/products", { q: query, category_id: numericCategoryId, page, page_size: pageSize });
+        const payload = await get("/products", { q: query, category_id: numericCategoryId, page, page_size: pageSize, sort });
         return {
             products: itemsFrom(payload).map(normalizeProduct),
             total: payload?.meta?.total_items ?? null,
@@ -139,5 +139,49 @@ const PriceMatchAPI = (() => {
         return itemsFrom(payload).map(normalizeOffer);
     }
 
-    return { search, categories, product, offers, normalizeProduct };
+    function userKey() {
+        let key = localStorage.getItem("pricematch-user-key");
+        if (!key) {
+            key = crypto.randomUUID ? crypto.randomUUID() : "pm-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+            localStorage.setItem("pricematch-user-key", key);
+        }
+        return key;
+    }
+
+    async function favorites() {
+        const url = new URL(baseUrl() + "/favorites");
+        url.searchParams.set("user_key", userKey());
+        return itemsFrom(await favoriteRequest(url.toString(), "GET")).map(item => normalizeProduct(item.product || item));
+    }
+
+    async function favoriteRequest(url, method, body) {
+        let response;
+        try {
+            response = await fetch(url, { method, headers: { Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
+        } catch { throw new Error("PriceMatch could not reach the favorites service."); }
+        if (!response.ok) {
+            let message = "";
+            try {
+                const payload = await response.json();
+                message = payload?.error?.message || "";
+                if (response.status === 422 && payload?.error?.details?.some(detail => detail.field === "user_id")) {
+                    throw new Error("Favorites are unavailable because the server still expects the legacy user_id parameter.");
+                }
+            } catch (error) { if (error instanceof Error && error.message.startsWith("Favorites are unavailable")) throw error; }
+            throw new Error(message || "The favorites service returned an error (HTTP " + response.status + ").");
+        }
+        return response.status === 204 ? null : response.json();
+    }
+
+    async function addFavorite(productId) {
+        return favoriteRequest(baseUrl() + "/favorites", "POST", { user_key: userKey(), product_id: Number(productId) });
+    }
+
+    async function removeFavorite(productId) {
+        const url = new URL(baseUrl() + "/favorites/" + encodeURIComponent(productId));
+        url.searchParams.set("user_key", userKey());
+        return favoriteRequest(url.toString(), "DELETE");
+    }
+
+    return { search, categories, product, offers, normalizeProduct, favorites, addFavorite, removeFavorite };
 })();

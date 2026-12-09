@@ -33,12 +33,12 @@
     panel.style.maxHeight = "70vh";
     panel.style.overflowY = "auto";
     panel.setAttribute("role", "region");
-    panel.setAttribute("aria-label", "Product categories");
+    panel.setAttribute("aria-label", window.pmT?.("Product categories") || "Product categories");
     const backdrop = document.createElement("button");
     backdrop.className = "category-backdrop";
     backdrop.type = "button";
     backdrop.tabIndex = -1;
-    backdrop.setAttribute("aria-label", "Close category menu");
+    backdrop.setAttribute("aria-label", window.pmT?.("Close category menu") || "Close category menu");
     backdrop.hidden = true;
     document.body.insertBefore(backdrop, document.body.firstChild);
 
@@ -102,6 +102,7 @@
         const copy = document.createElement("span");
         copy.className = "category-option-copy";
         const label = document.createElement("strong");
+        label.className = "api-source-text";
         label.textContent = category.name;
         copy.append(label);
         link.append(icon, copy);
@@ -119,14 +120,14 @@
             const expand = document.createElement("button");
             expand.className = "category-expand";
             expand.type = "button";
-            expand.setAttribute("aria-label", "Show " + category.name + " subcategories");
+            expand.setAttribute("aria-label", (window.pmT?.("Show ") || "Show ") + category.name + (window.pmT?.(" subcategories") || " subcategories"));
             expand.setAttribute("aria-expanded", "false");
             expand.setAttribute("aria-controls", childList.id);
             expand.textContent = "⌄";
             expand.addEventListener("click", () => {
                 const expanded = expand.getAttribute("aria-expanded") === "true";
                 expand.setAttribute("aria-expanded", String(!expanded));
-                expand.setAttribute("aria-label", (expanded ? "Show " : "Hide ") + category.name + " subcategories");
+                expand.setAttribute("aria-label", (window.pmT?.(expanded ? "Show " : "Hide ") || (expanded ? "Show " : "Hide ")) + category.name + (window.pmT?.(" subcategories") || " subcategories"));
                 childList.hidden = expanded;
             });
             row.append(expand);
@@ -137,7 +138,11 @@
         return item;
     }
 
+    let activeCategories = [];
+    let activeFallback = false;
     function render(categories, isFallback) {
+        activeCategories = categories;
+        activeFallback = isFallback;
         const roots = buildTree(categories);
         const list = document.createElement("ul");
         list.className = "category-tree";
@@ -146,7 +151,7 @@
         options.replaceChildren(list);
         status.hidden = !isFallback;
         status.textContent = isFallback
-            ? "Showing the verified 88-category hierarchy from the supplied database snapshot. The live category service is unavailable."
+            ? (window.pmT?.("Showing the verified 88-category hierarchy from the supplied database snapshot. The live category service is unavailable.") || "Showing the verified 88-category hierarchy from the supplied database snapshot. The live category service is unavailable.")
             : "";
     }
 
@@ -164,6 +169,12 @@
             render(fallbackCategories, true);
         }
     }
+
+    document.addEventListener("pm:language-change", () => {
+        panel.setAttribute("aria-label", window.pmT?.("Product categories") || "Product categories");
+        backdrop.setAttribute("aria-label", window.pmT?.("Close category menu") || "Close category menu");
+        if (activeCategories.length) render(activeCategories, activeFallback);
+    });
 
     toggle.addEventListener("click", () => setOpen(!isOpen()));
     toggle.addEventListener("keydown", event => {

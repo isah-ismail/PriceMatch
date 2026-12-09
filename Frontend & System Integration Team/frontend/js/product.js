@@ -30,17 +30,21 @@ function displayOffers(product) {
     });
 
     noOffersState.hidden = offers.length > 0;
-    document.getElementById("offerCount").textContent = offers.length + " retailer offers found";
+    document.getElementById("offerCount").textContent = offers.length + " " + (window.pmT?.("retailer offers found") || "retailer offers found");
     offers.forEach(offer => offerList.appendChild(createOfferCard(offer)));
 }
 
 function renderProduct(product) {
     const productImage = document.getElementById("productImage");
     populateProductImage(productImage, product.image_url, product.category?.name, product.name);
-    document.getElementById("productCategory").textContent = product.category?.name || "Product";
-    document.getElementById("productName").textContent = product.name || "Unnamed product";
+    const categoryLabel = document.getElementById("productCategory");
+    categoryLabel.classList.add("api-source-text");
+    categoryLabel.textContent = product.category?.name || (window.pmT?.("Product") || "Product");
+    const productName = document.getElementById("productName");
+    productName.classList.add("api-source-text");
+    productName.textContent = product.name || (window.pmT?.("Unnamed product") || "Unnamed product");
     document.getElementById("productBrand").textContent = product.brand?.name
-        ? "Brand: " + product.brand.name : "Brand not specified";
+        ? (window.pmT?.("Brand: ") || "Brand: ") + product.brand.name : (window.pmT?.("Brand not specified") || "Brand not specified");
 
     const attributes = document.getElementById("productAttributes");
     attributes.replaceChildren();
@@ -48,11 +52,31 @@ function renderProduct(product) {
         .filter(([, value]) => value)
         .forEach(([label, value]) => {
             const attribute = document.createElement("span");
-            attribute.textContent = label + ": " + value;
+            attribute.textContent = (window.pmT?.(label) || label) + ": " + value;
             attributes.appendChild(attribute);
         });
 
     displayOffers(product);
+    let favoriteButton = document.getElementById("productFavorite");
+    if (!favoriteButton) {
+        favoriteButton = document.createElement("button"); favoriteButton.id = "productFavorite"; favoriteButton.className = "favorite-toggle product-favorite"; favoriteButton.type = "button"; favoriteButton.textContent = "♡";
+        favoriteButton.addEventListener("click", async () => {
+            favoriteButton.disabled = true;
+            try {
+                const removing = favoriteButton.getAttribute("aria-pressed") === "true";
+                if (removing) await PriceMatchAPI.removeFavorite(product.product_id); else await PriceMatchAPI.addFavorite(product.product_id);
+                window.pmFavoriteIds?.[removing ? "delete" : "add"](String(product.product_id));
+                favoriteButton.setAttribute("aria-pressed", String(!removing)); favoriteButton.textContent = removing ? "♡" : "♥";
+                favoriteButton.setAttribute("aria-label", window.pmT(removing ? "Add to favorites" : "Remove favorite"));
+            } catch (error) { window.alert(window.pmT(error.message) || window.pmT("Favorite could not be updated. Please try again.")); }
+            finally { favoriteButton.disabled = false; }
+        });
+        document.querySelector(".comparison-product-info")?.appendChild(favoriteButton);
+    }
+    const isFavorite = window.pmFavoriteIds?.has(String(product.product_id)) || false;
+    favoriteButton.setAttribute("aria-label", window.pmT(isFavorite ? "Remove favorite" : "Add to favorites"));
+    favoriteButton.setAttribute("aria-pressed", String(isFavorite));
+    favoriteButton.textContent = isFavorite ? "♥" : "♡";
     loadingState.hidden = true;
     errorState.hidden = true;
     productContent.hidden = false;
@@ -65,21 +89,23 @@ async function loadProduct() {
 
     const productId = new URLSearchParams(window.location.search).get("id");
     if (!productId) {
-        showError("No product was selected. Return to the products page and choose a product.");
+        showError(window.pmT?.("No product was selected. Return to the products page and choose a product.") || "No product was selected. Return to the products page and choose a product.");
         return;
     }
 
     try {
-        const [product, offers] = await Promise.all([
+        const [product, offers, favoriteProducts] = await Promise.all([
             PriceMatchAPI.product(productId),
-            PriceMatchAPI.offers(productId)
+            PriceMatchAPI.offers(productId),
+            PriceMatchAPI.favorites().catch(() => [])
         ]);
+        window.pmFavoriteIds = new Set(favoriteProducts.map(item => String(item.product_id)));
         product.offers = offers;
         product.offer_count = offers.length;
         loadedProduct = product;
         renderProduct(product);
     } catch (error) {
-        showError(error.message);
+        showError(window.pmT?.("We couldn't load this product.") || error.message);
     }
 }
 
@@ -88,3 +114,4 @@ offerSort?.addEventListener("change", () => {
 });
 retryButton?.addEventListener("click", loadProduct);
 loadProduct();
+document.addEventListener("pm:language-change", () => { if (loadedProduct) renderProduct(loadedProduct); });

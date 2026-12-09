@@ -12,6 +12,7 @@ const sortSelect = document.getElementById("sortSelect");
 
 let currentProducts = [];
 let currentTotal = null;
+window.pmFavoriteIds = new Set();
 
 function displayProducts() {
     productGrid.replaceChildren();
@@ -33,8 +34,8 @@ function displayProducts() {
     sortedProducts.forEach(product => productGrid.appendChild(createProductCard(product)));
     emptyState.hidden = currentProducts.length > 0;
     if (resultsCount) resultsCount.textContent = currentTotal !== null
-        ? currentTotal + " products found · showing " + currentProducts.length
-        : currentProducts.length + " products shown";
+        ? currentTotal + (window.pmT?.(" products") || " products") + (window.pmT?.(" found · showing ") || " found · showing ") + currentProducts.length
+        : currentProducts.length + (window.pmT?.(" products shown") || " products shown");
 }
 
 async function loadProducts() {
@@ -45,19 +46,23 @@ async function loadProducts() {
 
     if (searchInput) searchInput.value = query;
     if (resultsTitle) resultsTitle.textContent = query
-        ? 'Results for "' + query + '"'
-        : categoryName || "Products";
+        ? (window.pmT?.("Results for") || "Results for") + ' "' + query + '"'
+        : categoryName || (window.pmT?.("Products") || "Products");
 
     loadingState.hidden = false;
     errorState.hidden = true;
     emptyState.hidden = true;
     productGrid.replaceChildren();
-    if (resultsCount) resultsCount.textContent = "Loading products…";
+    if (resultsCount) resultsCount.textContent = window.pmT?.("Loading products…") || "Loading products…";
 
     try {
         const sort = sortSelect?.value === "low" ? "price_asc" :
             sortSelect?.value === "high" ? "price_desc" : "relevance";
-        const result = await PriceMatchAPI.search({ query, categoryId, limit: 24, offset: 0, sort });
+        const [result, favoriteProducts] = await Promise.all([
+            PriceMatchAPI.search({ query, categoryId, limit: 24, offset: 0, sort }),
+            PriceMatchAPI.favorites().catch(() => [])
+        ]);
+        window.pmFavoriteIds = new Set(favoriteProducts.map(product => String(product.product_id)));
         currentProducts = result.products;
         currentTotal = result.total;
         loadingState.hidden = true;
@@ -65,8 +70,8 @@ async function loadProducts() {
     } catch (error) {
         loadingState.hidden = true;
         errorState.hidden = false;
-        errorMessage.textContent = error.message;
-        if (resultsCount) resultsCount.textContent = "Products could not be loaded";
+        errorMessage.textContent = window.pmT?.("The product service could not be reached.") || error.message;
+        if (resultsCount) resultsCount.textContent = window.pmT?.("Products are temporarily unavailable") || "Products could not be loaded";
     }
 }
 
@@ -84,3 +89,10 @@ sortSelect?.addEventListener("change", displayProducts);
 retryButton?.addEventListener("click", loadProducts);
 
 if (productGrid) loadProducts();
+document.addEventListener("pm:language-change", () => {
+    if (productGrid && currentProducts.length) {
+        const params = new URLSearchParams(window.location.search), query = (params.get("q") || "").trim(), categoryName = (params.get("category_name") || "").trim();
+        if (resultsTitle) resultsTitle.textContent = query ? (window.pmT?.("Results for") || "Results for") + ' "' + query + '"' : categoryName || (window.pmT?.("Products") || "Products");
+        displayProducts();
+    }
+});
