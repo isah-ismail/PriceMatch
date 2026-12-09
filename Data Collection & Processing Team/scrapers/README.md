@@ -802,7 +802,20 @@ show no barcode on their pages. On 2026-12-10 the rest were checked: BeymenBeaut
 TasciYapi, Bellona, LCWHome, OnlineKombi, Vestel and Jysk show none either; Watsons, Koctas, Decathlon and
 Bauhaus refuse plain requests; ToyzzShop and DR build their pages with JavaScript. Sportive shows barcodes,
 but its pages also carry fifty other products' barcodes, so it is left out. Korayspor shows barcodes but its eight
-names match no page. Selçuk Ecza's list page has a barcode column that is not read yet.
+names match no page.
+
+**Selçuk Ecza** (`selcukecza_barcodes.py`). The store's medicine list ("İlaç fiyat ve barkod arama",
+207 pages of 30 rows) has the barcode next to each name; the inflation study's scraper reads that list but
+keeps only the name and the price. The script reads every list page (one a second, about four minutes),
+skips the rows the study leaves out too (a barcode with letters, makers named "... URETILMEYEN"), saves
+the rows in `data/health/clean/selcukecza_pages.json` and writes the spec file again; a name gets the
+barcode when the list has exactly one for it. `url` stays empty: a list page is not the product's page.
+On 2026-12-10: 6,159 rows, and 5,676 of the 5,880 names have a barcode.
+
+```
+python scrapers/selcukecza_barcodes.py              # read the list, then write the spec file
+python scrapers/selcukecza_barcodes.py --apply-only # no requests: only write the spec file
+```
 
 ## Shared code
 

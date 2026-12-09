@@ -258,7 +258,7 @@ Written by `scrapers/health_specs.py` from the inflation study's daily files onl
 | `retailer_product_id` | The name as a link-style slug. One per name |
 | `brand` | A known lens, medical aid or pharmacy brand; lens brands also later in the name (`1 Day Acuvue Moist` -> `Acuvue`). Empty for medicines and glasses frames |
 | `size`, `amount`, `base_unit` | From the name. For medicines this is the dose (`2 MG` -> `0.002 g`), not the pack |
-| `barcode`, `url` | LensMarket, LensOptik, LensOptikal, Lensci, Baymedikal, GozumOptik: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages); `url` is that page. Few lens names get one: a lens page has many strengths and one barcode. Empty at the other stores |
+| `barcode`, `url` | LensMarket, LensOptik, LensOptikal, Lensci, Baymedikal, GozumOptik: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages); `url` is that page. Few lens names get one: a lens page has many strengths and one barcode. SelcukEcza: the barcode from the store's medicine list, read by `scrapers/selcukecza_barcodes.py` (`url` stays empty). Empty at the other stores |
 | `category`, `image_url` | Always empty: the daily files do not have them |
 
 Raw daily files (`data/health/raw/`): copied unchanged from `InflationItems/Datas/06_Health/<Store>/` by

@@ -364,7 +364,8 @@ def save(category, retailer, rows, latest_rows):
             row["tuik_code"] = latest_rows[row["name"]]["tuik"]
         if row["name"] in from_pages:
             row["barcode"], link = from_pages[row["name"]]
-            row["url"] = row.get("url") or link
+            if "#" not in link:  # a row of a list page (selcukecza_barcodes.py) is no product link
+                row["url"] = row.get("url") or link
         for field in grocery.GROCERY_FIELDS:
             row.setdefault(field, "")
     return path, grocery.write_specs(path, rows)
