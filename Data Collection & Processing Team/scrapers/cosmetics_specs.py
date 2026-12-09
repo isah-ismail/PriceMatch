@@ -173,7 +173,8 @@ def slug(name):
 
 # A store's own number or code at the end of a link: "...-yagi-400-ml-16605", "...-p2032",
 # "...-urun606", "...-27diw015i26", "...-000000000001000585".
-URL_ID_RE = re.compile(r"-(?:p|urun)?\d+$|-[a-z0-9]*\d[a-z0-9]*$")
+URL_ID_RE = re.compile(r"-(?:p-|p|urun)?\d+$|-[a-z0-9]*\d[a-z0-9]*$")
+MAX_NAMES_PER_BARCODE = 10  # more names than this on one barcode: not a real barcode (page_barcodes)
 
 
 def url_slugs(url, exact_only=False):
@@ -221,7 +222,11 @@ def page_barcodes(category, retailer, names):
             hits = {unique[k] for k in url_slugs(url) if k in unique}
         if len(hits) == 1:
             found[hits.pop()].setdefault(page["barcode"], url)
-    return {name: next(iter(codes.items())) for name, codes in found.items() if len(codes) == 1}
+    result = {name: next(iter(codes.items())) for name, codes in found.items() if len(codes) == 1}
+    # A barcode on many names is the store's own placeholder (Sanat Yapı puts one code on all 76
+    # colours of a paint), not a product's barcode. Renamed products share one with 2-7 names.
+    per_code = Counter(code for code, _ in result.values())
+    return {name: hit for name, hit in result.items() if per_code[hit[0]] <= MAX_NAMES_PER_BARCODE}
 
 
 def starts(name, n):

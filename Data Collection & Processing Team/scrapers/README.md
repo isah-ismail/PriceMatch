@@ -719,13 +719,13 @@ On 2026-12-04:
 ## Barcodes from product pages (`store_barcodes.py`)
 
 The daily files of the cosmetics, hardware, home goods, hobby and health stores have no barcode, so a
-product could only be matched across stores by its name. Nineteen of these stores show the barcode on
+product could only be matched across stores by its name. Twenty-six of these stores show the barcode on
 their product pages, and `store_barcodes.py` reads it from there:
 
 | Category | Stores |
 |---|---|
-| Cosmetics | Dermoeczanem, Dermomarket, Eveshop, GoldenRose, Kozmela, LOccitane |
-| Hardware and DIY | Ereyon, Hausmart, Yapimaks |
+| Cosmetics | Dermoeczanem, Dermomarket, Eveshop, GoldenRose, Kozmela, LOccitane, Gratis, Pazarium |
+| Hardware and DIY | Ereyon, Hausmart, Yapimaks, Nalburcuk, Nalburadam, SanatYapi, Yapiyoz, LoyaMakina |
 | Home goods | Karaca, MediaMarkt |
 | Hobby | ZuhalMuzik, Kitapyurdu |
 | Health | LensMarket, LensOptik, LensOptikal, Lensci, Baymedikal, GozumOptik |
@@ -736,15 +736,18 @@ their product pages, and `store_barcodes.py` reads it from there:
 2. **Pages.** Each product page is opened once, one page a second (Eveshop: one every two seconds,
    it stopped answering at one a second), and saved in `data/<category>/clean/<store>_pages.json`:
    the page's barcode, its name (JSON-LD `Product`) and its heading. The barcode is the JSON-LD
-   `gtin`/`gtin13`, Shopify's `barcode`, a `Barkod` line, `ean` or `isbn`. A page with two or more
+   `gtin`/`gtin13`, a microdata `itemprop="gtin"`, Shopify's `barcode`, Gratis' `eanUpc`, a `Barkod` line,
+   `ean` or `isbn`. A page with two or more
    different valid barcodes (colour or strength variants) gives none. A barcode must pass
    `clean.barcode()` (check digit, no in-store range). The script is resumable: it saves every 100
    pages, skips saved pages on the next run and stops a store after five failed pages in a row.
 3. **Matching** (`cosmetics_specs.page_barcodes()`, run when the spec file is written). A page goes to
    the spec name whose slug equals the page's link slug, its name or its heading; only if none fits,
-   the link without the store's id at its end (`-p12345`). Kozmela names also match without their
+   the link without the store's id at its end (`-p12345`, `-p-12345`). Kozmela names also match without their
    ` - <brand>` end. A slug two names share, a page that fits two names, and a name two pages give
-   different barcodes are left out: no guessing. The matched page also fills `url`.
+   different barcodes are left out: no guessing. A barcode that ends up on more than ten names of a store
+   is dropped too: it is the store's placeholder, not the product's (Sanat Yapı shows one code on all 76
+   colours of a paint). The matched page also fills `url`.
 
 ```
 python scrapers/store_barcodes.py --all              # links (first time), pages, then the spec files
@@ -783,10 +786,22 @@ pages show one barcode for many strengths, so they give few. A few barcodes belo
 one product renamed (`Bialetti Moka Express 4 Cup`, `Bialetti Moka Pot Express 4 Cup`), sometimes a page
 shared by colours (Hausmart's sinks), so check the name before accepting a cross-store match.
 
+Added on 2026-12-10 (Gratis and Nalburcuk still being fetched):
+
+| Store | Pages | With a barcode | Priced products | With a barcode |
+|---|---:|---:|---:|---:|
+| Pazarium | 515 | 515 | 442 | 353 |
+| Nalburadam | 1,880 | 1,813 | 2,297 | 1,525 |
+| SanatYapi | 1,500 | 706 | 1,502 | 587 |
+| Yapiyoz | 784 | 615 | 673 | 483 |
+| LoyaMakina | 1,181 | 317 | 1,605 | 316 |
+
 The other stores of these categories were checked on 2026-12-08: Flormar, Rossmann, Afeks, HanCivata,
 Nalburtek, Chakra, EnglishHome, Ikea, Istikbal, MadameCoco, Tchibo, Vivense, Avansas, Medikalcim and Poylin
-show no barcode on their pages. Twenty-two (Gratis, Watsons, Bauhaus, Koctas, DR's site, Decathlon, ...)
-gave no product page to a plain request and are not checked yet. Korayspor shows barcodes but its eight
+show no barcode on their pages. On 2026-12-10 the rest were checked: BeymenBeauty, Avon, FiltasYapi,
+TasciYapi, Bellona, LCWHome, OnlineKombi, Vestel and Jysk show none either; Watsons, Koctas, Decathlon and
+Bauhaus refuse plain requests; ToyzzShop and DR build their pages with JavaScript. Sportive shows barcodes,
+but its pages also carry fifty other products' barcodes, so it is left out. Korayspor shows barcodes but its eight
 names match no page. Selçuk Ecza's list page has a barcode column that is not read yet.
 
 ## Shared code

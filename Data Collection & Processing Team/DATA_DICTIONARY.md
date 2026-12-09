@@ -167,7 +167,7 @@ Where they differ from the grocery files:
 | `retailer_product_id` | The daily files have no id: the name as a link-style slug (`nivea-krem-100-ml`). One per name |
 | `brand` | Read from the start of the name (the first words that begin names at two or more cosmetics stores, see `scrapers/README.md`). Empty when no brand is found; Eveshop names often leave it out. Kozmela: the brand its names end with (`... 50ml - Nivea`). Golden Rose, Flormar, L'Occitane, Avon: the store's own brand |
 | `url` | Flormar: the daily file's link. Dermoeczanem, Dermomarket, Eveshop, GoldenRose, Kozmela, LOccitane: the product page a barcode came from. Empty otherwise |
-| `barcode` | Dermoeczanem, Dermomarket, Eveshop, GoldenRose, Kozmela, LOccitane: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages). Empty at the other stores, and for names no page matched |
+| `barcode` | Dermoeczanem, Dermomarket, Eveshop, GoldenRose, Kozmela, LOccitane, Pazarium: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages). Empty at the other stores (Gratis follows when its pages are fetched), and for names no page matched |
 | `category`, `image_url` | Always empty: the daily files do not have them |
 | `attributes` | `{"source": "inflation study daily files"}` |
 | `first_seen` / `last_seen` | First and last daily file that listed the name |
@@ -192,7 +192,7 @@ from the inflation study's daily files only (no requests); prices by `price_matc
 | `brand` | Read from the start of the name, learned from these fifteen stores (see `scrapers/README.md`). Empty when no brand is found |
 | `name` | TasciYapi's names with broken Turkish letters (files of 2026-03 to 06: `KÄ±rmÄ±zÄ±`) are repaired (`Kırmızı`) |
 | `quality_status` | `exclude` for a name cut into unreadable bytes (`not_a_product: unreadable name`, one Hausmart name) |
-| `barcode`, `url` | Ereyon, Hausmart: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages); `url` is that page. Empty at the other stores (Yapimaks follows when its pages are fetched) |
+| `barcode`, `url` | Ereyon, Hausmart, Nalburadam, SanatYapi, Yapiyoz, LoyaMakina: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages); `url` is that page. Empty at the other stores (Yapimaks and Nalburcuk follow when their pages are fetched) |
 | `category`, `image_url` | Always empty: the daily files do not have them |
 | `price` (price files) | `1.130,10`, `2.200,00TL` and `255,00 TL` are read as `1130.1`, `2200.0`, `255.0`. `0,00 TL` and `N/A` get no row |
 

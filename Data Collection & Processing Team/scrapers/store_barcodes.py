@@ -71,6 +71,13 @@ STORES = {
     "Lensci": ("https://www.lensci.com/sitemap.xml", None, True),
     "Baymedikal": ("https://www.baymedikal.com/sitemap.xml", "sitemap/products/", True),
     "GozumOptik": ("https://www.gozumoptiklens.com/sitemap.xml", None, False),
+    "Gratis": ("https://www.gratis.com/sitemap.xml", "Product-tr", False),
+    "Pazarium": ("https://www.pazarium.com.tr/sitemap.xml", "sitemap/product", False),
+    "Nalburcuk": ("https://www.nalburcuk.com/sitemap.xml", "sitemap_product", False),
+    "Nalburadam": ("https://www.nalburadam.com/sitemap.xml", "sitemap_product", False),
+    "SanatYapi": ("https://www.sanatyapionline.com/sitemap.xml", "sitemap_product", False),
+    "Yapiyoz": ("https://www.yapiyoz.net/sitemap.xml", "sitemap_product", False),
+    "LoyaMakina": ("https://www.loyamakina.com/sitemap.xml", "sitemap/product", False),
 }
 CATEGORIES = [cosmetics_specs.COSMETICS, construction_specs.CONSTRUCTION, homegoods_specs.HOMEGOODS,
               hobby_specs.HOBBY, health_specs.HEALTH]
@@ -82,6 +89,8 @@ BARCODE_RES = [
     re.compile(r"Barkod(?:[\s:]|<[^>]*>|&nbsp;)*(\d{8,14})", re.IGNORECASE),        # the page's spec list
     re.compile(r'"ean\d*"\s*:\s*"?(\d{8,14})', re.IGNORECASE),                     # MediaMarkt
     re.compile(r'"isbn"\s*:\s*"?(\d{13})', re.IGNORECASE),                         # Kitapyurdu's books
+    re.compile(r"""itemprop=["']gtin\d*["']\s+content=["'](\d{8,14})""", re.IGNORECASE),  # microdata (Nalburcuk)
+    re.compile(r'eanUpc\\?"[^{}]{0,200}?\\?"value\\?"\s*:\s*\\?"(\d{8,14})'),     # Gratis' product record
 ]
 LD_JSON_RE = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.IGNORECASE | re.DOTALL)
 H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
