@@ -1,29 +1,3 @@
-"""
-Supervised machine-learning matcher, trained on the team's manual comparisons.
-
-What it does
-    1. Reads every manually labelled comparison file: phones, cosmetics
-       (Yake), dorms and cars. Iftikhar's new cosmetics set is kept apart as
-       an independent check and is never used for training or design.
-    2. Turns each pair into numbers ("features"): how similar the two names
-       are, and whether sizes, numbers, model codes, variant words and
-       supplied attributes agree or conflict.
-    3. Splits the pairs into a training part and a test part so that no
-       listing appears in both (no leakage).
-    4. Trains Logistic Regression and Random Forest on the training part,
-       tuning their settings and the decision threshold with cross-validation
-       on the training part only.
-    5. Scores the models, the models with the conflict check, and the
-       rule-based methods on the same untouched test pairs, per category.
-    6. Saves the best model so it can score new pairs.
-
-Labels: "same" is a match; "different" and "comparable" are not; "unsure" is
-left out. Prices and the manual reason are never used as inputs.
-
-Run
-    python train_model.py                       train, evaluate, save
-    python train_model.py --predict "name A" "name B" --category cosmetics
-"""
 
 import argparse
 import json
@@ -61,11 +35,7 @@ SUPPLIED = ("occupancy", "room_type", "year", "version", "size")
 MODEL_CODE = re.compile(r"\b(?=[A-Z0-9/-]*\d)(?=[A-Z0-9/-]*[A-Z])[A-Z0-9][A-Z0-9/-]{4,}\b")
 QUANTITY = re.compile(r"^\d+(?:[.,]\d+)?[A-Z]{0,4}$")
 
-# Variant words, from the phone rules (Pro / Pro Max / Plus) and the cosmetics
-# issues Yake documented (EDT vs EDP, shampoo vs conditioner). For phones any
-# difference counts. For cosmetics a group only conflicts when both names name
-# a member and they differ, because shops often leave descriptive words out
-# ("Dove Krem Stick Deodorant" vs "Dove Deo Stick" is the same product).
+
 PHONE_VARIANTS = {"pro", "max", "plus", "mini", "air", "duo", "ultra", "fold", "flip"}
 COSMETIC_VARIANT_GROUPS = {
     "concentration": {"edt", "edp", "edc"},
@@ -86,7 +56,6 @@ CONFLICT_CHECKS = {
 }
 
 
-# ---------------------------------------------------------------- data
 
 def read_table(path):
     if path.suffix == ".xlsx":
@@ -155,7 +124,6 @@ def load_all_pairs():
     return pairs, counts
 
 
-# ---------------------------------------------------------------- features
 
 def clean(name, category):
     if category == "phones":
@@ -284,7 +252,6 @@ def fit_tfidf(pairs):
     return TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), sublinear_tf=True).fit(names)
 
 
-# ---------------------------------------------------------------- split
 
 def listing_keys(pairs):
     a = [(c, s, clean(n, c)) for c, s, n in zip(pairs["category"], pairs["shop_a"], pairs["name_a"])]
@@ -311,14 +278,7 @@ def connected_groups(keys_a, keys_b):
 
 
 def split_category(pairs, rng):
-    """
-    Returns 'train', 'test' or 'dropped' for each pair of one category.
-
-    Normally whole groups of connected pairs go to one side. When one group
-    holds most pairs (the dorm rooms are compared with each other many
-    times), listings are assigned instead and pairs that would join a
-    training listing with a test listing are dropped.
-    """
+   
     keys_a, keys_b = listing_keys(pairs)
     groups = connected_groups(keys_a, keys_b)
     sizes = np.bincount(groups)
@@ -363,7 +323,6 @@ def make_split(pairs):
     return split
 
 
-# ---------------------------------------------------------------- models
 
 def train_models(features, labels, groups):
     """Tune each model with group cross-validation on the training part only."""
@@ -406,7 +365,6 @@ def best_threshold(labels, probabilities):
     return best
 
 
-# ---------------------------------------------------------------- baselines
 
 def phone_rule_decisions(pairs):
     """The existing iPhone Hybrid rule, which needs the cleaned shop listings."""
@@ -473,7 +431,6 @@ def all_predictions(pairs, features, models):
     return predictions, probabilities
 
 
-# ---------------------------------------------------------------- scoring
 
 def scores(truth, predicted):
     truth, predicted = np.asarray(truth, bool), np.asarray(predicted, bool)
@@ -513,7 +470,6 @@ def prediction_detail(pairs, features, predictions, probabilities):
     return detail
 
 
-# ---------------------------------------------------------------- run
 
 COLUMNS = ["pairs", "matches", "TP", "FP", "FN", "TN", "precision", "recall", "F1", "accuracy"]
 

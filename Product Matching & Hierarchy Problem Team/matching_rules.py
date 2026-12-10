@@ -1,4 +1,3 @@
-"""Shared matching rules for Beymen and Pozitif iPhones."""
 
 import re
 import unicodedata

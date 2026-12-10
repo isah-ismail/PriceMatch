@@ -1,14 +1,5 @@
 # Product Matching — Week 4 and 5 Report
 
-**Team 2, Product Matching.** Matching algorithm: Iftikhar. Matching evaluation: Poyraz.
-**Date:** 29 November 2026, updated 30 November 2026
-**Branch:** `iftikhar/week4-5-matching` (not yet pushed or merged)
-
-This report covers the work done on 29 and 30 November 2026 for the Week 4 and Week 5 tasks, including the supervised machine-learning model. Every number below comes from a script in this folder that anyone can rerun; the command is given each time.
-
-**30 November update:** the supermarket set (250 Migros–Çağrı pairs) was added as a fifth category, "food", and the model was retrained (version `ml-week5-v3`). The summary table in section 1 and the new section 1.1 are the current results. Sections 3.4–3.6 describe the 29 November version (`v2`, without food); they are kept because they document the error analysis and the before-and-after step. Those results are saved in `data/results/ml/v2_without_food/`.
-
----
 
 ## 1. Summary
 
@@ -22,9 +13,6 @@ This report covers the work done on 29 and 30 November 2026 for the Week 4 and W
 | Uncertain pairs kept unconfirmed | **Done**: "review" pairs are never confirmed, not even by the model |
 | Documentation of invocation and outputs | **Done** (`readme`) |
 | Iftikhar's 250 cosmetics comparisons | **Pairs prepared; labelling still to do** |
-| Threshold sweep and performance update (Poyraz's tasks) | Partly covered by the results below; to agree with Poyraz |
-| Database and website integration | Fatima's database uses this folder's Week 3 matcher output (49 canonical iPhone groups, 155 pending reviews). A repeatable import of new matching runs is still to agree with her |
-| Supermarket (food) set | **Added 30 November**: 250 Migros–Çağrı pairs, now part of training and testing |
 
 **Current result (v3, 30 November)** on 283 held-out test pairs (99 true matches), where no listing appears in both training and test. Command: `python train_model.py`.
 

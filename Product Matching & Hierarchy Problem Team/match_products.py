@@ -253,6 +253,9 @@ def main():
                 ),
             })
 
+    for row in confirmed + reviews:
+        row["ml_model_version"] = model["version"] if model else ""
+
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
 
@@ -267,7 +270,7 @@ def main():
         "beymen_price_source", "pozitif_price_source",
         "beymen_observed_at", "pozitif_observed_at",
         "best_price", "best_price_shop", "price_difference",
-        "price_status", "decision_method", "reason", "ml_probability",
+        "price_status", "decision_method", "reason", "ml_probability", "ml_model_version",
         "algorithm_version",
     ]
     save_rows(
@@ -279,7 +282,7 @@ def main():
         [
             "beymen_listing_id", "pozitif_listing_id",
             "beymen_name", "pozitif_name",
-            "decision", "decision_method", "reason", "ml_probability",
+            "decision", "decision_method", "reason", "ml_probability", "ml_model_version",
             "algorithm_version",
         ],
     )
