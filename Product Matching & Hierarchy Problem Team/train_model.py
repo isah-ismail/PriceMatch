@@ -1,29 +1,4 @@
-"""
-Supervised machine-learning matcher, trained on the team's manual comparisons.
 
-What it does
-    1. Reads every manually labelled comparison file: phones, cosmetics
-       (Yake), dorms and cars. Iftikhar's new cosmetics set is kept apart as
-       an independent check and is never used for training or design.
-    2. Turns each pair into numbers ("features"): how similar the two names
-       are, and whether sizes, numbers, model codes, variant words and
-       supplied attributes agree or conflict.
-    3. Splits the pairs into a training part and a test part so that no
-       listing appears in both (no leakage).
-    4. Trains Logistic Regression and Random Forest on the training part,
-       tuning their settings and the decision threshold with cross-validation
-       on the training part only.
-    5. Scores the models, the models with the conflict check, and the
-       rule-based methods on the same untouched test pairs, per category.
-    6. Saves the best model so it can score new pairs.
-
-Labels: "same" is a match; "different" and "comparable" are not; "unsure" is
-left out. Prices and the manual reason are never used as inputs.
-
-Run
-    python train_model.py                       train, evaluate, save
-    python train_model.py --predict "name A" "name B" --category cosmetics
-"""
 
 import argparse
 import json
