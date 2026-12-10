@@ -786,12 +786,13 @@ pages show one barcode for many strengths, so they give few. A few barcodes belo
 one product renamed (`Bialetti Moka Express 4 Cup`, `Bialetti Moka Pot Express 4 Cup`), sometimes a page
 shared by colours (Hausmart's sinks), so check the name before accepting a cross-store match.
 
-Added on 2026-12-10 (Nalburcuk still being fetched):
+Added on 2026-12-10:
 
 | Store | Pages | With a barcode | Priced products | With a barcode |
 |---|---:|---:|---:|---:|
 | Gratis | 9,928 | 8,771 | 13,680 | 8,643 |
 | Pazarium | 515 | 515 | 442 | 353 |
+| Nalburcuk | 16,962 | 13,795 | 19,040 | 13,716 |
 | Nalburadam | 1,880 | 1,813 | 2,297 | 1,525 |
 | SanatYapi | 1,500 | 706 | 1,502 | 587 |
 | Yapiyoz | 784 | 615 | 673 | 483 |
