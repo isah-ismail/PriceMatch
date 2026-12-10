@@ -16,7 +16,7 @@ The API has no RAM or processor, so those stay empty.
 Join key: retailer_product_id == `id` in
 Datas/08_Communication/Samsung/samsung_YYYY-MM-DD.csv (Samsung's modelCode).
 
-Output: data/clean/samsung_specs.csv (cleaned by clean.py on save)
+Output: data/tech/clean/samsung_specs.csv (cleaned by clean_tech.py on save)
 """
 
 import logging

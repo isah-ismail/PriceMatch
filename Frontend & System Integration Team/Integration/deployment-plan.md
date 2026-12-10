@@ -40,3 +40,23 @@ Retain the prior compatible application artifact and document restore procedures
 The current migration runner provides ordered transactional application, not a complete deployment or rollback system. Concurrent migration execution, locking and environment-specific database selection require separate review.
 
 Week 1 deliverable: an agreed decision list and proposed runbook, not a deployed service.
+
+---
+
+## Week 5 Live Server Topology & Deployment Status (03 Dec 2026)
+
+Following Team 03 & Team 04 infrastructure updates (29–30 Nov 2026), the deployment architecture spans four university/project servers:
+
+| Server | Role & Services | Active Status | Open Integration / Ops Dependency |
+| :--- | :--- | :--- | :--- |
+| **`195`** (`87.248.157.195`) | Primary PostgreSQL 16 (`enf`, `pricematch` schema), Migrations `003`–`021`, Planned FastAPI host | Database deployed (`20` tables, `18` views, `mv_combined_latest_prices`) | **Blocker (DEF-09):** SSH tunneling disabled & external port/reverse proxy for FastAPI pending **Ata Özyeğin** (referred by Uraz 30 Nov). |
+| **`119`** (`87.248.157.119`) | Twice-daily automated ingestion (`systemd` + `flock`, 02:30 & 09:30 TR), Cat `02,06,09–12` | Automated ingestion verified green (30 Nov); Frontend `api.js` currently targets `119:8000` | Align FastAPI deployed host (`119` vs `195`) with `frontend/js/api.js` and configure automated MV refresh cron (**Alp**). |
+| **`201`** | Distributed inflation data node (Cat `05`, `13` — 477k raw rows) | Connected to `195` via `postgres_fdw` (Migration 017) | Read-only FDW federation operational. |
+| **`88`** | Distributed inflation data node (Cat `07`, `08` — 165k raw rows) | Connected to `195` via `postgres_fdw` (Migration 017) | Read-only FDW federation operational. |
+| **`87.248.157.147:8001`** | Live UI deployment preview noted in root `README.md` | Reachable UI preview | Sync with merged `main` build once PR #16, `backend/shared-db-schema`, and `week4/frontend-api-integration` land. |
+
+### Week 5 Release & Verification Gate
+1. **Infrastructure Gate (`Ata Özyeğin` & `Alp`):** Enable SSH tunnel on `195` for Yake, configure FastAPI reverse proxy / firewall port, and enable `mv_combined_latest_prices` auto-refresh cron.
+2. **Code Integration Gate (`DEF-10`):** Merge in order: PR #16 (`fatima/database-integration`) ➔ `backend/shared-db-schema` (`v0.5.0`) ➔ `week4/frontend-api-integration` (updating `PRICE_MATCH_API_BASE`).
+3. **Automated Smoke Verification:** Execute `python "Frontend & System Integration Team/Integration/smoke_test.py" --url http://<DEPLOYED_API_URL> --v05` and confirm `GET /health`, `/api/v1/products`, `/api/v1/financial/services`, and `/api/v1/inflation/catalog` return HTTP 200.
+4. **Hardening Checks:** Confirm PostgreSQL service auto-starts on reboot and verify backup restoration on a non-production target (`DATABASE_STATUS.md`).

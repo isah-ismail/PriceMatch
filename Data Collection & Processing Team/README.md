@@ -5,7 +5,22 @@ collects product details for the MVP stores, cleans them, and joins them to the 
 prices so the other teams get one file per store and day: what the product is, where to
 buy it and what it costs.
 
-MVP stores: **Beymen** and **Pozitif**, plus **Samsung**. Grocery stores come after the MVP.
+MVP stores: **Beymen** and **Pozitif**, plus **Samsung**, **Vatan**, **Xiaomi**, **Huawei** and **D&R**.
+Grocery stores: **Marketzade**, **Hakmar**, **Sarıyer**, **HappyCenter**, **A101**, **Migros**,
+**Macrocenter**, **Mopaş**, **Şehzade**, **Başdaş**, **Gürmar** and **Çağrı** (in `data/grocery/`).
+Cosmetics stores: **Gratis**, **Watsons**, **Rossmann**, **Eveshop**, **Dermomarket**, **Dermoeczanem**, **Kozmela**,
+**BeymenBeauty**, **Golden Rose**, **Flormar**, **L'Occitane**, **Pazarium** and **Avon** (in `data/cosmetics/`).
+Hardware and DIY stores (yapı market): **Bauhaus**, **Koçtaş**, **Nalburcuk**, **Afeks**, **Yapimaks**, **Nalburtek**,
+**Nalburadam**, **SanatYapi**, **LoyaMakina**, **TasciYapi**, **Ereyon**, **HanCivata**, **Yapıyoz**, **FiltaşYapı** and
+**Hausmart** (in `data/construction/`).
+Home goods stores (ev eşyası): **Bellona**, **Chakra**, **English Home**, **IKEA**, **İstikbal**, **Karaca**, **LCW Home**,
+**Madame Coco**, **MediaMarkt**, **OnlineKombi**, **Tchibo**, **Vestel**, **Vivense** and **Jysk** (in `data/homegoods/`).
+Hobby stores (books, stationery, toys, music, sports): **D&R**, **Toyzz Shop**, **Zuhal Müzik**, **Decathlon**,
+**Kitapyurdu**, **Sportive**, **Avansas** and **Korayspor** (in `data/hobby/`).
+Health product stores (lenses, medicines, medical aids, glasses): **LensMarket**, **LensOptik**, **LensOptikal**,
+**Lensci**, **Selçuk Ecza**, **Medikalcim**, **Baymedikal**, **Poylin** and **Gözüm Optik** (in `data/health/`).
+Pet product stores: **Petlebi**, **Petzzshop**, **Petchef** and **TemizMama** (in `data/pet/`). Petlebi and Petzzshop sell the
+same brands, so their products are matched by `barcode`.
 
 ## How the data flows
 
@@ -14,7 +29,7 @@ MVP stores: **Beymen** and **Pozitif**, plus **Samsung**. Grocery stores come af
  (one file per store and day)                    (what each product is)
           │                                                │
           ▼                                                ▼
-     data/raw/                                       data/clean/
+   data/tech/raw/                                  data/tech/clean/
  beymen_2026-11-06.csv                           beymen_specs.csv
    UrunID 1865279, 109277.32 TL                    listing_id BEYMEN-1865279
           │                                         model_code MG8H4TU/A, 256 GB, ...
@@ -23,7 +38,7 @@ MVP stores: **Beymen** and **Pozitif**, plus **Samsung**. Grocery stores come af
                      joins on the store's product id
                                   │
                                   ▼
-                            data/prices/
+                          data/tech/prices/
                   beymen_prices_2026-11-06.csv
           listing_id, price, currency, name, brand, model_code, url
 ```
@@ -39,17 +54,53 @@ collect the product details once per product and the price builder joins the two
 scrapers/            spec scrapers and their shared code (see scrapers/README.md)
   pozitif_specs.py   Pozitif's public product API
   samsung_specs.py   Samsung's public product API
+  vatan_specs.py     no requests: reads the names and codes in the inflation study's daily files
+  xiaomi_specs.py    no requests: reads the names in the inflation study's daily files
+  huawei_specs.py    the study's daily files + Huawei's catalogue API and public spec pages (model, screen, RAM, storage)
+  dr_specs.py        the study's daily files + D&R's category and product pages (barcode, colour, spec list)
+  marketzade_specs.py  grocery: Marketzade's public WooCommerce API
+  hakmar_specs.py    grocery: Hakmar's sitemap and product pages
+  sariyer_specs.py   grocery: Sarıyer's category listings and product pages (GTIN, manufacturer)
+  happycenter_specs.py  grocery: HappyCenter's aisle pages and product pages (brand)
+  a101_specs.py      grocery: A101's product API (barcodes in the listing)
+  migros_specs.py    grocery: Migros's product API + product details (barcode, ingredients)
+  macrocenter_specs.py  grocery: Macrocenter, same API as Migros
+  migros_platform.py the Migros group's API, shared by migros_specs.py and macrocenter_specs.py
+  mopas_specs.py     grocery: Mopaş's category pages and product pages (barcode, brand)
+  sehzade_specs.py   grocery: Şehzade's category pages and product pages (barcode, full name)
+  basdas_specs.py    grocery: Başdaş's sitemap and product pages (barcode, brand)
+  gurmar_specs.py    grocery: Gürmar, same shop software as Hakmar (sitemap and product pages)
+  cagri_specs.py     grocery: Çağrı's product API (category, brand, barcode from image names)
+  grocery.py         grocery columns, product-page loop, merge-and-save
+  cosmetics_specs.py cosmetics: no requests; the 13 cosmetics stores from the study's daily files
+  construction_specs.py hardware/DIY: no requests; the 15 yapı market stores, same way as cosmetics
+  homegoods_specs.py home goods: no requests; the 14 ev eşyası stores, same way as cosmetics
+  hobby_specs.py     hobby: no requests; the 8 book, stationery, toy and sports stores, same way
+  health_specs.py    health: no requests; the 9 lens, pharmacy, medical aid and optician stores, same way
+  pet.py             pet: shared code (brand, animal, size, spec file) of the four pet store scrapers
+  petlebi_specs.py, petzzshop_specs.py, petchef_specs.py, temizmama_specs.py   pet: no requests; the study's daily files
+  pet_barcodes.py, petzzshop_barcodes.py   pet: barcode and image from the product pages of Petlebi and Petzzshop (requests)
   beymen_specs.py    no requests: reads the names in the inflation study's daily files
   common.py          columns, merge-and-save, paths
-  clean.py           cleaning rules, applied every time a spec file is saved
+  clean.py           shared cleaning rules (barcode, listing_id, not-a-product); re-cleans every file
+  clean_tech.py      tech cleaning rules, applied every time a tech spec file is saved
+  clean_grocery.py   grocery cleaning rules (pack size, brand), applied on every grocery save
   name_parser.py     storage, RAM, screen, colour, model code and brand from a name
   brands.py          one spelling per brand (brand_spelling.json)
 price_match/
-  build_price_sample.py   data/raw + data/clean -> data/prices
-data/
-  raw/               daily price files copied unchanged from the inflation study
-  clean/             cleaned spec files, one per store
-  prices/            price files: one per store and day
+  build_price_sample.py   data/<category>/raw + data/<category>/clean -> data/<category>/prices
+data/                one folder per store category
+  tech/              Beymen, Pozitif, Samsung, Vatan, Xiaomi, Huawei, D&R
+    raw/             daily price files copied unchanged from the inflation study
+    clean/           cleaned spec files, one per store
+    prices/          price files: one per store and day
+  grocery/           Marketzade, Hakmar, Sarıyer, HappyCenter, A101, Migros, Macrocenter, Mopaş, Şehzade, Başdaş, Gürmar, Çağrı (same three folders)
+  cosmetics/         Gratis, Watsons, Rossmann, Eveshop, Dermomarket, Dermoeczanem, Kozmela, BeymenBeauty, Golden Rose, Flormar, L'Occitane, Pazarium, Avon (same three folders, grocery columns)
+  construction/      Bauhaus, Koçtaş, Nalburcuk, Afeks, Yapimaks, Nalburtek, Nalburadam, SanatYapi, LoyaMakina, TasciYapi, Ereyon, HanCivata, Yapıyoz, FiltaşYapı, Hausmart (same three folders, grocery columns)
+  homegoods/         Bellona, Chakra, English Home, IKEA, İstikbal, Karaca, LCW Home, Madame Coco, MediaMarkt, OnlineKombi, Tchibo, Vestel, Vivense, Jysk (same three folders, grocery columns)
+  hobby/             D&R, Toyzz Shop, Zuhal Müzik, Decathlon, Kitapyurdu, Sportive, Avansas, Korayspor (same three folders, grocery columns)
+  health/            LensMarket, LensOptik, LensOptikal, Lensci, Selçuk Ecza, Medikalcim, Baymedikal, Poylin, Gözüm Optik (same three folders, grocery columns)
+  pet/               Petlebi, Petzzshop, Petchef, TemizMama (same three folders; adds `animal`, `barcode` and `image_url`)
 DATA_DICTIONARY.md   every column of every file
 ```
 
@@ -78,15 +129,40 @@ From the repository root:
 python scrapers/pozitif_specs.py            # ~15 requests, ~1 min
 python scrapers/samsung_specs.py            # 21 requests, ~1 min
 python scrapers/beymen_specs.py             # no requests; reads every Beymen daily file
+python scrapers/vatan_specs.py              # no requests; reads every Vatan daily file since 2026-11-01
+python scrapers/xiaomi_specs.py             # no requests; reads every Xiaomi daily file since 2026-11-02
+python scrapers/huawei_specs.py             # ~125 requests the first time (~3 min), ~7 after; reads Huawei daily files since 2026-09-28
+python scrapers/dr_specs.py                 # ~2,500 product pages the first time (~1 h), then ~70 + new products; reads D&R daily files since 2026-05-31
+python scrapers/marketzade_specs.py         # grocery; ~29 requests, ~1 min
+python scrapers/hakmar_specs.py             # grocery; 1 request + one per new product (first run ~1,200, ~40 min)
+python scrapers/sariyer_specs.py            # grocery; ~350 requests + one per new product (first run ~6,300, ~2.5 h)
+python scrapers/happycenter_specs.py        # grocery; ~900 requests + one per new product (first run ~5,900, ~1 h)
+python scrapers/a101_specs.py               # grocery; ~17 requests, ~1 min
+python scrapers/migros_specs.py             # grocery; ~130 requests + one per new product (first run ~6,500, ~2 h)
+python scrapers/macrocenter_specs.py        # grocery; ~130 requests + one per new product (first run ~5,900, ~2 h)
+python scrapers/mopas_specs.py              # grocery; ~440 requests + one per new product (first run ~5,350, ~2 h)
+python scrapers/sehzade_specs.py            # grocery; ~500 requests + one per new product (first run ~9,100, ~3.5 h)
+python scrapers/basdas_specs.py             # grocery; ~3 requests + one per new product (first run ~6,100, ~2.4 h)
+python scrapers/gurmar_specs.py             # grocery; 1 request + one per new product (first run ~3,300, ~1.2 h)
+python scrapers/cagri_specs.py              # grocery; ~1,100 requests, ~20 min
+python scrapers/cosmetics_specs.py          # cosmetics; no requests; reads every daily file of the 13 stores, copies the latest to data/cosmetics/raw/
+python scrapers/construction_specs.py       # hardware/DIY; no requests; the 15 stores' daily files, copies the latest to data/construction/raw/
+python scrapers/homegoods_specs.py          # home goods; no requests; the 14 stores' daily files, copies the latest to data/homegoods/raw/
+python scrapers/hobby_specs.py              # hobby; no requests; the 8 stores' daily files, copies the latest to data/hobby/raw/
+python scrapers/health_specs.py             # health; no requests; the 9 stores' daily files, copies the latest to data/health/raw/
+python scrapers/petlebi_specs.py --datas <Datas folder>   # pet; no requests; also petzzshop_specs.py, petchef_specs.py, temizmama_specs.py
+python scrapers/pet_barcodes.py             # pet; one request per Petlebi product without a barcode (~1.5 s each, resumable)
+python scrapers/petzzshop_barcodes.py --discover   # pet; Petzzshop's sitemap, then without --discover its ~7,600 pages (~2 h, resumable)
 python price_match/build_price_sample.py    # seconds
 ```
 
-The scrapers **update** their file in `data/clean/` instead of replacing it: new products
+The scrapers **update** their file in `data/tech/clean/` instead of replacing it: new products
 are added, products that left the store are kept (old prices still join), and
 `first_seen` / `last_seen` record when each was listed. They are safe to run any number of
 times. Every save re-cleans the whole file, so a file is never older than the cleaning rules.
 
-After changing a rule in `clean.py`, re-clean all files without scraping:
+After changing a rule in `clean.py`, `clean_tech.py`, `clean_grocery.py` or
+`brand_spelling.json`, re-clean every tech and grocery file without scraping:
 
 ```bash
 python scrapers/clean.py
@@ -94,14 +170,33 @@ python scrapers/clean.py
 
 ### Adding a newer price day
 
-Copy that day's daily files from the inflation study into `data/raw/` without changing
+Copy that day's daily files from the inflation study into `data/tech/raw/` without changing
 them (`08_Communication/Beymen/beymen_<date>.csv`, `PozitifTeknoloji/pozitifTeknoloji_<date>.csv`,
-`Samsung/samsung_<date>.csv`). Run the scrapers first so new products are in the spec files,
-then run the price builder: it always uses the newest file in `data/raw/` for each store.
+`Samsung/samsung_<date>.csv`, `VatanComputer/vatan_computer_<date>.csv`, `Xiaomi/xiaomi_urunler_<date>.csv`, `Huawei/huawei_<date>.csv`, `DR/dr_<date>.csv`). Run the scrapers first so new products are in the spec files,
+then run the price builder: it always uses the newest file in `data/tech/raw/` for each store.
+Grocery files go to `data/grocery/raw/` the same way (`01_Food/Marketzade/marketzade_<date>.csv`,
+`Hakmar/hakmar_<date>.csv`, `Sariyer/sariyer_<date>.csv`, `HappyCenter/happycenter_<date>.csv`,
+`A101/a101_<date>.csv`, `Migros/migros_<date>.csv`,
+`Macrocenter/macrocenter_<date>.csv`, `Mopas/mopas_<date>.csv`, `sehzade/sehzade_<date>.csv`,
+`Basdas/basdas_<date>.csv`, `Gurmar/gurmar_prices_<date>.csv`, `Cagri/cagri_<date>.csv`; the older `sariyermarket_`,
+`a101_kapida_` and `macrocenter_prices_` files stop at 2026-11-02).
+Cosmetics files need no copying: `cosmetics_specs.py` copies each store's latest daily file
+(`13_Personal_Care/Cosmetics/<Store>/<store>_<date>.csv`) to `data/cosmetics/raw/`.
+Hardware store files need no copying either: `construction_specs.py` copies each store's latest daily
+file (`05_Furnishings/ConstructionSuppliesMarkets/<Store>/`) to `data/construction/raw/<store>_<date>.csv`, and
+`homegoods_specs.py` those of `05_Furnishings/HomeGoods/<Store>/` to `data/homegoods/raw/<store>_<date>.csv`,
+`hobby_specs.py` those of `09_Recreation/<Store>/` to `data/hobby/raw/`, and `health_specs.py` those of
+`06_Health/<Store>/` to `data/health/raw/`.
 
 Copy only the days you need. The whole inflation study's data is about 4 GB.
 
 ## IDs
+
+**Grocery daily files have no id.** Since 2026-10-26 the inflation study's grocery files hold only
+the name, price and TÜİK codes, so a grocery price is joined to its product through the name.
+The grocery scrapers write `name` exactly as the daily file does, and the price builder links a
+name only when it belongs to exactly one product id. Across stores, grocery products are matched
+by `barcode` (EAN-13), not `model_code`.
 
 Every spec and price file has these three columns:
 
@@ -116,6 +211,7 @@ The id that groups listings of the same product across stores (`product_id`) is 
 Team 2 (matching), not here.
 Samsung's ids are its model codes, so its `listing_id` contains a `/`
 (`SAMSUNG-SM-A185FLBDTUR`, `SAMSUNG-AC071RN4DKG/EU`); encode it in URLs.
+Vatan has no product id, so its id is the link's path (`VATAN-iphone-15-128-gb-akilli-telefon-mavi`).
 
 ### For the matching team
 
@@ -150,7 +246,7 @@ Spec files: Beymen from its daily files up to 2026-11-08, Pozitif and Samsung sc
 | With an image | 0 | 1,374 | 1,398 |
 | With a description | 0 | 1,303 | 0 |
 | Rows in the 2026-11-06 daily price file | 11,583 | 1,303 | 348 |
-| Saved to `data/prices/` | 11,583 | 633 | 341 |
+| Saved to `data/tech/prices/` | 11,583 | 633 | 341 |
 
 The price builder prints the count after each step. Pozitif loses most rows
 to its stock flag (468 out of stock), then display and used units (73), then bundles (123)
@@ -168,17 +264,49 @@ both). Pozitif and Samsung share none: Pozitif sells mostly Apple, Samsung only 
 - **At Beymen a model code alone is not proof of a match.** One code is often sold in several
   colours (KitchenAid `5KSM175PS` in 11). Also compare `color` and `storage_gb`.
 - **Compare new with new.** Pozitif's display and used units share the new product's model code.
-- **Descriptions only at Pozitif.** Pozitif's `description` (1,303 of the 1,312 products it lists
-  today) holds the store's spec table and text, so it can fill in what the columns miss.
-  Samsung's product API gives none, and Beymen's daily files have only the name.
-- **No barcodes (GTIN/EAN).** No store gives one as a field. Pozitif uses the EAN-13 barcode as
-  the SKU for 41 accessories (Zore, I-Pro, Lito), so for those `model_code` is the barcode.
+- **Descriptions at Pozitif, D&R and Huawei.** Pozitif's `description` holds the store's spec
+  table and text; D&R's (2,362 of 2,480) its spec list (`Güç: 24W | Batarya: 7.4V 3000mAh`);
+  Huawei's (77 of 118) the page's summary. They can fill in what the columns miss. Samsung's
+  product API gives none, and Beymen's, Vatan's and Xiaomi's daily files have only the name.
+- **Barcodes (GTIN/EAN) only at D&R.** D&R's product pages give one for 2,379 of 2,480 products
+  (1,536 of the 1,599 priced on 2026-11-29), in the `barcode` column of the spec and price files.
+  The store's in-store numbers (Volkano's `2789…` codes) are left out, since other stores cannot
+  share them. The other tech stores give none as a field. Pozitif uses the EAN-13 barcode as the
+  SKU for 41 accessories (Zore, I-Pro, Lito), so for those `model_code` is the barcode.
+- **Grocery prices join by name.** The grocery daily files have no id, so a price links to a
+  product only when its name belongs to exactly one product: 99.1% (Hakmar), 99.2% (Sarıyer),
+  99.5% (HappyCenter), 98.3% (A101), 97.1% (Macrocenter), 91.2% (Migros), 98.1% (Mopaş),
+  99.1% (Şehzade), 99.9% (Başdaş), 99.0% (Gürmar) and 98.8% (Çağrı) of the latest
+  files' names. The rest are new since the spec run, have left the store, or are listed under
+  two ids.
+- **Migros's daily file is old.** The study's latest Migros file is from 2026-11-27, and most of
+  its names that do not link are products Migros no longer lists.
+- **Migros and Macrocenter list about 97% of their products.** Their API counts some products
+  it never shows. Products are never removed from a spec file, so running the two scrapers on
+  more days fills in what one run misses.
+- **Grocery barcodes differ by store.** Hakmar (1,079 of 1,154) and Sarıyer (5,850 of 6,357)
+  give them on the product page, A101 (8,451 of 8,708) in its product list, and Migros (6,675
+  of 8,064) and Macrocenter (6,818 of 9,131) in their product detail API, which is read only
+  for products in the daily file. Mopaş (5,087 of 5,476), Şehzade (8,785 of 9,202) and Başdaş
+  (5,806 of 6,136) give them on the product page, and Gürmar (3,012 of 3,265) like Hakmar.
+  Çağrı (6,847 of 7,191) and HappyCenter (1,561 of 5,966) have no barcode field; theirs come
+  from image file names, which can be wrong when a picture is reused, so check brand and size too.
+  Produce and weighed goods have in-store numbers only, and those are left empty.
+  On 2026-12-05, 10,934 barcodes are sold by two or more grocery stores, 5,810 by three or more
+  and 2,142 by five or more.
+- **Gürmar's prices are from 2026-11-30.** The study's Gürmar files for 2026-12-02 and 12-03
+  have only a header, so the latest one with prices is used.
+- **No brand at Şehzade.** Its site shows none, so match its products on barcode. Its listing
+  (and daily file) also cuts long names short; the whole name is in `attributes`.
+- **İdeal is left out.** ideal.com.tr's TLS certificate expired on 2026-12-03, so its spec scraper
+  was never run, and the study's İdeal daily files stop that day. The scraper and the last daily
+  file are in `archive/ideal/`, with how to bring the store back.
+- **Huawei prices are "from" prices.** One price per product, the lowest across its colours and
+  memory sizes, so `color`, `storage_gb` and `ram_gb` are filled only for products that come in
+  one; the options are in `attributes`. Huawei's spec pages give a model number (`SCA-LX9`) for
+  phones only; match the rest on `family`.
 - **Software licences** (Microsoft 365, Office) stay in Pozitif's data as products. Shipping fees, payment tokens and warranty or service packages are marked `exclude`.
 
 ## Rules
-
-- **Follow each site's `robots.txt`.** Don't request paths it disallows, and wait at least its
-  `Crawl-delay` between requests. Beymen's `robots.txt` disallows its listing API, so
-  `beymen_specs.py` makes no requests and reads the inflation study's daily files instead.
 - **Don't save the CSVs from Excel.** Excel rewrites dates and long numbers and breaks the next
   run. If it happens, `git checkout -- data/` restores the committed files.
