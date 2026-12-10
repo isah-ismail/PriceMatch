@@ -758,7 +758,7 @@ python scrapers/store_barcodes.py Kozmela --limit 20 # a test on 20 pages
 
 After it, run `price_match/build_price_sample.py` so the price files carry the barcodes.
 
-On 2026-12-09 (Yapimaks still being fetched, so it has none yet):
+On 2026-12-09 (Yapimaks was still being fetched; it is in the next table):
 
 | Store | Pages | With a barcode | Priced products | With a barcode |
 |---|---:|---:|---:|---:|
@@ -786,13 +786,13 @@ pages show one barcode for many strengths, so they give few. A few barcodes belo
 one product renamed (`Bialetti Moka Express 4 Cup`, `Bialetti Moka Pot Express 4 Cup`), sometimes a page
 shared by colours (Hausmart's sinks), so check the name before accepting a cross-store match.
 
-Added on 2026-12-10 (Yapimaks: 6,400 of its 7,382 pages so far; the rest follows):
+Added on 2026-12-10:
 
 | Store | Pages | With a barcode | Priced products | With a barcode |
 |---|---:|---:|---:|---:|
 | Gratis | 9,928 | 8,771 | 13,680 | 8,643 |
 | Pazarium | 515 | 515 | 442 | 353 |
-| Yapimaks | 6,400 | 5,558 | 8,330 | 5,511 |
+| Yapimaks | 8,282 | 7,279 | 8,330 | 7,208 |
 | Nalburcuk | 16,962 | 13,795 | 19,040 | 13,716 |
 | Nalburadam | 1,880 | 1,813 | 2,297 | 1,525 |
 | SanatYapi | 1,500 | 706 | 1,502 | 587 |
