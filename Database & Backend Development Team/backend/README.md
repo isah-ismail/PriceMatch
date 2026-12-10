@@ -36,7 +36,7 @@ All errors share one envelope: `{"error": {"code", "message", "details"}}`.
 
 | API concept | Database object |
 |---|---|
-| product (`product_id`) | `pricematch.v_canonical_products` (`id`, `name`, `brand` text, `model`, `variant`, `category_id`); a superseded id is resolved through `pricematch.product_canonical_map` |
+| product (`product_id`) | `pricematch.v_canonical_products` (`id`, `name`, `brand` text, `model`, `variant`, `category_id`); the list endpoint pages `pricematch.mv_catalog_browse` (one indexed row per canonical product with offer counts and the cheapest listing); a superseded id is resolved through `pricematch.product_canonical_map` |
 | offer (`offer_id`, `listing_id`) | `pricematch.listings` (`id`, `listing_key`) through `pricematch.mv_combined_latest_prices` (materialized `v_combined_latest_prices`), which adds the retailer, the specs (`listing_specs`) and the latest recorded price with its date |
 | price history | `pricematch.v_combined_price_history` (shared inflation prices + separately imported prices) |
 | category | `pricematch.categories` (`parent_id` hierarchy, any depth) |

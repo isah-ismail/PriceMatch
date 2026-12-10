@@ -1,9 +1,11 @@
 """Database queries behind the product endpoints.
 
 The catalog is ``v_canonical_products`` (products not superseded by a match);
-a superseded id is resolved through ``product_canonical_map``. Everything about
-a listing (retailer, specs, latest recorded price) comes from
-``mv_combined_latest_prices`` and history from ``v_combined_price_history``.
+a superseded id is resolved through ``product_canonical_map``. The product list
+reads ``mv_catalog_browse`` (one indexed row per canonical product with its offer
+counts and cheapest listing). Everything about a listing (retailer, specs, latest
+recorded price) comes from ``mv_combined_latest_prices`` and history from
+``v_combined_price_history``.
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ from sqlalchemy.orm import Session
 from ..models import Category
 from ..schemas import OfferSortOption, SortOption, StockStatus
 from ..views import canonical_products as cp
+from ..views import catalog_browse as cb
 from ..views import latest_prices as lp
 from ..views import price_history as ph
 from ..views import product_canonical_map as pcm
@@ -113,8 +116,8 @@ def _summary_dict(row) -> dict:
         "brand": {"name": row.brand} if row.brand else None,
         "category": category,
         "model": row.model,
-        "variant": row.variant,
-        "image_url": row.image_url or row.listing_image_url,
+        "variant": row._mapping.get("variant"),
+        "image_url": row.image_url or row._mapping.get("listing_image_url"),
         "lowest_price": row.latest_price,
         "price_date": row.price_date,
         "stock_status": stock,
@@ -124,40 +127,67 @@ def _summary_dict(row) -> dict:
     }
 
 
-def _apply_filters(
-    stmt: Select,
-    counts,
-    lowest,
-    *,
-    q: str | None,
-    category_id: int | None,
-    brand: str | None,
-    retailer_id: str | None,
-    min_price: Decimal | None,
-    max_price: Decimal | None,
-    in_stock: bool | None,
-) -> Select:
+def _store_catalog(retailer_id: str):
+    """``mv_catalog_browse``-shaped rows that count only one store's listings."""
+    counts, lowest = listing_summary(retailer_id)
+    return (
+        select(
+            cp.c.id.label("product_id"),
+            cp.c.name,
+            cp.c.brand,
+            cp.c.model,
+            cp.c.category_id,
+            func.coalesce(func.nullif(cp.c.image_url, ""), counts.c.image_url).label("image_url"),
+            counts.c.offer_count,
+            counts.c.retailer_count,
+            counts.c.in_stock_count,
+            lowest.c.latest_price,
+            lowest.c.price_date,
+            lowest.c.in_stock,
+            lowest.c.currency,
+        )
+        .join(counts, counts.c.product_id == cp.c.id)
+        .outerjoin(lowest, lowest.c.product_id == cp.c.id)
+        .subquery("store_catalog")
+    )
+
+
+def _catalog_filters(cat, *, q, category_id, brand, min_price, max_price, in_stock) -> list:
+    where = []
     if q:
         for token in q.strip().split():
             pattern = f"%{token}%"
-            stmt = stmt.where(
-                or_(cp.c.name.ilike(pattern), cp.c.brand.ilike(pattern), cp.c.model.ilike(pattern), cp.c.variant.ilike(pattern))
-            )
+            where.append(or_(cat.c.name.ilike(pattern), cat.c.brand.ilike(pattern), cat.c.model.ilike(pattern)))
     if category_id is not None:
-        stmt = stmt.where(cp.c.category_id.in_(category_subtree(category_id)))
+        where.append(cat.c.category_id.in_(category_subtree(category_id)))
     if brand is not None:
-        stmt = stmt.where(func.lower(cp.c.brand) == brand.strip().lower())
-    if retailer_id is not None:
-        stmt = stmt.where(counts.c.product_id.isnot(None))
+        where.append(func.lower(cat.c.brand) == brand.strip().lower())
     if min_price is not None:
-        stmt = stmt.where(lowest.c.latest_price >= min_price)
+        where.append(cat.c.latest_price >= min_price)
     if max_price is not None:
-        stmt = stmt.where(lowest.c.latest_price <= max_price)
+        where.append(cat.c.latest_price <= max_price)
     if in_stock is True:
-        stmt = stmt.where(counts.c.in_stock_count > 0)
+        where.append(cat.c.in_stock_count > 0)
     elif in_stock is False:
-        stmt = stmt.where(func.coalesce(counts.c.in_stock_count, 0) == 0)
-    return stmt
+        where.append(cat.c.in_stock_count == 0)
+    return where
+
+
+def _catalog_order(cat, sort: SortOption) -> list:
+    price = cat.c.latest_price
+    if sort == SortOption.relevance:
+        # Heuristic until pg_trgm ranking: sold by more stores first, then shorter names, then price.
+        # Same order as the default index of mv_catalog_browse.
+        order = [cat.c.retailer_count.desc(), func.length(cat.c.name), price.asc().nulls_last()]
+    elif sort == SortOption.price_asc:
+        order = [price.asc().nulls_last(), cat.c.name]
+    elif sort == SortOption.price_desc:
+        order = [price.desc().nulls_last(), cat.c.name]
+    elif sort == SortOption.name_desc:
+        order = [cat.c.name.desc()]
+    else:
+        order = [cat.c.name]
+    return [*order, cat.c.product_id]
 
 
 def search_products(
@@ -174,40 +204,34 @@ def search_products(
     page: int = 1,
     page_size: int = 20,
 ) -> tuple[list[dict], int]:
-    """Return (rows, total). Each row is a dict ready for ``ProductSummary``."""
-    counts, lowest = listing_summary(retailer_id)
-    base = _apply_filters(
-        _summary_select(counts, lowest),
-        counts,
-        lowest,
-        q=q,
-        category_id=category_id,
-        brand=brand,
-        retailer_id=retailer_id,
-        min_price=min_price,
-        max_price=max_price,
-        in_stock=in_stock,
+    """Return (rows, total). Each row is a dict ready for ``ProductSummary``.
+
+    Without a store filter this is a page of ``mv_catalog_browse``; a store filter needs
+    counts and prices of that store only, so those are aggregated from its listings.
+    """
+    cat = cb if retailer_id is None else _store_catalog(retailer_id)
+    where = _catalog_filters(
+        cat, q=q, category_id=category_id, brand=brand, min_price=min_price, max_price=max_price, in_stock=in_stock
     )
-
-    price = lowest.c.latest_price
-    no_price_last = case((price.is_(None), 1), else_=0)
-    if sort == SortOption.relevance:
-        # Heuristic until pg_trgm ranking: sold by more stores first, then shorter names, then price.
-        order = [func.coalesce(counts.c.retailer_count, 0).desc(), func.length(cp.c.name).asc(), no_price_last, price.asc()]
-    elif sort == SortOption.price_asc:
-        order = [no_price_last, price.asc(), cp.c.name.asc()]
-    elif sort == SortOption.price_desc:
-        order = [no_price_last, price.desc(), cp.c.name.asc()]
-    elif sort == SortOption.name_desc:
-        order = [cp.c.name.desc()]
-    else:
-        order = [cp.c.name.asc()]
-    order.append(cp.c.id.asc())
-
-    page_stmt = base.add_columns(func.count().over().label("total")).order_by(*order)
-    rows = db.execute(page_stmt.offset((page - 1) * page_size).limit(page_size)).all()
-    total = rows[0].total if rows else db.scalar(select(func.count()).select_from(base.subquery())) or 0
-    return [_summary_dict(r) for r in rows], int(total)
+    page_stmt = (
+        select(cat, Category.name.label("category_name"), Category.parent_id.label("category_parent_id"))
+        .select_from(cat)
+        .outerjoin(Category, Category.id == cat.c.category_id)
+        .where(*where)
+        .order_by(*_catalog_order(cat, sort))
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    )
+    rows = db.execute(page_stmt).all()
+    total = db.scalar(select(func.count()).select_from(cat).where(*where)) or 0
+    variants = {}
+    if rows:
+        ids = [r.product_id for r in rows]
+        variants = dict(db.execute(select(cp.c.id, cp.c.variant).where(cp.c.id.in_(ids))).all())
+    items = [_summary_dict(r) for r in rows]
+    for item in items:
+        item["variant"] = variants.get(item["product_id"])
+    return items, int(total)
 
 
 def canonical_ids(db: Session, product_ids: list[int]) -> dict[int, int]:

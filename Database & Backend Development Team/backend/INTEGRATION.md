@@ -11,7 +11,8 @@ The standalone `pricematch_db` and migrations 000–002 are gone from the backen
 
 | Backend reads / writes | Database object |
 |---|---|
-| products, search, brands | `v_canonical_products` (`id`, `name`, `brand`, `model`, `variant`, `barcode`, `image_url`, `category_id`) |
+| product list, search | `mv_catalog_browse` (one row per canonical product with `offer_count`, `retailer_count`, `in_stock_count`, cheapest `latest_price` / `price_date` / `in_stock`; migration 020, refreshed with `mv_combined_latest_prices`). A `retailer_id` filter aggregates that store's rows of `mv_combined_latest_prices` instead |
+| product detail, brands, `variant` | `v_canonical_products` (`id`, `name`, `brand`, `model`, `variant`, `barcode`, `image_url`, `category_id`) |
 | superseded product ids | `product_canonical_map` (`original_product_id` → `canonical_product_id`); favorites and alerts are stored on the canonical id |
 | categories, recursive filter, counts | `categories` (`id`, `parent_id`, `name`, `slug`, `is_active`, `sort_order`) |
 | offers, retailer, specs, latest price | `mv_combined_latest_prices` (one row per listing; materialized copy of `v_combined_latest_prices`, refreshed after the daily load) |
@@ -47,10 +48,15 @@ nullable prices, missing categories, favorites and alert events).
    `integration_status`, `classification_status` and the mapped `category`; raw ids are refused by favorites and
    alerts. Offset pagination for now; cursor pagination can follow if the 500k rows make deep pages slow.
 6. Later, for search quality: `pg_trgm` + GIN index on `products.name` (the existing `to_tsvector` index is not used yet).
-7. **Bulk speed** (measured on 195, 30 Nov, 35k listings, 1.66M inflation records). The product list reads
-   the price source once per request (one CTE for counts and lowest price, total via `count(*) over ()`) and that
-   source is the materialized `mv_combined_latest_prices` (migration 019): product list 0.8 s, search 0.5 s,
-   detail 0.06 s, offers 0.03 s, history 0.5 s, retailers 0.05 s. The inflation catalog reads
+7. **Bulk speed** (measured from outside on 195, 10 Dec, 368k products / 368k listings, 1.66M inflation records).
+   The product list is a page of `mv_catalog_browse` whose default index matches the relevance order
+   (`retailer_count desc, length(name), latest_price, product_id`); the total is a second plain count. Product
+   list 0.1–0.3 s, by category 0.2–0.4 s, text search 0.8 s, by store 0.5 s, detail 0.1 s, categories 0.5 s,
+   brands 0.6 s, retailers 1.2 s (the last three still group the whole `mv_combined_latest_prices` /
+   `v_canonical_products`). Before migration 020 the same list took 20–25 s, because every request aggregated
+   the 462 MB `mv_combined_latest_prices` on a 2 GB server. The two new views must be refreshed after
+   `mv_combined_latest_prices`, in the order `mv_product_offer_summary`, `mv_catalog_browse`
+   (`refresh_latest_prices()` does not do that yet). The inflation catalog reads
    `v_inflation_classified_catalog`, two thirds of it over `postgres_fdw`: filtered by `raw_category` 1.7 s, by
    text 5.5 s, unfiltered first page 39 s (count 22 s plus an external sort of `raw_products`). Count and page
    stay two plain queries there, because a `count(*) over ()` would materialize the whole union. The remaining fix

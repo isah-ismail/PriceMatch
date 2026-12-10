@@ -3,7 +3,7 @@
 Tables are created from the ORM models. The database views the API reads are
 stand-ins with the same column names: ``v_combined_price_history``,
 ``product_canonical_map``, the ``v_financial_*`` and ``v_inflation_*`` views are plain tables the
-fixture fills, ``v_listings``, ``mv_combined_latest_prices`` and ``v_canonical_products`` are created
+fixture fills, ``v_listings``, ``mv_combined_latest_prices``, ``v_canonical_products`` and ``mv_catalog_browse`` are created
 with portable SQL on top of them.
 
 Set ``TEST_DATABASE_URL`` to run on PostgreSQL, e.g.
@@ -71,6 +71,22 @@ SELECT p.* FROM products p
 WHERE NOT EXISTS (SELECT 1 FROM product_canonical_map m WHERE m.original_product_id = p.id)
 """
 
+CATALOG_BROWSE_VIEW = """
+CREATE VIEW mv_catalog_browse AS
+SELECT p.id AS product_id, p.name, p.brand, p.model, p.category_id, p.category_code,
+       COALESCE(NULLIF(p.image_url, ''),
+                NULLIF((SELECT MIN(l.image_url) FROM mv_combined_latest_prices l WHERE l.product_id = p.id), '')) AS image_url,
+       (SELECT COUNT(*) FROM mv_combined_latest_prices l WHERE l.product_id = p.id) AS offer_count,
+       (SELECT COUNT(DISTINCT COALESCE(l.retailer_id, l.source_id)) FROM mv_combined_latest_prices l WHERE l.product_id = p.id) AS retailer_count,
+       (SELECT COUNT(*) FROM mv_combined_latest_prices l WHERE l.product_id = p.id AND l.in_stock IS TRUE) AS in_stock_count,
+       w.listing_id AS lowest_listing_id, w.latest_price, w.price_date, w.in_stock, w.currency
+FROM v_canonical_products p
+LEFT JOIN mv_combined_latest_prices w ON w.listing_id = (
+    SELECT l.listing_id FROM mv_combined_latest_prices l
+    WHERE l.product_id = p.id AND l.latest_price IS NOT NULL AND l.in_stock IS NOT FALSE
+    ORDER BY l.latest_price, l.listing_id LIMIT 1)
+"""
+
 TODAY = date.today()
 
 
@@ -78,6 +94,7 @@ TODAY = date.today()
 def engine():
     eng = make_engine(TEST_URL, echo=False)
     with eng.begin() as conn:
+        conn.execute(text("DROP VIEW IF EXISTS mv_catalog_browse"))
         conn.execute(text("DROP VIEW IF EXISTS mv_combined_latest_prices"))
         conn.execute(text("DROP VIEW IF EXISTS v_listings"))
         conn.execute(text("DROP VIEW IF EXISTS v_canonical_products"))
@@ -91,8 +108,10 @@ def engine():
         conn.execute(text(LISTINGS_VIEW))
         conn.execute(text(LATEST_PRICES_VIEW))
         conn.execute(text(CANONICAL_PRODUCTS_VIEW))
+        conn.execute(text(CATALOG_BROWSE_VIEW))
     yield eng
     with eng.begin() as conn:
+        conn.execute(text("DROP VIEW IF EXISTS mv_catalog_browse"))
         conn.execute(text("DROP VIEW IF EXISTS mv_combined_latest_prices"))
         conn.execute(text("DROP VIEW IF EXISTS v_listings"))
         conn.execute(text("DROP VIEW IF EXISTS v_canonical_products"))

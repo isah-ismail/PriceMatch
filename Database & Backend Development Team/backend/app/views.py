@@ -7,7 +7,9 @@ the retailer, the specifications and the most recent recorded price (a
 materialized copy of ``v_combined_latest_prices``, refreshed after the daily
 load); ``v_combined_price_history`` is one row per listing per observation
 date. Both merge the shared inflation prices with separately imported prices,
-so the API never reads ``raw_prices``.
+so the API never reads ``raw_prices``. ``mv_catalog_browse`` is one row per
+canonical product with its offer counts and cheapest listing (migration 020),
+indexed for the product list; it is refreshed with ``mv_combined_latest_prices``.
 
 Financial services (annual card fees) have their own ids and views:
 ``v_financial_latest_fees`` (one row per service with its latest fee
@@ -78,6 +80,26 @@ latest_prices = Table(
     Column("latest_price", Numeric(12, 2)),
     Column("price_date", Date),
     Column("price_source", Text),
+)
+
+catalog_browse = Table(
+    "mv_catalog_browse",
+    views,
+    Column("product_id", BigInteger),
+    Column("name", Text),
+    Column("brand", Text),
+    Column("model", Text),
+    Column("category_id", BigInteger),
+    Column("category_code", String(2)),
+    Column("image_url", Text),
+    Column("offer_count", BigInteger),
+    Column("retailer_count", BigInteger),
+    Column("in_stock_count", BigInteger),
+    Column("lowest_listing_id", BigInteger),
+    Column("latest_price", Numeric(12, 2)),
+    Column("price_date", Date),
+    Column("in_stock", Boolean),
+    Column("currency", String(3)),
 )
 
 price_history = Table(
