@@ -31,20 +31,43 @@ function displayOffers(product) {
 
     noOffersState.hidden = offers.length > 0;
     document.getElementById("offerCount").textContent = offers.length + " " + (window.pmT?.("retailer offers found") || "retailer offers found");
-    offers.forEach(offer => offerList.appendChild(createOfferCard(offer)));
+    offers.forEach((offer, index) => {
+        const markedOffer = { ...offer, is_lowest: index === 0 && Number.isFinite(Number(offer.price)) };
+        offerList.appendChild(createOfferCard(markedOffer));
+    });
+}
+
+function updateProductSummary(product) {
+    const offers = product.offers || [];
+    const prices = offers.map(offer => Number(offer.price)).filter(Number.isFinite);
+    const lowestPrice = prices.length ? Math.min(...prices) : product.lowest_price;
+    const retailerIds = new Set(offers.map(offer => offer.retailer?.retailer_id || offer.retailer?.name).filter(Boolean));
+    const retailerCount = retailerIds.size || Number(product.retailer_count) || 0;
+    const offerCount = offers.length || Number(product.offer_count) || 0;
+
+    const bestPrice = document.getElementById("productBestPrice");
+    const retailers = document.getElementById("productRetailerCount");
+    const offerTotal = document.getElementById("productOfferCount");
+    if (bestPrice) bestPrice.textContent = formatPrice(lowestPrice, product.currency || "TRY");
+    if (retailers) retailers.textContent = String(retailerCount);
+    if (offerTotal) offerTotal.textContent = String(offerCount);
 }
 
 function renderProduct(product) {
     const productImage = document.getElementById("productImage");
     populateProductImage(productImage, product.image_url, product.category?.name, product.name);
+
     const categoryLabel = document.getElementById("productCategory");
     categoryLabel.classList.add("api-source-text");
     categoryLabel.textContent = product.category?.name || (window.pmT?.("Product") || "Product");
+
     const productName = document.getElementById("productName");
     productName.classList.add("api-source-text");
     productName.textContent = product.name || (window.pmT?.("Unnamed product") || "Unnamed product");
+
     document.getElementById("productBrand").textContent = product.brand?.name
-        ? (window.pmT?.("Brand: ") || "Brand: ") + product.brand.name : (window.pmT?.("Brand not specified") || "Brand not specified");
+        ? (window.pmT?.("Brand: ") || "Brand: ") + product.brand.name
+        : (window.pmT?.("Brand not specified") || "Brand not specified");
 
     const attributes = document.getElementById("productAttributes");
     attributes.replaceChildren();
@@ -56,27 +79,40 @@ function renderProduct(product) {
             attributes.appendChild(attribute);
         });
 
+    updateProductSummary(product);
     displayOffers(product);
+
     let favoriteButton = document.getElementById("productFavorite");
     if (!favoriteButton) {
-        favoriteButton = document.createElement("button"); favoriteButton.id = "productFavorite"; favoriteButton.className = "favorite-toggle product-favorite"; favoriteButton.type = "button"; favoriteButton.textContent = "♡";
+        favoriteButton = document.createElement("button");
+        favoriteButton.id = "productFavorite";
+        favoriteButton.className = "favorite-toggle product-favorite";
+        favoriteButton.type = "button";
+        favoriteButton.textContent = "♡";
         favoriteButton.addEventListener("click", async () => {
             favoriteButton.disabled = true;
             try {
                 const removing = favoriteButton.getAttribute("aria-pressed") === "true";
-                if (removing) await PriceMatchAPI.removeFavorite(product.product_id); else await PriceMatchAPI.addFavorite(product.product_id);
+                if (removing) await PriceMatchAPI.removeFavorite(product.product_id);
+                else await PriceMatchAPI.addFavorite(product.product_id);
                 window.pmFavoriteIds?.[removing ? "delete" : "add"](String(product.product_id));
-                favoriteButton.setAttribute("aria-pressed", String(!removing)); favoriteButton.textContent = removing ? "♡" : "♥";
+                favoriteButton.setAttribute("aria-pressed", String(!removing));
+                favoriteButton.textContent = removing ? "♡" : "♥";
                 favoriteButton.setAttribute("aria-label", window.pmT(removing ? "Add to favorites" : "Remove favorite"));
-            } catch (error) { window.alert(window.pmT(error.message) || window.pmT("Favorite could not be updated. Please try again.")); }
-            finally { favoriteButton.disabled = false; }
+            } catch (error) {
+                window.alert(window.pmT(error.message) || window.pmT("Favorite could not be updated. Please try again."));
+            } finally {
+                favoriteButton.disabled = false;
+            }
         });
         document.querySelector(".comparison-product-info")?.appendChild(favoriteButton);
     }
+
     const isFavorite = window.pmFavoriteIds?.has(String(product.product_id)) || false;
     favoriteButton.setAttribute("aria-label", window.pmT(isFavorite ? "Remove favorite" : "Add to favorites"));
     favoriteButton.setAttribute("aria-pressed", String(isFavorite));
     favoriteButton.textContent = isFavorite ? "♥" : "♡";
+
     loadingState.hidden = true;
     errorState.hidden = true;
     productContent.hidden = false;
@@ -114,4 +150,6 @@ offerSort?.addEventListener("change", () => {
 });
 retryButton?.addEventListener("click", loadProduct);
 loadProduct();
-document.addEventListener("pm:language-change", () => { if (loadedProduct) renderProduct(loadedProduct); });
+document.addEventListener("pm:language-change", () => {
+    if (loadedProduct) renderProduct(loadedProduct);
+});
