@@ -140,6 +140,40 @@
 
     let activeCategories = [];
     let activeFallback = false;
+    function renderHomeCategories(categories) {
+        const grid = document.getElementById("homeCategoryGrid");
+        if (!grid) return;
+
+        const roots = buildTree(categories);
+        grid.replaceChildren();
+        roots.forEach(category => {
+            const card = document.createElement("a");
+            card.className = "category-card";
+            card.href = categoryUrl(category.category_id, category.name);
+            card.setAttribute("aria-label", (window.pmT?.("Explore category") || "Explore category") + ": " + category.name);
+
+            const icon = document.createElement("span");
+            icon.className = "category-icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent = fallbackIcons.get(category.category_id) || "•";
+
+            const title = document.createElement("h3");
+            title.className = "api-source-text";
+            title.textContent = category.name;
+
+            const description = document.createElement("p");
+            description.textContent = window.pmT?.("Explore category") || "Explore category";
+
+            const arrow = document.createElement("span");
+            arrow.className = "category-card-arrow";
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "↗";
+
+            card.append(icon, title, description, arrow);
+            grid.appendChild(card);
+        });
+    }
+
     function render(categories, isFallback) {
         activeCategories = categories;
         activeFallback = isFallback;
@@ -153,6 +187,7 @@
         status.textContent = isFallback
             ? (window.pmT?.("Showing the verified 88-category hierarchy from the supplied database snapshot. The live category service is unavailable.") || "Showing the verified 88-category hierarchy from the supplied database snapshot. The live category service is unavailable.")
             : "";
+        renderHomeCategories(categories);
     }
 
     async function loadCategories() {
