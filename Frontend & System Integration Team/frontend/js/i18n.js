@@ -1,5 +1,9 @@
 (() => {
     const strings = {
+        "Compare with clarity. Choose with confidence.": ["Net bir şekilde karşılaştırın. Güvenle seçim yapın.", "قارن بوضوح. واختر بثقة."],
+        "Explore products ↗": ["Ürünleri keşfedin ↗", "استكشف المنتجات ↗"],
+        "Explore products, compare retailers, and discover the offer that feels right.": ["Ürünleri keşfedin, mağazaları karşılaştırın ve size en uygun teklifi bulun.", "استكشف المنتجات، وقارن المتاجر، واكتشف العرض الأنسب لك."],
+        "YOUR RESULTS": ["SONUÇLARINIZ", "نتائجك"],
         "THE SMARTER WAY TO SHOP": ["DAHA AKILLI ALIŞVERİŞ", "الطريقة الأذكى للتسوق"],
         "Compare stores. Choose with confidence.": ["Mağazaları karşılaştırın. Güvenle seçim yapın.", "قارن المتاجر. واختر بثقة."],
         "Good choices.": ["İyi seçimler.", "اختيارات موفقة."],
