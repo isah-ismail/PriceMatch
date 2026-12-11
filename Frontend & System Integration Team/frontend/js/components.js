@@ -1,6 +1,6 @@
 function formatPrice(price, currency = "TRY") {
     if (typeof window.pmFormatPrice === "function") return window.pmFormatPrice(price, currency);
-    if (price === null || price === undefined || price === "") return "Price unavailable";
+    if (price === null || price === undefined || price === "") return window.pmT?.("Price unavailable") || "Price unavailable";
     const amount = Number(price);
     if (!Number.isFinite(amount)) return String(price);
     const currencyCode = /^[A-Z]{3}$/.test(currency) ? currency : "TRY";
@@ -9,11 +9,19 @@ function formatPrice(price, currency = "TRY") {
 
 function getCategoryPlaceholder(categoryName) {
     const category = (categoryName || "").toLocaleLowerCase("tr-TR");
-    if (category.includes("elect")) return "💻";
-    if (category.includes("gaming")) return "🎮";
-    if (category.includes("fashion")) return "👟";
-    if (category.includes("home")) return "🏠";
-    return "🛍️";
+    if (category.includes("elect")) return "▣";
+    if (category.includes("gaming")) return "✧";
+    if (category.includes("fashion")) return "◇";
+    if (category.includes("home")) return "⌂";
+    return "✦";
+}
+
+function renderImageFallback(container, categoryName) {
+    const placeholder = document.createElement("span");
+    placeholder.className = "image-placeholder";
+    placeholder.setAttribute("aria-hidden", "true");
+    placeholder.textContent = getCategoryPlaceholder(categoryName);
+    container.replaceChildren(placeholder);
 }
 
 function populateProductImage(container, imageUrl, categoryName, altText) {
@@ -21,126 +29,171 @@ function populateProductImage(container, imageUrl, categoryName, altText) {
     if (imageUrl) {
         const image = document.createElement("img");
         image.src = imageUrl;
-        image.alt = altText || "Product image";
+        image.alt = altText || window.pmT?.("Product image") || "Product image";
         image.loading = "lazy";
+        image.decoding = "async";
+        image.addEventListener("error", () => renderImageFallback(container, categoryName), { once: true });
         container.appendChild(image);
         return;
     }
-    const placeholder = document.createElement("span");
-    placeholder.className = "image-placeholder";
-    placeholder.setAttribute("aria-hidden", "true");
-    placeholder.textContent = getCategoryPlaceholder(categoryName);
-    container.appendChild(placeholder);
+    renderImageFallback(container, categoryName);
 }
 
 function createProductCard(product) {
     const card = document.createElement("article");
     card.className = "product-card";
+
+    const media = document.createElement("div");
+    media.className = "product-card-media";
     const image = document.createElement("div");
     image.className = "product-image";
     populateProductImage(image, product.image_url, product.category?.name, product.name);
 
-    const details = document.createElement("div");
-    details.className = "product-details";
+    const imageLabel = document.createElement("span");
+    imageLabel.className = "product-media-label";
+    imageLabel.textContent = window.pmT?.("PRODUCT") || "PRODUCT";
+
     const favorite = document.createElement("button");
     favorite.className = "favorite-toggle";
     favorite.type = "button";
     favorite.textContent = "♡";
     favorite.setAttribute("aria-label", window.pmT?.("Add to favorites") || "Add to favorites");
     favorite.setAttribute("aria-pressed", "false");
-    if (window.pmFavoriteIds?.has(String(product.product_id))) {
+
+    const favoriteKey = String(product.product_id);
+    const isFavorite = window.pmFavoriteIds?.has(favoriteKey) || false;
+    if (isFavorite) {
         favorite.textContent = "♥";
         favorite.setAttribute("aria-pressed", "true");
         favorite.setAttribute("aria-label", window.pmT?.("Remove favorite") || "Remove favorite");
     }
+
     favorite.addEventListener("click", async () => {
         favorite.disabled = true;
         try {
             const removing = favorite.getAttribute("aria-pressed") === "true";
             if (removing) await PriceMatchAPI.removeFavorite(product.product_id);
             else await PriceMatchAPI.addFavorite(product.product_id);
+
             favorite.setAttribute("aria-pressed", String(!removing));
             favorite.textContent = removing ? "♡" : "♥";
-            window.pmFavoriteIds?.[removing ? "delete" : "add"](String(product.product_id));
+            window.pmFavoriteIds?.[removing ? "delete" : "add"](favoriteKey);
             favorite.setAttribute("aria-label", window.pmT?.(removing ? "Add to favorites" : "Remove favorite") || (removing ? "Add to favorites" : "Remove favorite"));
+
             if (document.body.dataset.favoritesPage === "true" && removing) {
                 card.remove();
-                if (!productGrid?.children.length && emptyState) emptyState.hidden = false;
+                if (!document.querySelector("#productGrid")?.children.length) {
+                    const empty = document.getElementById("emptyState");
+                    if (empty) empty.hidden = false;
+                }
             }
         } catch (error) {
             window.alert(window.pmT?.(error.message) || window.pmT?.("Favorite could not be updated. Please try again.") || "Favorite could not be updated. Please try again.");
-        } finally { favorite.disabled = false; }
+        } finally {
+            favorite.disabled = false;
+        }
     });
+
+    media.append(image, imageLabel, favorite);
+
+    const details = document.createElement("div");
+    details.className = "product-details";
+
     const category = document.createElement("span");
     category.className = "product-category api-source-text";
     category.textContent = product.category?.name || (window.pmT?.("Product") || "Product");
+
     const name = document.createElement("h3");
     name.className = "api-source-text";
     name.textContent = product.name || (window.pmT?.("Unnamed product") || "Unnamed product");
+
     const brand = document.createElement("p");
     brand.className = "product-brand api-source-text";
-    brand.textContent = product.brand?.name ? (window.pmT?.("Brand: ") || "Brand: ") + product.brand.name : (window.pmT?.("Brand not specified") || "Brand not specified");
+    brand.textContent = product.brand?.name
+        ? (window.pmT?.("Brand: ") || "Brand: ") + product.brand.name
+        : (window.pmT?.("Brand not specified") || "Brand not specified");
 
     const attributes = document.createElement("div");
     attributes.className = "product-attributes product-attributes-compact";
-    [product.model && (window.pmT?.("Model: ") || "Model: ") + product.model, product.variant && (window.pmT?.("Variant: ") || "Variant: ") + product.variant]
-        .filter(Boolean).forEach(value => {
-            const attribute = document.createElement("span");
-            attribute.textContent = value;
-            attributes.appendChild(attribute);
-        });
+    [
+        product.model && (window.pmT?.("Model: ") || "Model: ") + product.model,
+        product.variant && (window.pmT?.("Variant: ") || "Variant: ") + product.variant
+    ].filter(Boolean).forEach(value => {
+        const attribute = document.createElement("span");
+        attribute.textContent = value;
+        attributes.appendChild(attribute);
+    });
 
-    const price = document.createElement("div");
-    price.className = "product-price";
-    const label = document.createElement("span");
-    label.textContent = window.pmT?.("Latest recorded price") || "Latest recorded price";
-    const value = document.createElement("strong");
-    value.textContent = formatPrice(product.lowest_price, product.currency);
-    price.append(label, value);
+    const pricePanel = document.createElement("div");
+    pricePanel.className = "product-card-price";
+    const priceLabel = document.createElement("span");
+    priceLabel.className = "product-price-label";
+    priceLabel.textContent = window.pmT?.("Latest recorded price") || "Latest recorded price";
+    const price = document.createElement("strong");
+    price.className = "product-price-value";
+    price.textContent = formatPrice(product.lowest_price, product.currency);
+    pricePanel.append(priceLabel, price);
 
-    const storeCount = document.createElement("p");
-    storeCount.className = "store-count";
-    const offerWord = Number(product.offer_count) === 1 ? " offer" : " offers";
-    const sellerWord = Number(product.retailer_count) === 1 ? " seller" : " sellers";
-    storeCount.textContent = (Number(product.offer_count) || 0) + (window.pmT?.(offerWord) || offerWord) +
-        (window.pmT?.(" from ") || " from ") + (Number(product.retailer_count) || 0) + (window.pmT?.(sellerWord) || sellerWord);
+    const count = document.createElement("div");
+    count.className = "product-card-counts";
+    const offerCount = Number(product.offer_count) || 0;
+    const retailerCount = Number(product.retailer_count) || 0;
+    const offerWord = offerCount === 1 ? " offer" : " offers";
+    const sellerWord = retailerCount === 1 ? " seller" : " sellers";
+    count.textContent = offerCount + (window.pmT?.(offerWord) || offerWord) + (window.pmT?.(" from ") || " from ") +
+        retailerCount + (window.pmT?.(sellerWord) || sellerWord);
 
     const link = document.createElement("a");
     link.className = "compare-button";
     link.href = "product.html?id=" + encodeURIComponent(product.product_id);
-    link.textContent = window.pmT?.("Compare sellers →") || "Compare sellers →";
+    const linkText = document.createElement("span");
+    linkText.textContent = window.pmT?.("Compare sellers →") || "Compare sellers →";
+    const linkArrow = document.createElement("span");
+    linkArrow.className = "compare-button-arrow";
+    linkArrow.setAttribute("aria-hidden", "true");
+    linkArrow.textContent = "↗";
+    link.append(linkText, linkArrow);
 
-    details.append(favorite, category, name, brand);
+    details.append(category, name, brand);
     if (attributes.childElementCount) details.appendChild(attributes);
-    details.append(price, storeCount, link);
-    card.append(image, details);
+    details.append(pricePanel, count, link);
+    card.append(media, details);
     return card;
 }
 
 function createOfferCard(offer) {
     const card = document.createElement("article");
     card.className = offer.is_lowest ? "offer-card cheapest-offer" : "offer-card";
+
     const store = document.createElement("div");
     store.className = "offer-store";
+
     const icon = document.createElement("div");
     icon.className = "store-icon";
     icon.setAttribute("aria-hidden", "true");
-    icon.textContent = "🏬";
+    const retailerName = offer.retailer?.name || "Retailer";
+    icon.textContent = retailerName.trim().charAt(0).toLocaleUpperCase() || "•";
 
     const details = document.createElement("div");
+    details.className = "offer-store-copy";
     const name = document.createElement("h3");
     name.className = "api-source-text";
-    name.textContent = offer.retailer?.name || "Retailer";
+    name.textContent = retailerName;
+
     const description = document.createElement("p");
-    description.textContent = window.pmT?.(offer.in_stock === true ? "Availability confirmed" : offer.in_stock === false ? "Out of stock" : "Availability unknown") || (offer.in_stock === true ? "Availability confirmed" : offer.in_stock === false ? "Out of stock" : "Availability unknown");
+    const availabilityKey = offer.in_stock === true ? "Availability confirmed" : offer.in_stock === false ? "Out of stock" : "Availability unknown";
+    description.textContent = window.pmT?.(availabilityKey) || availabilityKey;
     details.append(name, description);
     store.append(icon, details);
 
     const offerDetails = document.createElement("div");
     offerDetails.className = "offer-details";
+
     const badge = document.createElement("span");
     badge.className = "offer-badge";
-    badge.textContent = window.pmT?.(offer.is_lowest ? "LOWEST RECORDED" : "RECORDED OFFER") || (offer.is_lowest ? "LOWEST RECORDED" : "RECORDED OFFER");
+    const badgeKey = offer.is_lowest ? "LOWEST RECORDED" : "RECORDED OFFER";
+    badge.textContent = window.pmT?.(badgeKey) || badgeKey;
+
     const price = document.createElement("strong");
     price.className = "offer-price";
     price.textContent = formatPrice(offer.price, offer.currency);
@@ -171,7 +224,7 @@ function createOfferCard(offer) {
                 offerDetails.appendChild(link);
             }
         } catch {
-            // Skip malformed source links from the API response.
+            // Skip malformed source links.
         }
     }
 
