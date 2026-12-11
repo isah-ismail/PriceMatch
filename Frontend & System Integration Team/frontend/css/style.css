@@ -1256,3 +1256,57 @@ button.category-option {
         min-height: 46px;
     }
 }
+
+
+/* Infinite product pagination */
+.load-more-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 28px 0 8px;
+}
+
+.load-more-area[hidden],
+.load-more-button[hidden],
+.load-more-status[hidden],
+.load-more-sentinel[hidden] {
+    display: none;
+}
+
+.load-more-sentinel {
+    width: 100%;
+    height: 1px;
+}
+
+.load-more-status {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.load-more-button {
+    min-width: 180px;
+    min-height: 44px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .18s, transform .18s;
+}
+
+.load-more-button:hover:not(:disabled) {
+    background: #5048e5;
+    transform: translateY(-1px);
+}
+
+.load-more-button:focus-visible {
+    outline: 3px solid rgba(99, 91, 255, .3);
+    outline-offset: 3px;
+}
