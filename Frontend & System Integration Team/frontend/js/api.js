@@ -125,7 +125,10 @@ const PriceMatchAPI = (() => {
             products: itemsFrom(payload).map(normalizeProduct),
             total: payload?.meta?.total_items ?? null,
             page: payload?.meta?.page ?? page,
-            pageSize: payload?.meta?.page_size ?? pageSize
+            pageSize: payload?.meta?.page_size ?? pageSize,
+            totalPages: payload?.meta?.total_pages ?? null,
+            hasNext: typeof payload?.meta?.has_next === "boolean" ? payload.meta.has_next : null,
+            hasPrevious: typeof payload?.meta?.has_prev === "boolean" ? payload.meta.has_prev : null
         };
     }
 
