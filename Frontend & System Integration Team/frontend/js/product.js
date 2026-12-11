@@ -31,8 +31,13 @@ function displayOffers(product) {
 
     noOffersState.hidden = offers.length > 0;
     document.getElementById("offerCount").textContent = offers.length + " " + (window.pmT?.("retailer offers found") || "retailer offers found");
-    offers.forEach((offer, index) => {
-        const markedOffer = { ...offer, is_lowest: index === 0 && Number.isFinite(Number(offer.price)) };
+    const validPrices = offers.map(offer => Number(offer.price)).filter(Number.isFinite);
+    const lowestPrice = validPrices.length ? Math.min(...validPrices) : null;
+    offers.forEach(offer => {
+        const markedOffer = {
+            ...offer,
+            is_lowest: lowestPrice !== null && Number.isFinite(Number(offer.price)) && Number(offer.price) === lowestPrice
+        };
         offerList.appendChild(createOfferCard(markedOffer));
     });
 }
