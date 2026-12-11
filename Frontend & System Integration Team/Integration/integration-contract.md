@@ -39,23 +39,24 @@ Do not silently drop unmapped fields or assume that one barcode proves product e
 
 Every item below is **open**. Suggested reviewers identify relevant roles, not confirmed assignees.
 
-| ID | Decision needed | Status (Week 5) | Resolution / Evidence | Suggested reviewers |
+| ID | Decision needed | Status (Week 6) | Resolution / Evidence | Suggested reviewers |
 |---|---|---|---|---|
 | INT-01 | Canonical listing identity and uniqueness | **RESOLVED** | Migration 002 (`uq_offers_listing_id`) + Shared Schema `listings.listing_key` exposed as `OfferOut.listing_id`. | Data, database/backend |
 | INT-02 | Missing or invalid URL handling | **RESOLVED** | `product_url` nullable across DB, Backend `OfferOut`, and Frontend branch (`components.js`). | Data, database/backend |
 | INT-03 | Variant and condition representation | **RESOLVED** | Condition enum (`new`, `display`, `used`, `refurbished`, `unknown`) + `listing_specs` JSON on `v0.5.0`. | Matching, database/backend |
 | INT-04 | Grocery join normalization and ambiguity policy | **RESOLVED (Shared DB)** | Extended grocery catalog & distributed 13-category `postgres_fdw` views deployed in PR #16 (`1.64M` records). | Data, matching, integration |
 | INT-05 | Canonical category mapping | In Progress | 13 COICOP categories integrated on DB (`009` / `016`); 56 canonical mappings (smartphone groups) live; other categories awaiting review. | Matching/hierarchy, data, database |
-| INT-06 | Price parsing, currency and observation time | **RESOLVED (Shared DB)** | Prices carry `price_date` (`YYYY-MM-DD`), `price_age_days`, `price_source`; nullable `price` preserved (never `0`). | Data, database/backend |
+| INT-06 | Price parsing, currency and observation time | **RESOLVED (Shared DB)** | API carries `price_date`, `price_age_days`, `price_source`; **Open Week 6:** Team 1 `prices/*.csv` uses `date` while `match_products.py` reads `observed_at` (DEF-17). | Data, matching, database/backend |
 | INT-07 | Import identity and replay behavior | **RESOLVED (Shared DB)** | Twice-daily scheduled ingestion (`02:30` & `09:30` TR) on server `119` with `flock` + `mv_combined_latest_prices` (Migration 019–020). | Database/backend, integration |
 | INT-08 | Late data, corrections and atomic updates | **RESOLVED (Shared DB)** | Migration 018–020 prioritizes `shared_inflation` over `recorded_sample` on identical dates; concurrent MV refresh active. | Database/backend, integration |
-| INT-09 | Unresolved matching results and provenance | In Progress | Matching ML & rules (PR #19) + `match_reviews` table; unconfirmed matches kept separate in `v_canonical_products` / `/inflation/catalog`. | Matching, integration, database |
-| INT-10 | Stock and freshness semantics | **RESOLVED (Backend)** | Three-valued `stock_status` (`in_stock` \| `out_of_stock` \| `unknown`) merged to `main` (PR #15); UI badge update needed on search cards. | Data, backend, frontend |
-| INT-11 | API request/response and error contracts | **CONFIRMED (Main v0.2)** | `main` `v0.2.0` verified (31 pytest + smoke suite); **`v0.5.0` branch** introduces string `retailer_id`, `?brand=`, `/financial`, `/inflation`. | Backend, frontend, integration |
-| INT-12 | Supported runtime and reproducible dependencies | **CONFIRMED** | Python 3.12, PostgreSQL 16/17 (`enf` / `pricematch` schema), FastAPI + SQLAlchemy 2 + psycopg 3, Static HTML/CSS/JS frontend. | Component owners, integration |
-| INT-13 | User identity for Favorites & Alerts | **OPEN (Breaking)** | `main` (`v0.2`) uses anonymous `user_key` string; `shared-db-schema` (`v0.5`) requires `user_id` UUID referencing `public.users`. Login flow pending (Fatima & Isah). | Database, backend, frontend |
-| INT-14 | Server `195` tunneling & API exposure | **OPEN (Blocker)** | SSH tunneling disabled on `195`; Yake & Fatima coordinating with **Ata Özyeğin** (referred by Uraz 30 Nov) for DB tunnel and FastAPI reverse proxy. | Deployment, backend, frontend |
-| INT-15 | Inflation catalog & Financial candidate separation | **PENDING MERGE** | `/api/v1/financial/*` (`477` services) and `/api/v1/inflation/*` (`~500k` catalog) kept separate from core products/favorites/alerts on `v0.5.0`. | Backend, frontend, matching |
+| INT-09 | Unresolved matching results and provenance | In Progress | Matching ML (`train_model.py` updated 10 Dec) & rules + `match_reviews` table; unconfirmed matches remain separate. | Matching, integration, database |
+| INT-10 | Stock and freshness semantics | **RESOLVED ON BRANCH** | Three-valued `stock_status` on `main` (PR #15); normalized on Frontend branch (`d12ead7`). Pending merge to `main`. | Data, backend, frontend |
+| INT-11 | API request/response and error contracts | **CONFIRMED (Main v0.2)** | `main` `v0.2.0` verified (31 pytest + 14/14 smoke suite); **`v0.5.0` branch** introduces string `retailer_id`, `?brand=`, `/financial`, `/inflation`. | Backend, frontend, integration |
+| INT-12 | Supported runtime and reproducible dependencies | **CONFIRMED (Root reqs)** | Python 3.12, PostgreSQL 16/17 (`enf` / `pricematch`), FastAPI, HTML/CSS/JS. Root `requirements.txt` (`ce6937e`) needed for full pipeline `.venv`. | Component owners, integration |
+| INT-13 | User identity for Favorites & Alerts | **OPEN (Conflict — DEF-19)** | Frontend (`api.js`) implements `favorites.html` with `user_key`; `shared-db-schema` (`v0.5`) requires `user_id` UUID (`422` failure risk on merge). | Database, backend, frontend |
+| INT-14 | Server `195` tunneling & API exposure | **PARTIAL PROGRESS** | Frontend `deployment-config.js` (`5084f7b`) sets `http://185.254.28.195:8000/api/v1`; live site URL in `README.md` is `87.248.157.147`. | Deployment, backend, frontend |
+| INT-15 | Inflation catalog & Financial candidate separation | **PENDING MERGE** | `/api/v1/financial/*` (`477` services) and `/api/v1/inflation/*` (`~500k` catalog) kept separate on `v0.5.0`. | Backend, frontend, matching |
+| INT-16 | Domain directory layout (`data/tech/` vs `data/clean/`) | **OPEN (Breaking — DEF-16)** | Team 1 moved specs/prices to `data/{domain}/clean/` & `prices/`; Team 2 (`matching_rules.py`) & Team 3 importers still default to `data/clean/`. | Data, matching, database |
 
 ## Frontend and backend API v1 review
 

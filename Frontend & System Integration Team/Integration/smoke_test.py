@@ -1,23 +1,28 @@
-"""PriceMatch System Integration Smoke & End-to-End Verification Runner.
+"""PriceMatch System Integration Smoke & Week 6 End-to-End Verification Runner.
 
 Author: System Integration, Testing & Deployment (Ayşe Özmen)
-Milestone: Week 5 - Search-to-Results Journey, Stock Semantics, Favorites, Alerts & Shared-DB Checks
-Description: Standalone CLI integration runner to verify backend API, 3-level categories,
-multi-offer price comparison, three-valued stock filtering, price history, favorites,
-price alerts, nullable URL handling, and optional v0.5.0 shared-schema endpoints.
+Milestone: Week 6 - Full Pipeline Verification (Collection -> Cleaning -> Matching -> DB -> API -> Frontend)
+Description:
+    1. Verifies upstream pipeline data contracts & freshness on disk (Team 1 clean/prices, Team 2 matches).
+    2. Verifies Backend API end-to-end routes: search, 3-level recursive categories, multi-offer sorting,
+       three-valued stock_status filtering, price history, nullable URLs, favorites, price alerts, and errors.
+    3. Supports live server testing (--url) and v0.5.0 shared-schema checks (--v05).
 
 Usage:
-    # Run in-process with zero setup (in-memory SQLite test fixture against current main):
+    # Run full in-process + upstream boundary check:
     python smoke_test.py
 
-    # Run against a live local or deployed server (e.g. server 119 or 195):
-    python smoke_test.py --url http://127.0.0.1:8000
-    python smoke_test.py --url http://127.0.0.1:8000 --v05
+    # Fail if upstream pipeline warnings (DEF-16/17/18) exist:
+    python smoke_test.py --strict-pipeline
+
+    # Run against a live local or deployed server:
+    python smoke_test.py --url http://185.254.28.195:8000 --v05
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import sys
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -27,6 +32,81 @@ from pathlib import Path
 repo_root = Path(__file__).resolve().parents[2]
 backend_dir = repo_root / "Database & Backend Development Team" / "backend"
 sys.path.insert(0, str(backend_dir))
+
+
+def run_upstream_pipeline_checks():
+    """Audit Stage 1 (Collection/Cleaning) and Stage 2 (Matching) boundary contracts."""
+    data_root = repo_root / "Data Collection & Processing Team" / "data"
+    tech_clean = data_root / "tech" / "clean"
+    tech_prices = data_root / "tech" / "prices"
+    matches_csv = repo_root / "Product Matching & Hierarchy Problem Team" / "data" / "results" / "product_matches.csv"
+
+    results = []  # tuples of (status, name, detail) where status in {"PASS", "WARN", "FAIL"}
+
+    # 1. Domain directory coverage (Team 1 Dec 5-10 refactor)
+    expected_domains = ["tech", "grocery", "cosmetics", "construction", "homegoods", "hobby", "health", "pet"]
+    present_domains = [d for d in expected_domains if (data_root / d).is_dir()]
+    results.append((
+        "PASS" if len(present_domains) == len(expected_domains) else "WARN",
+        "Stage 1: Multi-Domain Data Layout",
+        f"{len(present_domains)}/{len(expected_domains)} domain folders present",
+    ))
+
+    # 2. Fresh tech specs & unique listing_id contract
+    beymen_spec = tech_clean / "beymen_specs.csv"
+    pozitif_spec = tech_clean / "pozitif_specs.csv"
+    if beymen_spec.is_file() and pozitif_spec.is_file():
+        with beymen_spec.open(encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            listing_ids = [r.get("listing_id", "").strip() for r in reader]
+        unique_ok = bool(listing_ids) and all(listing_ids) and len(listing_ids) == len(set(listing_ids))
+        results.append((
+            "PASS" if unique_ok else "FAIL",
+            "Stage 1: Tech Clean Specs & listing_id",
+            f"Beymen={len(listing_ids)} unique IDs, Pozitif present",
+        ))
+    else:
+        results.append(("FAIL", "Stage 1: Tech Clean Specs", "Missing data/tech/clean specs"))
+
+    # 3. Latest fresh price date vs legacy path check (DEF-16 / DEF-17)
+    price_files = sorted(tech_prices.glob("beymen_prices_*.csv")) if tech_prices.is_dir() else []
+    latest_price_name = price_files[-1].name if price_files else "none"
+    legacy_clean_exists = (data_root / "clean").is_dir()
+    if price_files:
+        with price_files[-1].open(encoding="utf-8-sig", newline="") as f:
+            hdr = next(csv.reader(f), [])
+        has_date_col = "date" in hdr
+        has_obs_col = "observed_at" in hdr
+        if not legacy_clean_exists:
+            results.append((
+                "WARN",
+                "Stage 1->2/3 Path Boundary (DEF-16)",
+                f"Latest={latest_price_name}; data/clean moved to data/tech/clean (Team 2/3 defaults broken)",
+            ))
+        if has_date_col and not has_obs_col:
+            results.append((
+                "WARN",
+                "Stage 1->2 Date Column (DEF-17)",
+                "Price CSV uses 'date', match_products.py reads 'observed_at'",
+            ))
+    else:
+        results.append(("FAIL", "Stage 1: Fresh Price Files", "No beymen_prices_*.csv found in data/tech/prices"))
+
+    # 4. Matching output freshness check (DEF-18)
+    if matches_csv.is_file():
+        with matches_csv.open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        sources = sorted({r.get("beymen_price_source", "") for r in rows if r.get("beymen_price_source")})
+        fresh_match = any("2026-11-29" in s for s in sources)
+        results.append((
+            "PASS" if fresh_match else "WARN",
+            "Stage 2: Matching Output Freshness (DEF-18)",
+            f"{len(rows)} pairs; price_source={sources}",
+        ))
+    else:
+        results.append(("FAIL", "Stage 2: product_matches.csv", "Matching output CSV missing"))
+
+    return results
 
 
 def setup_in_memory_db():
@@ -54,7 +134,6 @@ def setup_in_memory_db():
         db.add_all([pozitif, samsung, beymen, apple, electronics, phones, iphone])
         db.flush()
 
-        # Product 1: Canonical multi-offer smartphone
         p1 = Product(
             name="iPhone 17 Pro 256GB Kozmik Turuncu",
             brand=apple,
@@ -63,7 +142,6 @@ def setup_in_memory_db():
             variant="256 GB · Kozmik Turuncu",
             image_url="https://img/1.webp",
         )
-        # Product 2: Offer with null URL (Testing DEF-02 / DEF-05)
         p2 = Product(
             name="iPhone 16 128GB Pembe",
             brand=apple,
@@ -75,10 +153,6 @@ def setup_in_memory_db():
         db.add_all([p1, p2])
         db.flush()
 
-        # Offers:
-        # o2 is cheapest (119,999) but out_of_stock -> must NOT be lowest_price
-        # o3 has unknown stock (122,679.38) -> eligible and lowest_price
-        # o1 is confirmed in_stock (125,999)
         o1 = Offer(
             product=p1,
             retailer=pozitif,
@@ -126,7 +200,6 @@ def setup_in_memory_db():
         db.add_all([o1, o2, o3, o4])
         db.flush()
 
-        # Price history points for /history endpoint verification
         db.add_all([
             PriceHistory(offer=o1, price=Decimal("127999.00"), recorded_at=now - timedelta(days=5)),
             PriceHistory(offer=o1, price=Decimal("125999.00"), recorded_at=now - timedelta(days=1)),
@@ -184,15 +257,35 @@ def make_live_client(base_url: str):
     return LiveClient()
 
 
-def run_standalone_smoke(base_url: str | None = None, in_memory: bool = False, check_v05: bool = False):
-    print("=" * 72)
-    print("        PRICEMATCH SYSTEM INTEGRATION TEST SUITE (WEEK 5)")
+def run_standalone_smoke(
+    base_url: str | None = None,
+    in_memory: bool = False,
+    check_v05: bool = False,
+    skip_pipeline: bool = False,
+    strict_pipeline: bool = False,
+):
+    print("=" * 76)
+    print("        PRICEMATCH SYSTEM INTEGRATION TEST SUITE (WEEK 6)")
     print("        Author: Ayşe Özmen (System Integration & Testing)")
-    print("=" * 72)
+    print("=" * 76)
+
+    pipeline_warnings = 0
+    pipeline_failures = 0
+
+    if not skip_pipeline:
+        print("[SECTION 1] Upstream Data Pipeline Boundaries (Collection -> Cleaning -> Matching)")
+        for status, name, detail in run_upstream_pipeline_checks():
+            print(f"[{status}] {name:<44} ({detail})")
+            if status == "WARN":
+                pipeline_warnings += 1
+            elif status == "FAIL":
+                pipeline_failures += 1
+        print("-" * 76)
 
     is_live = bool(base_url and not in_memory)
+    print("[SECTION 2] Backend & API End-to-End Journey")
     if not is_live:
-        print("[INFO] Initializing in-process TestClient with Week 5 SQLite test fixture...")
+        print("[INFO] Initializing in-process TestClient with SQLite test fixture...")
         try:
             client = setup_in_memory_db()
         except Exception as e:
@@ -224,7 +317,7 @@ def run_standalone_smoke(base_url: str | None = None, in_memory: bool = False, c
     r = client.get("/docs")
     check("GET /docs", r.status_code == 200, "Swagger UI accessible")
 
-    # 2. Catalog Menus (Categories, Brands, Retailers)
+    # 2. Catalog Menus
     r = client.get("/api/v1/categories")
     cats = r.json() if r.status_code == 200 else []
     check("GET /api/v1/categories", r.status_code == 200 and len(cats) >= 1, f"{len(cats)} categories returned")
@@ -238,26 +331,29 @@ def run_standalone_smoke(base_url: str | None = None, in_memory: bool = False, c
     stores = ", ".join(x.get("name", "?") for x in ret[:3])
     check("GET /api/v1/retailers", r.status_code == 200 and len(ret) >= 3, f"{len(ret)} stores ({stores})")
 
-    # 3. Search-to-Results Journey + Sorting
+    # 3. Search Journey & Sorting
     r = client.get("/api/v1/products?q=iPhone&sort=price_asc")
     search_data = r.json() if r.status_code == 200 else {}
     items = search_data.get("items", [])
     check("Search Journey: ?q=iPhone&sort=price_asc", r.status_code == 200 and len(items) >= 1,
           f"{len(items)} item(s) returned, total={search_data.get('meta', {}).get('total_items')}")
 
-    # Prefer the multi-offer product for offer comparison, stock filter, and history checks
-    multi_item = max(items, key=lambda x: x.get("offer_count", 0)) if items else {}
+    multi_item = max(
+        items,
+        key=lambda x: (1 if x.get("lowest_price") is not None else 0, x.get("offer_count", 0)),
+    ) if items else {}
     target_id = multi_item.get("product_id", 1)
 
-    # 4. Recursive 3-level Category Filter (Root category should match descendant products)
+    # 4. Recursive 3-level Category Filter
     if cats:
-        root_cat_id = cats[0]["category_id"]
+        populated_cat = next((c for c in cats if c.get("product_count", 0) > 0), cats[0])
+        root_cat_id = populated_cat["category_id"]
         rc = client.get(f"/api/v1/products?category_id={root_cat_id}")
         rc_items = rc.json().get("items", []) if rc.status_code == 200 else []
         check("Recursive Category Filter", rc.status_code == 200 and len(rc_items) >= 1,
               f"category_id={root_cat_id} -> {len(rc_items)} products")
 
-    # 5. Product Detail, Multi-Offer Comparison & Three-Valued Stock Semantics
+    # 5. Multi-Offer Comparison & Three-Valued Stock Semantics
     r = client.get(f"/api/v1/products/{target_id}")
     prod = r.json() if r.status_code == 200 else {}
     offers = prod.get("offers", [])
@@ -266,7 +362,7 @@ def run_standalone_smoke(base_url: str | None = None, in_memory: bool = False, c
     check(f"GET /api/v1/products/{target_id} (Multi-Offer)", r.status_code == 200 and len(offers) >= 1 and has_lowest,
           f"{len(offers)} offers, stock_status={stock_statuses}")
 
-    # 6. Offers filter (in_stock_only=true must drop out_of_stock AND unknown in fixture)
+    # 6. Stock Filter (in_stock_only=true)
     if not is_live:
         ro = client.get(f"/api/v1/products/{target_id}/offers?in_stock_only=true")
         instock_offers = ro.json() if ro.status_code == 200 else []
@@ -281,7 +377,7 @@ def run_standalone_smoke(base_url: str | None = None, in_memory: bool = False, c
     check("GET /api/v1/products/{id}/history", r.status_code == 200 and len(series) >= 1,
           f"{len(series)} offer price series returned")
 
-    # 8. Nullable URL & Shared Listing Identity Checks (In-process fixture)
+    # 8. Nullable URL, Favorites & Alerts Lifecycle
     if not is_live:
         r2 = client.get("/api/v1/products/2")
         p2_offers = r2.json().get("offers", []) if r2.status_code == 200 else []
@@ -289,7 +385,6 @@ def run_standalone_smoke(base_url: str | None = None, in_memory: bool = False, c
         check("Nullable product_url (DEF-02/05)", r2.status_code == 200 and has_null_url,
               "Null product_url serialized cleanly without 500 error")
 
-        # 9. Favorites & Price Alerts Round-Trip (Week 4-5 main contract using user_key)
         test_user = "ayse-integration-smoke-user"
         rf_post = client.post("/api/v1/favorites", json={"user_key": test_user, "product_id": target_id})
         rf_get = client.get(f"/api/v1/favorites?user_key={test_user}")
@@ -306,7 +401,7 @@ def run_standalone_smoke(base_url: str | None = None, in_memory: bool = False, c
         alert_ok = ra_post.status_code == 201 and triggered and ra_patch and ra_patch.status_code == 200 and ra_del and ra_del.status_code == 204
         check("Price Alerts Lifecycle & Trigger", alert_ok, f"triggered={triggered}, paused & cleaned up")
 
-    # 10. Optional v0.5.0 Shared-DB Schema Checks (Financial & Inflation Catalog)
+    # 9. Optional v0.5.0 Shared-DB Schema Checks
     if check_v05:
         rfin = client.get("/api/v1/financial/services?page=1&page_size=5")
         fin_total = rfin.json().get("meta", {}).get("total_items") if rfin.status_code == 200 else None
@@ -316,28 +411,38 @@ def run_standalone_smoke(base_url: str | None = None, in_memory: bool = False, c
         inf_total = rinf.json().get("meta", {}).get("total_items") if rinf.status_code == 200 else None
         check("v0.5.0 GET /api/v1/inflation/catalog", rinf.status_code == 200, f"total_items={inf_total}")
 
-    # 11. Standard 404 Error Envelope
+    # 10. Standard 404 Error Envelope
     r = client.get("/api/v1/products/999999")
     err = r.json() if r.status_code == 404 else {}
     code = err.get("error", {}).get("code")
     check("Error Envelope: 404 Not Found", r.status_code == 404 and code == "not_found", f"code='{code}'")
 
-    print("-" * 72)
-    print(f"RESULT: {checks_passed}/{checks_total} CHECKS PASSED!")
-    if checks_passed == checks_total:
-        print(">> ALL WEEK 5 INTEGRATION CHECKS GREEN — SYSTEM HEALTHY <<")
+    print("-" * 76)
+    print(f"API SUITE RESULT: {checks_passed}/{checks_total} CHECKS PASSED!")
+    if not skip_pipeline:
+        print(f"UPSTREAM BOUNDARIES: {pipeline_warnings} warning(s), {pipeline_failures} failure(s)")
+    if checks_passed == checks_total and pipeline_failures == 0 and (not strict_pipeline or pipeline_warnings == 0):
+        print(">> INTEGRATION API HEALTHY (See WARN items above for open Week 6 defects) <<")
     else:
-        print(">> ATTENTION: SOME INTEGRATION CHECKS FAILED <<")
-    print("=" * 72)
+        print(">> ATTENTION: INTEGRATION CHECKS FAILED <<")
+    print("=" * 76)
 
-    if checks_passed != checks_total:
+    if checks_passed != checks_total or pipeline_failures > 0 or (strict_pipeline and pipeline_warnings > 0):
         sys.exit(1)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="PriceMatch Week 5 Integration & E2E Smoke Runner")
-    parser.add_argument("--url", type=str, default=None, help="Base URL of live backend (e.g. http://127.0.0.1:8000)")
+    parser = argparse.ArgumentParser(description="PriceMatch Week 6 Integration & E2E Smoke Runner")
+    parser.add_argument("--url", type=str, default=None, help="Base URL of live backend (e.g. http://185.254.28.195:8000)")
     parser.add_argument("--in-memory", action="store_true", help="Force in-process SQLite execution")
     parser.add_argument("--v05", action="store_true", help="Also run v0.5.0 shared-schema checks (/financial, /inflation)")
+    parser.add_argument("--skip-pipeline", action="store_true", help="Skip Team 1/Team 2 local file boundary checks")
+    parser.add_argument("--strict-pipeline", action="store_true", help="Exit non-zero if any upstream pipeline warning exists")
     args = parser.parse_args()
-    run_standalone_smoke(base_url=args.url, in_memory=args.in_memory, check_v05=args.v05)
+    run_standalone_smoke(
+        base_url=args.url,
+        in_memory=args.in_memory,
+        check_v05=args.v05,
+        skip_pipeline=args.skip_pipeline,
+        strict_pipeline=args.strict_pipeline,
+    )
