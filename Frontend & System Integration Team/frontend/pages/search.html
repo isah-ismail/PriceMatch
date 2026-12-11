@@ -52,11 +52,17 @@
                 <button id="retryButton" class="primary-link" type="button">Try again</button>
             </div>
             <div id="productGrid" class="product-grid"></div>
-            <div id="loadMoreArea" class="load-more-area" hidden>
-                <div id="loadMoreSentinel" class="load-more-sentinel" aria-hidden="true"></div>
-                <p id="loadMoreStatus" class="load-more-status" role="status" aria-live="polite" hidden></p>
-                <button id="loadMoreButton" class="load-more-button" type="button" hidden>Load more</button>
-            </div>
+            <nav id="pagination" class="pagination" aria-label="Product pages" hidden>
+                <button id="firstPageButton" class="pagination-button pagination-icon-button" type="button" aria-label="First page" title="First page">|‹</button>
+                <button id="previousPageButton" class="pagination-button" type="button" aria-label="Previous page">
+                    <span aria-hidden="true">‹</span><span>Önceki</span>
+                </button>
+                <span id="pageIndicator" class="page-indicator" aria-live="polite">1 / 1</span>
+                <button id="nextPageButton" class="pagination-button pagination-next" type="button" aria-label="Next page">
+                    <span>Sonraki</span><span aria-hidden="true">›</span>
+                </button>
+                <button id="lastPageButton" class="pagination-button pagination-icon-button" type="button" aria-label="Last page" title="Last page">›|</button>
+            </nav>
             <div id="emptyState" class="empty-state" hidden><span>🔎</span><h3>No products found</h3><p>Try another search term.</p></div>
         </section>
     </main>
