@@ -1310,3 +1310,109 @@ button.category-option {
     outline: 3px solid rgba(99, 91, 255, .3);
     outline-offset: 3px;
 }
+
+
+/* Numbered product pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 42px 0 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 38px;
+}
+
+.pagination[hidden] {
+    display: none;
+}
+
+.pagination-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 17px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: border-color .18s, background .18s, color .18s;
+}
+
+.pagination-button:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f6f5ff;
+}
+
+.pagination-button:focus-visible {
+    outline: 3px solid rgba(99, 91, 255, .25);
+    outline-offset: 2px;
+}
+
+.pagination-button:disabled {
+    background: #fff;
+    color: #a5a5ad;
+    border-color: #e6e6eb;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.pagination-button > span:first-child[aria-hidden="true"],
+.pagination-button > span:last-child[aria-hidden="true"] {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.pagination-icon-button {
+    width: 56px;
+    padding: 0;
+    color: var(--muted);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.page-indicator {
+    min-width: 72px;
+    text-align: center;
+    color: var(--dark);
+    font-size: 16px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+html.rtl .pagination {
+    direction: rtl;
+}
+
+@media (max-width: 600px) {
+    .pagination {
+        gap: 7px;
+        padding-top: 28px;
+    }
+
+    .pagination-button {
+        min-height: 43px;
+        min-width: 42px;
+        padding: 0 10px;
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .pagination-icon-button {
+        width: 42px;
+        padding: 0;
+    }
+
+    .page-indicator {
+        min-width: 54px;
+        font-size: 14px;
+    }
+}
