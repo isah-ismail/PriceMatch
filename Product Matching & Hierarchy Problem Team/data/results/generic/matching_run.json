@@ -1,0 +1,59 @@
+{
+  "algorithm_version": "generic-v2",
+  "settings": {
+    "name_same": 0.9,
+    "name_review": 0.8,
+    "max_group": 15,
+    "max_listings_per_barcode_per_shop": 3,
+    "model": "ml-week5-v3"
+  },
+  "groups_matched": [
+    "construction",
+    "cosmetics",
+    "grocery",
+    "health",
+    "hobby",
+    "homegoods",
+    "pet",
+    "tech"
+  ],
+  "listings": 676979,
+  "duplicate_listings_skipped": 236,
+  "counts": {
+    "barcode_same": 43829,
+    "barcode_review": 1222,
+    "barcode_placeholder_skipped": 10,
+    "model_code_same": 1506,
+    "model_code_placeholder_skipped": 5,
+    "name_conflict_different": 1263,
+    "name_other_numbers_conflict": 697,
+    "name_review": 2957,
+    "name_version_conflict": 360,
+    "name_colour_conflict": 31,
+    "name_same": 11196,
+    "name_size_conflict": 47,
+    "name_variant_words_conflict": 104,
+    "name_model_code_conflict": 24
+  },
+  "product_groups": 36066,
+  "listings_in_groups": 92597,
+  "groups_per_category": {
+    "construction": 2402,
+    "cosmetics": 18951,
+    "grocery": 14447,
+    "health": 133,
+    "hobby": 65,
+    "homegoods": 454,
+    "pet": 1416,
+    "tech": 1374
+  },
+  "source_id_mapping": {
+    "afeks": "afeksyapimarket",
+    "pozitif": "pozitifteknoloji",
+    "vatan": "vatancomputer",
+    "zuhalmuzik": "zuhal_muzik",
+    "lcwhome": "lcwaikiki",
+    "sanatyapi": "sanatyapionline",
+    "tasciyapi": "tasciyapimarket"
+  }
+}

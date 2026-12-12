@@ -29,6 +29,7 @@ a row a store stops and saves. Then run price_match/build_price_sample.py for th
 """
 
 import argparse
+import gzip
 import html
 import json
 import logging
@@ -48,7 +49,7 @@ import homegoods_specs
 DELAY = 1.0
 # Stores that stopped answering at one page a second (Eveshop on 2026-12-09, after about 500 pages).
 SLOWER = {"Eveshop": 2.0}
-MAX_SITEMAP_DEPTH = 2
+MAX_SITEMAP_DEPTH = 3  # LCW: index -> product index -> product sitemaps
 
 # store: (product sitemap, only its sub-sitemaps whose address has this, all: keep every link)
 STORES = {
@@ -78,6 +79,19 @@ STORES = {
     "SanatYapi": ("https://www.sanatyapionline.com/sitemap.xml", "sitemap_product", False),
     "Yapiyoz": ("https://www.yapiyoz.net/sitemap.xml", "sitemap_product", False),
     "LoyaMakina": ("https://www.loyamakina.com/sitemap.xml", "sitemap/product", False),
+    "Afeks": ("https://www.afeksyapimarket.com/sitemap.xml", "sitemap/products/", True),
+    "FiltasYapi": ("https://www.filtasyapi.com/sitemap.xml", "sitemap_product", True),
+    "Avon": ("https://kozmetik.avon.com.tr/sitemap.xml", None, False),
+    "EnglishHome": ("https://www.englishhome.com/sitemap.xml", "sitemap/products/", True),
+    "Jysk": ("https://jysk.com.tr/sitemap.xml", None, True),
+    "Chakra": ("https://www.chakra.com.tr/sitemap.xml", "sitemap-products", True),
+    "Bellona": ("https://www.bellona.com.tr/sitemap.xml", "sitemap_product", True),
+    "Istikbal": ("https://www.istikbal.com.tr/sitemap.xml", "sitemap_product", True),
+    "Tchibo": ("https://www.tchibo.com.tr/sitemap.xml", "/products/", False),
+    "OnlineKombi": ("https://onlinekombi.com/sitemap.xml", None, False),
+    "ToyzzShop": ("https://www.toyzzshop.com/sitemaps/products.xml", None, True),
+    "Medikalcim": ("https://www.medikalcim.com/sitemap.xml", "sitemap_product", False),
+    "Poylin": ("https://www.poylin.com.tr/sitemap.xml", "sitemap/products/", True),
 }
 CATEGORIES = [cosmetics_specs.COSMETICS, construction_specs.CONSTRUCTION, homegoods_specs.HOMEGOODS,
               hobby_specs.HOBBY, health_specs.HEALTH]
@@ -94,6 +108,7 @@ BARCODE_RES = [
 ]
 LD_JSON_RE = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.IGNORECASE | re.DOTALL)
 H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
+IMAGE_RE = re.compile(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', re.IGNORECASE)
 TAG_RE = re.compile(r"<[^>]+>")
 
 log = logging.getLogger("store_barcodes")
@@ -145,18 +160,26 @@ def ld_product_name(page):
 
 
 def parse_page(page):
-    """{'name', 'h1', 'barcode'} of a product page; barcode is '' when the page has none or two
-    different ones (several sizes or colours)."""
+    """{'name', 'h1', 'barcode', 'image'} of a product page; barcode is '' when the page has none or
+    two different ones (several sizes or colours)."""
     codes = {clean.barcode(code) for pattern in BARCODE_RES for code in pattern.findall(page)} - {""}
     h1 = H1_RE.search(page)
+    image = IMAGE_RE.search(page)
     return {"name": ld_product_name(page), "h1": text(h1.group(1)) if h1 else "",
-            "barcode": next(iter(codes)) if len(codes) == 1 else "", "barcodes_on_page": len(codes)}
+            "barcode": next(iter(codes)) if len(codes) == 1 else "", "barcodes_on_page": len(codes),
+            "image": html.unescape(image.group(1)) if image else ""}
 
 
 def parse_response(response):
     if response.status_code == 404:
-        return {"name": "", "h1": "", "barcode": "", "missing": True}  # the product left the site
+        return {"name": "", "h1": "", "barcode": "", "image": "", "missing": True}  # the product left the site
     return parse_page(response.text)
+
+
+def is_sitemap(loc):
+    """A sitemap's address, not a product page's ('.xml', or LCW's '.../xml?regionId=1')."""
+    loc = loc.lower()
+    return ".xml" in loc or "/xml?" in loc
 
 
 def read_sitemap(session, url, sub_filter, depth=0):
@@ -167,15 +190,21 @@ def read_sitemap(session, url, sub_filter, depth=0):
     except Exception as e:
         log.warning("%s: %s", url, e)
         return []
-    locs = [html.unescape(loc) for loc in LOC_RE.findall(response.text)]
-    nested = [loc for loc in locs if ".xml" in loc.lower()]
+    body = response.text
+    if url.lower().endswith(".gz"):  # compressed sitemap (Madame Coco, Chakra)
+        try:
+            body = gzip.decompress(response.content).decode("utf-8", "replace")
+        except OSError:
+            pass  # the server already sent it uncompressed
+    locs = [html.unescape(loc) for loc in LOC_RE.findall(body)]
+    nested = [loc for loc in locs if is_sitemap(loc)]
     if nested and depth < MAX_SITEMAP_DEPTH:
         links = []
         for child in nested:
             if sub_filter is None or sub_filter in child:
                 links.extend(read_sitemap(session, child, None, depth + 1))
         return links
-    return [loc for loc in locs if ".xml" not in loc.lower()]
+    return [loc for loc in locs if not is_sitemap(loc)]
 
 
 def spec_names(store):

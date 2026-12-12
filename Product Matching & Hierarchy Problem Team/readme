@@ -2,8 +2,16 @@ Product Matching & Hierarchy (Team 2)
 =====================================
 
 This folder decides which listings in different shops are the same product, so the
-website can compare their prices. Inputs come from the Data Collection & Processing
-Team; nothing here changes their files.
+website can show one product with every shop's price. It works on the cleaned files of
+the Data Collection & Processing Team and never changes them.
+
+Cleaning and matching do different jobs. Cleaning makes each shop's file usable on its
+own (brand, size, barcode, URL, price in the same columns). Matching then links the same
+product across shops, because every shop still writes the name its own way:
+
+    Migros   Kurukahveci Mehmet Efendi Türk Kahvesi 100 G
+    Başdaş   Mehmet Efendi Türk Kahvesi 100 Gr
+    Çağrı    Kuru Kahveci Mehmet Efendi Türk Kahvesi 100 gr
 
 Setup
 -----
@@ -11,71 +19,92 @@ Setup
     cd "Product Matching & Hierarchy Problem Team"
     pip install -r requirements.txt
 
-Scripts
--------
+generic_matcher.py - the matcher
+--------------------------------
 
-matching_rules.py
-    Shared iPhone rules (Beymen and Pozitif). A pair is "same" only when the
-    manufacturer code agrees, or model, storage and colour agree and the names are
-    similar. Any model, storage or colour conflict makes it "different". Missing or
-    contradictory evidence makes it "review", which is never confirmed automatically.
+One matcher for every shop and every category (grocery, cosmetics, tech, construction,
+homegoods, hobby, health, pet).
 
-match_products.py  - the matcher
-    python match_products.py
-    python match_products.py --threshold 0.85
-    python match_products.py --data "<folder with clean/ and prices/>" --output "<folder>"
-    python match_products.py --no-model
+    python generic_matcher.py                    all categories
+    python generic_matcher.py --only grocery     one category (quicker to test)
+    python generic_matcher.py --no-model         rules only, without the ML model
 
-    Options
-      --threshold  name-similarity threshold of the Hybrid rule (default 0.80)
-      --data       data folder with clean/<shop>_specs.csv and prices/<shop>_prices_<date>.csv
-                   (default: ../Data Collection & Processing Team/data)
-      --output     where results are written (default: data/results)
-      --no-model   do not add the trained model's probability
+It reads ../Data Collection & Processing Team/data/<category>/clean/<shop>_specs.csv
+(listings marked "exclude" are skipped) and matches in this order. A listing matched in
+an earlier step is not compared again.
 
-    Outputs (in the output folder)
-      product_matches.csv     confirmed pairs, both prices, best price and shop,
-                              decision_method, reason, ml_probability
-      matching_reviews.csv    uncertain pairs with the reason and ml_probability
-      unmatched_listings.csv  listings with no confirmed partner, with the reason
-      matching_run.json       settings and counts of the run
+1. Barcode     the same barcode in two or more shops is the same product. If the pack
+               sizes differ in the same unit (130 g / 160 g) the pair goes to review.
+               A barcode one shop uses on more than 3 listings is treated as a
+               placeholder and skipped.
+2. Model code  for tech, the same manufacturer code (MTP03TU/A, QP6542/10) is the same
+               product.
+3. Name        only listings with the same category, brand and pack size are compared.
+               Each listing is paired with its best match in the other shop, and only
+               when that is mutual. Then:
+                 - a conflict means different: size, shade number (402 / 404),
+                   variant word (EDT / EDP), and outside food and cosmetics also a
+                   version number (Flip 7 / Clip 5) or colour (siyah / grafit)
+                 - name score 0.90 or more: same
+                 - name score 0.80 to 0.90: the ML model decides; below its
+                   threshold the pair goes to review
+4. Groups      same pairs are joined into product groups. A group of more than 15
+               listings is not trusted and goes to review.
 
-compare_algorithms.py  - iPhone evaluation against the manual phone sheet
-    python compare_algorithms.py --threshold 0.80
-    Scores Exact name, RapidFuzz, RapidFuzz cleaned, TF-IDF, Attributes and Hybrid.
-    Outputs: data/results/algorithm_comparison.csv, algorithm_predictions.csv,
-    algorithm_errors.csv, evaluation_run.json.
+Outlet, display (teşhir) and refurbished listings are never grouped with new ones.
 
-category_matching_rules.py and compare_category_algorithms.py
-    Rules and evaluation for cars, cosmetics and dorms.
-    python compare_category_algorithms.py --category all --threshold 0.8
-    Outputs: data/results/<category>/...
+Review means "not matched until a person checks it". Those listings stay separate on
+the site, so the worst case is a missed match, never a wrong price comparison.
 
-train_model.py  - the supervised machine-learning model
+Outputs (data/results/generic/)
+
+    matching_predictions.csv   every pair that ended same or review: method, score,
+                               ML probability and the reason
+    canonical_groups.csv       one row per listing in a product group: group_id,
+                               identity_key, condition, shop, listing
+    matching_run.json          settings and counts of the run
+
+Every listing is written as source_id + listing_key, which is how the PriceMatch
+database identifies listings (source_id is the shop's id there, listing_key is our
+listing_id). SOURCE_IDS at the top of the script maps our file names to those ids.
+
+First full run (12 December 2026): 676,979 listings from 82 shops; 36,198 products
+compared across 2 to 11 shops, covering 92,927 listings. 80% of the same pairs came
+from barcodes or model codes.
+
+Run with the outlet, version and colour rules (generic-v2, 13 December 2026): 36,066
+products covering 92,597 listings. 1,263 name pairs were rejected by a conflict (360 of
+them by a version number, 31 by a colour), against 868 before.
+
+train_model.py - the machine-learning model
+-------------------------------------------
+
     python train_model.py
     python train_model.py --predict "name A" "name B" --category cosmetics
-    Trains Logistic Regression and Random Forest on all manual comparisons, tests them
-    against the rules on the same held-out pairs and saves the model.
-    Outputs: data/results/ml/ (matching_model.joblib, ml_comparison.csv,
-    ml_test_predictions.csv, ml_errors.csv, ml_feature_importance.csv, ml_split.csv,
-    ml_run.json). The first version's results are kept in
-    data/results/ml/v1_before_conflict_checks/.
 
-matching_ml.py
-    The older Category 12 (bank card fee) experiment. It is separate from the work
-    above and does not run at the moment: its input files in data/processed were
-    removed from the repository.
+Trains Logistic Regression and Random Forest on the hand-labelled pairs in data/manual
+and compares them with the rules on the same held-out test pairs. The best model is
+saved as data/results/ml/matching_model.joblib, which generic_matcher.py loads. The
+conflict checks (size, shade, variant) also live here, so the rules and the model
+always agree.
 
-Manual comparison data (data/manual)
-------------------------------------
+Results are in data/results/ml/: ml_comparison.csv (Logistic Regression F1 0.923 against
+0.879 for the rules), ml_test_predictions.csv, ml_errors.csv, ml_feature_importance.csv,
+ml_split.csv and ml_run.json.
 
-    phone_pairs_manual.csv            100 Beymen/Pozitif iPhone pairs (Iftikhar)
-    cosmetics/                        250 Gratis/Watsons/Rossmann pairs (Yake)
-    cosmetics_2/               250 new Gratis/Watsons/Rossmann pairs (Iftikhar),
-                                      kept apart as an independent test set
-    dorms/                            250 Bilkent/Ozyegin/Ankara room pairs
-    cars/                             250 car pairs (Esra)
-    food/                             250 Migros/Cagri supermarket pairs
+matching_rules.py and category_matching_rules.py
+    Name cleaning, package sizes and the phone rules. train_model.py uses both.
+
+Hand-labelled pairs (data/manual)
+---------------------------------
+
+    phone_pairs_manual.csv      100 Beymen/Pozitif iPhone pairs
+    cosmetics/                  250 Gratis/Watsons/Rossmann pairs
+    cosmetics_2/                250 more Gratis/Watsons/Rossmann pairs, kept apart as an
+                                independent test set
+    food/                       250 Migros/Çağrı pairs
+    dorms/                      250 Bilkent/Özyeğin/Ankara room pairs
+    cars/                       250 car pairs
 
 Labels: same = identical product; different or comparable = not the same; unsure is
 left out of all scores.
@@ -83,9 +112,11 @@ left out of all scores.
 Limitations
 -----------
 
-- The live matcher covers Beymen and Pozitif iPhones only. The other categories are
-  evaluated on the manual pairs but not yet matched across full shop catalogues.
-- Prices are the data team's 6 November 2026 samples, not live prices.
-- Cars has only 2 matching pairs, so no score can be given for cars.
+- The ML model was trained on phones, cosmetics and food. Construction, homegoods and
+  hobby use the rules only, so their uncertain pairs go to review instead.
+- Many listings have no barcode, so they depend on the name step, which is less
+  certain than barcodes and model codes.
+- Review pairs are not checked by a person yet. The plan is a small review screen whose
+  answers become new training pairs for the model.
 - The test set has 99 matching pairs; a difference of 0.01 F1 is about one pair, so
   small differences between methods are not meaningful.

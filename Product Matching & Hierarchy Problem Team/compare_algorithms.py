@@ -1,4 +1,3 @@
-"""Evaluate matching methods against manually labelled iPhone pairs."""
 
 import argparse
 import json

@@ -14,7 +14,7 @@ Baseline: `f53cb3c`, reviewed 2026-11-05.
 
 Joins are scoped to a retailer. Existing grocery documentation says names resolving to multiple listing IDs must not be linked. Joining daily prices to retailer listings is distinct from matching products across stores.
 
-Electronics specification fields are defined by `SPEC_FIELDS` in [common.py](../../Data%20Collection%20%26%20Processing%20Team/scrapers/common.py) (legacy grocery `GROCERY_FIELDS` has moved to `Archive/scrapers/specs/common.py`). Both include retailer, listing ID, name, brand, category, URLs, attributes and first/last seen dates. Electronics additionally include model and variant details.
+Electronics specification fields are defined by `SPEC_FIELDS` in [common.py](../../Data%20Collection%20%26%20Processing%20Team/scrapers/common.py) (grocery-style `GROCERY_FIELDS` is in [grocery.py](../../Data%20Collection%20%26%20Processing%20Team/scrapers/grocery.py)). Both include retailer, listing ID, name, brand, category, URLs, attributes and first/last seen dates. Electronics additionally include model and variant details.
 
 Existing CSV readers use UTF-8 with BOM support. Preserve IDs and barcodes as strings. Specification first/last seen values are dates in Europe/Istanbul; they are not the price observation timestamp.
 

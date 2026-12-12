@@ -3,7 +3,7 @@
   "algorithm": "hybrid",
   "threshold": 0.8,
   "data_folder": "C:\\Users\\LENOVO\\Desktop\\Work\\Last Year\\401\\project code\\Product Matching & Hierarchy Problem Team\\PriceMatch\\Data Collection & Processing Team\\data",
-  "ml_model": "ml-week5-v2",
+  "ml_model": "ml-week5-v3",
   "shops": [
     "beymen",
     "pozitif"
