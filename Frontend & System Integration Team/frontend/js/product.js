@@ -8,6 +8,14 @@ const offerSort = document.getElementById("offerSort");
 const noOffersState = document.getElementById("noOffersState");
 let loadedProduct = null;
 
+function getValidPrice(value) {
+    if (value === null || value === undefined) return null;
+    if (typeof value === "string" && value.trim() === "") return null;
+
+    const price = Number(value);
+    return Number.isFinite(price) && price >= 0 ? price : null;
+}
+
 function showError(message) {
     loadingState.hidden = true;
     productContent.hidden = true;
@@ -19,10 +27,10 @@ function displayOffers(product) {
     offerList.replaceChildren();
     const offers = [...(product.offers || [])];
     offers.sort((a, b) => {
-        const aPrice = Number(a.price);
-        const bPrice = Number(b.price);
-        const aValid = Number.isFinite(aPrice);
-        const bValid = Number.isFinite(bPrice);
+        const aPrice = getValidPrice(a.price);
+        const bPrice = getValidPrice(b.price);
+        const aValid = aPrice !== null;
+        const bValid = bPrice !== null;
         if (!aValid && !bValid) return 0;
         if (!aValid) return 1;
         if (!bValid) return -1;
@@ -31,12 +39,15 @@ function displayOffers(product) {
 
     noOffersState.hidden = offers.length > 0;
     document.getElementById("offerCount").textContent = offers.length + " " + (window.pmT?.("retailer offers found") || "retailer offers found");
-    const validPrices = offers.map(offer => Number(offer.price)).filter(Number.isFinite);
+    const validPrices = offers
+        .map(offer => getValidPrice(offer.price))
+        .filter(price => price !== null);
     const lowestPrice = validPrices.length ? Math.min(...validPrices) : null;
     offers.forEach(offer => {
+        const offerPrice = getValidPrice(offer.price);
         const markedOffer = {
             ...offer,
-            is_lowest: lowestPrice !== null && Number.isFinite(Number(offer.price)) && Number(offer.price) === lowestPrice
+            is_lowest: lowestPrice !== null && offerPrice !== null && offerPrice === lowestPrice
         };
         offerList.appendChild(createOfferCard(markedOffer));
     });
@@ -44,8 +55,11 @@ function displayOffers(product) {
 
 function updateProductSummary(product) {
     const offers = product.offers || [];
-    const prices = offers.map(offer => Number(offer.price)).filter(Number.isFinite);
-    const lowestPrice = prices.length ? Math.min(...prices) : product.lowest_price;
+    const prices = offers
+        .map(offer => getValidPrice(offer.price))
+        .filter(price => price !== null);
+    const productPrice = getValidPrice(product.lowest_price);
+    const lowestPrice = prices.length ? Math.min(...prices) : productPrice;
     const retailerIds = new Set(offers.map(offer => offer.retailer?.retailer_id || offer.retailer?.name).filter(Boolean));
     const retailerCount = retailerIds.size || Number(product.retailer_count) || 0;
     const offerCount = offers.length || Number(product.offer_count) || 0;
