@@ -1,5 +1,11 @@
 (() => {
     const strings = {
+        "Browse all departments": ["Tüm kategorilere göz atın", "تصفح جميع الأقسام"],
+        "Product categories": ["Ürün kategorileri", "فئات المنتجات"],
+        "Close category menu": ["Kategori menüsünü kapat", "إغلاق قائمة الفئات"],
+        "Show ": ["Göster ", "عرض "],
+        "Hide ": ["Gizle ", "إخفاء "],
+        " subcategories": [" alt kategori", " فئات فرعية"],
         "Compare with clarity. Choose with confidence.": ["Net bir şekilde karşılaştırın. Güvenle seçim yapın.", "قارن بوضوح. واختر بثقة."],
         "Explore products ↗": ["Ürünleri keşfedin ↗", "استكشف المنتجات ↗"],
         "Explore products, compare retailers, and discover the offer that feels right.": ["Ürünleri keşfedin, mağazaları karşılaştırın ve size en uygun teklifi bulun.", "استكشف المنتجات، وقارن المتاجر، واكتشف العرض الأنسب لك."],
@@ -108,10 +114,16 @@
     };
     const langs = { tr: 0, en: -1, ar: 1 };
     const supported = Object.keys(langs);
+    const categoryNames = {"89":["Kişisel Bakım ve Diğer Hizmetler","العناية الشخصية والخدمات الأخرى"],"90":["Sigorta ve Finans","التأمين والتمويل"],"91":["Restoranlar ve Konaklama","المطاعم والإقامة"],"92":["Eğitim","التعليم"],"93":["Spor, Rekreasyon ve Kültür","الرياضة والترفيه والثقافة"],"94":["Elektronik ve İletişim","الإلكترونيات والاتصالات"],"95":["Araçlar ve Ulaşım","المركبات والنقل"],"96":["Sağlık","الصحة"],"97":["Ev ve Yaşam","المنزل والمعيشة"],"98":["Konut ve Faturalar","السكن والمرافق"],"99":["Moda","الأزياء"],"100":["Alkol ve Tütün","الكحول والتبغ"],"101":["Market","البقالة"],"102":["Güzellik ve Kişisel Bakım","الجمال والعناية الشخصية"],"103":["Bankacılık Hizmetleri","الخدمات المصرفية"],"104":["Sigorta","التأمين"],"105":["Konaklama","الإقامة"],"106":["Restoranlar","المطاعم"],"107":["Yükseköğretim","التعليم العالي"],"108":["Ortaöğretim","التعليم الثانوي"],"109":["İlköğretim ve Erken Eğitim","التعليم الابتدائي والتعليم المبكر"],"110":["Paket Tatiller","العطلات الشاملة"],"111":["Kitap ve Kırtasiye","الكتب والقرطاسية"],"112":["Kültür Hizmetleri","الخدمات الثقافية"],"113":["Eğlence Hizmetleri","الخدمات الترفيهية"],"114":["Evcil Hayvanlar ve Bahçe","الحيوانات الأليفة والحدائق"],"115":["Eğlence Ürünleri","السلع الترفيهية"],"116":["İletişim Hizmetleri","خدمات الاتصالات"],"117":["Aksesuarlar","الملحقات"],"118":["Ses ve Görüntü","الصوت والصورة"],"119":["Bilgisayar Çevre Birimleri","ملحقات الحاسوب"],"120":["Bilgisayarlar ve Tabletler","الحواسيب والأجهزة اللوحية"],"121":["Cep Telefonları","الهواتف المحمولة"],"122":["Bisikletler","الدراجات الهوائية"],"123":["Motosikletler","الدراجات النارية"],"124":["Otomobiller","السيارات"],"125":["Ayakta Tedavi Hizmetleri","خدمات العيادات الخارجية"],"126":["İlaçlar ve Sağlık Ürünleri","الأدوية والمنتجات الصحية"],"127":["Ev Bakımı","صيانة المنزل"],"128":["Ev Aletleri","الأجهزة المنزلية"],"129":["Ev Tekstili","المنسوجات المنزلية"],"130":["Mobilya","الأثاث"],"131":["Enerji ve Yakıt","الطاقة والوقود"],"132":["Kira","الإيجار"],"133":["Ayakkabı","الأحذية"],"134":["Giyim","الملابس"],"135":["Tütün","التبغ"],"136":["Alkollü İçecekler","المشروبات الكحولية"],"137":["Alkolsüz İçecekler","المشروبات غير الكحولية"],"138":["Gıda","الأغذية"],"139":["Kişisel Bakım Aletleri","أجهزة العناية الشخصية"],"140":["Ağız Bakımı","العناية بالفم"],"141":["Güneş Bakımı","الوقاية من الشمس"],"142":["Saç Bakımı","العناية بالشعر"],"143":["Deodorantlar","مزيلات العرق"],"144":["Parfümler","العطور"],"145":["Kozmetik","مستحضرات التجميل"],"146":["Para Transferi Ücretleri","رسوم تحويل الأموال"],"147":["Diğer Bankacılık Ücretleri","الرسوم المصرفية الأخرى"],"148":["Kredi Kartı Yıllık Ücretleri","الرسوم السنوية لبطاقات الائتمان"],"149":["Üniversite Yurtları","مساكن الطلاب الجامعية"],"150":["Oteller","الفنادق"],"151":["Ses ve Görüntü Ekipmanları","معدات الصوت والفيديو"],"152":["Televizyonlar","أجهزة التلفزيون"],"153":["Tabletler","الأجهزة اللوحية"],"154":["Masaüstü Bilgisayarlar","الحواسيب المكتبية"],"155":["Dizüstü Bilgisayarlar","الحواسيب المحمولة"],"156":["Tuşlu Telefonlar","الهواتف التقليدية"],"157":["Akıllı Telefonlar","الهواتف الذكية"],"158":["İkinci El Otomobiller","السيارات المستعملة"],"159":["Sıfır Otomobiller","السيارات الجديدة"],"160":["Çocuk Ayakkabıları","أحذية الأطفال"],"161":["Kadın Ayakkabıları","أحذية النساء"],"162":["Erkek Ayakkabıları","أحذية الرجال"],"163":["Elbiseler","الفساتين"],"164":["Kadın Pantolonları","سراويل النساء"],"165":["Erkek Pantolonları","سراويل الرجال"],"166":["Kadın Kazakları","كنزات النساء"],"167":["Erkek Kazakları","كنزات الرجال"],"168":["Kadın Gömlekleri","قمصان النساء"],"169":["Erkek Gömlekleri","قمصان الرجال"],"170":["Kadın Tişörtleri","قمصان نسائية قصيرة"],"171":["Erkek Tişörtleri","قمصان رجالية قصيرة"],"172":["Devlet Yurtları","السكن الجامعي الحكومي"],"173":["Özel Yurtlar","السكن الجامعي الخاص"],"174":["Elektrikli Otomobiller","السيارات الكهربائية"],"175":["Hibrit Otomobiller","السيارات الهجينة"],"176":["Benzinli Otomobiller","سيارات البنزين"]};
     function current() {
         const saved = localStorage.getItem("pricematch-language");
         return supported.includes(saved) ? saved : "tr";
     }
+    window.pmCategoryName = category => {
+        const pair = categoryNames[Number(category?.category_id)];
+        const lang = current();
+        return pair ? (lang === "tr" ? pair[0] : lang === "ar" ? pair[1] : category?.name) : (category?.name || "");
+    };
     window.pmLanguage = current;
     window.pmT = value => {
         const lang = current();
