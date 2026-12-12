@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> 11847d81c6eedc20c66b09c0d405b4a363ff379f
 
 import argparse
 import json

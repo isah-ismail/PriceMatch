@@ -25,7 +25,8 @@ not-a-product):
   else empty: the daily files do not have it.
 - tuik_code: the latest daily file's sub_category_number.
 - first_seen / last_seen: the first and last daily file that listed the name.
-- category, image_url: empty; the daily files do not have them.
+- image_url: the product page's og:image, where store_barcodes.py fetched the page.
+- category: empty; the daily files do not have it.
 
 Run: python scrapers/cosmetics_specs.py            (all cosmetics stores)
      python scrapers/cosmetics_specs.py Gratis     (one store)
@@ -197,11 +198,12 @@ def name_keys(retailer, name):
 
 
 def page_barcodes(category, retailer, names):
-    """{name: (barcode, link)} from data/<category>/clean/<retailer>_pages.json (store_barcodes.py).
+    """{name: (barcode, link, image)} from data/<category>/clean/<retailer>_pages.json (store_barcodes.py).
 
     A page goes to the name whose slug is the page's name, heading or link (the link with the
-    store's id cut off only when nothing else matches). A slug that two names share, a page that
-    fits two names, and a name that two pages give different barcodes are left out: no guessing."""
+    store's id cut off only when nothing else matches). A slug that two names share and a page that
+    fits two names are left out: no guessing. Every matched page gives its link and image, also
+    when it has no barcode; a name that two pages give different barcodes gets no barcode."""
     path = category.clean_dir / f"{retailer.lower()}_pages.json"
     if not path.exists():
         return {}
@@ -213,20 +215,31 @@ def page_barcodes(category, retailer, names):
     unique = {key: next(iter(found)) for key, found in names_per_key.items() if len(found) == 1}
 
     found = defaultdict(dict)  # name: {barcode: link}
+    linked = {}                # name: (link, image) of the first page that fits it
     for url, page in sorted(pages.items()):
-        if not page.get("barcode"):
+        if page.get("missing"):
             continue
         exact = url_slugs(url, exact_only=True) | {slug(page.get("name", "")), slug(page.get("h1", ""))}
         hits = {unique[k] for k in exact if k in unique}
         if not hits:
             hits = {unique[k] for k in url_slugs(url) if k in unique}
-        if len(hits) == 1:
-            found[hits.pop()].setdefault(page["barcode"], url)
-    result = {name: next(iter(codes.items())) for name, codes in found.items() if len(codes) == 1}
+        if len(hits) != 1:
+            continue
+        name = hits.pop()
+        linked.setdefault(name, (url, page.get("image", "")))
+        if page.get("barcode"):
+            found[name].setdefault(page["barcode"], url)
+    barcodes = {name: next(iter(codes)) for name, codes in found.items() if len(codes) == 1}
     # A barcode on many names is the store's own placeholder (Sanat Yapı puts one code on all 76
     # colours of a paint), not a product's barcode. Renamed products share one with 2-7 names.
-    per_code = Counter(code for code, _ in result.values())
-    return {name: hit for name, hit in result.items() if per_code[hit[0]] <= MAX_NAMES_PER_BARCODE}
+    per_code = Counter(barcodes.values())
+    result = {}
+    for name, (link, image) in linked.items():
+        code = barcodes.get(name, "")
+        if code and per_code[code] > MAX_NAMES_PER_BARCODE:
+            code = ""
+        result[name] = (code, found[name][code] if code else link, image)
+    return result
 
 
 def starts(name, n):
@@ -331,7 +344,8 @@ def build(retailer, files, find_brand, store_brand):
         for name, row in read_rows(path).items():
             first.setdefault(name, date)
             last[name] = date
-            info[name] = row
+            # keep the last known link: newer daily files can drop the column (Flormar, December)
+            info[name] = {**row, "url": row["url"] or info.get(name, {}).get("url", "")}
     rows, ids = [], Counter()
     base_ids = {info[name]["id"] or slug(name) or "item" for name in first}
     for name in sorted(first):
@@ -363,7 +377,9 @@ def save(category, retailer, rows, latest_rows):
         if row["name"] in latest_rows:
             row["tuik_code"] = latest_rows[row["name"]]["tuik"]
         if row["name"] in from_pages:
-            row["barcode"], link = from_pages[row["name"]]
+            barcode, link, image = from_pages[row["name"]]
+            row["barcode"] = barcode or row.get("barcode", "")
+            row["image_url"] = row.get("image_url") or image
             if "#" not in link:  # a row of a list page (selcukecza_barcodes.py) is no product link
                 row["url"] = row.get("url") or link
         for field in grocery.GROCERY_FIELDS:

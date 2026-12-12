@@ -80,6 +80,10 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   pet.py             pet: shared code (brand, animal, size, spec file) of the four pet store scrapers
   petlebi_specs.py, petzzshop_specs.py, petchef_specs.py, temizmama_specs.py   pet: no requests; the study's daily files
   pet_barcodes.py, petzzshop_barcodes.py   pet: barcode and image from the product pages of Petlebi and Petzzshop (requests)
+  store_barcodes.py  cosmetics, construction, homegoods, hobby, health: product links, barcodes and images
+                     from each store's sitemap and product pages (requests); one line per store in STORES
+  selcukecza_barcodes.py  health: Selçuk Ecza's barcodes from its list pages (requests)
+  getir_specs.py     pet: Getir from the study's daily files
   beymen_specs.py    no requests: reads the names in the inflation study's daily files
   common.py          columns, merge-and-save, paths
   clean.py           shared cleaning rules (barcode, listing_id, not-a-product); re-cleans every file
@@ -101,6 +105,11 @@ data/                one folder per store category
   hobby/             D&R, Toyzz Shop, Zuhal Müzik, Decathlon, Kitapyurdu, Sportive, Avansas, Korayspor (same three folders, grocery columns)
   health/            LensMarket, LensOptik, LensOptikal, Lensci, Selçuk Ecza, Medikalcim, Baymedikal, Poylin, Gözüm Optik (same three folders, grocery columns)
   pet/               Petlebi, Petzzshop, Petchef, TemizMama (same three folders; adds `animal`, `barcode` and `image_url`)
+data/reports/        missing_urls.py and format_check.py output (missing_urls.csv is not in git: 65 MB)
+missing_urls.py      every clean listing without a URL, and a per-store summary
+format_check.py      every store's clean and price files checked against the shared columns
+docs/                weekly reports, scraper notes and week 1 audits (history)
+Archive/ideal/       İdeal, taken out of the data (not in data/ any more)
 DATA_DICTIONARY.md   every column of every file
 ```
 

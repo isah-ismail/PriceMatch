@@ -7,3 +7,7 @@ __pycache__/
 *.sqlite
 .pytest_cache/
 .obsidian/
+
+# 65 MB per-listing report; regenerate with missing_urls.py
+Data Collection & Processing Team/data/reports/missing_urls.csv
+Data Collection & Processing Team/logs/
