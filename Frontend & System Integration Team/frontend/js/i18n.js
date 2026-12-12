@@ -1,0 +1,194 @@
+(() => {
+    const strings = {
+        "Browse all departments": ["Tüm kategorilere göz atın", "تصفح جميع الأقسام"],
+        "Product categories": ["Ürün kategorileri", "فئات المنتجات"],
+        "Close category menu": ["Kategori menüsünü kapat", "إغلاق قائمة الفئات"],
+        "Show ": ["Göster ", "عرض "],
+        "Hide ": ["Gizle ", "إخفاء "],
+        " subcategories": [" alt kategori", " فئات فرعية"],
+        "Compare with clarity. Choose with confidence.": ["Net bir şekilde karşılaştırın. Güvenle seçim yapın.", "قارن بوضوح. واختر بثقة."],
+        "Explore products ↗": ["Ürünleri keşfedin ↗", "استكشف المنتجات ↗"],
+        "Explore products, compare retailers, and discover the offer that feels right.": ["Ürünleri keşfedin, mağazaları karşılaştırın ve size en uygun teklifi bulun.", "استكشف المنتجات، وقارن المتاجر، واكتشف العرض الأنسب لك."],
+        "YOUR RESULTS": ["SONUÇLARINIZ", "نتائجك"],
+        "THE SMARTER WAY TO SHOP": ["DAHA AKILLI ALIŞVERİŞ", "الطريقة الأذكى للتسوق"],
+        "Compare stores. Choose with confidence.": ["Mağazaları karşılaştırın. Güvenle seçim yapın.", "قارن المتاجر. واختر بثقة."],
+        "Good choices.": ["İyi seçimler.", "اختيارات موفقة."],
+        "Better prices.": ["Daha iyi fiyatlar.", "أسعار أفضل."],
+        "Find the products you love, compare offers from different stores, and choose with confidence.": ["Sevdiğiniz ürünleri bulun, farklı mağazaların tekliflerini karşılaştırın ve güvenle seçim yapın.", "اعثر على المنتجات التي تحبها، وقارن عروض المتاجر المختلفة، واختر بثقة."],
+        "Explore retailers": ["Mağazaları keşfedin", "اكتشف المتاجر"],
+        "One search": ["Tek arama", "بحث واحد"],
+        "Multiple stores": ["Birden fazla mağaza", "متاجر متعددة"],
+        "Your favourites": ["Favorileriniz", "مفضلاتك"],
+        "Keep them close": ["Her zaman elinizin altında", "احتفظ بها بالقرب منك"],
+        "YOUR NEXT FIND": ["SIRADAKİ KEŞFİNİZ", "اكتشافك القادم"],
+        "Compare with clarity.": ["Net bir şekilde karşılaştırın.", "قارن بوضوح."],
+        "Offers at a glance": ["Teklifler bir bakışta", "العروض بنظرة واحدة"],
+        "BEST VALUE": ["EN İYİ DEĞER", "أفضل قيمة"],
+        "Compare retailer offers": ["Mağaza tekliflerini karşılaştırın", "قارن عروض المتاجر"],
+        "DISCOVER MORE": ["DAHA FAZLASINI KEŞFEDİN", "اكتشف المزيد"],
+        "SCROLL TO EXPLORE": ["KEŞFETMEK İÇİN KAYDIRIN", "مرر للاستكشاف"],
+        "Search once": ["Bir kez arayın", "ابحث مرة واحدة"],
+        "Start with what you need": ["İhtiyacınız olanla başlayın", "ابدأ بما تحتاجه"],
+        "Compare options": ["Seçenekleri karşılaştırın", "قارن الخيارات"],
+        "See offers side by side": ["Teklifleri yan yana görün", "شاهد العروض جنبًا إلى جنب"],
+        "Choose confidently": ["Güvenle seçin", "اختر بثقة"],
+        "Go to the retailer": ["Mağazaya gidin", "انتقل إلى المتجر"],
+        "Find your category.": ["Kategorinizi bulun.", "اعثر على فئتك."],
+        "From everyday essentials to the latest technology.": ["Günlük ihtiyaçlardan en yeni teknolojiye.", "من الاحتياجات اليومية إلى أحدث التقنيات."],
+        "Explore all products": ["Tüm ürünleri keşfedin", "استكشف جميع المنتجات"],
+        "Shopping should feel good.": ["Alışveriş keyif vermeli.", "يجب أن يكون التسوق ممتعًا."],
+        "Overpaying shouldn't.": ["Fazla ödemek değil.", "لكن ليس دفع المزيد."],
+        "PriceMatch brings product choices and retailer offers into one clear place, so you can spend less time searching and more time choosing.": ["PriceMatch ürün seçeneklerini ve mağaza tekliflerini tek bir yerde toplar; böylece aramaya daha az, doğru seçimi yapmaya daha çok zaman ayırırsınız.", "يجمع PriceMatch خيارات المنتجات وعروض المتاجر في مكان واضح واحد، لتقضي وقتًا أقل في البحث ووقتًا أكثر في الاختيار."],
+        "Start comparing": ["Karşılaştırmaya başlayın", "ابدأ المقارنة"],
+        "Made for smarter shopping.": ["Daha akıllı alışveriş için tasarlandı.", "صُمم لتسوق أكثر ذكاءً."],
+        "Find what": ["Aradığınızı", "اعثر على ما"],
+        "fits you.": ["size uygun bulun.", "يناسبك."],
+        "Explore products, compare retailers, and discover the offer that feels right.": ["Ürünleri keşfedin, mağazaları karşılaştırın ve size en uygun teklifi bulun.", "استكشف المنتجات، وقارن المتاجر، واكتشف العرض الأنسب لك."],
+        "Sort by": ["Sıralama", "ترتيب حسب"],
+        "PRODUCT": ["ÜRÜN", "منتج"],
+        "PRODUCT OVERVIEW": ["ÜRÜNE GENEL BAKIŞ", "نظرة عامة على المنتج"],
+        "A closer look at your choice.": ["Seçiminize daha yakından bakın.", "ألقِ نظرة أقرب على اختيارك."],
+        "LOWEST RECORDED": ["KAYDEDİLEN EN DÜŞÜK", "أقل سعر مسجل"],
+        "RETAILERS": ["MAĞAZALAR", "المتاجر"],
+        "OFFERS": ["TEKLİFLER", "العروض"],
+        "Compare recorded offers from retailers.": ["Mağazaların kaydedilen tekliflerini karşılaştırın.", "قارن العروض المسجلة من المتاجر."],
+        "COMPARE YOUR OPTIONS": ["SEÇENEKLERİNİZİ KARŞILAŞTIRIN", "قارن خياراتك"],
+        "Retailer offers": ["Mağaza teklifleri", "عروض المتاجر"],
+        "YOUR PERSONAL COLLECTION": ["KİŞİSEL KOLEKSİYONUNUZ", "مجموعتك الشخصية"],
+        "Things you": ["Sevdikleriniz", "أشياء"],
+        "love.": ["burada.", "تحبها."],
+        "Your saved products, gathered in one place.": ["Kaydettiğiniz ürünler tek bir yerde.", "منتجاتك المحفوظة مجمعة في مكان واحد."],
+        "SAVED FOR LATER": ["SONRA İÇİN KAYDEDİLDİ", "محفوظة لوقت لاحق"],
+        "Continue exploring": ["Keşfetmeye devam edin", "تابع الاستكشاف"],
+        "Back home": ["Ana sayfaya dön", "العودة للرئيسية"],
+        "PRICE": ["FİYAT", "السعر"],
+        "COMPARE": ["KARŞILAŞTIR", "قارن"],
+        "CHOOSE": ["SEÇ", "اختر"],
+        "PriceMatch — Find the Best Price": ["PriceMatch — En İyi Fiyatı Bulun", "PriceMatch — اعثر على أفضل سعر"], "Search Products | PriceMatch": ["Ürün Ara | PriceMatch", "البحث عن المنتجات | PriceMatch"], "Product Comparison | PriceMatch": ["Ürün Karşılaştırması | PriceMatch", "مقارنة المنتجات | PriceMatch"], "Favorites | PriceMatch": ["Favoriler | PriceMatch", "المفضلة | PriceMatch"],
+        "Home": ["Ana Sayfa", "الرئيسية"], "Products": ["Ürünler", "المنتجات"], "Categories": ["Kategoriler", "الفئات"],
+        "Explore Products": ["Ürünleri Keşfet", "استكشف المنتجات"], "All Products": ["Tüm Ürünler", "كل المنتجات"],
+        "Back to Products": ["Ürünlere Dön", "العودة إلى المنتجات"], "SHOP BY CATEGORY": ["KATEGORİYE GÖRE ALIŞVERİŞ", "تسوّق حسب الفئة"],
+        "Browse popular sections": ["Popüler bölümlere göz atın", "تصفح الأقسام الشائعة"], "Computers, phones and more": ["Bilgisayarlar, telefonlar ve daha fazlası", "الحواسيب والهواتف والمزيد"],
+        "Clothing and accessories": ["Giyim ve aksesuarlar", "الملابس والإكسسوارات"], "Everything for your home": ["Eviniz için her şey", "كل ما تحتاجه لمنزلك"],
+        "Games and accessories": ["Oyunlar ve aksesuarlar", "الألعاب والإكسسوارات"], "Explore popular categories": ["Popüler kategorileri keşfedin", "استكشف الفئات الشائعة"], "Find products across our main shopping categories.": ["Ana alışveriş kategorilerimizdeki ürünleri keşfedin.", "اعثر على المنتجات ضمن فئات التسوق الرئيسية."], "Browse all products": ["Tüm ürünlere göz atın", "تصفح جميع المنتجات"], "Explore category": ["Kategoriyi keşfet", "استكشف الفئة"], "EXAMPLE": ["ÖRNEK", "مثال"],
+        "SMARTER SHOPPING STARTS HERE": ["AKILLI ALIŞVERİŞ BURADA BAŞLAR", "التسوق الأذكى يبدأ من هنا"],
+        "Find the best price.": ["En iyi fiyatı bulun.", "اعثر على أفضل سعر."], "Every single time.": ["Her seferinde.", "في كل مرة."],
+        "Compare prices from different online stores in Türkiye. Find your favourite products without overpaying.": ["Türkiye'deki farklı online mağazaların fiyatlarını karşılaştırın. Favori ürünlerinizi fazla ödemeden bulun.", "قارن الأسعار في المتاجر الإلكترونية المختلفة في تركيا. اعثر على منتجاتك المفضلة دون دفع أكثر."],
+        "Search for a product...": ["Bir ürün arayın...", "ابحث عن منتج..."], "Search products...": ["Ürün ara...", "ابحث عن المنتجات..."], "Search": ["Ara", "بحث"],
+        "Compare prices": ["Fiyatları karşılaştırın", "قارن الأسعار"], "Discover better deals": ["Daha iyi fırsatları keşfedin", "اكتشف عروضًا أفضل"], "Shop smarter": ["Akıllıca alışveriş yapın", "تسوق بذكاء"],
+        "PRICE COMPARISON": ["FİYAT KARŞILAŞTIRMASI", "مقارنة الأسعار"], "Compare available offers": ["Mevcut teklifleri karşılaştırın", "قارن العروض المتاحة"],
+        "BEST PRICE": ["EN İYİ FİYAT", "أفضل سعر"], "You could save ₺600": ["₺600 tasarruf edebilirsiniz", "يمكنك توفير ₺600"],
+        "MAKE BETTER DECISIONS": ["DAHA İYİ KARARLAR VERİN", "اتخذ قرارات أفضل"], "Don't pay more than you have to.": ["Gereğinden fazla ödemeyin.", "لا تدفع أكثر مما ينبغي."],
+        "One search. Multiple stores. Better prices.": ["Tek arama. Birden fazla mağaza. Daha iyi fiyatlar.", "بحث واحد. متاجر متعددة. أسعار أفضل."], "Start comparing →": ["Karşılaştırmaya Başla →", "ابدأ المقارنة ←"],
+        "Compare smarter. Shop better.": ["Akıllıca karşılaştırın. Daha iyi alışveriş yapın.", "قارن بذكاء. تسوق بشكل أفضل."], "© 2026 PriceMatch. All rights reserved.": ["© 2026 PriceMatch. Tüm hakları saklıdır.", "© 2026 PriceMatch. جميع الحقوق محفوظة."], "Wireless Headphones": ["Kablosuz Kulaklık", "سماعات لاسلكية"],
+        "PRODUCT DISCOVERY": ["ÜRÜN KEŞFİ", "اكتشاف المنتجات"], "Find what you're looking for.": ["Aradığınızı bulun.", "اعثر على ما تبحث عنه."],
+        "Compare products and discover the best available prices.": ["Ürünleri karşılaştırın ve mevcut en iyi fiyatları keşfedin.", "قارن المنتجات واكتشف أفضل الأسعار المتاحة."],
+        "Recommended": ["Önerilen", "موصى به"], "Price: Low to High": ["Fiyat: Artan", "السعر: من الأقل إلى الأعلى"], "Price: High to Low": ["Fiyat: Azalan", "السعر: من الأعلى إلى الأقل"],
+        "Sort products": ["Ürünleri sırala", "ترتيب المنتجات"], "First page": ["İlk sayfa", "الصفحة الأولى"], "Previous page": ["Önceki sayfa", "الصفحة السابقة"], "Next page": ["Sonraki sayfa", "الصفحة التالية"], "Previous": ["Önceki", "السابق"], "Next": ["Sonraki", "التالي"], "Last page": ["Son sayfa", "الصفحة الأخيرة"], "Page": ["Sayfa", "صفحة"], "Loading products…": ["Ürünler yükleniyor…", "جارٍ تحميل المنتجات…"], "Load more": ["Daha Fazla Yükle", "تحميل المزيد"], "Retry loading": ["Yeniden Dene", "أعد المحاولة"], "Loading more products…": ["Daha fazla ürün yükleniyor…", "جارٍ تحميل المزيد من المنتجات…"], "Could not load more products. Try again.": ["Daha fazla ürün yüklenemedi. Tekrar deneyin.", "تعذر تحميل المزيد من المنتجات. حاول مرة أخرى."], "Results for": ["Arama sonuçları:", "نتائج البحث عن"],
+        "Products are temporarily unavailable": ["Ürünler şu anda kullanılamıyor", "المنتجات غير متاحة مؤقتًا"], "The product service could not be reached.": ["Ürün hizmetine ulaşılamadı.", "تعذر الوصول إلى خدمة المنتجات."],
+        "Try again": ["Tekrar Dene", "حاول مرة أخرى"], "No products found": ["Ürün bulunamadı", "لم يتم العثور على منتجات"], "Try another search term.": ["Başka bir arama terimi deneyin.", "جرّب عبارة بحث أخرى."],
+        "Product comparison": ["Ürün karşılaştırması", "مقارنة المنتجات"], "Loading product information…": ["Ürün bilgileri yükleniyor…", "جارٍ تحميل معلومات المنتج…"],
+        "Product information unavailable": ["Ürün bilgileri kullanılamıyor", "معلومات المنتج غير متاحة"], "We couldn't load this product.": ["Bu ürün yüklenemedi.", "تعذر تحميل هذا المنتج."],
+        "No product was selected. Return to the products page and choose a product.": ["Ürün seçilmedi. Ürünler sayfasına dönüp bir ürün seçin.", "لم يتم اختيار منتج. عُد إلى صفحة المنتجات واختر منتجًا."],
+        "Browse products": ["Ürünlere Göz At", "تصفح المنتجات"], "COMPARE RETAILERS": ["MAĞAZALARI KARŞILAŞTIR", "قارن المتاجر"], "Available offers": ["Mevcut teklifler", "العروض المتاحة"],
+        "Lowest price first": ["Önce en düşük fiyat", "الأقل سعرًا أولًا"], "Highest price first": ["Önce en yüksek fiyat", "الأعلى سعرًا أولًا"], "Sort retailer offers": ["Mağaza tekliflerini sırala", "ترتيب عروض المتاجر"],
+        "No offers available": ["Teklif bulunamadı", "لا توجد عروض متاحة"], "There are currently no retailer offers for this product.": ["Bu ürün için şu anda mağaza teklifi yok.", "لا توجد حاليًا عروض من المتاجر لهذا المنتج."],
+        "Prices show the latest recorded observations. Check the retailer for current availability.": ["Fiyatlar kaydedilen son gözlemleri gösterir. Güncel stok durumu için mağazayı kontrol edin.", "تعرض الأسعار أحدث البيانات المسجلة. تحقق من المتجر لمعرفة التوفر الحالي."],
+        "Price unavailable": ["Fiyat bilgisi yok", "السعر غير متاح"], "Product image": ["Ürün görseli", "صورة المنتج"], "Product": ["Ürün", "منتج"], "Unnamed product": ["Adsız ürün", "منتج بلا اسم"],
+        "Brand: ": ["Marka: ", "العلامة التجارية: "], "Brand not specified": ["Marka belirtilmemiş", "العلامة التجارية غير محددة"], "Model: ": ["Model: ", "الطراز: "], "Variant: ": ["Varyant: ", "النوع: "],
+        "Latest recorded price": ["Kaydedilen son fiyat", "أحدث سعر مسجل"], " offer": [" teklif", " عرض"], " offers": [" teklif", " عروض"], " from ": [" mağazadan ", " من "], " seller": [" satıcı", " متجر"], " sellers": [" satıcı", " متجر"], "Compare sellers →": ["Satıcıları Karşılaştır →", "قارن البائعين ←"],
+        "Availability confirmed": ["Stok durumu doğrulandı", "التوفر مؤكد"], "Out of stock": ["Stokta yok", "غير متوفر"], "Availability unknown": ["Stok durumu bilinmiyor", "التوفر غير معروف"],
+        "LOWEST RECORDED": ["EN DÜŞÜK KAYITLI", "أقل سعر مسجل"], "RECORDED OFFER": ["KAYITLI TEKLİF", "عرض مسجل"], "Recorded ": ["Kayıt tarihi: ", "تاريخ التسجيل: "], "Visit retailer": ["Mağazaya Git", "زيارة المتجر"],
+        "Category": ["Kategori", "الفئة"], "Model": ["Model", "الطراز"], "Variant": ["Varyant", "النوع"], "retailer offers found": ["mağaza teklifi bulundu", "عرض من المتاجر"], "offer": ["teklif", "عرض"], "offers": ["teklif", "عروض"], "Product categories": ["Ürün kategorileri", "فئات المنتجات"], "Close category menu": ["Kategori menüsünü kapat", "إغلاق قائمة الفئات"], "Show ": ["Göster: ", "عرض "], "Hide ": ["Gizle: ", "إخفاء "], " subcategories": [" alt kategorileri", " فئات فرعية"],
+        "Showing the verified 88-category hierarchy from the supplied database snapshot. The live category service is unavailable.": ["Doğrulanmış 88 kategorili veritabanı hiyerarşisi gösteriliyor. Canlı kategori hizmeti kullanılamıyor.", "يتم عرض التسلسل الهرمي الموثق المكوّن من 88 فئة. خدمة الفئات المباشرة غير متاحة."],
+        "Sign in": ["Giriş Yap", "تسجيل الدخول"], "Register": ["Kayıt Ol", "إنشاء حساب"], "Favorites": ["Favoriler", "المفضلة"],
+        "My brochure tracking list": ["Broşür Takip Listem", "قائمة متابعة الكتيبات"], "Coming soon": ["Çok yakında", "قريبًا"],
+        "Sign in is not available yet.": ["Giriş yapma özelliği henüz kullanılamıyor.", "تسجيل الدخول غير متاح بعد."], "Registration is not available yet.": ["Kayıt özelliği henüz kullanılamıyor.", "إنشاء الحساب غير متاح بعد."],
+        "Brochure tracking is not available yet.": ["Broşür takibi henüz kullanılamıyor.", "متابعة الكتيبات غير متاحة بعد."], "Account menu": ["Hesap menüsü", "قائمة الحساب"], "Choose language": ["Dil seçin", "اختر اللغة"], "Language": ["Dil", "اللغة"],
+        "My favorites": ["Favorilerim", "مفضلتي"], "Your favorite products, saved in this browser.": ["Bu tarayıcıda kaydettiğiniz favori ürünler.", "منتجاتك المفضلة المحفوظة في هذا المتصفح."],
+        "No favorites yet": ["Henüz favoriniz yok", "لا توجد منتجات مفضلة بعد"], "Save products with the heart button and they will appear here.": ["Kalp düğmesiyle ürünleri kaydedin; burada görünürler.", "احفظ المنتجات بزر القلب وستظهر هنا."],
+        "Remove favorite": ["Favorilerden kaldır", "إزالة من المفضلة"], "Add to favorites": ["Favorilere ekle", "أضف إلى المفضلة"], "Favorite could not be updated. Please try again.": ["Favori güncellenemedi. Lütfen tekrar deneyin.", "تعذر تحديث المفضلة. حاول مرة أخرى."],
+        "Loading favorites…": ["Favoriler yükleniyor…", "جارٍ تحميل المفضلة…"], "Favorites could not be loaded.": ["Favoriler yüklenemedi.", "تعذر تحميل المفضلة."], "Back to shopping": ["Alışverişe Dön", "العودة للتسوق"],
+        "Favorites are unavailable because the server still expects the legacy user_id parameter.": ["Sunucu hâlâ eski user_id parametresini beklediği için favoriler kullanılamıyor.", "المفضلة غير متاحة لأن الخادم لا يزال يتوقع معامل user_id القديم."],
+        "product": ["Ürün", "منتج"], " product": [" ürün", " منتج"], " products": [" ürün", " منتجات"], " from ": [" mağazadan ", " من "], " found · showing ": [" bulundu · gösterilen: ", " تم العثور عليها · المعروض: "], " products shown": [" ürün gösteriliyor", " منتج معروض"]
+    };
+    const langs = { tr: 0, en: -1, ar: 1 };
+    const supported = Object.keys(langs);
+    const categoryNames = {"89":["Kişisel Bakım ve Diğer Hizmetler","العناية الشخصية والخدمات الأخرى"],"90":["Sigorta ve Finans","التأمين والتمويل"],"91":["Restoranlar ve Konaklama","المطاعم والإقامة"],"92":["Eğitim","التعليم"],"93":["Spor, Rekreasyon ve Kültür","الرياضة والترفيه والثقافة"],"94":["Elektronik ve İletişim","الإلكترونيات والاتصالات"],"95":["Araçlar ve Ulaşım","المركبات والنقل"],"96":["Sağlık","الصحة"],"97":["Ev ve Yaşam","المنزل والمعيشة"],"98":["Konut ve Faturalar","السكن والمرافق"],"99":["Moda","الأزياء"],"100":["Alkol ve Tütün","الكحول والتبغ"],"101":["Market","البقالة"],"102":["Güzellik ve Kişisel Bakım","الجمال والعناية الشخصية"],"103":["Bankacılık Hizmetleri","الخدمات المصرفية"],"104":["Sigorta","التأمين"],"105":["Konaklama","الإقامة"],"106":["Restoranlar","المطاعم"],"107":["Yükseköğretim","التعليم العالي"],"108":["Ortaöğretim","التعليم الثانوي"],"109":["İlköğretim ve Erken Eğitim","التعليم الابتدائي والتعليم المبكر"],"110":["Paket Tatiller","العطلات الشاملة"],"111":["Kitap ve Kırtasiye","الكتب والقرطاسية"],"112":["Kültür Hizmetleri","الخدمات الثقافية"],"113":["Eğlence Hizmetleri","الخدمات الترفيهية"],"114":["Evcil Hayvanlar ve Bahçe","الحيوانات الأليفة والحدائق"],"115":["Eğlence Ürünleri","السلع الترفيهية"],"116":["İletişim Hizmetleri","خدمات الاتصالات"],"117":["Aksesuarlar","الملحقات"],"118":["Ses ve Görüntü","الصوت والصورة"],"119":["Bilgisayar Çevre Birimleri","ملحقات الحاسوب"],"120":["Bilgisayarlar ve Tabletler","الحواسيب والأجهزة اللوحية"],"121":["Cep Telefonları","الهواتف المحمولة"],"122":["Bisikletler","الدراجات الهوائية"],"123":["Motosikletler","الدراجات النارية"],"124":["Otomobiller","السيارات"],"125":["Ayakta Tedavi Hizmetleri","خدمات العيادات الخارجية"],"126":["İlaçlar ve Sağlık Ürünleri","الأدوية والمنتجات الصحية"],"127":["Ev Bakımı","صيانة المنزل"],"128":["Ev Aletleri","الأجهزة المنزلية"],"129":["Ev Tekstili","المنسوجات المنزلية"],"130":["Mobilya","الأثاث"],"131":["Enerji ve Yakıt","الطاقة والوقود"],"132":["Kira","الإيجار"],"133":["Ayakkabı","الأحذية"],"134":["Giyim","الملابس"],"135":["Tütün","التبغ"],"136":["Alkollü İçecekler","المشروبات الكحولية"],"137":["Alkolsüz İçecekler","المشروبات غير الكحولية"],"138":["Gıda","الأغذية"],"139":["Kişisel Bakım Aletleri","أجهزة العناية الشخصية"],"140":["Ağız Bakımı","العناية بالفم"],"141":["Güneş Bakımı","الوقاية من الشمس"],"142":["Saç Bakımı","العناية بالشعر"],"143":["Deodorantlar","مزيلات العرق"],"144":["Parfümler","العطور"],"145":["Kozmetik","مستحضرات التجميل"],"146":["Para Transferi Ücretleri","رسوم تحويل الأموال"],"147":["Diğer Bankacılık Ücretleri","الرسوم المصرفية الأخرى"],"148":["Kredi Kartı Yıllık Ücretleri","الرسوم السنوية لبطاقات الائتمان"],"149":["Üniversite Yurtları","مساكن الطلاب الجامعية"],"150":["Oteller","الفنادق"],"151":["Ses ve Görüntü Ekipmanları","معدات الصوت والفيديو"],"152":["Televizyonlar","أجهزة التلفزيون"],"153":["Tabletler","الأجهزة اللوحية"],"154":["Masaüstü Bilgisayarlar","الحواسيب المكتبية"],"155":["Dizüstü Bilgisayarlar","الحواسيب المحمولة"],"156":["Tuşlu Telefonlar","الهواتف التقليدية"],"157":["Akıllı Telefonlar","الهواتف الذكية"],"158":["İkinci El Otomobiller","السيارات المستعملة"],"159":["Sıfır Otomobiller","السيارات الجديدة"],"160":["Çocuk Ayakkabıları","أحذية الأطفال"],"161":["Kadın Ayakkabıları","أحذية النساء"],"162":["Erkek Ayakkabıları","أحذية الرجال"],"163":["Elbiseler","الفساتين"],"164":["Kadın Pantolonları","سراويل النساء"],"165":["Erkek Pantolonları","سراويل الرجال"],"166":["Kadın Kazakları","كنزات النساء"],"167":["Erkek Kazakları","كنزات الرجال"],"168":["Kadın Gömlekleri","قمصان النساء"],"169":["Erkek Gömlekleri","قمصان الرجال"],"170":["Kadın Tişörtleri","قمصان نسائية قصيرة"],"171":["Erkek Tişörtleri","قمصان رجالية قصيرة"],"172":["Devlet Yurtları","السكن الجامعي الحكومي"],"173":["Özel Yurtlar","السكن الجامعي الخاص"],"174":["Elektrikli Otomobiller","السيارات الكهربائية"],"175":["Hibrit Otomobiller","السيارات الهجينة"],"176":["Benzinli Otomobiller","سيارات البنزين"]};
+    function current() {
+        const saved = localStorage.getItem("pricematch-language");
+        return supported.includes(saved) ? saved : "tr";
+    }
+    window.pmCategoryName = category => {
+        const pair = categoryNames[Number(category?.category_id)];
+        const lang = current();
+        return pair ? (lang === "tr" ? pair[0] : lang === "ar" ? pair[1] : category?.name) : (category?.name || "");
+    };
+    window.pmLanguage = current;
+    window.pmT = value => {
+        const lang = current();
+        const pair = strings[value];
+        return !pair || lang === "en" ? value : pair[langs[lang]] || value;
+    };
+    function translateDocument() {
+        const lang = current();
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.documentElement.classList.toggle("rtl", lang === "ar");
+        document.querySelectorAll("[placeholder]").forEach(el => { el.dataset.pmPlaceholder ||= el.placeholder; el.placeholder = window.pmT(el.dataset.pmPlaceholder); });
+        document.querySelectorAll("[aria-label]").forEach(el => { el.dataset.pmAriaLabel ||= el.getAttribute("aria-label"); el.setAttribute("aria-label", window.pmT(el.dataset.pmAriaLabel)); });
+        document.querySelectorAll("meta[name='description']").forEach(el => { el.dataset.pmContent ||= el.content; el.content = window.pmT(el.dataset.pmContent); });
+        const title = document.querySelector("title");
+        if (title) { title.dataset.pmTitle ||= title.textContent; title.textContent = window.pmT(title.dataset.pmTitle); }
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+            if (!node.parentElement?.closest("script,style,option[data-api-name],.api-category-name,.api-source-text")) {
+                const value = node.nodeValue;
+                const trimmed = value.trim();
+                const source = node.__pmOriginal || trimmed.replace(/\s+/g, " ");
+                const translated = window.pmT(source);
+                if (translated !== source) node.__pmOriginal = source;
+                if (translated !== trimmed) node.nodeValue = value.replace(trimmed, translated);
+                else if (node.__pmOriginal && lang === "en") node.nodeValue = value.replace(trimmed, node.__pmOriginal);
+            }
+        });
+        document.querySelectorAll(".language-switcher").forEach(select => { select.value = lang; });
+        document.dispatchEvent(new CustomEvent("pm:language-change", { detail: { language: lang } }));
+    }
+    window.pmSetLanguage = lang => {
+        if (!supported.includes(lang)) return;
+        localStorage.setItem("pricematch-language", lang);
+        translateDocument();
+    };
+    window.pmFormatPrice = (price, currency = "TRY") => {
+        if (price === null || price === undefined || price === "") return window.pmT("Price unavailable");
+        const n = Number(price);
+        return Number.isFinite(n) ? new Intl.NumberFormat(current() === "ar" ? "ar" : current() === "en" ? "en-GB" : "tr-TR", { style: "currency", currency: /^[A-Z]{3}$/.test(currency) ? currency : "TRY", maximumFractionDigits: 2 }).format(n) : String(price);
+    };
+    function addControls() {
+        const navbar = document.querySelector(".navbar");
+        if (!navbar) return;
+        let controls = navbar.querySelector(".header-controls");
+        if (!controls) {
+            controls = document.createElement("div"); controls.className = "header-controls";
+            const language = document.createElement("select"); language.className = "language-switcher"; language.setAttribute("aria-label", "Choose language");
+            [["tr", "Türkçe"], ["en", "English"], ["ar", "العربية"]].forEach(([value, label]) => { const option = document.createElement("option"); option.value = value; option.textContent = label; language.appendChild(option); });
+            language.addEventListener("change", () => window.pmSetLanguage(language.value));
+            const account = document.createElement("div"); account.className = "account-menu";
+            account.innerHTML = '<button class="account-toggle" type="button" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">👤</span><span data-pm-key="Account menu"></span><span aria-hidden="true">⌄</span></button><div class="account-panel" hidden><button type="button" data-unavailable="signin"><span data-pm-key="Sign in"></span><small data-pm-key="Coming soon"></small></button><button type="button" data-unavailable="register"><span data-pm-key="Register"></span><small data-pm-key="Coming soon"></small></button><a href="' + (location.pathname.includes("/pages/") ? "favorites.html" : "pages/favorites.html") + '"><span data-pm-key="Favorites"></span></a><button type="button" data-unavailable="brochures"><span data-pm-key="My brochure tracking list"></span><small data-pm-key="Coming soon"></small></button></div>';
+            controls.append(language, account); navbar.appendChild(controls);
+            const toggle = account.querySelector(".account-toggle"), panel = account.querySelector(".account-panel");
+            const close = () => { panel.hidden = true; toggle.setAttribute("aria-expanded", "false"); };
+            toggle.addEventListener("click", () => { panel.hidden = !panel.hidden; toggle.setAttribute("aria-expanded", String(!panel.hidden)); if (!panel.hidden) panel.querySelector("a,button")?.focus(); });
+            account.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { close(); toggle.focus(); } });
+            document.addEventListener("pointerdown", e => { if (!account.contains(e.target)) close(); });
+            account.querySelectorAll("[data-unavailable]").forEach(button => button.addEventListener("click", () => window.alert(window.pmT(button.dataset.unavailable === "brochures" ? "Brochure tracking is not available yet." : button.dataset.unavailable === "register" ? "Registration is not available yet." : "Sign in is not available yet."))));
+        }
+        controls.querySelectorAll("[data-pm-key]").forEach(el => el.textContent = window.pmT(el.dataset.pmKey));
+        controls.querySelectorAll("small[data-pm-key]").forEach(el => el.textContent = window.pmT(el.dataset.pmKey));
+    }
+    document.addEventListener("DOMContentLoaded", () => { addControls(); translateDocument(); });
+    document.addEventListener("pm:language-change", () => addControls());
+})();

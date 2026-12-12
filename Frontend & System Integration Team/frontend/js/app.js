@@ -3,104 +3,186 @@ const searchInput = document.getElementById("searchInput");
 const productGrid = document.getElementById("productGrid");
 const resultsTitle = document.getElementById("resultsTitle");
 const resultsCount = document.getElementById("resultsCount");
+const resultsHeading = document.querySelector(".results-heading");
 const emptyState = document.getElementById("emptyState");
+const loadingState = document.getElementById("loadingState");
+const errorState = document.getElementById("errorState");
+const errorMessage = document.getElementById("errorMessage");
+const retryButton = document.getElementById("retryButton");
 const sortSelect = document.getElementById("sortSelect");
+const pagination = document.getElementById("pagination");
+const firstPageButton = document.getElementById("firstPageButton");
+const previousPageButton = document.getElementById("previousPageButton");
+const pageIndicator = document.getElementById("pageIndicator");
+const nextPageButton = document.getElementById("nextPageButton");
+const lastPageButton = document.getElementById("lastPageButton");
 
-function getSearchQuery() {
-    return new URLSearchParams(window.location.search).get("q") || "";
+const PAGE_SIZE = 50;
+let currentProducts = [];
+let currentTotal = null;
+let currentPage = 1;
+let currentTotalPages = 1;
+let activeSearch = null;
+let searchGeneration = 0;
+window.pmFavoriteIds = new Set();
+
+function selectedSort() {
+    if (sortSelect?.value === "low") return "price_asc";
+    if (sortSelect?.value === "high") return "price_desc";
+    return "relevance";
 }
 
-function displayProducts(items) {
-    if (!productGrid) return;
+function updateResultsCount() {
+    if (!resultsCount) return;
+    resultsCount.textContent = currentTotal !== null
+        ? currentTotal + (window.pmT?.(" products") || " products") +
+            (window.pmT?.(" found · showing ") || " found · showing ") + currentProducts.length
+        : currentProducts.length + (window.pmT?.(" products shown") || " products shown");
+}
 
+function displayProducts() {
     productGrid.replaceChildren();
-    if (emptyState) emptyState.hidden = items.length > 0;
-
-    items.forEach(product => {
-        productGrid.appendChild(createProductCard(product));
-    });
+    currentProducts.forEach(product => productGrid.appendChild(createProductCard(product)));
+    emptyState.hidden = currentProducts.length > 0;
+    updateResultsCount();
 }
 
-function priceValue(product) {
-    if (product.lowest_price === null || product.lowest_price === undefined || product.lowest_price === "") {
-        return null;
+function updatePaginationControls() {
+    const visible = currentTotalPages > 1;
+    if (pagination) pagination.hidden = !visible;
+
+    if (pageIndicator) {
+        pageIndicator.textContent = currentPage + " / " + currentTotalPages;
+        pageIndicator.setAttribute("aria-label",
+            (window.pmT?.("Page") || "Page") + " " + currentPage + " / " + currentTotalPages);
     }
 
-    const price = Number(product.lowest_price);
-    return Number.isFinite(price) ? price : null;
+    if (firstPageButton) firstPageButton.disabled = currentPage <= 1;
+    if (previousPageButton) previousPageButton.disabled = currentPage <= 1;
+    if (nextPageButton) nextPageButton.disabled = currentPage >= currentTotalPages;
+    if (lastPageButton) lastPageButton.disabled = currentPage >= currentTotalPages;
 }
 
-function compareByPrice(a, b, direction) {
-    const aPrice = priceValue(a);
-    const bPrice = priceValue(b);
+function setPageInUrl(page, mode = "push") {
+    const url = new URL(window.location.href);
+    if (page <= 1) url.searchParams.delete("page");
+    else url.searchParams.set("page", String(page));
 
-    if (aPrice === null && bPrice === null) return 0;
-    if (aPrice === null) return 1;
-    if (bPrice === null) return -1;
-
-    return direction === "low" ? aPrice - bPrice : bPrice - aPrice;
+    if (mode === "replace") window.history.replaceState({}, "", url);
+    else window.history.pushState({}, "", url);
 }
 
-function updateResults() {
-    if (!productGrid) return;
+async function goToPage(page, { updateHistory = true, scrollToResults = true } = {}) {
+    const target = Math.max(1, Math.min(currentTotalPages, Number(page) || 1));
+    if (target === currentPage || !activeSearch) return;
 
+    if (updateHistory) setPageInUrl(target);
+    await loadProducts({ requestedPage: target });
+
+    if (scrollToResults && resultsHeading) {
+        resultsHeading.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+async function loadProducts({ requestedPage = null } = {}) {
+    const generation = ++searchGeneration;
     const params = new URLSearchParams(window.location.search);
-    const query = getSearchQuery().trim().toLocaleLowerCase("tr-TR");
-    const category = (params.get("category") || "").toLocaleLowerCase("tr-TR");
+    const query = (params.get("q") || "").trim();
+    const categoryId = (params.get("category_id") || "").trim();
+    const categoryName = (params.get("category_name") || "").trim();
+    const sort = selectedSort();
+    const pageFromUrl = Number.parseInt(params.get("page") || "1", 10);
+    const pageToLoad = Math.max(1, requestedPage || (Number.isFinite(pageFromUrl) ? pageFromUrl : 1));
 
-    if (searchInput) searchInput.value = getSearchQuery();
+    activeSearch = { query, categoryId, sort };
 
-    let filtered = products.filter(product => {
-        const searchableFields = [
-            product.name,
-            product.brand?.name,
-            product.category?.name,
-            product.model,
-            product.variant
-        ];
+    if (searchInput) searchInput.value = query;
+    if (resultsTitle) resultsTitle.textContent = query
+        ? (window.pmT?.("Results for") || "Results for") + ' "' + query + '"'
+        : categoryName || (window.pmT?.("Products") || "Products");
 
-        const matchesQuery = !query || searchableFields.some(value =>
-            (value || "").toLocaleLowerCase("tr-TR").includes(query)
-        );
-        const matchesCategory = !category ||
-            (product.category?.name || "").toLocaleLowerCase("tr-TR") === category;
+    loadingState.hidden = false;
+    errorState.hidden = true;
+    emptyState.hidden = true;
+    productGrid.replaceChildren();
+    if (pagination) pagination.hidden = true;
+    if (resultsCount) resultsCount.textContent = window.pmT?.("Loading products…") || "Loading products…";
 
-        return matchesQuery && matchesCategory;
-    });
+    try {
+        const [result, favoriteProducts] = await Promise.all([
+            PriceMatchAPI.search({
+                query,
+                categoryId,
+                limit: PAGE_SIZE,
+                offset: (pageToLoad - 1) * PAGE_SIZE,
+                sort
+            }),
+            PriceMatchAPI.favorites().catch(() => [])
+        ]);
 
-    if (sortSelect?.value === "low") {
-        filtered.sort((a, b) => compareByPrice(a, b, "low"));
-    } else if (sortSelect?.value === "high") {
-        filtered.sort((a, b) => compareByPrice(a, b, "high"));
+        if (generation !== searchGeneration) return;
+
+        currentProducts = result.products;
+        currentTotal = result.total;
+        currentPage = result.page || pageToLoad;
+        currentTotalPages = result.totalPages ??
+            (currentTotal !== null ? Math.ceil(currentTotal / PAGE_SIZE) : (result.products.length < PAGE_SIZE ? currentPage : currentPage + 1));
+
+        // If a stale URL points beyond the final page, return to the last valid page.
+        if (currentTotalPages > 0 && currentPage > currentTotalPages) {
+            setPageInUrl(currentTotalPages, "replace");
+            await loadProducts({ requestedPage: currentTotalPages });
+            return;
+        }
+
+        window.pmFavoriteIds = new Set(favoriteProducts.map(product => String(product.product_id)));
+        loadingState.hidden = true;
+        displayProducts();
+        updatePaginationControls();
+    } catch (error) {
+        if (generation !== searchGeneration) return;
+        loadingState.hidden = true;
+        errorState.hidden = false;
+        errorMessage.textContent = window.pmT?.("The product service could not be reached.") || error.message;
+        if (resultsCount) resultsCount.textContent = window.pmT?.("Products are temporarily unavailable") || "Products could not be loaded";
+        updatePaginationControls();
     }
-
-    if (resultsTitle) {
-        resultsTitle.textContent = query
-            ? 'Results for "' + getSearchQuery() + '"'
-            : category ? params.get("category") : "All Products";
-    }
-    if (resultsCount) resultsCount.textContent = filtered.length + " products found";
-
-    displayProducts(filtered);
 }
 
 if (searchForm) {
     searchForm.addEventListener("submit", event => {
         event.preventDefault();
-
         const query = searchInput.value.trim();
         if (!query) return;
-
         const destination = new URL(searchForm.action, window.location.href);
         destination.searchParams.set("q", query);
+        destination.searchParams.delete("page");
         window.location.href = destination.toString();
     });
 }
 
-if (sortSelect) {
-    sortSelect.addEventListener("change", updateResults);
-}
+sortSelect?.addEventListener("change", () => {
+    setPageInUrl(1);
+    loadProducts({ requestedPage: 1 });
+});
+retryButton?.addEventListener("click", () => loadProducts());
+firstPageButton?.addEventListener("click", () => goToPage(1));
+previousPageButton?.addEventListener("click", () => goToPage(currentPage - 1));
+nextPageButton?.addEventListener("click", () => goToPage(currentPage + 1));
+lastPageButton?.addEventListener("click", () => goToPage(currentTotalPages));
+window.addEventListener("popstate", () => loadProducts());
 
-if (productGrid) {
-    updateResults();
-}
+if (productGrid) loadProducts();
+
+document.addEventListener("pm:language-change", () => {
+    if (productGrid && currentProducts.length) {
+        const params = new URLSearchParams(window.location.search);
+        const query = (params.get("q") || "").trim();
+        const categoryName = (params.get("category_name") || "").trim();
+        if (resultsTitle) resultsTitle.textContent = query
+            ? (window.pmT?.("Results for") || "Results for") + ' "' + query + '"'
+            : categoryName || (window.pmT?.("Products") || "Products");
+        displayProducts();
+    }
+    updatePaginationControls();
+});
