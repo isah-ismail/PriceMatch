@@ -729,10 +729,32 @@ html.rtl .category-card-arrow { right: auto; left: 21px; }
     .announcement-bar { flex-wrap: wrap; gap: 5px 7px; min-height: 26px; font-size: 7px; }
     .navbar { padding: 10px 5%; }
     .logo { font-size: 21px; }
-    .category-toggle { min-height: 36px; padding-inline: 9px; gap: 5px; font-size: 10px; }
-    .header-controls { gap: 5px; }
-    .language-switcher { max-width: 86px; min-height: 35px; padding: 5px 6px; font-size: 9px; }
-    .account-toggle { min-height: 35px; padding: 6px 8px; font-size: 10px; }
+    /* Keep all mobile header controls at the same visual size. */
+    .header-controls { align-items: center; gap: 8px; }
+    .category-toggle,
+    .language-switcher,
+    .account-toggle {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        height: 44px;
+        border-radius: 11px;
+        font-size: 12px;
+        line-height: 1;
+    }
+    .category-toggle { gap: 7px; padding: 0 12px; }
+    .language-switcher {
+        width: 112px;
+        min-width: 112px;
+        max-width: none;
+        padding: 0 11px;
+        border: 1px solid var(--pm-line);
+        background: #fff;
+        color: var(--pm-ink);
+        font-size: 12px;
+    }
+    .account-toggle { gap: 8px; padding: 0 12px; }
     .nav-links { gap: 27px; }
     .hero-home { padding: 52px 6% 65px; }
     .hero-home h1 { margin-top: 19px; font-size: clamp(44px,12vw,60px); letter-spacing: -2.9px; }
