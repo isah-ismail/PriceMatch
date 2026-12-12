@@ -918,3 +918,125 @@ html.rtl .product-summary-item { text-align: right; }
     width: 17px;
     height: 17px;
 }
+
+
+/* Mobile navbar alignment: brand, one aligned control row, then primary nav. */
+@media (max-width: 620px) {
+    .navbar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+            "brand brand brand"
+            "category language account"
+            "nav nav nav";
+        align-items: center;
+        gap: 11px 8px;
+        padding: 13px 5% 14px;
+    }
+    .header-start {
+        display: contents;
+    }
+    .header-start > .logo {
+        grid-area: brand;
+        justify-self: start;
+        align-self: center;
+        margin-bottom: 2px;
+    }
+    .category-menu {
+        grid-area: category;
+        width: 100%;
+        min-width: 0;
+    }
+    .header-controls {
+        display: contents;
+    }
+    .category-toggle,
+    .language-switcher,
+    .account-toggle {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        height: 44px;
+        min-height: 44px;
+        padding: 0 9px;
+        border: 1px solid var(--pm-line);
+        border-radius: 11px;
+        background: #fff;
+        color: var(--pm-ink);
+        font-size: 11px;
+        line-height: 1;
+        white-space: nowrap;
+    }
+    .category-toggle {
+        grid-area: category;
+        gap: 5px;
+    }
+    .language-switcher {
+        grid-area: language;
+        appearance: auto;
+        padding-inline: 8px;
+        font-size: 11px;
+    }
+    .account-menu {
+        grid-area: account;
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+    .account-toggle {
+        gap: 5px;
+        font-size: 10px;
+    }
+    .account-toggle > span:nth-child(2) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .nav-links {
+        grid-area: nav;
+        order: initial;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 30px;
+        padding-top: 3px;
+    }
+    .nav-button {
+        display: none;
+    }
+    .category-panel {
+        left: 0;
+        right: auto;
+        width: min(92vw, 370px);
+        min-width: 0;
+    }
+    html.rtl .category-panel {
+        left: auto;
+        right: 0;
+    }
+}
+@media (max-width: 370px) {
+    .navbar {
+        column-gap: 6px;
+        padding-inline: 4%;
+    }
+    .category-toggle,
+    .language-switcher,
+    .account-toggle {
+        padding-inline: 6px;
+        font-size: 9px;
+    }
+    .account-toggle {
+        gap: 3px;
+    }
+    .account-toggle > span:first-child {
+        display: none;
+    }
+    .account-toggle > span:nth-child(2) {
+        font-size: 9px;
+    }
+}
