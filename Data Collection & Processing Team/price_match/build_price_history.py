@@ -35,6 +35,7 @@ TECH_STORES = [
     ("Huawei", "08_Communication/Huawei", "huawei", "Product ID", None),
     ("DR", "08_Communication/DR", "dr", "Product ID", "In Stock"),
     ("Pazarama", "08_Communication/Pazarama", "pazarama", "__name_md5__", None),
+    ("MediaMarkt", "08_Communication/MediaMarkt", "mediamarkt", "product_id", "in_stock"),
 ]
 
 GROCERY_STORES = [
@@ -135,6 +136,9 @@ def collect_tech(datas_dir, start_date, end_date):
                 if r.get("condition") == "new" and r.get("is_bundle") == "False" and r.get("quality_status") == "ok":
                     id_to_lid[base_product_id(r["retailer_product_id"])] = r["listing_id"]
         files = [(dt, p) for dt, p in list_dated_files(datas_dir, folder, pfx) if start_date <= dt <= end_date]
+        if not files and retailer == "MediaMarkt":
+            files = [(dt, p) for dt, p in list_dated_files(TEAM_ROOT / "data/tech", "raw", pfx)
+                     if start_date <= dt <= end_date]
         store_rows = 0
         for dt, path in files:
             day_best = {}
