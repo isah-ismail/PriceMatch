@@ -400,12 +400,15 @@ def save(category, retailer, rows, latest_rows):
     path = category.clean_dir / f"{retailer.lower()}_specs.csv"
     default_cat = clean.CATEGORY_DEFAULTS.get(getattr(category, "name", ""), "0")
     from_pages, photos = page_data(category, retailer, [row["name"] for row in rows])
-    # Preserve independent image runs when the daily specs are regenerated.
-    saved = {}
+    # Preserve independent image/url runs when the daily specs are regenerated.
+    saved, saved_urls = {}, {}
     for pid, r in common.load_specs(path).items():
         if r.get("image_url"):
             saved[pid] = (r["name"], r["image_url"])
             saved.setdefault(clean.base_product_id(pid), (r["name"], r["image_url"]))
+        if r.get("url") and "#" not in r["url"]:
+            saved_urls[pid] = (r["name"], r["url"])
+            saved_urls.setdefault(clean.base_product_id(pid), (r["name"], r["url"]))
     for row in rows:
         if row["name"] in latest_rows:
             latest_item = latest_rows[row["name"]]
@@ -428,6 +431,11 @@ def save(category, retailer, rows, latest_rows):
                 row["image_url"] = saved[pid][1]
             elif base_id in saved and saved[base_id][0] == name:
                 row["image_url"] = saved[base_id][1]
+        if not row.get("url") and not latest.get("ambiguous"):
+            if pid in saved_urls and saved_urls[pid][0] == name:
+                row["url"] = saved_urls[pid][1]
+            elif base_id in saved_urls and saved_urls[base_id][0] == name:
+                row["url"] = saved_urls[base_id][1]
         for field in grocery.GROCERY_FIELDS:
             row.setdefault(field, "")
     return path, grocery.write_specs(path, rows)

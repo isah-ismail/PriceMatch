@@ -98,14 +98,17 @@ def sitemap_docs(store, session, directory):
     products = [u for u in children if re.search(r"product|urun|resim", u, re.I)]
     if store == "DR":
         products.append("https://www.dr.com.tr/sitemaps/stockoutproduct.xml")
+    failures = 0
     for url in dict.fromkeys(images or products or children):
         time.sleep(stores.SLOWER.get(store, stores.DELAY))
         try:
             yield read(url)
+            failures = 0
         except requests.RequestException as exc:
             log.warning("%s: %s", store, exc)
-            if isinstance(exc, requests.exceptions.RetryError) or (
-                    exc.response is not None and exc.response.status_code in (403, 429)):
+            failures += 1
+            status = exc.response.status_code if exc.response is not None else None
+            if status in (403, 429) or failures >= 5:
                 break
 
 
@@ -134,7 +137,7 @@ def link_keys(store, url):
     suffix = {
         "Ikea": r"-\d{8}$", "Bauhaus": r"-\d{8}$", "BeymenBeauty": r"-\d{6,}$",
         "Chakra": r"-\d{13}$", "EnglishHome": r"-\d+$", "Afeks": r"-\d+$", "Rossmann": r"-p-[a-z]+\d+$",
-        "Eveshop": r"-\d{12,}$", "Gratis": r"-p-\d+$", "Vestel": r"-p-\d+$",
+        "Eveshop": r"-\d{12,}$", "Gratis": r"-p-\d+$", "Vestel": r"-p-\d+$", "Avansas": r"-p-\d+$",
         "Nalburadam": r"-\d{4,}$", "Yapimaks": r"-p\d+$",
     }.get(store)
     return {key, re.sub(suffix, "", key)} if suffix else {key}
@@ -169,7 +172,7 @@ def historical_images(directory, prefix):
     return images
 
 
-def resolve(store, rows, pages, documents, daily, catalog=None, history=None):
+def resolve(store, rows, pages, documents, daily, catalog=None, history=None, urls=None):
     """Build {name: (product URL, image, source)} with no dependence on barcode values."""
     names = {row["name"]: row for row in rows}
     excluded = {n for n, item in daily.items() if n not in names or item["ambiguous"]
@@ -190,11 +193,12 @@ def resolve(store, rows, pages, documents, daily, catalog=None, history=None):
     matches = defaultdict(dict)
     for name, url in links.items():
         if by_url[url] == name:
-            image = photos.image_url(pages.get(url, {}).get("image_url"), url)
+            image = photos.image_url(pages.get(url, {}).get("image_url") or pages.get(url, {}).get("image"), url)
             matches[name][url] = (image, "page" if image else "")
     dr_ids = {clean.base_product_id(r["retailer_product_id"]): n for n, r in names.items()
-              if store == "DR" and n in daily and not daily[n]["ambiguous"]
-              and daily[n]["id"] == clean.base_product_id(r["retailer_product_id"])}
+              if store == "DR" and clean.base_product_id(r["retailer_product_id"]).isdigit()
+              and (n not in daily or (not daily[n]["ambiguous"]
+                   and daily[n]["id"] == clean.base_product_id(r["retailer_product_id"])))}
     for document in documents:
         for url, title, image in entries(document):
             if not same_site(store, url):
@@ -216,6 +220,27 @@ def resolve(store, rows, pages, documents, daily, catalog=None, history=None):
         if len(choices) == 1:
             url, (image, source) = next(iter(choices.items()))
             result[name] = (url, image, source)
+    if urls:
+        url_matches = defaultdict(set)
+        url_list = urls.values() if isinstance(urls, dict) else urls
+        for url in url_list:
+            if not isinstance(url, str) or "#" in url or not same_site(store, url):
+                continue
+            if store == "DR":
+                match = re.search(r"/urunno=(\d+)/?$", urlsplit(url).path)
+                name = dr_ids.get(match[1]) if match else None
+            elif url in by_url:
+                name = by_url[url]
+            else:
+                hits = {by_key.get(k) for k in link_keys(store, url)} - {None}
+                name = hits.pop() if len(hits) == 1 else None
+                if name in links:
+                    continue
+            if name and name not in excluded:
+                url_matches[name].add(url)
+        for name, choices in url_matches.items():
+            if len(choices) == 1 and name not in result:
+                result[name] = (next(iter(choices)), "", "urls")
     for name, item in daily.items():
         if name in excluded:
             result.pop(name, None)
@@ -225,11 +250,19 @@ def resolve(store, rows, pages, documents, daily, catalog=None, history=None):
     if catalog:
         named = unique_lookup((specs.daily_name(name), url) for url, (name, _) in catalog.items())
         for name, url in named.items():
-            if not url or name not in names or name in excluded or (name in links and url != links[name]):
+            if not url or "#" in url or name not in names or name in excluded or not same_site(store, url):
+                continue
+            if name in links and url != links[name]:
                 continue
             image = photos.image_url(catalog[url][1], url)
-            if image and (name not in result or not result[name][1]):
-                result[name] = (url, image, "catalog")
+            if name not in result:
+                result[name] = (url, image, "catalog" if image else "")
+            else:
+                cur_url, cur_img, cur_src = result[name]
+                if not cur_url and cur_img:
+                    result[name] = (url, cur_img, cur_src)
+                elif image and not cur_img:
+                    result[name] = (url, image, "catalog")
     for name, (url, value) in (history or {}).items():
         if name not in names or name in excluded or not same_site(store, url):
             continue
@@ -263,6 +296,7 @@ def collect(store, args):
     raw = sorted(category.raw_dir.glob(prefix + "_????-??-??.csv"))
     daily = specs.read_rows(raw[-1]) if raw else {}
     pages = stores.load_json(store, "pages", {})
+    urls = stores.load_json(store, "urls", [])
     with common.make_session(retries=0) as session:
         def documents():
             if args.offline and not args.sitemap_dir:
@@ -280,24 +314,30 @@ def collect(store, args):
             elif args.catalogs and not args.offline:
                 catalog = image_catalogs.collect(store)
         history = historical_images(args.history_dir, prefix) if args.history_dir else {}
-        result = resolve(store, rows, pages, documents(), daily, catalog, history)
+        result = resolve(store, rows, pages, documents(), daily, catalog, history, urls=urls)
         sources = Counter()
+        url_sources = Counter()
         todo = []
         checked = stores.load_json(store, "image_misses", {}) if args.pages else {}
         for row in rows:
             name = row["name"]
-            if row.get("image_url") or name not in result or row["quality_status"] != "ok":
+            if name not in result or row["quality_status"] != "ok":
                 continue
             url, image, source = result[name]
-            if image:
-                row["image_url"] = image
-                sources[source] += 1
-            elif name in daily and same_site(store, url) and checked.get(url) != common.today():
-                todo.append((row, url))
-        log.info("%s: %s new images, %d product pages available", store, dict(sources), len(todo))
+            if not row.get("url") and url and "#" not in url and same_site(store, url):
+                row["url"] = url
+                url_sources[source or "sitemap"] += 1
+            if not row.get("image_url"):
+                if image:
+                    row["image_url"] = image
+                    sources[source] += 1
+                elif name in daily and same_site(store, url) and checked.get(url) != common.today():
+                    todo.append((row, url))
+        log.info("%s: %s new images, %s new urls, %d product pages available",
+                 store, dict(sources), dict(url_sources), len(todo))
         if args.dry_run:
             return
-        if sources:
+        if sources or url_sources:
             write_rows(path, rows)
         if args.pages:
             fetch_images(session, store, todo[:args.limit or None], path, rows, checked)

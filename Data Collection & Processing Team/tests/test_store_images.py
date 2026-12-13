@@ -212,6 +212,7 @@ class Photos(unittest.TestCase):
             with rebuild().open(encoding="utf-8-sig") as f:
                 row = next(csv.DictReader(f))
             self.assertEqual(row["image_url"], PHOTO + "?x=1&y=2")
+            self.assertEqual(row["url"], LINK)
             self.assertEqual(row["barcode"], "")
             self.assertEqual(row["retailer_product_id"], "00-001")
 
