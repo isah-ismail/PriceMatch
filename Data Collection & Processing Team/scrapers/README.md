@@ -10,7 +10,7 @@ Columns: [DATA_DICTIONARY.md](../DATA_DICTIONARY.md).
 | Pozitif (pt.com.tr) | `pozitif_specs.py` | Store's public WooCommerce API | ~15, ~1 min | `product_id` |
 | Samsung (samsung.com/tr) | `samsung_specs.py` | Samsung's public product finder API | 21, ~1 min | `id` |
 | Beymen (beymen.com) | `beymen_specs.py` | Names in the inflation study's daily files | none | `UrunID` |
-| Vatan (vatanbilgisayar.com) | `vatan_specs.py` | Names and codes in the inflation study's daily files | none | `product_url` (path without `.html`) |
+| Vatan (vatanbilgisayar.com) | `vatan_specs.py` | Names and codes in the inflation study's daily files + product pages (barcode) | one per new product (first run ~7,200, ~2 h) | `product_url` (path without `.html`) |
 | Xiaomi (mi.com/tr) | `xiaomi_specs.py` | Names in the inflation study's daily files | none | `Commodity ID` |
 | Huawei (consumer.huawei.com/tr) | `huawei_specs.py` | Daily files + catalogue API + public spec pages | ~125 the first time, ~7 after | `Product ID` |
 | D&R (dr.com.tr) | `dr_specs.py` | Daily files + category pages + product pages (barcode) | ~2,500 the first time (~1 h), ~70 + new products after | `Product ID` |
@@ -61,6 +61,12 @@ stays in `attributes`. Product type `bundle` sets `is_bundle`.
 The product's HTML description (a spec table, then paragraphs) is saved as `description`, one
 line of plain text: `Mac mini M5 Pro ... | Çip: M5 Pro çip, 18 çekirdekli CPU ... | 2026 yılında ...`.
 
+`barcode` comes from that description, so it needs no extra requests: its "Üretici Bilgileri"
+table has an `EAN veya UPC Kodu` row (the product page's schema.org `gtin` is the same number).
+A row with two or more codes (one table for several colours or sizes) gives none, because it
+cannot tell which one the product is. Without the row, an SKU that is itself a barcode
+(`6930813431460`) is used. Products no longer listed get theirs from the saved description.
+
 ## Samsung
 
 `samsung_specs.py` reads the product finder API that samsung.com/tr's category pages
@@ -102,8 +108,9 @@ Example: `iPhone 17 Pro 256GB Kozmik Turuncu Akıllı Cep Telefonu MG8H4TU/A` gi
 
 ## Vatan
 
-**`vatan_specs.py` makes no requests.** Like `beymen_specs.py`, it reads the inflation study's
-daily files (`<INFLATION_DATAS>/08_Communication/VatanComputer/vatan_computer_YYYY-MM-DD.csv`).
+Like `beymen_specs.py`, `vatan_specs.py` reads the inflation study's daily files
+(`<INFLATION_DATAS>/08_Communication/VatanComputer/vatan_computer_YYYY-MM-DD.csv`). The only
+requests are for barcodes (step 6).
 
 1. Only files from 2026-11-01 on are read: older ones have no `product_code` or `product_url`.
 2. Vatan has no product id in the daily data, so `retailer_product_id` is the link's path
@@ -116,6 +123,12 @@ daily files (`<INFLATION_DATAS>/08_Communication/VatanComputer/vatan_computer_YY
    `Thermaltake`; two-word brands are listed in `TWO_WORD_BRANDS`). Vatan's own PC bundles
    (codes starting `VTN`) get none.
 5. Specs, categories and `first_seen` / `last_seen` work as for Beymen. No images.
+6. `barcode`: every product page has a hidden `<input class="flixinpage" ean="..." brand="...">`.
+   Each page is opened once, one a second, products in the newest daily file first, and its
+   ean is kept in `data/tech/clean/vatan_pages.json`; later runs open only new products' pages.
+   Progress is saved every 100 pages and a run stops after 5 failures in a row, so a stopped
+   run continues where it left off. The raw ean is also kept in `attributes["ean"]`.
+   `--offline` opens no pages, `--limit N` opens at most N (a test), `--refresh` opens all again.
 
 ## Xiaomi
 
@@ -470,7 +483,7 @@ the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean
 4. `size`, `pack_count`, `amount` and `base_unit` come from the name (`clean_grocery.pack_size`).
    `url` is the daily file's link where it has one (Flormar). `barcode` (and its page as `url`)
    comes from the store's product page where `store_barcodes.py` fetched it (see Barcodes from
-   product pages below). `category` and `image_url` stay empty: the daily files do not have them.
+   product pages below). The `category` field stays empty. See Product images below for `image_url`.
    Page text and campaign banners in Avon's list (`FİYAT`, `Paylaş:`, `%30'A VARAN İNDİRİM`) are
    excluded (`not_a_product`), so they get no price.
 5. The latest daily file of each store is copied to `data/cosmetics/raw/`, where
@@ -716,6 +729,42 @@ On 2026-12-04:
 | Poylin | 155 | 155 | 141 | 1 |
 | GozumOptik | 32 | 30 | 0 | 0 |
 
+## Product images (`store_images.py`)
+
+Run after building the specs and before building prices. This covers the 59 stores in
+cosmetics, construction, homegoods, hobby and health. A missing or ambiguous barcode
+does not prevent a photo match. The collector fills blank `image_url` fields on clean
+rows marked `ok`. It leaves raw files and every other field alone.
+
+```bash
+python scrapers/store_images.py --all --offline                 # local raw files and page caches
+python scrapers/store_images.py --all --catalogs                # add public sitemaps and supported feeds
+python scrapers/store_images.py BeymenBeauty Afeks --pages --limit 100
+python scrapers/store_images.py Karaca --offline --history-dir "/path/to/Datas/05_Furnishings/HomeGoods/Karaca"
+python price_match/build_price_sample.py
+```
+
+- Match within a store by product link or a unique name, title or URL slug. D&R uses
+  the exact daily product ID including leading zeros. Older Karaca files must agree
+  on the product ID and link. Conflicting matches are skipped.
+- `--catalogs` adds IKEA, Madame Coco, ToyzzShop, HanCivata, Tchibo, Vestel, Korayspor
+  and Sportive. `--sitemap-dir DIR` replaces live sitemap requests with `Store.xml`
+  and `Store_*.xml` files. It can also read `Store.catalog.json` containing product
+  URLs mapped to `[name, image_url]`. Use `--offline` to prevent all network requests.
+- `--pages` visits matched product links still missing a photo in the current daily
+  file, including older barcode-only cache entries. It checks product JSON-LD, social
+  metadata and product image tags, resolves relative paths and filters known placeholders.
+  Use `--limit N` to cap detail requests per store. Zero means all eligible pages.
+  `--dry-run` skips detail requests and writes. It can still fetch sitemaps and catalogs.
+- Successful matches persist in the spec CSV. Subsequent spec builds retain them for
+  the same product ID and name. Detail requests pause between pages and stop for a
+  store on HTTP 403 or 429. Same-day misses are recorded in `<store>_image_misses.json`.
+  A later run skips saved photos. Avoid running two writers on the same store.
+- [Coverage by store](../image_coverage.csv) counts populated URL fields, including
+  rows with blank barcodes. The image files themselves are not downloaded by the collector.
+
+Run offline tests with `python -m unittest discover -s tests -v`.
+
 ## Barcodes from product pages (`store_barcodes.py`)
 
 The daily files of the cosmetics, hardware, home goods, hobby and health stores have no barcode, so a
@@ -735,7 +784,7 @@ their product pages, and `store_barcodes.py` reads it from there:
    the sitemap again).
 2. **Pages.** Each product page is opened once, one page a second (Eveshop: one every two seconds,
    it stopped answering at one a second), and saved in `data/<category>/clean/<store>_pages.json`:
-   the page's barcode, its name (JSON-LD `Product`) and its heading. The barcode is the JSON-LD
+   the page's image, barcode, name (JSON-LD `Product`) and heading. The barcode is the JSON-LD
    `gtin`/`gtin13`, a microdata `itemprop="gtin"`, Shopify's `barcode`, Gratis' `eanUpc`, a `Barkod` line,
    `ean` or `isbn`. A page with two or more
    different valid barcodes (colour or strength variants) gives none. A barcode must pass
@@ -920,9 +969,10 @@ not in the list are kept as written. When two stores spell a brand differently, 
 
 ## Adding a store
 
-1. Copy the closest scraper. Its `to_spec()` must return the store's own product id as
-   `retailer_product_id`: the id that the store's daily price file carries.
-2. Save with `common.merge_and_save("<Store>", rows)`. `listing_id` and cleaning are added for you.
+1. Copy the closest scraper. Its `to_spec()` returns the store's own product id (which
+   `clean.prefixed_product_id()` prefixes with `<category_number><sub_category_number>-`, leading zeros
+   stripped, e.g. `8` + `81301` → `881301-<base_id>`).
+2. Save with `common.merge_and_save("<Store>", rows)`. The category prefix, `listing_id` and cleaning are added for you.
 3. In `price_match/build_price_sample.py`, copy `samsung_match()` to `<store>_match()`, change
    the file prefix and the id column, call it from `main()`, and copy a daily file into `data/tech/raw/`.
 

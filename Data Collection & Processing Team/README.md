@@ -48,6 +48,19 @@ We do not scrape prices. A separate inflation research project already scrapes a
 have the price and the store's product id but almost nothing else, so our scrapers
 collect the product details once per product and the price builder joins the two.
 
+Every new price CSV includes `image_url` after `url`. The builder copies the value from
+the matching clean spec and leaves it blank when the spec has no image. Each run
+rebuilds only the latest daily file for each store. Across cosmetics, construction, home goods,
+hobby and health, an image can be matched even when the barcode is blank or ambiguous.
+See [image collection](scrapers/README.md#product-images-store_imagespy),
+[image coverage](image_coverage.csv) (78.8% of priced listings across the 5 daily-file categories),
+and [barcode coverage](barcode_coverage.csv) (38.9% across all 83 stores; ~92.9% of remaining
+barcode-less listings have no cross-store match).
+
+For the 1-month price-change chart, each category also includes a compact gzipped history file
+`data/<category>/prices/price_history_30d.csv.gz` (`listing_id`, `date`, `price` for `2026-11-10`
+to `2026-12-09`, built directly from `InflationResearchStudy` by `price_match/build_price_history.py`).
+
 ## Layout
 
 ```
@@ -80,10 +93,6 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   pet.py             pet: shared code (brand, animal, size, spec file) of the four pet store scrapers
   petlebi_specs.py, petzzshop_specs.py, petchef_specs.py, temizmama_specs.py   pet: no requests; the study's daily files
   pet_barcodes.py, petzzshop_barcodes.py   pet: barcode and image from the product pages of Petlebi and Petzzshop (requests)
-  store_barcodes.py  cosmetics, construction, homegoods, hobby, health: product links, barcodes and images
-                     from each store's sitemap and product pages (requests); one line per store in STORES
-  selcukecza_barcodes.py  health: Selçuk Ecza's barcodes from its list pages (requests)
-  getir_specs.py     pet: Getir from the study's daily files
   beymen_specs.py    no requests: reads the names in the inflation study's daily files
   common.py          columns, merge-and-save, paths
   clean.py           shared cleaning rules (barcode, listing_id, not-a-product); re-cleans every file
@@ -91,26 +100,33 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   clean_grocery.py   grocery cleaning rules (pack size, brand), applied on every grocery save
   name_parser.py     storage, RAM, screen, colour, model code and brand from a name
   brands.py          one spelling per brand (brand_spelling.json)
+  store_images.py, image_catalogs.py, product_images.py   product image URL collection (sitemaps, catalogs, pages)
+  catalog_barcodes.py   barcode collection (URL/filename EAN-13s, Akinon/Ticimax APIs, targeted priced pages)
 price_match/
   build_price_sample.py   data/<category>/raw + data/<category>/clean -> data/<category>/prices
+  build_price_history.py  last 30 days of InflationResearchStudy/Datas -> data/<category>/prices/price_history_30d.csv.gz
+tests/
+  test_store_images.py    offline unit tests for image, barcode, and prefixed ID pipelines
 data/                one folder per store category
   tech/              Beymen, Pozitif, Samsung, Vatan, Xiaomi, Huawei, D&R
     raw/             daily price files copied unchanged from the inflation study
     clean/           cleaned spec files, one per store
-    prices/          price files: one per store and day
+    prices/          price files: one per store and day, plus `price_history_30d.csv.gz`
   grocery/           Marketzade, Hakmar, Sarıyer, HappyCenter, A101, Migros, Macrocenter, Mopaş, Şehzade, Başdaş, Gürmar, Çağrı (same three folders)
   cosmetics/         Gratis, Watsons, Rossmann, Eveshop, Dermomarket, Dermoeczanem, Kozmela, BeymenBeauty, Golden Rose, Flormar, L'Occitane, Pazarium, Avon (same three folders, grocery columns)
   construction/      Bauhaus, Koçtaş, Nalburcuk, Afeks, Yapimaks, Nalburtek, Nalburadam, SanatYapi, LoyaMakina, TasciYapi, Ereyon, HanCivata, Yapıyoz, FiltaşYapı, Hausmart (same three folders, grocery columns)
   homegoods/         Bellona, Chakra, English Home, IKEA, İstikbal, Karaca, LCW Home, Madame Coco, MediaMarkt, OnlineKombi, Tchibo, Vestel, Vivense, Jysk (same three folders, grocery columns)
   hobby/             D&R, Toyzz Shop, Zuhal Müzik, Decathlon, Kitapyurdu, Sportive, Avansas, Korayspor (same three folders, grocery columns)
   health/            LensMarket, LensOptik, LensOptikal, Lensci, Selçuk Ecza, Medikalcim, Baymedikal, Poylin, Gözüm Optik (same three folders, grocery columns)
-  pet/               Petlebi, Petzzshop, Petchef, TemizMama (same three folders; adds `animal`, `barcode` and `image_url`)
+  pet/               Petlebi, Petzzshop, Petchef, TemizMama, Getir (same three folders, grocery columns plus `animal`)
 data/reports/        missing_urls.py and format_check.py output (missing_urls.csv is not in git: 65 MB)
 missing_urls.py      every clean listing without a URL, and a per-store summary
 format_check.py      every store's clean and price files checked against the shared columns
 docs/                weekly reports, scraper notes and week 1 audits (history)
 Archive/ideal/       İdeal, taken out of the data (not in data/ any more)
 DATA_DICTIONARY.md   every column of every file
+image_coverage.csv   image URL coverage across the 59 daily-file stores
+barcode_coverage.csv barcode coverage and cross-store overlap across all 83 stores
 ```
 
 ## Setup
@@ -162,6 +178,7 @@ python scrapers/health_specs.py             # health; no requests; the 9 stores'
 python scrapers/petlebi_specs.py --datas <Datas folder>   # pet; no requests; also petzzshop_specs.py, petchef_specs.py, temizmama_specs.py
 python scrapers/pet_barcodes.py             # pet; one request per Petlebi product without a barcode (~1.5 s each, resumable)
 python scrapers/petzzshop_barcodes.py --discover   # pet; Petzzshop's sitemap, then without --discover its ~7,600 pages (~2 h, resumable)
+python scrapers/store_images.py --all --catalogs   # photos for the 59 stores in the five daily-file categories
 python price_match/build_price_sample.py    # seconds
 ```
 
@@ -211,16 +228,16 @@ Every spec and price file has these three columns:
 
 | Column | Example | Made by | Means |
 |---|---|---|---|
-| `retailer_product_id` | `1865279` | The store | The store's own product id. Unique only within one store |
-| `listing_id` | `BEYMEN-1865279` | This repo | One store listing: store name + the store's id. Unique across all stores, the same every day, and can be computed from a daily price row |
+| `retailer_product_id` | `8812002-1865279` | This repo | `<category_number><sub_category_number>-<base_id>` (leading zeros stripped from each code, e.g. `8` + `81301` → `881301-<base_id>`), keeping every listing unique within a store |
+| `listing_id` | `BEYMEN-8812002-1865279` | This repo | One store listing: `<STORE>-<retailer_product_id>`. Unique across all stores and the key joining `*/clean/` and `*/prices/` |
 | `model_code` | `MG8H4TU/A` | The manufacturer | Manufacturer part number, the same at every store. Not unique: empty when the store gives none, and one code can be several listings (see below) |
 
-`listing_id` is the only id this repo creates. Use it as the key for offers and prices.
+`listing_id` is the key for offers and prices (`clean.prefixed_product_id()` / `clean.listing_id()`).
 The id that groups listings of the same product across stores (`product_id`) is made by
 Team 2 (matching), not here.
-Samsung's ids are its model codes, so its `listing_id` contains a `/`
-(`SAMSUNG-SM-A185FLBDTUR`, `SAMSUNG-AC071RN4DKG/EU`); encode it in URLs.
-Vatan has no product id, so its id is the link's path (`VATAN-iphone-15-128-gb-akilli-telefon-mavi`).
+Samsung's base ids are its model codes, so its `listing_id` contains a `/`
+(`SAMSUNG-8812002-SM-A185FLBDTUR`, `SAMSUNG-80-AC071RN4DKG/EU`); encode it in URLs.
+Vatan has no store product id, so its base id is the link's path (`VATAN-8812002-iphone-15-128-gb-akilli-telefon-mavi`).
 
 ### For the matching team
 

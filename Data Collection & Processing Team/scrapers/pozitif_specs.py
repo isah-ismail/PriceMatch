@@ -15,6 +15,13 @@ id and permalink, and the specs come as structured attributes:
 The product's HTML description (a spec table, then paragraphs) is kept as
 one line of plain text: "Çip: M5 Pro çip, ... | Bellek: 48 GB ... | 2026 yılında ...".
 
+barcode: the description's "Üretici Bilgileri" table has an "EAN veya UPC Kodu" row
+(about 80% of products; the product page's schema.org gtin is the same number). A row
+with two codes is skipped: it cannot tell which one this product is. Without the row,
+an SKU that is itself a barcode ("6930813431460") is used. clean.barcode() checks the
+check digit. Products no longer listed get theirs from the saved description, so no
+requests are needed for them.
+
 Join key: retailer_product_id == `product_id` in
 Datas/08_Communication/PozitifTeknoloji/pozitifTeknoloji_YYYY-MM-DD.csv.
 
@@ -22,6 +29,7 @@ Output: data/tech/clean/pozitif_specs.csv (cleaned by clean_tech.py on save)
 """
 
 import html
+import json
 import logging
 import re
 import sys
@@ -46,6 +54,8 @@ CELL_BREAK_RE = re.compile(r"</t[dh]>\s*<t[dh][^>]*>", re.IGNORECASE)
 BLOCK_BREAK_RE = re.compile(r"</(?:p|h\d|tr|li|div|table)>|<br\s*/?>", re.IGNORECASE)
 TAG_RE = re.compile(r"<[^>]+>")
 SEPARATORS_RE = re.compile(r"\s*\|\s*(?:\|\s*)*")
+# In the plain-text description: "... | EAN veya UPC Kodu: 195951378992 | Model Tanımı: ...".
+EAN_ROW_RE = re.compile(r"\b(?:EAN|UPC)\b[^|:]{0,20}:\s*([^|]*)", re.IGNORECASE)
 
 log = logging.getLogger("pozitif_specs")
 
@@ -95,6 +105,16 @@ def plain_text(description):
     return SEPARATORS_RE.sub(" | ", text).strip(" |")
 
 
+def barcode_of(description, sku):
+    """The barcode in the plain-text description's EAN/UPC row, else the SKU when it is one, else ''."""
+    match = EAN_ROW_RE.search(description or "")
+    if match:
+        value = match.group(1).strip()
+        return value if value.isdigit() else ""  # "840390353917: 840056188624": two codes, skip
+    sku = (sku or "").strip()
+    return sku if sku.isdigit() else ""
+
+
 def to_spec(product):
     attrs = attribute_map(product)
     sku = html.unescape(product.get("sku") or "")
@@ -102,6 +122,7 @@ def to_spec(product):
     brands = product.get("brands") or []
     storage_text = attrs.get("Depolama") or attrs.get("Kapasite") or ""
     name = " ".join(html.unescape(product.get("name") or "").split())
+    description = plain_text(product.get("description"))
     condition = CONDITIONS.get(attrs.get("Ürün Durumu"), "new")
     if condition == "new" and "teşhir" in name.lower():  # "... Pt-Kılıf-01-Teşhir" with no Ürün Durumu
         condition = "display"
@@ -109,6 +130,7 @@ def to_spec(product):
         "retailer": "Pozitif",
         "retailer_product_id": product["id"],
         "model_code": CONDITION_SUFFIX_RE.sub("", sku),
+        "barcode": barcode_of(description, sku),
         "name": name,
         "brand": html.unescape(brands[0]["name"]) if brands else "",
         "category": category_path(product),
@@ -124,7 +146,7 @@ def to_spec(product):
         "is_bundle": product.get("type") == "bundle",
         "url": product.get("permalink") or "",
         "image_url": images[0]["src"] if images else "",
-        "description": plain_text(product.get("description")),
+        "description": description,
         "attributes": {**attrs, "sku": sku},
     }
 
@@ -143,6 +165,13 @@ def main():
         sys.exit(1)
 
     rows = [to_spec(p) for p in products if p.get("id") and p.get("name")]
+    # Products no longer listed: their barcode from the saved description (no requests).
+    listed = {str(row["retailer_product_id"]) for row in rows}
+    for pid, old in common.load_specs(common.specs_path("Pozitif")).items():
+        if pid not in listed and not old.get("barcode"):
+            sku = json.loads(old.get("attributes") or "{}").get("sku", "")
+            if code := barcode_of(old.get("description"), sku):
+                rows.append({**old, "barcode": code})
     path, added, updated, kept = common.merge_and_save("Pozitif", rows)
     log.info("%s: %d new, %d updated, %d no longer listed (kept)", path, added, updated, kept)
 

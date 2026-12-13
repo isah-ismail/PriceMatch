@@ -138,18 +138,25 @@ def write_specs(path, rows):
 def merge_and_save(retailer, rows):
     """Merge rows into data/pet/clean/<retailer>_specs.csv; returns (path, added, updated, kept)."""
     path = specs_path(retailer)
-    existing = common.load_specs(path)
+    existing = {}
+    for pid, r in common.load_specs(path).items():
+        existing[clean.base_product_id(pid)] = r
     date = common.today()
     added = updated = 0
     for row in rows:
         row = {k: ("" if row.get(k) is None else row[k]) for k in PET_FIELDS}
         if isinstance(row["attributes"], dict):
             row["attributes"] = json.dumps(row["attributes"], ensure_ascii=False, sort_keys=True)
-        key = str(row["retailer_product_id"])
-        old = existing.get(key)
+        raw_key = str(row["retailer_product_id"])
+        base_key = clean.base_product_id(raw_key)
+        old = existing.get(base_key)
         if old:
             for kept_field in ("barcode", "image_url"):
                 row[kept_field] = row[kept_field] or old.get(kept_field, "")
+        if raw_key == base_key:
+            row["retailer_product_id"] = clean.prefixed_product_id(
+                base_key, "", row.get("tuik_code", ""), default_cat="9"
+            )
         first, last = row["first_seen"] or date, row["last_seen"] or date
         row["first_seen"] = min(old["first_seen"], first) if old else first
         row["last_seen"] = max(old["last_seen"], last) if old else last
@@ -157,7 +164,7 @@ def merge_and_save(retailer, rows):
             updated += 1
         else:
             added += 1
-        existing[key] = row
+        existing[base_key] = row
     kept = len(existing) - added - updated
     write_specs(path, existing.values())
     return path, added, updated, kept
@@ -195,9 +202,12 @@ def run_name_only(retailer, folder, prefix, doc):
         used.append(date)
         for row in rows:
             name = daily_name(row["product_name"])
-            pid = name_id(name)
-            old = products.get(pid)
-            products[pid] = {
+            base_pid = name_id(name)
+            pid = clean.prefixed_product_id(
+                base_pid, row.get("category_number", ""), row.get("sub_category_number", ""), default_cat="9"
+            )
+            old = products.get(base_pid)
+            products[base_pid] = {
                 "retailer": retailer, "retailer_product_id": pid, "name": name, "brand": brand_of(name),
                 "animal": "", "category": "", "tuik_code": row.get("sub_category_number", ""),
                 "url": "", "attributes": {"source": "name"},

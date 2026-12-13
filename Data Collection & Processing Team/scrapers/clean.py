@@ -51,8 +51,56 @@ def text(value):
     return " ".join(HTML_TAG_RE.sub(" ", html.unescape(value or "")).split())
 
 
+CATEGORY_DEFAULTS = {
+    "tech": "8",
+    "cosmetics": "13",
+    "health": "6",
+    "hobby": "9",
+    "pet": "9",
+    "grocery": "1",
+    "construction": "0",
+    "homegoods": "0",
+}
+_PREFIXED_ID_RE = re.compile(r"^(\d+)-(.+)$")
+
+
+def _strip_digits(value):
+    s = (value or "").strip()
+    if not s or not s.isdigit():
+        return ""
+    return s.lstrip("0") or "0"
+
+
+def category_prefix(category_number="", sub_category_number="", default_cat="0"):
+    """Build '<cat><subcat>' with leading zeros stripped: ('08', '081301') -> '881301'."""
+    sub_raw = (sub_category_number or "").strip()
+    sub = _strip_digits(sub_raw) or "0"
+    cat = _strip_digits(category_number)
+    if not cat:
+        if sub_raw.isdigit() and sub != "0" and len(sub_raw) in (4, 7):
+            cat = _strip_digits(sub_raw[:2]) or "0"
+        elif sub != "0" and len(sub) >= 5:
+            cat = sub[:2] if sub[:2] in ("10", "11", "12", "13") else sub[0]
+        else:
+            cat = _strip_digits(default_cat) or "0"
+    return f"{cat}{sub}"
+
+
+def prefixed_product_id(base_id, category_number="", sub_category_number="", default_cat="0"):
+    """Prefix a store's unique base id with '<cat><subcat>-': ('1865279', '8', '0812002') -> '8812002-1865279'."""
+    prefix = category_prefix(category_number, sub_category_number, default_cat=default_cat)
+    return f"{prefix}-{base_id}"
+
+
+def base_product_id(retailer_product_id):
+    """Recover the base id from a prefixed retailer_product_id ('8812002-1865279' -> '1865279')."""
+    pid = str(retailer_product_id or "")
+    match = _PREFIXED_ID_RE.match(pid)
+    return match.group(2) if match else pid
+
+
 def listing_id(retailer, retailer_product_id):
-    """'Pozitif', 17870 -> 'POZITIF-17870'."""
+    """'Pozitif', '8813101-17870' -> 'POZITIF-8813101-17870'."""
     return f"{brands.fold(retailer).upper().replace(' ', '')}-{retailer_product_id}"
 
 

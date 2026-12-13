@@ -25,8 +25,7 @@ not-a-product):
   else empty: the daily files do not have it.
 - tuik_code: the latest daily file's sub_category_number.
 - first_seen / last_seen: the first and last daily file that listed the name.
-- image_url: the product page's og:image, where store_barcodes.py fetched the page.
-- category: empty; the daily files do not have it.
+- image_url: from daily files, product metadata or the independent store_images.py cache.
 
 Run: python scrapers/cosmetics_specs.py            (all cosmetics stores)
      python scrapers/cosmetics_specs.py Gratis     (one store)
@@ -41,8 +40,10 @@ import sys
 from collections import Counter, defaultdict
 
 import brands
+import clean
 import common
 import grocery
+import product_images
 
 
 class Category:
@@ -141,14 +142,27 @@ def daily_name(name):
 
 
 def read_rows(path):
-    """{name: {"tuik": TÜİK item code, "id": store's product id, "url": link}} of one daily file
-    ("" where the file has no such column)."""
+    """Read codes, links and photos by daily name, flagging conflicting identities or photos."""
+    rows = {}
     with open(path, newline="", encoding="utf-8-sig") as f:
-        return {daily_name(row["product_name"]): {
-                    "tuik": row.get("sub_category_number") or "",
-                    "id": (row.get("product_id") or "").strip(),
-                    "url": (row.get("product_url") or row.get("url") or "").strip()}
-                for row in csv.DictReader(f) if row.get("product_name")}
+        for row in csv.DictReader(f):
+            if not row.get("product_name"):
+                continue
+            name = daily_name(row["product_name"])
+            link = (row.get("product_url") or row.get("url") or row.get("Product URL") or row.get("link") or "").strip()
+            pid = (row.get("product_id") or "").strip()
+            image = product_images.image_url([row.get("image_url"), row.get("Image URL"), row.get("resim")], link)
+            old = rows.get(name)
+            identity = (pid or row.get("Product ID") or "").strip()
+            ambiguous = bool(old and (old["ambiguous"] or old["id"] != pid or old["url"] != link
+                                      or old["photo_id"] != identity
+                                      or (old["image_url"] and image and old["image_url"] != image)))
+            if old and not image:
+                image = old["image_url"]
+            rows[name] = {"cat": (row.get("category_number") or "").strip(),
+                          "tuik": row.get("sub_category_number") or "", "id": pid, "url": link,
+                          "photo_id": identity, "image_url": "" if ambiguous else image, "ambiguous": ambiguous}
+    return rows
 
 
 def learning_names(category):
@@ -197,25 +211,14 @@ def name_keys(retailer, name):
     return keys - {""}
 
 
-def page_barcodes(category, retailer, names):
-    """{name: (barcode, link, image)} from data/<category>/clean/<retailer>_pages.json (store_barcodes.py).
-
-    A page goes to the name whose slug is the page's name, heading or link (the link with the
-    store's id cut off only when nothing else matches). A slug that two names share and a page that
-    fits two names are left out: no guessing. Every matched page gives its link and image, also
-    when it has no barcode; a name that two pages give different barcodes gets no barcode."""
-    path = category.clean_dir / f"{retailer.lower()}_pages.json"
-    if not path.exists():
-        return {}
-    pages = json.loads(path.read_text(encoding="utf-8"))
+def matched_pages(retailer, names, pages):
+    """Yield only pages matching a single spec name, regardless of barcode presence."""
     names_per_key = defaultdict(set)
     for name in names:
         for key in name_keys(retailer, name):
             names_per_key[key].add(name)
     unique = {key: next(iter(found)) for key, found in names_per_key.items() if len(found) == 1}
 
-    found = defaultdict(dict)  # name: {barcode: link}
-    linked = {}                # name: (link, image) of the first page that fits it
     for url, page in sorted(pages.items()):
         if page.get("missing"):
             continue
@@ -223,23 +226,34 @@ def page_barcodes(category, retailer, names):
         hits = {unique[k] for k in exact if k in unique}
         if not hits:
             hits = {unique[k] for k in url_slugs(url) if k in unique}
-        if len(hits) != 1:
-            continue
-        name = hits.pop()
-        linked.setdefault(name, (url, page.get("image", "")))
+        if len(hits) == 1:
+            yield hits.pop(), url, page
+
+
+def page_data(category, retailer, names):
+    """Resolve codes and images separately. Never choose between conflicting pages for a photo."""
+    path = category.clean_dir / f"{retailer.lower()}_pages.json"
+    if not path.exists():
+        return {}, {}
+    pages = json.loads(path.read_text(encoding="utf-8"))
+    found = defaultdict(dict)
+    images = {}
+    for name, url, page in matched_pages(retailer, names, pages):
         if page.get("barcode"):
             found[name].setdefault(page["barcode"], url)
-    barcodes = {name: next(iter(codes)) for name, codes in found.items() if len(codes) == 1}
+        if "#" not in url:
+            img = product_images.image_url(page.get("image_url") or page.get("image"), url)
+            images[name] = None if name in images else (url, img)
+    result = {name: next(iter(codes.items())) for name, codes in found.items() if len(codes) == 1}
     # A barcode on many names is the store's own placeholder (Sanat Yapı puts one code on all 76
     # colours of a paint), not a product's barcode. Renamed products share one with 2-7 names.
-    per_code = Counter(barcodes.values())
-    result = {}
-    for name, (link, image) in linked.items():
-        code = barcodes.get(name, "")
-        if code and per_code[code] > MAX_NAMES_PER_BARCODE:
-            code = ""
-        result[name] = (code, found[name][code] if code else link, image)
-    return result
+    per_code = Counter(code for code, _ in result.values())
+    codes = {name: hit for name, hit in result.items() if per_code[hit[0]] <= MAX_NAMES_PER_BARCODE}
+    return codes, {n: pair for n, pair in images.items() if pair and pair[1]}
+
+
+def page_barcodes(category, retailer, names):
+    return page_data(category, retailer, names)[0]
 
 
 def starts(name, n):
@@ -337,15 +351,23 @@ def named_brand(retailer, name, store_brand):
     return ""
 
 
-def build(retailer, files, find_brand, store_brand):
+def build(retailer, files, find_brand, store_brand, default_cat="0"):
     """The store's spec rows from its daily files."""
     first, last, info = {}, {}, {}
     for date, path in files:
         for name, row in read_rows(path).items():
             first.setdefault(name, date)
             last[name] = date
-            # keep the last known link: newer daily files can drop the column (Flormar, December)
-            info[name] = {**row, "url": row["url"] or info.get(name, {}).get("url", "")}
+            previous = info.get(name)
+            if previous and not row["url"] and previous["url"]:
+                # keep the last known link: newer daily files can drop the column (Flormar, December)
+                row["url"] = previous["url"]
+            if (previous and not row["ambiguous"] and not row["image_url"]
+                    and previous["id"] == row["id"] and (not row["url"] or previous["url"] == row["url"])
+                    and (not row["photo_id"] or row["photo_id"] == previous["photo_id"])):
+                row["image_url"] = previous["image_url"]
+                row["photo_id"] = previous["photo_id"]
+            info[name] = row
     rows, ids = [], Counter()
     base_ids = {info[name]["id"] or slug(name) or "item" for name in first}
     for name in sorted(first):
@@ -358,10 +380,14 @@ def build(retailer, files, find_brand, store_brand):
                 n += 1
             ids[f"{pid}-{n}"] += 1
             pid = f"{pid}-{n}"
+        prefixed_pid = clean.prefixed_product_id(
+            pid, info[name].get("cat", ""), info[name]["tuik"], default_cat=default_cat
+        )
         rows.append({
-            "retailer": retailer, "retailer_product_id": pid, "name": name,
+            "retailer": retailer, "retailer_product_id": prefixed_pid, "name": name,
             "brand": named_brand(retailer, name, store_brand) or find_brand(name), "tuik_code": info[name]["tuik"],
             "url": info[name]["url"],
+            "image_url": info[name]["image_url"],
             "attributes": '{"source": "inflation study daily files"}',
             "first_seen": first[name], "last_seen": last[name],
         })
@@ -372,16 +398,36 @@ def save(category, retailer, rows, latest_rows):
     """Write data/<category>/clean/<retailer>_specs.csv (cleaned like the grocery files)."""
     category.clean_dir.mkdir(parents=True, exist_ok=True)
     path = category.clean_dir / f"{retailer.lower()}_specs.csv"
-    from_pages = page_barcodes(category, retailer, [row["name"] for row in rows])
+    default_cat = clean.CATEGORY_DEFAULTS.get(getattr(category, "name", ""), "0")
+    from_pages, photos = page_data(category, retailer, [row["name"] for row in rows])
+    # Preserve independent image runs when the daily specs are regenerated.
+    saved = {}
+    for pid, r in common.load_specs(path).items():
+        if r.get("image_url"):
+            saved[pid] = (r["name"], r["image_url"])
+            saved.setdefault(clean.base_product_id(pid), (r["name"], r["image_url"]))
     for row in rows:
         if row["name"] in latest_rows:
-            row["tuik_code"] = latest_rows[row["name"]]["tuik"]
+            latest_item = latest_rows[row["name"]]
+            row["tuik_code"] = latest_item["tuik"]
+            base_id = clean.base_product_id(row["retailer_product_id"])
+            row["retailer_product_id"] = clean.prefixed_product_id(
+                base_id, latest_item.get("cat", ""), latest_item["tuik"], default_cat=default_cat
+            )
         if row["name"] in from_pages:
-            barcode, link, image = from_pages[row["name"]]
-            row["barcode"] = barcode or row.get("barcode", "")
-            row["image_url"] = row.get("image_url") or image
+            row["barcode"], link = from_pages[row["name"]]
             if "#" not in link:  # a row of a list page (selcukecza_barcodes.py) is no product link
                 row["url"] = row.get("url") or link
+        name, pid = row["name"], row["retailer_product_id"]
+        base_id = clean.base_product_id(pid)
+        latest = latest_rows.get(name, {})
+        if not row.get("image_url") and not latest.get("ambiguous"):
+            if name in photos and (not row.get("url") or row["url"] == photos[name][0]):
+                row["url"], row["image_url"] = photos[name]
+            elif pid in saved and saved[pid][0] == name:
+                row["image_url"] = saved[pid][1]
+            elif base_id in saved and saved[base_id][0] == name:
+                row["image_url"] = saved[base_id][1]
         for field in grocery.GROCERY_FIELDS:
             row.setdefault(field, "")
     return path, grocery.write_specs(path, rows)
@@ -410,9 +456,10 @@ def main(category, selected):
     else:
         find_brand = brand_finder(learning_names(category) if category.learn_from else latest, category.not_brands)
 
+    default_cat = clean.CATEGORY_DEFAULTS.get(category.name, "0")
     for retailer in selected:
         date, latest_path = files[retailer][-1]
-        rows = build(retailer, files[retailer], find_brand, category.store_brand)
+        rows = build(retailer, files[retailer], find_brand, category.store_brand, default_cat=default_cat)
         path, cleaned = save(category, retailer, rows, latest[retailer])
         raw = copy_latest_raw(category, retailer, date, latest_path)
         log.info("%s: %d products from %d daily files (%s to %s) -> %s; %d with a brand, %d with a size, "

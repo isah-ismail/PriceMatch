@@ -27,6 +27,7 @@ import re
 import sys
 from pathlib import Path
 
+import clean
 import common
 import pet
 
@@ -46,9 +47,12 @@ def to_spec(row, date):
     name = pet.daily_name(row["product_name"])
     url = row["product_url"].strip()
     animal, category = pet.animal_from_url(url)
+    base_pid = row["product_id"].strip()
     return {
         "retailer": "Petlebi",
-        "retailer_product_id": row["product_id"].strip(),
+        "retailer_product_id": clean.prefixed_product_id(
+            base_pid, row.get("category_number", ""), row.get("sub_category_number", ""), default_cat="9"
+        ),
         "name": name,
         "brand": pet.brand_of(name),
         "animal": animal,
@@ -87,7 +91,12 @@ def main():
                 name = pet.daily_name(row["product_name"])
                 old = old_names.get(name)
                 old_names[name] = {
-                    "retailer": "Petlebi", "retailer_product_id": pet.name_id(name), "name": name,
+                    "retailer": "Petlebi",
+                    "retailer_product_id": clean.prefixed_product_id(
+                        pet.name_id(name), row.get("category_number", ""), row.get("sub_category_number", ""),
+                        default_cat="9",
+                    ),
+                    "name": name,
                     "brand": pet.brand_of(name), "animal": "", "category": "",
                     "tuik_code": row.get("sub_category_number", ""), "url": "",
                     "attributes": {"source": "name"},
@@ -97,11 +106,12 @@ def main():
             if not row.get("product_id"):
                 continue
             spec = to_spec(row, date)
-            name_ids[spec["name"]] = spec["retailer_product_id"]
-            old = products.get(spec["retailer_product_id"])
+            base_pid = row["product_id"].strip()
+            name_ids[spec["name"]] = base_pid
+            old = products.get(base_pid)
             if old:
                 spec["first_seen"] = old["first_seen"]
-            products[spec["retailer_product_id"]] = spec
+            products[base_pid] = spec
 
     name_only = 0
     for name, spec in old_names.items():
@@ -109,7 +119,7 @@ def main():
         if pid:  # the same product, listed with an id later: it was on the site earlier
             products[pid]["first_seen"] = min(products[pid]["first_seen"], spec["first_seen"])
         else:
-            products[spec["retailer_product_id"]] = spec
+            products[clean.base_product_id(spec["retailer_product_id"])] = spec
             name_only += 1
     log.info("%d names from the files without ids; %d of them never listed with an id (kept by name)",
              len(old_names), name_only)

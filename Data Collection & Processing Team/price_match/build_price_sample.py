@@ -23,17 +23,17 @@ LOGS = TEAM_ROOT / "logs"
 log = logging.getLogger("build_price_sample")
 
 SPEC_COLUMNS = ["listing_id", "retailer_product_id", "name", "brand", "model_code", "barcode", "url",
-                "condition", "is_bundle", "quality_status"]
+                "image_url", "condition", "is_bundle", "quality_status"]
 
 OUTPUT_COLUMNS = ["listing_id", "retailer", "retailer_product_id", "date", "price", "currency",
-                  "name", "brand", "model_code", "barcode", "url"]
+                  "name", "brand", "model_code", "barcode", "url", "image_url"]
 
 GROCERY_SPEC_COLUMNS = ["listing_id", "retailer_product_id", "name", "brand", "barcode", "size",
-                        "amount", "base_unit", "url", "quality_status"]
+                        "amount", "base_unit", "url", "image_url", "quality_status"]
 
 # amount and base_unit (the pack's total in g, ml or pieces) give the price per kg or litre.
 GROCERY_OUTPUT_COLUMNS = ["listing_id", "retailer", "retailer_product_id", "date", "price", "currency",
-                          "name", "brand", "barcode", "size", "amount", "base_unit", "url"]
+                          "name", "brand", "barcode", "size", "amount", "base_unit", "url", "image_url"]
 
 
 PET_SPEC_COLUMNS = ["listing_id", "retailer_product_id", "name", "brand", "barcode", "animal", "size",
@@ -41,6 +41,24 @@ PET_SPEC_COLUMNS = ["listing_id", "retailer_product_id", "name", "brand", "barco
 
 PET_OUTPUT_COLUMNS = ["listing_id", "retailer", "retailer_product_id", "date", "price", "currency",
                       "name", "brand", "barcode", "animal", "size", "amount", "base_unit", "url", "image_url"]
+
+
+_PREFIXED_ID_RE = re.compile(r"^(\d+)-(.+)$")
+
+
+def base_product_id(pid):
+    """Strip the '<cat><subcat>-' prefix from specs retailer_product_id for daily-file joins."""
+    text = str(pid or "")
+    match = _PREFIXED_ID_RE.match(text)
+    return match.group(2) if match else text
+
+
+def merge_by_base_id(day, specs, id_col="retailer_product_id"):
+    """Join a daily DataFrame (unprefixed store id) to specs (prefixed retailer_product_id)."""
+    left = day.rename(columns={id_col: "_base_id"})
+    right = specs.copy()
+    right["_base_id"] = right["retailer_product_id"].map(base_product_id)
+    return left.merge(right, on="_base_id", how="inner").drop(columns="_base_id")
 
 
 def latest_raw_file(file_prefix, raw= RAW):
@@ -98,7 +116,7 @@ def beymen_match():
     beymen_specs = pd.read_csv(SPECS / "beymen_specs.csv", dtype= str, encoding= "utf-8-sig")
     beymen_specs = beymen_specs[SPEC_COLUMNS]
 
-    beymen_day = beymen_day.merge(beymen_specs, on= "retailer_product_id", how= "inner")
+    beymen_day = merge_by_base_id(beymen_day, beymen_specs)
     log.info("Items found in the spec file: %s", len(beymen_day))
 
     beymen_day = keep_new_products(beymen_day)
@@ -125,7 +143,7 @@ def pozitif_match():
     pozitif_specs = pd.read_csv(SPECS / "pozitif_specs.csv", dtype= str, encoding= "utf-8-sig")
     pozitif_specs = pozitif_specs[SPEC_COLUMNS]
 
-    pozitif_day = pozitif_day.merge(pozitif_specs, on= "retailer_product_id", how= "inner")
+    pozitif_day = merge_by_base_id(pozitif_day, pozitif_specs)
     log.info("Items found in the spec file: %s", len(pozitif_day))
 
     pozitif_day = keep_new_products(pozitif_day)
@@ -149,7 +167,7 @@ def samsung_match():
     samsung_specs = pd.read_csv(SPECS / "samsung_specs.csv", dtype= str, encoding= "utf-8-sig")
     samsung_specs = samsung_specs[SPEC_COLUMNS]
 
-    samsung_day = samsung_day.merge(samsung_specs, on= "retailer_product_id", how= "inner")
+    samsung_day = merge_by_base_id(samsung_day, samsung_specs)
     log.info("Items found in the spec file: %s", len(samsung_day))
 
     samsung_day = keep_new_products(samsung_day)
@@ -190,7 +208,7 @@ def vatan_match():
     vatan_specs = pd.read_csv(SPECS / "vatan_specs.csv", dtype= str, encoding= "utf-8-sig")
     vatan_specs = vatan_specs[SPEC_COLUMNS]
 
-    vatan_day = vatan_day.merge(vatan_specs, on= "retailer_product_id", how= "inner")
+    vatan_day = merge_by_base_id(vatan_day, vatan_specs)
     log.info("Items found in the spec file: %s", len(vatan_day))
 
     vatan_day = keep_new_products(vatan_day)
@@ -214,7 +232,7 @@ def xiaomi_match():
     xiaomi_specs = pd.read_csv(SPECS / "xiaomi_specs.csv", dtype= str, encoding= "utf-8-sig")
     xiaomi_specs = xiaomi_specs[SPEC_COLUMNS]
 
-    xiaomi_day = xiaomi_day.merge(xiaomi_specs, on= "retailer_product_id", how= "inner")
+    xiaomi_day = merge_by_base_id(xiaomi_day, xiaomi_specs)
     log.info("Items found in the spec file: %s", len(xiaomi_day))
 
     xiaomi_day = keep_new_products(xiaomi_day)
@@ -238,7 +256,7 @@ def huawei_match():
     huawei_specs = pd.read_csv(SPECS / "huawei_specs.csv", dtype= str, encoding= "utf-8-sig")
     huawei_specs = huawei_specs[SPEC_COLUMNS]
 
-    huawei_day = huawei_day.merge(huawei_specs, on= "retailer_product_id", how= "inner")
+    huawei_day = merge_by_base_id(huawei_day, huawei_specs)
     log.info("Items found in the spec file: %s", len(huawei_day))
 
     huawei_day = keep_new_products(huawei_day)
@@ -265,7 +283,7 @@ def dr_match():
     dr_specs = pd.read_csv(SPECS / "dr_specs.csv", dtype= str, encoding= "utf-8-sig")
     dr_specs = dr_specs[SPEC_COLUMNS]
 
-    dr_day = dr_day.merge(dr_specs, on= "retailer_product_id", how= "inner")
+    dr_day = merge_by_base_id(dr_day, dr_specs)
     log.info("Items found in the spec file: %s", len(dr_day))
 
     dr_day = keep_new_products(dr_day)
@@ -386,7 +404,7 @@ def pet_match(retailer, file_prefix):
     specs = pd.read_csv(specs_file, dtype= str, encoding= "utf-8-sig")
     specs = specs[PET_SPEC_COLUMNS]
 
-    day = day.merge(specs, on= "retailer_product_id", how= "inner")
+    day = merge_by_base_id(day, specs)
     log.info("Items found in the spec file: %s", len(day))
 
     day = day[day["quality_status"] == "ok"]

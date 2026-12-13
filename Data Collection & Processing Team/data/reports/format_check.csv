@@ -1,75 +1,75 @@
 ﻿group,shop,listings,excluded,price_date,with_price,with_price_pct,brand_pct,url_pct,image_pct,barcode_pct,status,problems
-construction,afeks,13165,0,2026-12-12,12222,92.8,41.3,2.9,2.9,2.7,check,url under 50%; image under 50%; brand under 50%
+construction,afeks,13165,0,2026-12-12,12222,92.8,41.3,92.9,91.9,88.7,check,brand under 50%
 construction,bauhaus,33145,0,2026-12-11,29982,90.5,44.1,0.0,0.0,0.0,check,url under 50%; image under 50%; brand under 50%
-construction,ereyon,3594,0,2026-12-12,1337,37.2,11.2,48.8,0.0,0.1,check,under half of listings have a price; url under 50%; image under 50%; brand under 50%
+construction,ereyon,3594,0,2026-12-12,1337,37.2,11.2,48.8,36.4,0.1,check,under half of listings have a price; url under 50%; image under 50%; brand under 50%
 construction,filtasyapi,303,0,2026-12-12,290,95.7,28.4,95.4,95.4,4.0,check,brand under 50%
-construction,hancivata,1151,0,2026-12-12,1058,91.9,24.4,0.0,0.0,0.0,check,url under 50%; image under 50%; brand under 50%
-construction,hausmart,485,1,2026-12-12,237,49.0,80.0,46.4,0.0,37.5,check,under half of listings have a price; url under 50%; image under 50%
+construction,hancivata,1151,0,2026-12-12,1058,91.9,24.4,0.0,92.0,0.0,check,url under 50%; brand under 50%
+construction,hausmart,485,1,2026-12-12,237,49.0,80.0,46.4,45.4,37.5,check,under half of listings have a price; url under 50%; image under 50%
 construction,koctas,12170,0,2026-12-12,6322,51.9,17.3,0.0,0.0,0.0,check,url under 50%; image under 50%; brand under 50%
-construction,loyamakina,1668,0,2026-12-12,1634,98.0,60.7,70.6,0.0,18.9,check,image under 50%
-construction,nalburadam,2843,0,2026-12-12,2295,80.7,80.2,64.8,0.0,62.0,check,image under 50%
-construction,nalburcuk,19386,0,2026-12-12,19043,98.2,72.2,87.1,0.0,70.8,check,image under 50%
-construction,nalburtek,6769,0,2026-12-12,5062,74.8,34.8,0.1,0.1,0.0,check,url under 50%; image under 50%; brand under 50%
-construction,sanatyapi,7470,0,2026-12-12,1735,23.2,72.7,18.9,0.0,8.4,check,under half of listings have a price; url under 50%; image under 50%
-construction,tasciyapi,1739,0,2026-12-12,1457,83.8,42.7,0.0,0.0,0.0,check,url under 50%; image under 50%; brand under 50%
-construction,yapimaks,10762,0,2026-12-12,8283,77.0,9.3,95.4,0.0,67.1,check,image under 50%; brand under 50%
-construction,yapiyoz,976,0,2026-12-12,674,69.1,73.4,80.2,0.0,62.9,check,image under 50%
-cosmetics,avon,1256,9,2026-12-12,490,39.3,100.0,32.6,32.6,0.0,check,under half of listings have a price; url under 50%; image under 50%
-cosmetics,beymenbeauty,29160,0,2026-12-12,19140,65.6,54.1,0.0,0.0,0.0,check,url under 50%; image under 50%
-cosmetics,dermoeczanem,11738,0,2026-12-12,11295,96.2,88.0,82.7,0.0,80.6,check,image under 50%
-cosmetics,dermomarket,16531,0,2026-12-12,12481,75.5,77.4,65.2,0.0,64.0,check,image under 50%
-cosmetics,eveshop,8408,0,2026-12-12,8220,97.8,9.2,62.7,0.0,62.1,check,image under 50%; brand under 50%
-cosmetics,flormar,400,0,2026-12-12,356,89.0,100.0,89.2,0.0,0.0,check,image under 50%
-cosmetics,goldenrose,4506,0,2026-12-12,1927,42.8,100.0,39.7,0.0,39.6,check,under half of listings have a price; url under 50%; image under 50%
-cosmetics,gratis,16737,0,2026-12-12,12295,73.5,52.2,59.3,0.0,52.3,check,image under 50%
-cosmetics,kozmela,9682,0,2026-12-12,8194,84.6,100.0,85.2,0.0,84.2,check,image under 50%
-cosmetics,loccitane,811,0,2026-12-12,385,47.5,100.0,46.2,0.0,30.9,check,under half of listings have a price; url under 50%; image under 50%
-cosmetics,pazarium,781,0,2026-12-12,421,53.9,43.1,65.9,0.0,65.9,check,image under 50%; brand under 50%
-cosmetics,rossmann,12004,0,2026-12-12,9110,75.9,64.4,0.0,0.0,0.0,check,url under 50%; image under 50%
+construction,loyamakina,1668,0,2026-12-12,1634,98.0,60.7,70.6,96.0,18.9,ok,
+construction,nalburadam,2843,0,2026-12-12,2295,80.7,80.2,64.8,64.3,62.0,ok,
+construction,nalburcuk,19386,0,2026-12-12,19043,98.2,72.2,87.1,87.3,70.8,ok,
+construction,nalburtek,6769,0,2026-12-12,5062,74.8,34.8,0.1,5.4,0.0,check,url under 50%; image under 50%; brand under 50%
+construction,sanatyapi,7470,0,2026-12-12,1735,23.2,72.7,18.9,19.1,8.4,check,under half of listings have a price; url under 50%; image under 50%
+construction,tasciyapi,1739,0,2026-12-12,1457,83.8,42.7,0.0,85.1,0.0,check,url under 50%; brand under 50%
+construction,yapimaks,10762,0,2026-12-12,8283,77.0,9.3,95.5,74.0,67.1,check,brand under 50%
+construction,yapiyoz,976,0,2026-12-12,674,69.1,73.4,80.2,79.9,62.9,ok,
+cosmetics,avon,1256,9,2026-12-12,490,39.3,100.0,32.6,43.6,0.0,check,under half of listings have a price; url under 50%; image under 50%
+cosmetics,beymenbeauty,29160,0,2026-12-12,19140,65.6,54.1,0.0,64.3,13.1,check,url under 50%
+cosmetics,dermoeczanem,11738,0,2026-12-12,11295,96.2,88.0,82.8,95.8,80.6,ok,
+cosmetics,dermomarket,16531,0,2026-12-12,12481,75.5,77.4,65.2,73.4,64.0,ok,
+cosmetics,eveshop,8408,0,2026-12-12,8220,97.8,9.2,62.7,96.0,62.1,check,brand under 50%
+cosmetics,flormar,400,0,2026-12-12,356,89.0,100.0,89.2,88.8,64.8,ok,
+cosmetics,goldenrose,4506,0,2026-12-12,1927,42.8,100.0,39.7,39.5,39.6,check,under half of listings have a price; url under 50%; image under 50%
+cosmetics,gratis,16737,0,2026-12-12,12295,73.5,52.2,59.3,59.8,52.4,ok,
+cosmetics,kozmela,9682,0,2026-12-12,8194,84.6,100.0,85.4,83.5,84.4,ok,
+cosmetics,loccitane,811,0,2026-12-12,385,47.5,100.0,46.2,37.5,30.9,check,under half of listings have a price; url under 50%; image under 50%
+cosmetics,pazarium,781,0,2026-12-12,421,53.9,43.1,65.9,83.2,65.9,check,brand under 50%
+cosmetics,rossmann,12004,0,2026-12-12,9110,75.9,64.4,0.0,72.2,0.0,check,url under 50%
 cosmetics,watsons,12039,0,2026-12-12,8117,67.4,65.2,0.0,0.0,0.0,check,url under 50%; image under 50%
 grocery,a101,8708,0,2026-12-03,8497,97.6,98.3,100.0,100.0,97.0,ok,
 grocery,basdas,6136,0,2026-12-03,2777,45.3,98.0,100.0,99.8,94.6,check,under half of listings have a price
 grocery,cagri,7191,0,2026-12-03,6914,96.1,98.8,100.0,100.0,95.2,ok,
 grocery,gurmar,3265,0,2026-11-30,3265,100.0,96.8,100.0,100.0,92.3,ok,
 grocery,hakmar,1154,0,2026-11-27,1154,100.0,99.8,100.0,100.0,93.5,ok,
-grocery,happycenter,5966,0,2026-11-27,5864,98.3,68.9,100.0,100.0,26.2,ok,
+grocery,happycenter,5966,0,2026-11-27,5864,98.3,68.9,100.0,100.0,26.6,ok,
 grocery,macrocenter,9131,0,2026-12-03,7414,81.2,98.0,100.0,100.0,74.7,ok,
-grocery,marketzade,2773,0,2026-12-02,2724,98.2,97.0,100.0,99.9,76.6,ok,
+grocery,marketzade,2773,0,2026-12-02,2724,98.2,97.0,100.0,99.9,78.5,ok,
 grocery,migros,8064,0,2026-11-27,7234,89.7,96.2,100.0,100.0,82.8,ok,
 grocery,mopas,5476,0,2026-12-03,5356,97.8,98.4,100.0,100.0,92.9,ok,
 grocery,sariyer,6357,0,2026-12-03,6315,99.3,97.1,100.0,100.0,92.0,ok,
 grocery,sehzade,9202,0,2026-12-03,9092,98.8,0.0,100.0,100.0,95.5,check,brand under 50%
-health,baymedikal,574,0,2026-12-12,560,97.6,87.3,96.9,0.0,66.6,check,image under 50%
-health,gozumoptik,32,0,2026-12-12,31,96.9,0.0,87.5,0.0,21.9,check,image under 50%; brand under 50%
-health,lensci,63,0,2026-12-12,63,100.0,69.8,100.0,0.0,76.2,check,image under 50%
-health,lensmarket,137,0,2026-12-12,135,98.5,80.3,99.3,0.0,81.0,check,image under 50%
-health,lensoptik,180,0,2026-12-12,177,98.3,81.7,98.9,0.0,9.4,check,image under 50%
-health,lensoptikal,107,0,2026-12-12,103,96.3,80.4,92.5,0.0,50.5,check,image under 50%
-health,medikalcim,813,0,2026-12-12,799,98.3,32.5,72.3,72.3,10.2,check,brand under 50%
+health,baymedikal,574,0,2026-12-12,560,97.6,87.3,96.9,97.4,66.6,ok,
+health,gozumoptik,32,0,2026-12-12,31,96.9,0.0,87.5,21.9,21.9,check,image under 50%; brand under 50%
+health,lensci,63,0,2026-12-12,63,100.0,69.8,100.0,100.0,76.2,ok,
+health,lensmarket,137,0,2026-12-12,135,98.5,80.3,99.3,99.3,81.0,ok,
+health,lensoptik,180,0,2026-12-12,177,98.3,81.7,98.9,86.7,9.4,ok,
+health,lensoptikal,107,0,2026-12-12,103,96.3,80.4,97.2,97.2,55.1,ok,
+health,medikalcim,813,0,2026-12-12,799,98.3,32.5,72.3,72.7,10.2,check,brand under 50%
 health,poylin,158,0,2026-12-12,158,100.0,91.1,84.2,84.2,0.0,ok,
 health,selcukecza,5880,0,2026-12-12,5679,96.6,2.3,0.0,0.0,96.5,check,url under 50%; image under 50%; brand under 50%
-hobby,avansas,529,0,2026-12-11,498,94.1,73.3,0.0,0.0,0.0,check,url under 50%; image under 50%
+hobby,avansas,529,0,2026-12-11,498,94.1,73.3,0.0,94.0,0.0,check,url under 50%
 hobby,decathlon,3565,0,2026-12-11,3082,86.5,99.4,97.3,0.0,0.0,check,image under 50%
-hobby,dr,141194,19,2026-12-11,114122,80.8,1.4,0.0,0.0,0.0,check,url under 50%; image under 50%; brand under 50%
-hobby,kitapyurdu,1665,0,2026-12-11,1170,70.3,0.1,78.6,0.0,69.2,check,image under 50%; brand under 50%
-hobby,korayspor,8,0,2026-12-11,8,100.0,0.0,0.0,0.0,0.0,check,url under 50%; image under 50%; brand under 50%
-hobby,sportive,1636,0,2026-12-11,1369,83.7,0.0,0.0,0.0,0.0,check,url under 50%; image under 50%; brand under 50%
-hobby,toyzzshop,16096,0,2026-12-11,10086,62.7,34.2,0.8,0.0,0.0,check,url under 50%; image under 50%; brand under 50%
-hobby,zuhalmuzik,4740,0,2026-12-11,4687,98.9,24.7,84.1,0.0,14.9,check,image under 50%; brand under 50%
-homegoods,bellona,1561,0,2026-12-12,1336,85.6,100.0,23.8,23.8,0.0,check,url under 50%; image under 50%
-homegoods,chakra,3772,0,2026-12-12,942,25.0,100.0,34.9,9.8,0.1,check,under half of listings have a price; url under 50%; image under 50%
-homegoods,englishhome,11754,0,2026-12-12,4787,40.7,3.7,2.5,2.5,2.5,check,under half of listings have a price; url under 50%; image under 50%; brand under 50%
-homegoods,ikea,10526,0,2026-12-12,9245,87.8,100.0,0.0,0.0,0.0,check,url under 50%; image under 50%
-homegoods,istikbal,1350,0,2026-12-12,1293,95.8,100.0,37.5,37.4,0.0,check,url under 50%; image under 50%
-homegoods,jysk,4855,0,2026-12-12,3388,69.8,100.0,8.8,8.8,0.0,check,url under 50%; image under 50%
-homegoods,karaca,37130,0,2026-12-12,19532,52.6,61.8,59.1,0.0,52.8,check,image under 50%
-homegoods,lcwhome,4496,0,2026-12-12,1559,34.7,100.0,0.0,0.0,0.0,check,under half of listings have a price; url under 50%; image under 50%
-homegoods,madamecoco,7757,24,2026-12-12,3565,46.1,100.0,0.0,0.0,0.0,check,under half of listings have a price; url under 50%; image under 50%
-homegoods,mediamarkt,660,0,2026-12-12,491,74.4,76.5,38.5,0.0,30.0,check,url under 50%; image under 50%
-homegoods,onlinekombi,85,0,2026-12-12,85,100.0,58.8,49.4,0.0,0.0,check,url under 50%; image under 50%
-homegoods,tchibo,984,0,2026-12-12,459,46.6,100.0,41.5,41.5,0.0,check,under half of listings have a price; url under 50%; image under 50%
-homegoods,vestel,318,0,2026-12-12,315,99.1,100.0,0.0,0.0,0.0,check,url under 50%; image under 50%
-homegoods,vivense,56687,0,2026-12-12,26265,46.3,4.9,0.0,0.0,0.0,check,under half of listings have a price; url under 50%; image under 50%; brand under 50%
+hobby,dr,141194,19,2026-12-11,114122,80.8,1.4,3.9,75.0,3.7,check,url under 50%; brand under 50%
+hobby,kitapyurdu,1665,0,2026-12-11,1170,70.3,0.1,78.6,21.6,69.2,check,image under 50%; brand under 50%
+hobby,korayspor,8,0,2026-12-11,8,100.0,0.0,0.0,100.0,0.0,check,url under 50%; brand under 50%
+hobby,sportive,1636,0,2026-12-11,1369,83.7,0.0,0.0,75.2,0.0,check,url under 50%; brand under 50%
+hobby,toyzzshop,16096,0,2026-12-11,10086,62.7,34.2,0.8,62.9,0.0,check,url under 50%; brand under 50%
+hobby,zuhalmuzik,4740,0,2026-12-11,4687,98.9,24.7,84.1,98.0,37.7,check,brand under 50%
+homegoods,bellona,1561,0,2026-12-12,1336,85.6,100.0,23.8,74.4,0.0,check,url under 50%
+homegoods,chakra,3772,0,2026-12-12,942,25.0,100.0,34.9,29.6,49.0,check,under half of listings have a price; url under 50%; image under 50%
+homegoods,englishhome,11754,0,2026-12-12,4787,40.7,3.7,38.7,39.7,36.8,check,under half of listings have a price; url under 50%; image under 50%; brand under 50%
+homegoods,ikea,10526,0,2026-12-12,9245,87.8,100.0,0.0,56.9,0.0,check,url under 50%
+homegoods,istikbal,1350,0,2026-12-12,1293,95.8,100.0,37.5,85.2,0.0,check,url under 50%
+homegoods,jysk,4855,0,2026-12-12,3388,69.8,100.0,8.8,52.6,0.0,check,url under 50%
+homegoods,karaca,37130,0,2026-12-12,19532,52.6,61.8,59.1,90.9,60.7,ok,
+homegoods,lcwhome,4496,0,2026-12-12,1559,34.7,100.0,0.0,21.9,0.0,check,under half of listings have a price; url under 50%; image under 50%
+homegoods,madamecoco,7757,24,2026-12-12,3565,46.1,100.0,0.0,41.4,41.4,check,under half of listings have a price; url under 50%; image under 50%
+homegoods,mediamarkt,660,0,2026-12-12,491,74.4,76.5,38.5,32.4,30.0,check,url under 50%; image under 50%
+homegoods,onlinekombi,85,0,2026-12-12,85,100.0,58.8,49.4,48.2,0.0,check,url under 50%; image under 50%
+homegoods,tchibo,984,0,2026-12-12,459,46.6,100.0,41.5,64.0,0.0,check,under half of listings have a price; url under 50%
+homegoods,vestel,318,0,2026-12-12,315,99.1,100.0,0.0,96.2,0.0,check,url under 50%
+homegoods,vivense,56687,0,2026-12-12,26265,46.3,4.9,0.0,42.1,0.0,check,under half of listings have a price; url under 50%; image under 50%; brand under 50%
 pet,getir,111,0,2026-12-05,110,99.1,100.0,0.0,0.0,0.0,check,url under 50%; image under 50%
 pet,petchef,359,0,2026-12-04,350,97.5,100.0,0.0,0.0,0.0,check,url under 50%; image under 50%
 pet,petlebi,11453,0,2026-12-04,8856,77.3,100.0,95.0,95.0,89.9,ok,
@@ -78,7 +78,7 @@ pet,temizmama,239,0,2026-12-04,222,92.9,100.0,0.0,0.0,0.0,check,url under 50%; i
 tech,beymen,15327,0,2026-11-29,11897,77.6,11.2,100.0,0.0,0.0,check,image under 50%; brand under 50%
 tech,dr,2480,0,2026-11-29,1599,64.5,99.9,100.0,100.0,95.9,ok,
 tech,huawei,118,0,2026-11-29,116,98.3,100.0,100.0,65.3,0.0,ok,
-tech,pozitif,1409,6,2026-11-29,635,45.3,99.2,100.0,100.0,0.0,check,under half of listings have a price
+tech,pozitif,1411,6,2026-11-29,635,45.2,99.2,100.0,100.0,68.8,check,under half of listings have a price
 tech,samsung,1399,0,2026-11-29,321,22.9,100.0,100.0,100.0,0.0,check,under half of listings have a price
-tech,vatan,7113,0,2026-11-29,4542,63.9,96.1,100.0,0.0,0.0,check,image under 50%
+tech,vatan,7199,0,2026-11-29,4542,63.1,96.1,100.0,0.0,80.3,check,image under 50%
 tech,xiaomi,559,0,2026-11-29,551,98.6,100.0,0.0,0.0,0.0,check,url under 50%; image under 50%

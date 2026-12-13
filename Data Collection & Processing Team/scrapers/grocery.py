@@ -110,19 +110,29 @@ def specs_path(retailer):
 def merge_and_save(retailer, rows, tuik_codes=None):
     """Merge rows into data/grocery/clean/<retailer>_specs.csv; returns (path, added, updated, kept).
 
-    tuik_codes ({name: code}, from the latest daily file) fills tuik_code; a product
-    not in that file keeps the code it had."""
+    tuik_codes ({name: code} or {name: (cat, code)}, from the latest daily file) fills tuik_code and
+    prefixes retailer_product_id as '<cat><subcat>-<base_id>'; a product not in that file keeps what it had."""
     path = specs_path(retailer)
-    existing = common.load_specs(path)
+    existing = {clean.base_product_id(pid): r for pid, r in common.load_specs(path).items()}
     date = common.today()
     added = updated = 0
     for row in rows:
         row = {k: ("" if row.get(k) is None else row[k]) for k in GROCERY_FIELDS}
         if isinstance(row["attributes"], dict):
             row["attributes"] = json.dumps(row["attributes"], ensure_ascii=False, sort_keys=True)
-        key = str(row["retailer_product_id"])
-        old = existing.get(key)
-        row["tuik_code"] = (tuik_codes or {}).get(daily_name(row["name"])) or (old or {}).get("tuik_code", "")
+        raw_key = str(row["retailer_product_id"])
+        base_key = clean.base_product_id(raw_key)
+        old = existing.get(base_key)
+        entry = (tuik_codes or {}).get(daily_name(row["name"]))
+        if isinstance(entry, tuple):
+            cat_num, sub_num = entry
+        else:
+            cat_num, sub_num = "", entry or ""
+        row["tuik_code"] = sub_num or (old or {}).get("tuik_code", "")
+        if cat_num or sub_num or raw_key == base_key:
+            row["retailer_product_id"] = clean.prefixed_product_id(
+                base_key, cat_num, row["tuik_code"], default_cat="1"
+            )
         first, last = row["first_seen"] or date, row["last_seen"] or date
         row["first_seen"] = min(old["first_seen"], first) if old else first
         row["last_seen"] = max(old["last_seen"], last) if old else last
@@ -130,7 +140,7 @@ def merge_and_save(retailer, rows, tuik_codes=None):
             updated += 1
         else:
             added += 1
-        existing[key] = row
+        existing[base_key] = row
     kept = len(existing) - added - updated
     write_specs(path, existing.values())
     return path, added, updated, kept

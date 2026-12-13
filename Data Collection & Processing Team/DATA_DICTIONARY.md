@@ -20,11 +20,11 @@ cleaned by `scrapers/clean_tech.py` on every save. No prices.
 
 | Column | Type | Meaning |
 |---|---|---|
-| `listing_id` | text | `<STORE>-<retailer_product_id>`, e.g. `BEYMEN-1865279`. One per store listing; never empty, never repeated |
+| `listing_id` | text | `<STORE>-<retailer_product_id>`, e.g. `BEYMEN-8812002-1865279`. One per store listing; never empty, never repeated |
 | `retailer` | text | `Beymen`, `Pozitif`, `Samsung`, `Vatan`, `Xiaomi`, `Huawei` or `DR` |
-| `retailer_product_id` | text | The store's own product id. Joins to the daily price file (Beymen `UrunID`, Pozitif `product_id`, Samsung `id`, Xiaomi `Commodity ID`, Huawei and D&R `Product ID`; Vatan has none, so it is the path of `product_url` without `.html`) |
+| `retailer_product_id` | text | `<category_number><sub_category_number>-<base_id>` (leading zeros stripped from each code, e.g. `8` + `0812002` → `8812002-1865279`; `0` when missing). `<base_id>` is the store's own product id (Beymen `UrunID`, Pozitif `product_id`, Samsung `id`, Xiaomi `Commodity ID`, Huawei and D&R `Product ID`; Vatan: path of `product_url` without `.html`) |
 | `model_code` | text | Manufacturer part number, e.g. `MG8H4TU/A`, `SM-A185FLBDTUR`. The key for matching across stores. Empty when the store gives none or gives its own code (see `quality_reason`). Huawei: the device model from the spec page (`SCA-LX9`), phones only |
-| `barcode` | text | EAN-13 / EAN-8 / UPC with a valid check digit (`8683789039212`). The strongest key for matching across stores when both have one. D&R only (from the product page); empty for the other stores. A store code that fails the check digit, or lies in GS1's in-store ranges (D&R's own `2789...` labels), is dropped here and kept in `attributes` |
+| `barcode` | text | EAN-13 / EAN-8 / UPC with a valid check digit (`8683789039212`). The strongest key for matching across stores when both have one. D&R and Vatan: from the product page (Vatan's hidden `flixinpage` tag); Pozitif: the description's `EAN veya UPC Kodu` row, else an SKU that is a barcode. Empty for Beymen, Samsung, Huawei and Xiaomi, whose sites give none. A store code that fails the check digit, or lies in GS1's in-store ranges (D&R's own `2789...` labels), is dropped here and kept in `attributes` |
 | `name` | text | Product name as the store writes it, with HTML codes decoded and spaces collapsed |
 | `brand` | text | One spelling per brand (`scrapers/brand_spelling.json`). Pozitif, Samsung and D&R: from the store. Beymen: from the name, only when it is clear. Vatan: from the model code or the name, else the name's first word. Xiaomi and Huawei: always the store's own brand |
 | `category` | text | The store's own category. Pozitif and Samsung: a path (`Outlet > iPhone Outlet > iPhone 15 Outlet`). D&R: a path down to the fourth level (`Elektronik > Ev Elektroniği > Kulaklıklar > Kulak İçi Kulaklıklar`). Huawei: the site's section (`Telefon`, `Akıllı Saat`). Beymen, Vatan and Xiaomi: the inflation study's group (`Cep telefonu`, `Bilgi ve iletişim aksesuarları`, ...) |
@@ -44,7 +44,7 @@ cleaned by `scrapers/clean_tech.py` on every save. No prices.
 | `url` | text | Product page. Beymen's is built from the id (`beymen.com/tr/p_x_<id>` redirects to the product) |
 | `image_url` | text | Main image. Never filled for Beymen, Vatan or Xiaomi; Huawei only for products with a page |
 | `description` | text | The store's product description as one line of plain text: spec table rows as `Çip: M5 Pro çip`, rows and paragraphs separated by ` \| `. Pozitif, D&R (its spec list: `Güç: 24W \| Batarya: 7.4V 3000mAh`) and Huawei (the page's summary). Empty for products that left the store before their page was read |
-| `attributes` | JSON | Every raw attribute the store gave. Pozitif includes its raw `sku`; Beymen has `source` and `tuik_item`. D&R: `card` (the listing's data), `group_id` (shared by every colour of one product), `images`, and `page` (barcode, colour, `variants` = sibling ids and colours, `specs` = the spec list as a dict). Huawei: `catalog` (colours, selling points, links), `colors`, `memory_options`, `model_numbers` and `page` (`specs` = the whole spec table as `{section: {label: value}}`). From these the columns can be rebuilt without new requests (`--offline`) |
+| `attributes` | JSON | Every raw attribute the store gave. Pozitif includes its raw `sku`; Beymen has `source` and `tuik_item`; Vatan also has the raw `ean` from its product page. D&R: `card` (the listing's data), `group_id` (shared by every colour of one product), `images`, and `page` (barcode, colour, `variants` = sibling ids and colours, `specs` = the spec list as a dict). Huawei: `catalog` (colours, selling points, links), `colors`, `memory_options`, `model_numbers` and `page` (`specs` = the whole spec table as `{section: {label: value}}`). From these the columns can be rebuilt without new requests (`--offline`) |
 | `first_seen`, `last_seen` | date | First and last date the store listed the product (`YYYY-MM-DD`, Istanbul time). Beymen: dates of the daily files that listed it. A product with an old `last_seen` has left the store; don't show a current price for it |
 
 ## Price files: `data/tech/prices/<store>_prices_<date>.csv`
@@ -65,8 +65,9 @@ files have no stock flag), id found in the spec file, `condition = new`, not a b
 | `name` | text | From the spec file |
 | `brand` | text | From the spec file |
 | `model_code` | text | From the spec file |
-| `barcode` | text | From the spec file (D&R only for now) |
+| `barcode` | text | From the spec file (D&R, Pozitif, Vatan) |
 | `url` | text | From the spec file |
+| `image_url` | text | Main image URL copied from the spec file. Empty when the spec has no image. |
 
 ## Raw daily files: `data/tech/raw/`
 
@@ -146,7 +147,7 @@ product in the spec file (a name listed under two ids is skipped: the price coul
 | `date` | date | Date in the daily file's name |
 | `price` | number | Price above 0, as the daily file gives it |
 | `currency` | text | Always `TRY` |
-| `name`, `brand`, `barcode`, `size`, `url` | text | From the spec file |
+| `name`, `brand`, `barcode`, `size`, `url`, `image_url` | text | From the spec file |
 | `amount`, `base_unit` | number, text | From the spec file: price ÷ `amount` × 1000 is the price per kg or litre when `base_unit` is `g` or `ml` |
 
 ## Grocery raw daily files: `data/grocery/raw/`
@@ -164,11 +165,12 @@ Where they differ from the grocery files:
 | Column | Cosmetics |
 |---|---|
 | `retailer` | `Gratis`, `Watsons`, `Rossmann`, `Eveshop`, `Dermomarket`, `Dermoeczanem`, `Kozmela`, `BeymenBeauty`, `GoldenRose`, `Flormar`, `LOccitane`, `Pazarium` or `Avon` |
-| `retailer_product_id` | The daily files have no id: the name as a link-style slug (`nivea-krem-100-ml`). One per name |
+| `retailer_product_id` | `<category_number><sub_category_number>-<slug>` (leading zeros stripped, e.g. `131312022-nivea-krem-100-ml`). One per name |
 | `brand` | Read from the start of the name (the first words that begin names at two or more cosmetics stores, see `scrapers/README.md`). Empty when no brand is found; Eveshop names often leave it out. Kozmela: the brand its names end with (`... 50ml - Nivea`). Golden Rose, Flormar, L'Occitane, Avon: the store's own brand |
 | `url` | Flormar: the daily file's link. Dermoeczanem, Dermomarket, Eveshop, GoldenRose, Kozmela, LOccitane: the product page a barcode came from. Empty otherwise |
 | `barcode` | Dermoeczanem, Dermomarket, Eveshop, GoldenRose, Kozmela, LOccitane, Gratis, Pazarium: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages). Empty at the other stores, and for names no page matched |
-| `category`, `image_url` | Always empty: the daily files do not have them |
+| `category` | Empty in these daily files |
+| `image_url` | Main product photo from daily files, retailer sitemaps, catalogs or product pages. Matched independently of the barcode and copied into prices. Empty if no photo was matched. |
 | `attributes` | `{"source": "inflation study daily files"}` |
 | `first_seen` / `last_seen` | First and last daily file that listed the name |
 | `price` (price files) | Watsons' `1.234,90 ₺` is read as `1234.9`. A name listed twice in one day keeps the lower price |
@@ -188,12 +190,13 @@ from the inflation study's daily files only (no requests); prices by `price_matc
 | Column | Hardware and DIY stores |
 |---|---|
 | `retailer` | One of the fifteen store names above |
-| `retailer_product_id` | The name as a link-style slug. One per name |
+| `retailer_product_id` | `<category_number><sub_category_number>-<slug>` (leading zeros stripped). One per name |
 | `brand` | Read from the start of the name, learned from these fifteen stores (see `scrapers/README.md`). Empty when no brand is found |
 | `name` | TasciYapi's names with broken Turkish letters (files of 2026-03 to 06: `KÄ±rmÄ±zÄ±`) are repaired (`Kırmızı`) |
 | `quality_status` | `exclude` for a name cut into unreadable bytes (`not_a_product: unreadable name`, one Hausmart name) |
 | `barcode`, `url` | Ereyon, Hausmart, Yapimaks, Nalburcuk, Nalburadam, SanatYapi, Yapiyoz, LoyaMakina: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages); `url` is that page. Empty at the other stores |
-| `category`, `image_url` | Always empty: the daily files do not have them |
+| `category` | Empty in these daily files |
+| `image_url` | Main product photo from daily files, retailer sitemaps, catalogs or product pages. Matched independently of the barcode and copied into prices. Empty if no photo was matched. |
 | `price` (price files) | `1.130,10`, `2.200,00TL` and `255,00 TL` are read as `1130.1`, `2200.0`, `255.0`. `0,00 TL` and `N/A` get no row |
 
 Raw daily files (`data/construction/raw/`): copied unchanged from
@@ -212,11 +215,12 @@ study's daily files only (no requests); prices by `price_match/build_price_sampl
 | Column | Home goods stores |
 |---|---|
 | `retailer` | One of the fourteen store names above |
-| `retailer_product_id` | The name as a link-style slug. One per name |
+| `retailer_product_id` | `<category_number><sub_category_number>-<slug>` (leading zeros stripped). One per name |
 | `brand` | The store's own brand at one-brand stores (IKEA, Jysk, Bellona, ...); elsewhere a known brand at the start of the name (see `scrapers/README.md`). Empty when none is found (most English Home and Vivense products) |
 | `name` | Chakra's names with broken Turkish letters (file of 2026-10-07: `KÄ±lÄ±f`) are repaired (`Kılıf`) |
 | `barcode`, `url` | Karaca, MediaMarkt: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages); `url` is that page. Empty at the other stores |
-| `category`, `image_url` | Always empty: the daily files do not have them |
+| `category` | Empty in these daily files |
+| `image_url` | Main product photo from daily files, retailer sitemaps, catalogs or product pages. Matched independently of the barcode and copied into prices. Empty if no photo was matched. |
 | `quality_status` | `exclude` for Madame Coco's gift cards (`not_a_product: gift card`) |
 | `price` (price files) | `68.876,00 TL` (Istikbal) and `450,00` (Jysk) are read as `68876.0` and `450.0` |
 
@@ -234,11 +238,12 @@ Written by `scrapers/hobby_specs.py` from the inflation study's daily files only
 | Column | Hobby stores |
 |---|---|
 | `retailer` | One of the eight store names above (`DR` is D&R, as in the tech files) |
-| `retailer_product_id` | D&R: its `product_id` (`0002190575001`). Decathlon: its `product_id`, a link path. Elsewhere the name as a link-style slug |
+| `retailer_product_id` | `<category_number><sub_category_number>-<base_id>` (leading zeros stripped). `<base_id>` is `product_id` for D&R (`0002190575001`) and Decathlon (link path); elsewhere the name as a link-style slug |
 | `brand` | A known toy, stationery, sports or music brand at the start of the name (see `scrapers/README.md`). Empty for books |
 | `url` | Decathlon: the daily file's `product_url`. Kitapyurdu, ZuhalMuzik: the product page a barcode came from |
 | `barcode` | Kitapyurdu, ZuhalMuzik: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages) (Kitapyurdu: the ISBN) |
-| `category`, `image_url` | Always empty: the daily files do not have them |
+| `category` | Empty in these daily files |
+| `image_url` | Main product photo from daily files, retailer sitemaps, catalogs or product pages. Matched independently of the barcode and copied into prices. Empty if no photo was matched. |
 | `quality_status` | `exclude` for D&R's product-card text rows (`not_a_product`) |
 
 Raw daily files (`data/hobby/raw/`): copied unchanged from `InflationItems/Datas/09_Recreation/<Store>/` by
@@ -255,25 +260,26 @@ Written by `scrapers/health_specs.py` from the inflation study's daily files onl
 | Column | Health product stores |
 |---|---|
 | `retailer` | One of the nine store names above |
-| `retailer_product_id` | The name as a link-style slug. One per name |
+| `retailer_product_id` | `<category_number><sub_category_number>-<slug>` (leading zeros stripped). One per name |
 | `brand` | A known lens, medical aid or pharmacy brand; lens brands also later in the name (`1 Day Acuvue Moist` -> `Acuvue`). Empty for medicines and glasses frames |
 | `size`, `amount`, `base_unit` | From the name. For medicines this is the dose (`2 MG` -> `0.002 g`), not the pack |
 | `barcode`, `url` | LensMarket, LensOptik, LensOptikal, Lensci, Baymedikal, GozumOptik: from the store's product page, fetched by `scrapers/store_barcodes.py`, where its name matches one spec name (see `scrapers/README.md`, Barcodes from product pages); `url` is that page. Few lens names get one: a lens page has many strengths and one barcode. SelcukEcza: the barcode from the store's medicine list, read by `scrapers/selcukecza_barcodes.py` (`url` stays empty). Empty at the other stores |
-| `category`, `image_url` | Always empty: the daily files do not have them |
+| `category` | Empty in these daily files |
+| `image_url` | Main product photo from daily files, retailer sitemaps, catalogs or product pages. Matched independently of the barcode and copied into prices. Empty if no photo was matched. |
 
 Raw daily files (`data/health/raw/`): copied unchanged from `InflationItems/Datas/06_Health/<Store>/` by
 `health_specs.py`. Columns `product_name`, `price`, `category_number` (`06` = health), `sub_category_number`.
 
 # Pet product store files: `data/pet/`
 
-Pet stores (Petlebi, Petzzshop, Petchef, TemizMama) use the grocery columns plus `animal` and `image_url`, in
+Pet stores (Petlebi, Petzzshop, Petchef, TemizMama, Getir) use the grocery columns plus `animal`, in
 the same three folders. Written by `scrapers/petlebi_specs.py`, `petzzshop_specs.py`, `petchef_specs.py` and
 `temizmama_specs.py` from the inflation study's daily files; prices by `price_match/build_price_sample.py`
 (`pet_match()`).
 
 | Column | Pet stores |
 |---|---|
-| `retailer_product_id` | Petlebi: its `product_id`. Others: md5 of the name, first 10 characters |
+| `retailer_product_id` | `<category_number><sub_category_number>-<base_id>` (leading zeros stripped). `<base_id>` is `product_id` for Petlebi; md5 of the name (first 10 characters) for others |
 | `brand` | A known pet brand at the start of the name (`pet.BRANDS`). Empty when none is found |
 | `animal` | `kedi`, `köpek`, `kuş`, `balık`, `kemirgen`, ... from the name (Petzzshop also from its link); empty when unclear |
 | `barcode` | EAN-13 (a UPC-12 keeps its 12 digits: add a leading `0` to compare). Petlebi 8,505 of 8,856 priced, Petzzshop 1,372 of 2,901, empty at Petchef and TemizMama |
@@ -282,3 +288,13 @@ the same three folders. Written by `scrapers/petlebi_specs.py`, `petzzshop_specs
 
 Raw daily files (`data/pet/raw/`): copied unchanged from `InflationItems/Datas/09_Recreation/<Store>/`. Columns
 `product_name`, `price`, `category_number`, `sub_category_number`; Petlebi adds `product_id` and `product_url`.
+
+# 30-day price history: `data/<category>/prices/price_history_30d.csv.gz`
+
+Written by `price_match/build_price_history.py` directly from the inflation study's last 30 days of daily files (`2026-11-10` to `2026-12-09`) without copying raw files into this repository. Gzip-compressed UTF-8 CSV (readable directly by `pandas.read_csv()` or Python `gzip`) containing only the three columns needed for 1-month price-change charts:
+
+| Column | Type | Meaning |
+|---|---|---|
+| `listing_id` | text | Exact `listing_id` from `data/<category>/clean/<store>_specs.csv` (join here for `name`, `retailer`, `brand`, `barcode`, `url`, `image_url`) |
+| `date` | date | Daily price date (`YYYY-MM-DD`) |
+| `price` | number | Valid TRY price (> 0) for that listing on that date |

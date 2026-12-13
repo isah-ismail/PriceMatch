@@ -1,8 +1,7 @@
 """
 Vatan Bilgisayar (vatanbilgisayar.com) product specs, read from the inflation study's daily CSVs.
 
-Like beymen_specs.py, this makes no requests: it reads the daily files the
-inflation scraper already collected
+The specs come from the daily files the inflation scraper already collected
 (Datas/08_Communication/VatanComputer/vatan_computer_YYYY-MM-DD.csv) and pulls
 the specs out of the names with name_parser. Vatan prints the manufacturer part
 number on every product card, so model_code comes from `product_code` instead of
@@ -17,14 +16,30 @@ are skipped. Every usable file is read, oldest first, so products that have left
 the site are kept and a product's latest name wins; first_seen / last_seen are
 the dates of the first and last daily file that listed it.
 
+Barcode: the daily files have none, but every product page has a hidden
+`<input class="flixinpage" ean="194253939665" brand="APPLE">`. Each page is opened once
+(one a second) and its ean kept in data/tech/clean/vatan_pages.json, so later runs only
+open pages of products not seen before. Products listed in the newest daily file go
+first. Progress is saved every 100 pages; after 5 failed pages in a row the run stops,
+and the next run continues from there. clean.barcode() checks the check digit.
+
+    python scrapers/vatan_specs.py              # daily files + product pages not fetched yet
+    python scrapers/vatan_specs.py --limit 20   # at most 20 product pages (a test)
+    python scrapers/vatan_specs.py --offline    # no requests: daily files + saved pages only
+    python scrapers/vatan_specs.py --refresh    # open every product page again
+
+First run: ~7,100 product pages, about 2 hours.
+
 Output: data/tech/clean/vatan_specs.csv (cleaned by clean_tech.py on save)
 """
 
 import argparse
 import csv
+import json
 import logging
 import re
 import sys
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -34,6 +49,13 @@ import name_parser
 DAILY_RE = re.compile(r"^vatan_computer_(\d{4}-\d{2}-\d{2})\.csv$")
 OUTLET_RE = re.compile(r"\s+outlet\s+\d+\s*$", re.IGNORECASE)  # "MG2P4TU/A outlet 49257" (2026-11-01 file)
 TWO_WORD_BRANDS = ["Cooler Master", "General Mobile", "Power Boost"]
+
+PAGES_PATH = common.CLEAN_DIR / "vatan_pages.json"
+PAGE_DELAY = 1.0
+SAVE_EVERY = 100
+MAX_FAILURES = 5
+FLIX_RE = re.compile(r"<input[^>]*\bclass=\"flixinpage\"[^>]*>", re.IGNORECASE)
+EAN_ATTR_RE = re.compile(r'\bean="([^"]*)"', re.IGNORECASE)
 
 log = logging.getLogger("vatan_specs")
 
@@ -102,12 +124,58 @@ def to_spec(row, date):
     }
 
 
+def parse_page(text, date):
+    """{'fetched', 'ean'}; ean is '' when the page has no flixinpage tag or an empty one."""
+    tag = FLIX_RE.search(text)
+    ean = EAN_ATTR_RE.search(tag.group(0)) if tag else None
+    return {"fetched": date, "ean": ean.group(1).strip() if ean else ""}
+
+
+def load_pages():
+    return json.loads(PAGES_PATH.read_text(encoding="utf-8")) if PAGES_PATH.exists() else {}
+
+
+def save_pages(pages):
+    tmp = PAGES_PATH.with_suffix(".json.part")
+    tmp.write_text(json.dumps(pages, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")
+    tmp.replace(PAGES_PATH)
+
+
+def fetch_pages(todo, pages, date):
+    """Open each (pid, url) in todo once and keep its ean in pages; saves every SAVE_EVERY pages."""
+    session = common.make_session(retries=2)
+    failures = 0
+    for i, (pid, url) in enumerate(todo, 1):
+        try:
+            response = session.get(url, timeout=30)
+            if response.status_code == 404:
+                pages[pid] = {"fetched": date, "ean": "", "missing": True}
+            else:
+                response.raise_for_status()
+                pages[pid] = parse_page(response.text, date)
+            failures = 0
+        except Exception as e:  # noqa: BLE001 - one bad page must not stop the run
+            failures += 1
+            log.warning("%s: %s", url, e)
+            if failures >= MAX_FAILURES:
+                log.error("%d pages failed in a row; stopping (a new run continues from here)", failures)
+                break
+        if i % SAVE_EVERY == 0:
+            save_pages(pages)
+            log.info("product pages: %d/%d", i, len(todo))
+        time.sleep(PAGE_DELAY)
+    save_pages(pages)
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--datas", type=Path, default=common.INFLATION_DATAS,
                         help="the inflation study's Datas folder (default: %(default)s)")
+    parser.add_argument("--offline", action="store_true", help="open no product pages")
+    parser.add_argument("--limit", type=int, help="open at most this many product pages")
+    parser.add_argument("--refresh", action="store_true", help="open every product page again")
     args = parser.parse_args()
 
     folder, files = daily_files(args.datas)
@@ -132,6 +200,21 @@ def main():
         log.error("no vatan_computer_YYYY-MM-DD.csv with product_url in %s; set --datas or INFLATION_DATAS", folder)
         sys.exit(1)
     log.info("%d daily files (%s .. %s), %d products", len(used), used[0], used[-1], len(products))
+
+    pages = load_pages()
+    if not args.offline:
+        # Products in the newest daily file first; pages of products that left often still exist.
+        ordered = sorted(products.values(), key=lambda p: p["last_seen"], reverse=True)
+        todo = [(p["retailer_product_id"], p["url"]) for p in ordered
+                if args.refresh or p["retailer_product_id"] not in pages]
+        if args.limit is not None:
+            todo = todo[:args.limit]
+        log.info("product pages to open: %d (%d already saved)", len(todo), len(pages))
+        fetch_pages(todo, pages, common.today())
+    for pid, spec in products.items():
+        spec["barcode"] = (pages.get(pid) or {}).get("ean", "")
+        if spec["barcode"]:
+            spec["attributes"]["ean"] = spec["barcode"]  # the raw value, kept if clean.barcode() drops it
 
     path, added, updated, kept = common.merge_and_save("Vatan", list(products.values()))
     log.info("%s: %d new, %d updated, %d not in the daily files (kept)", path, added, updated, kept)

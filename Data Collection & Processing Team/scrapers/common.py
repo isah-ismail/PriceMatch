@@ -27,6 +27,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+import clean
 import clean_tech
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -70,7 +71,7 @@ SPEC_FIELDS = [
     "retailer",
     "retailer_product_id",  # the store's own id; join key to the daily price files
     "model_code",           # manufacturer part number, the cross-store matching key
-    "barcode",              # EAN-13 / EAN-8 / UPC with a valid check digit (clean.py); D&R only for now
+    "barcode",              # EAN-13 / EAN-8 / UPC with a valid check digit (clean.py); D&R, Pozitif, Vatan
     "name",
     "brand",
     "category",             # store's category path, "A > B > C"
@@ -168,15 +169,24 @@ def merge_and_save(retailer, rows):
     A row's first_seen/last_seen default to today; a scraper that reads older daily
     files passes the files' dates instead."""
     path = specs_path(retailer)
-    existing = load_specs(path)
+    existing = {clean.base_product_id(pid): r for pid, r in load_specs(path).items()}
     date = today()
     added = updated = 0
     for row in rows:
+        cat_num = row.get("category_number", "")
+        sub_num = row.get("sub_category_number", "")
         row = {k: ("" if row.get(k) is None else row[k]) for k in SPEC_FIELDS}
         if isinstance(row["attributes"], dict):
             row["attributes"] = json.dumps(row["attributes"], ensure_ascii=False, sort_keys=True)
-        key = str(row["retailer_product_id"])
-        old = existing.get(key)
+        raw_key = str(row["retailer_product_id"])
+        base_key = clean.base_product_id(raw_key)
+        old = existing.get(base_key)
+        if cat_num or sub_num:
+            row["retailer_product_id"] = clean.prefixed_product_id(base_key, cat_num, sub_num, default_cat="8")
+        elif old and old["retailer_product_id"] != base_key and raw_key == base_key:
+            row["retailer_product_id"] = old["retailer_product_id"]
+        elif raw_key == base_key:
+            row["retailer_product_id"] = clean.prefixed_product_id(base_key, "8", "0", default_cat="8")
         first, last = row["first_seen"] or date, row["last_seen"] or date
         row["first_seen"] = min(old["first_seen"], first) if old else first
         row["last_seen"] = max(old["last_seen"], last) if old else last
@@ -184,7 +194,7 @@ def merge_and_save(retailer, rows):
             updated += 1
         else:
             added += 1
-        existing[key] = row
+        existing[base_key] = row
     kept = len(existing) - added - updated
     save_specs(path, existing.values())
     return path, added, updated, kept

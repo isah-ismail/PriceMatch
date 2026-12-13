@@ -1,3 +1,32 @@
+"""
+Images, barcodes and product links from the stores' own product pages, for the stores whose spec files are
+made from the inflation study's daily files (cosmetics_specs.py and the categories built on it:
+construction, homegoods, hobby, health).
+
+Those daily files have no barcode and no link. The product pages of the stores below have the
+barcode (schema.org "gtin13", Shopify's "barcode", a "Barkod" line, a book's ISBN), and each store's
+sitemap lists its product pages. The steps, for one store or all:
+
+1. --discover : read the store's product sitemap and keep the product links in
+                data/<category>/clean/<store>_urls.json. Where the sitemap is large (STORES: all=False),
+                only links whose last part, as a slug, is one of the spec file's names are kept
+                ("/urun/zwilling-pro-corba-kepcesi-32-cm" for "Zwilling Pro Çorba Kepçesi 32 Cm").
+2. (default)  : open each saved link once and keep the page's name, image and barcode in
+                data/<category>/clean/<store>_pages.json. To backfill older caches without images,
+                use store_images.py --pages.
+                A page with two or more different barcodes (a product with sizes or colours to pick)
+                gets none: the page cannot tell which one the name is.
+3. Write the spec file again using cosmetics_specs.page_data(). The photo is independent of the code.
+
+    python scrapers/store_barcodes.py Dermoeczanem --discover
+    python scrapers/store_barcodes.py Dermoeczanem --limit 20      # a test
+    python scrapers/store_barcodes.py Dermoeczanem                 # every link not fetched yet
+    python scrapers/store_barcodes.py --all                        # every store, side by side
+    python scrapers/store_barcodes.py Dermoeczanem --apply-only    # no requests: only step 3
+
+One page a second per store (the stores run side by side, one thread each); after 5 failed pages in
+a row a store stops and saves. Then run price_match/build_price_sample.py for the price files.
+"""
 
 import argparse
 import gzip
@@ -16,6 +45,7 @@ import grocery
 import health_specs
 import hobby_specs
 import homegoods_specs
+import product_images
 
 DELAY = 1.0
 # Stores that stopped answering at one page a second (Eveshop on 2026-12-09, after about 500 pages).
@@ -71,6 +101,7 @@ LOC_RE = re.compile(r"<loc>\s*(.*?)\s*</loc>", re.IGNORECASE | re.DOTALL)
 BARCODE_RES = [
     re.compile(r'"gtin\d*"\s*:\s*"?(\d{8,14})', re.IGNORECASE),                   # schema.org data
     re.compile(r'"barcode"\s*:\s*"(\d{8,14})"', re.IGNORECASE),                    # Shopify (Eveshop, L'Occitane)
+    re.compile(r'"barkod"\s*:\s*"(\d{8,14})"', re.IGNORECASE),                     # Ticimax (Afeks, EnglishHome)
     re.compile(r"Barkod(?:[\s:]|<[^>]*>|&nbsp;)*(\d{8,14})", re.IGNORECASE),        # the page's spec list
     re.compile(r'"ean\d*"\s*:\s*"?(\d{8,14})', re.IGNORECASE),                     # MediaMarkt
     re.compile(r'"isbn"\s*:\s*"?(\d{13})', re.IGNORECASE),                         # Kitapyurdu's books
@@ -79,7 +110,6 @@ BARCODE_RES = [
 ]
 LD_JSON_RE = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.IGNORECASE | re.DOTALL)
 H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
-IMAGE_RE = re.compile(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', re.IGNORECASE)
 TAG_RE = re.compile(r"<[^>]+>")
 
 log = logging.getLogger("store_barcodes")
@@ -130,21 +160,19 @@ def ld_product_name(page):
     return ""
 
 
-def parse_page(page):
-    """{'name', 'h1', 'barcode', 'image'} of a product page; barcode is '' when the page has none or
-    two different ones (several sizes or colours)."""
+def parse_page(page, url=""):
+    """Read the name, heading and image even if the barcode is absent or ambiguous."""
     codes = {clean.barcode(code) for pattern in BARCODE_RES for code in pattern.findall(page)} - {""}
     h1 = H1_RE.search(page)
-    image = IMAGE_RE.search(page)
-    return {"name": ld_product_name(page), "h1": text(h1.group(1)) if h1 else "",
-            "barcode": next(iter(codes)) if len(codes) == 1 else "", "barcodes_on_page": len(codes),
-            "image": html.unescape(image.group(1)) if image else ""}
+    return {"image_url": product_images.page_image(page, url),
+            "name": ld_product_name(page), "h1": text(h1.group(1)) if h1 else "",
+            "barcode": next(iter(codes)) if len(codes) == 1 else "", "barcodes_on_page": len(codes)}
 
 
 def parse_response(response):
     if response.status_code == 404:
-        return {"name": "", "h1": "", "barcode": "", "image": "", "missing": True}  # the product left the site
-    return parse_page(response.text)
+        return {"name": "", "h1": "", "barcode": "", "image_url": "", "missing": True}
+    return parse_page(response.text, getattr(response, "url", ""))
 
 
 def is_sitemap(loc):
