@@ -1,32 +1,3 @@
-"""
-Barcodes and product links from the stores' own product pages, for the stores whose spec files are
-made from the inflation study's daily files (cosmetics_specs.py and the categories built on it:
-construction, homegoods, hobby, health).
-
-Those daily files have no barcode and no link. The product pages of the stores below have the
-barcode (schema.org "gtin13", Shopify's "barcode", a "Barkod" line, a book's ISBN), and each store's
-sitemap lists its product pages. The steps, for one store or all:
-
-1. --discover : read the store's product sitemap and keep the product links in
-                data/<category>/clean/<store>_urls.json. Where the sitemap is large (STORES: all=False),
-                only links whose last part, as a slug, is one of the spec file's names are kept
-                ("/urun/zwilling-pro-corba-kepcesi-32-cm" for "Zwilling Pro Çorba Kepçesi 32 Cm").
-2. (default)  : open each saved link once and keep the page's name and barcode in
-                data/<category>/clean/<store>_pages.json (resumable: a link is never fetched twice).
-                A page with two or more different barcodes (a product with sizes or colours to pick)
-                gets none: the page cannot tell which one the name is.
-3. The store's spec file is written again (cosmetics_specs, no requests): a product gets the barcode
-   and link of the page with its name (cosmetics_specs.page_barcodes()).
-
-    python scrapers/store_barcodes.py Dermoeczanem --discover
-    python scrapers/store_barcodes.py Dermoeczanem --limit 20      # a test
-    python scrapers/store_barcodes.py Dermoeczanem                 # every link not fetched yet
-    python scrapers/store_barcodes.py --all                        # every store, side by side
-    python scrapers/store_barcodes.py Dermoeczanem --apply-only    # no requests: only step 3
-
-One page a second per store (the stores run side by side, one thread each); after 5 failed pages in
-a row a store stops and saves. Then run price_match/build_price_sample.py for the price files.
-"""
 
 import argparse
 import gzip
