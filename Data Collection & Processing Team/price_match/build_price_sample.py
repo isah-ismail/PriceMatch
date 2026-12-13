@@ -292,6 +292,37 @@ def dr_match():
     save(dr_day, "DR", date)
 
 
+def pazarama_match():
+    specs_file = SPECS / "pazarama_specs.csv"
+    if not specs_file.exists():
+        log.warning("Pazarama: no %s yet (run scrapers/pazarama_specs.py first); skipped", specs_file.name)
+        return
+    date, path = latest_raw_file("pazarama")
+    log.info("Pazarama %s %s", date, path.name)
+
+    day = pd.read_csv(path, dtype= str, encoding= "utf-8-sig", usecols=["product_name", "price"])
+    day["retailer_product_id"] = day["product_name"].map(pet_name_id)
+    day = day.drop(columns= "product_name")
+    day["price"] = pd.to_numeric(day["price"], errors= "coerce")
+    log.info("Beginning item count: %s", len(day))
+
+    day = day[day["price"] > 0]
+    log.info("Valid priced items: %s", len(day))
+
+    day = day.sort_values("price").drop_duplicates("retailer_product_id")
+
+    specs = pd.read_csv(specs_file, dtype= str, encoding= "utf-8-sig")
+    specs = specs[SPEC_COLUMNS]
+
+    day = merge_by_base_id(day, specs)
+    log.info("Items found in the spec file: %s", len(day))
+
+    day = keep_new_products(day)
+    log.info("New, non-bundle products: %s", len(day))
+
+    save(day, "Pazarama", date)
+
+
 def grocery_match(retailer, file_prefix):
     # Grocery daily files have no id: a price is linked through its name, and only
     # when that name belongs to exactly one product in the spec file
@@ -423,6 +454,7 @@ def main():
     xiaomi_match()
     huawei_match()
     dr_match()
+    pazarama_match()
     grocery_match("Marketzade", "marketzade")
     grocery_match("Hakmar", "hakmar")
     grocery_match("Sariyer", "sariyer")

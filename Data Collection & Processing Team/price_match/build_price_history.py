@@ -34,6 +34,7 @@ TECH_STORES = [
     ("Xiaomi", "08_Communication/Xiaomi", "xiaomi_urunler", "Commodity ID", None),
     ("Huawei", "08_Communication/Huawei", "huawei", "Product ID", None),
     ("DR", "08_Communication/DR", "dr", "Product ID", "In Stock"),
+    ("Pazarama", "08_Communication/Pazarama", "pazarama", "__name_md5__", None),
 ]
 
 GROCERY_STORES = [
@@ -139,7 +140,8 @@ def collect_tech(datas_dir, start_date, end_date):
             day_best = {}
             with path.open(encoding="utf-8-sig", errors="replace", newline="") as f:
                 reader = csv.DictReader(f)
-                if not reader.fieldnames or id_col not in reader.fieldnames or "price" not in reader.fieldnames:
+                req_col = "product_name" if id_col == "__name_md5__" else id_col
+                if not reader.fieldnames or req_col not in reader.fieldnames or "price" not in reader.fieldnames:
                     continue
                 for r in reader:
                     if stock_col and r.get(stock_col) != "True":
@@ -147,7 +149,12 @@ def collect_tech(datas_dir, start_date, end_date):
                     price = parse_price(r.get("price"))
                     if price is None:
                         continue
-                    raw_id = vatan_id(r.get(id_col)) if id_col == "product_url" else (r.get(id_col) or "").strip()
+                    if id_col == "__name_md5__":
+                        raw_id = pet_name_id(r.get("product_name"))
+                    elif id_col == "product_url":
+                        raw_id = vatan_id(r.get(id_col))
+                    else:
+                        raw_id = (r.get(id_col) or "").strip()
                     lid = id_to_lid.get(raw_id)
                     if not lid:
                         continue
