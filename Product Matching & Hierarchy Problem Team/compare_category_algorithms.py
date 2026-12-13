@@ -1,12 +1,4 @@
 """Exploratory comparison of matching methods across three categories.
-
-Run one category:
-    python compare_category_algorithms.py --category cosmetics
-
-Run all categories:
-    python compare_category_algorithms.py --category all
-
-This script does not modify the reference CSVs or the iPhone outputs.
 """
 
 import argparse
