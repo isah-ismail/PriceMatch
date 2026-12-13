@@ -180,10 +180,7 @@ function createOfferCard(offer) {
     name.className = "api-source-text";
     name.textContent = retailerName;
 
-    const description = document.createElement("p");
-    const availabilityKey = offer.in_stock === true ? "Availability confirmed" : offer.in_stock === false ? "Out of stock" : "Availability unknown";
-    description.textContent = window.pmT?.(availabilityKey) || availabilityKey;
-    details.append(name, description);
+    details.appendChild(name);
     store.append(icon, details);
 
     const offerDetails = document.createElement("div");
@@ -198,18 +195,6 @@ function createOfferCard(offer) {
     price.className = "offer-price";
     price.textContent = formatPrice(offer.price, offer.currency);
     offerDetails.append(badge, price);
-
-    const observed = offer.price_date || offer.last_updated;
-    if (observed || offer.price_source) {
-        const source = document.createElement("small");
-        source.className = "offer-source";
-        const date = observed ? new Date(observed) : null;
-        const dateLabel = date && !Number.isNaN(date.valueOf())
-            ? (window.pmT?.("Recorded ") || "Recorded ") + new Intl.DateTimeFormat(window.pmLanguage?.() === "ar" ? "ar" : window.pmLanguage?.() === "en" ? "en-GB" : "tr-TR", { dateStyle: "medium" }).format(date)
-            : "";
-        source.textContent = [dateLabel, offer.price_source].filter(Boolean).join(" · ");
-        offerDetails.appendChild(source);
-    }
 
     if (offer.product_url) {
         try {
