@@ -2,10 +2,6 @@
 Generic product matcher: every shop, every category.
 
 Reads  ../Data Collection & Processing Team/data/<group>/clean/<shop>_specs.csv
-Writes data/results/generic/
-    matching_predictions.csv   every compared pair that ended "same" or "review"
-    canonical_groups.csv       one row per listing that belongs to a group of same products
-    matching_run.json          settings and counts of the run
 
 Steps, in this order. A listing matched in an earlier step is not compared again later.
     1. Barcode     the same valid barcode in two shops            -> same
@@ -21,14 +17,7 @@ Steps, in this order. A listing matched in an earlier step is not compared again
     Outlet, display (teşhir) and refurbished listings are never grouped with new ones.
     4. Groups      "same" pairs are joined into groups. A group bigger than MAX_GROUP is
                    suspicious and goes to review instead.
-
-Every listing is identified the way Fatima's database identifies it:
-source_id (the shop's id in pricematch.listings) + listing_key (our listing_id).
-
-Run
-    python generic_matcher.py                       every group
-    python generic_matcher.py --only grocery        one group first (faster test)
-    python generic_matcher.py --no-model            rules only
+                   
 """
 
 import argparse
@@ -98,7 +87,6 @@ COLUMNS = ["listing_id", "retailer", "name", "brand", "barcode", "model_code",
            "amount", "base_unit", "storage_gb", "url"]
 
 
-# ---------------------------------------------------------------- reading and cleaning
 
 def fold(value):
     """Lower case, Turkish letters folded, punctuation removed: 'Şampuan-400ML' -> 'sampuan 400ml'."""
@@ -192,7 +180,6 @@ def load_listings(only):
     return listings, duplicates
 
 
-# ---------------------------------------------------------------- the three steps
 
 class Results:
     """Collects pair decisions and which listings are already matched."""
@@ -304,7 +291,6 @@ def decide(results, row_a, row_b, score, group, rule_category, ml_category, mode
                     similarity)
 
 
-# ---------------------------------------------------------------- groups and output
 
 def build_groups(results):
     """Join "same" pairs into groups (union-find); oversized groups go to review."""
