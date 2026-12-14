@@ -78,10 +78,11 @@ pet,TemizMama,2026-12-11,214,0,0.0,214,0,239,0,0.0,Own-brand pet food; no barcod
 tech,Beymen,2026-12-11,12101,0,0.0,12101,378,15861,0,0.0,No barcode on site; matched via model_code
 tech,DR,2026-12-11,1603,1542,96.19,61,10,2480,2379,95.93,
 tech,Huawei,2026-12-11,116,0,0.0,116,1,118,0,0.0,No barcode on site; matched via model_code
-tech,MediaMarkt,2026-12-13,11677,11414,97.75,263,0,11736,11425,97.35,EAN-13/UPC barcodes directly from MediaMarkt category Apollo state
+tech,MediaMarkt,2026-12-13,11677,11414,97.75,263,0,11736,11425,97.35,EAN-13 barcodes directly from MediaMarkt category Apollo state
 tech,Pazarama,2026-12-13,8260,4224,51.14,4036,9,12778,4575,35.8,Validated EAN-13 productcodes from Pazarama K04 tech category pages
 tech,Pozitif,2026-12-11,605,509,84.13,96,16,1411,971,68.82,
 tech,Samsung,2026-12-11,329,0,0.0,329,143,1399,0,0.0,No barcode on site; matched via model_code
+tech,Teknosa,2026-12-13,17891,15324,85.65,2567,27,18134,15460,85.25,Validated GTINs from Teknosa category cards. Estimated overlaps by brand and model code after checking variants.
 tech,Vatan,2026-12-11,4206,3977,94.56,229,4,7199,5784,80.34,
 tech,Xiaomi,2026-12-11,567,0,0.0,567,0,580,0,0.0,No barcode on site; matched via model_code
-TOTAL,85 stores,,515689,202637,39.29,313052,10290,702932,231914,32.99,~96.7% of priced products without a barcode have no match in any other store
+TOTAL,86 stores,,533580,217961,40.85,315619,10317,721066,247374,34.31,~96.7% of priced products without a barcode have no match in any other store
