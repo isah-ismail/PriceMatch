@@ -2,3 +2,5 @@ requests>=2.31
 pandas>=2.0
 beautifulsoup4>=4.12  # dr_specs.py, huawei_specs.py
 lxml>=5.0            # their HTML parser
+
+playwright>=1.40  # teknosa_tech_specs.py uses installed Google Chrome

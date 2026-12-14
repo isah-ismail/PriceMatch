@@ -266,6 +266,20 @@ class Photos(unittest.TestCase):
             self.assertEqual(rows["Havlu"]["barcode"], "8684427384312")
             self.assertEqual(rows["Kupa"]["barcode"], "")
 
+    def test_tech_family_normalization(self):
+        import clean_tech
+        self.assertEqual(clean_tech.standard_family("XIAOMI Pad 7", "Xiaomi", ""), "Pad 7")
+        self.assertEqual(clean_tech.standard_family("Xaomi Redmi Pad 2 Pro", "Xiaomi", ""), "Redmi Pad 2 Pro")
+        self.assertEqual(clean_tech.standard_family("Redmi Pad 2 2Ghz", "Xiaomi", ""), "Redmi Pad 2")
+        self.assertEqual(clean_tech.standard_family("HONOR PAD X8B/ 2.4GHZ/", "Honor", ""), "PAD X8B")
+        self.assertEqual(clean_tech.standard_family("ASUS", "Asus", ""), "")
+        # Idempotent
+        self.assertEqual(clean_tech.standard_family("Pad 7", "Xiaomi", ""), "Pad 7")
+        # 0-padded 13-digit UPC-A normalizes to 12-digit canonical form
+        self.assertEqual(clean.barcode("0195950627404"), "195950627404")
+        self.assertEqual(clean.barcode("195950627404"), "195950627404")
+        self.assertEqual(clean.barcode("0212345678903"), "")
+
 
 if __name__ == "__main__":
     unittest.main()

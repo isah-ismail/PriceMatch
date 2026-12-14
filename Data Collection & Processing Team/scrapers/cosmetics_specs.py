@@ -400,8 +400,8 @@ def save(category, retailer, rows, latest_rows):
     path = category.clean_dir / f"{retailer.lower()}_specs.csv"
     default_cat = clean.CATEGORY_DEFAULTS.get(getattr(category, "name", ""), "0")
     from_pages, photos = page_data(category, retailer, [row["name"] for row in rows])
-    # Preserve independent image/url runs when the daily specs are regenerated.
-    saved, saved_urls = {}, {}
+    # Preserve independent image/url/barcode runs when the daily specs are regenerated.
+    saved, saved_urls, saved_barcodes = {}, {}, {}
     for pid, r in common.load_specs(path).items():
         if r.get("image_url"):
             saved[pid] = (r["name"], r["image_url"])
@@ -409,6 +409,9 @@ def save(category, retailer, rows, latest_rows):
         if r.get("url") and "#" not in r["url"]:
             saved_urls[pid] = (r["name"], r["url"])
             saved_urls.setdefault(clean.base_product_id(pid), (r["name"], r["url"]))
+        if r.get("barcode"):
+            saved_barcodes[pid] = (r["name"], r["barcode"])
+            saved_barcodes.setdefault(clean.base_product_id(pid), (r["name"], r["barcode"]))
     for row in rows:
         if row["name"] in latest_rows:
             latest_item = latest_rows[row["name"]]
@@ -424,6 +427,11 @@ def save(category, retailer, rows, latest_rows):
         name, pid = row["name"], row["retailer_product_id"]
         base_id = clean.base_product_id(pid)
         latest = latest_rows.get(name, {})
+        if not row.get("barcode") and not latest.get("ambiguous"):
+            if pid in saved_barcodes and saved_barcodes[pid][0] == name:
+                row["barcode"] = saved_barcodes[pid][1]
+            elif base_id in saved_barcodes and saved_barcodes[base_id][0] == name:
+                row["barcode"] = saved_barcodes[base_id][1]
         if not row.get("image_url") and not latest.get("ambiguous"):
             if name in photos and (not row.get("url") or row["url"] == photos[name][0]):
                 row["url"], row["image_url"] = photos[name]

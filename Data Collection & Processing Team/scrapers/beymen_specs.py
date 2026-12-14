@@ -50,6 +50,8 @@ def to_spec(row, date):
         **specs,
         "retailer": "Beymen",
         "retailer_product_id": row["UrunID"],
+        "category_number": (row.get("category_number") or "8").strip(),
+        "sub_category_number": item,
         "name": name,
         "category": common.TUIK08_CATEGORIES.get(item, "Diğer"),
         "capacity": "",

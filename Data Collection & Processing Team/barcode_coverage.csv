@@ -1,53 +1,53 @@
 ﻿category,store,price_date,priced_listings,priced_with_barcode,priced_barcode_pct,priced_missing_barcode,priced_missing_with_cross_store_match,clean_listings,clean_with_barcode,clean_barcode_pct,note
-construction,Afeks,2026-12-12,12222,11365,92.99,857,1,13165,11673,88.67,Collected from Ticimax bulk GetProductList API
-construction,Bauhaus,2026-12-11,29982,0,0.0,29982,557,33145,0,0.0,HTTP 403 / WAF blocked on public requests
-construction,Ereyon,2026-12-12,1337,2,0.15,1335,13,3594,2,0.06,
-construction,FiltasYapi,2026-12-12,290,12,4.14,278,1,303,12,3.96,No manufacturer barcode exposed on public site/feed
-construction,HanCivata,2026-12-12,1058,0,0.0,1058,41,1151,0,0.0,No manufacturer barcode exposed on public site/feed
-construction,Hausmart,2026-12-12,237,182,76.79,55,0,485,182,37.53,
-construction,Koctas,2026-12-12,6322,0,0.0,6322,40,12170,0,0.0,HTTP 403 / WAF blocked on public requests
-construction,LoyaMakina,2026-12-12,1634,316,19.34,1318,187,1668,316,18.94,
-construction,Nalburadam,2026-12-12,2295,1522,66.32,773,21,2843,1764,62.05,
-construction,Nalburcuk,2026-12-12,19043,13714,72.02,5329,52,19386,13717,70.76,
-construction,Nalburtek,2026-12-12,5062,0,0.0,5062,62,6769,0,0.0,No manufacturer barcode exposed on public site/feed
-construction,SanatYapi,2026-12-12,1735,602,34.7,1133,34,7470,627,8.39,
-construction,TasciYapi,2026-12-12,1457,0,0.0,1457,37,1739,0,0.0,No manufacturer barcode exposed on public site/feed
-construction,Yapimaks,2026-12-12,8283,7197,86.89,1086,4,10762,7218,67.07,
-construction,Yapiyoz,2026-12-12,674,480,71.22,194,1,976,614,62.91,
-cosmetics,Avon,2026-12-12,490,0,0.0,490,1,1256,0,0.0,No manufacturer barcode exposed on public site/feed
-cosmetics,BeymenBeauty,2026-12-12,19140,3812,19.92,15328,205,29160,3817,13.09,Extracted from image filenames; site exposes no barcode field
-cosmetics,Dermoeczanem,2026-12-12,11295,9408,83.29,1887,1331,11738,9463,80.62,
-cosmetics,Dermomarket,2026-12-12,12481,10335,82.81,2146,1482,16531,10579,63.99,
-cosmetics,Eveshop,2026-12-12,8220,5224,63.55,2996,61,8408,5224,62.13,Remaining multi-barcode pages rate-limited (HTTP 429)
-cosmetics,Flormar,2026-12-12,356,259,72.75,97,0,400,259,64.75,
-cosmetics,GoldenRose,2026-12-12,1927,1770,91.85,157,0,4506,1785,39.61,
-cosmetics,Gratis,2026-12-12,12295,8764,71.28,3531,296,16737,8769,52.39,
-cosmetics,Kozmela,2026-12-12,8194,7863,95.96,331,0,9682,8176,84.45,
-cosmetics,LOccitane,2026-12-12,385,250,64.94,135,0,811,251,30.95,
-cosmetics,Pazarium,2026-12-12,421,334,79.33,87,9,781,515,65.94,
-cosmetics,Rossmann,2026-12-12,9110,0,0.0,9110,1390,12004,0,0.0,No manufacturer barcode exposed on public site/feed
-cosmetics,Watsons,2026-12-12,8117,0,0.0,8117,1129,12039,0,0.0,HTTP 403 / WAF blocked on public requests
-grocery,A101,2026-12-03,8497,8249,97.08,248,20,8708,8451,97.05,
-grocery,Basdas,2026-12-03,2777,2516,90.6,261,68,6136,5806,94.62,
-grocery,Cagri,2026-12-03,6914,6583,95.21,331,94,7191,6847,95.22,
-grocery,Gurmar,2026-11-30,3265,3012,92.25,253,50,3265,3012,92.25,
-grocery,Hakmar,2026-11-27,1154,1079,93.5,75,27,1154,1079,93.5,
-grocery,HappyCenter,2026-11-27,5864,1528,26.06,4336,1080,5966,1586,26.58,
-grocery,Macrocenter,2026-12-03,7414,6799,91.7,615,213,9131,6824,74.73,
-grocery,Marketzade,2026-12-02,2724,2139,78.52,585,92,2773,2178,78.54,
-grocery,Migros,2026-11-27,7234,6663,92.11,571,219,8064,6675,82.78,
-grocery,Mopas,2026-12-03,5356,5077,94.79,279,47,5476,5087,92.9,
-grocery,Sariyer,2026-12-03,6315,5847,92.59,468,92,6357,5850,92.02,
-grocery,Sehzade,2026-12-03,9092,8758,96.33,334,11,9202,8785,95.47,
-health,Baymedikal,2026-12-12,560,382,68.21,178,0,574,382,66.55,
-health,GozumOptik,2026-12-12,31,7,22.58,24,0,32,7,21.88,
-health,LensMarket,2026-12-12,135,110,81.48,25,4,137,111,81.02,
-health,LensOptik,2026-12-12,177,17,9.6,160,41,180,17,9.44,
-health,LensOptikal,2026-12-12,103,55,53.4,48,13,107,59,55.14,
-health,Lensci,2026-12-12,63,48,76.19,15,4,63,48,76.19,
-health,Medikalcim,2026-12-12,799,83,10.39,716,18,813,83,10.21,No manufacturer barcode exposed on public site/feed
-health,Poylin,2026-12-12,158,0,0.0,158,20,158,0,0.0,No manufacturer barcode exposed on public site/feed
-health,SelcukEcza,2026-12-12,5679,5676,99.95,3,0,5880,5676,96.53,
+construction,Afeks,2026-12-13,12222,11365,92.99,857,1,13165,11673,88.67,Collected from Ticimax bulk GetProductList API
+construction,Bauhaus,2026-12-13,30361,0,0.0,30361,557,33147,0,0.0,HTTP 403 / WAF blocked on public requests
+construction,Ereyon,2026-12-13,1334,2,0.15,1332,13,3594,2,0.06,
+construction,FiltasYapi,2026-12-13,291,12,4.12,279,1,305,12,3.93,No manufacturer barcode exposed on public site/feed
+construction,HanCivata,2026-12-13,1058,0,0.0,1058,41,1151,0,0.0,No manufacturer barcode exposed on public site/feed
+construction,Hausmart,2026-12-13,236,181,76.69,55,0,485,182,37.53,
+construction,Koctas,2026-12-13,6366,0,0.0,6366,40,12176,0,0.0,HTTP 403 / WAF blocked on public requests
+construction,LoyaMakina,2026-12-13,1645,316,19.21,1329,187,1679,316,18.82,
+construction,Nalburadam,2026-12-13,2295,1521,66.27,774,21,2843,1764,62.05,
+construction,Nalburcuk,2026-12-13,19046,13714,72.0,5332,52,19388,13717,70.75,
+construction,Nalburtek,2026-12-13,5062,0,0.0,5062,62,6769,0,0.0,No manufacturer barcode exposed on public site/feed
+construction,SanatYapi,2026-12-13,1747,602,34.46,1145,34,7483,627,8.38,
+construction,TasciYapi,2026-12-13,1457,0,0.0,1457,37,1739,0,0.0,No manufacturer barcode exposed on public site/feed
+construction,Yapimaks,2026-12-13,8274,7187,86.86,1087,4,10763,7218,67.06,
+construction,Yapiyoz,2026-12-13,673,480,71.32,193,1,976,614,62.91,
+cosmetics,Avon,2026-12-13,501,0,0.0,501,1,1256,0,0.0,No manufacturer barcode exposed on public site/feed
+cosmetics,BeymenBeauty,2026-12-13,19122,3804,19.89,15318,205,29167,3817,13.09,Extracted from image filenames; site exposes no barcode field
+cosmetics,Dermoeczanem,2026-12-13,11295,9408,83.29,1887,1331,11738,9463,80.62,
+cosmetics,Dermomarket,2026-12-13,12431,10287,82.75,2144,1482,16537,10579,63.97,
+cosmetics,Eveshop,2026-12-13,8220,5224,63.55,2996,61,8409,5224,62.12,Remaining multi-barcode pages rate-limited (HTTP 429)
+cosmetics,Flormar,2026-12-13,356,259,72.75,97,0,400,259,64.75,
+cosmetics,GoldenRose,2026-12-13,1927,1770,91.85,157,0,4506,1785,39.61,
+cosmetics,Gratis,2026-12-13,12290,8759,71.27,3531,296,16737,8769,52.39,
+cosmetics,Kozmela,2026-12-13,8194,7863,95.96,331,0,9682,8176,84.45,
+cosmetics,LOccitane,2026-12-13,387,250,64.6,137,0,813,251,30.87,
+cosmetics,Pazarium,2026-12-13,423,334,78.96,89,9,783,515,65.77,
+cosmetics,Rossmann,2026-12-13,9091,0,0.0,9091,1390,12004,0,0.0,No manufacturer barcode exposed on public site/feed
+cosmetics,Watsons,2026-12-13,8117,0,0.0,8117,1129,12039,0,0.0,HTTP 403 / WAF blocked on public requests
+grocery,A101,2026-12-13,8482,8234,97.08,248,20,8708,8451,97.05,
+grocery,Basdas,2026-12-13,2634,2403,91.23,231,68,6136,5806,94.62,
+grocery,Cagri,2026-12-13,7009,6682,95.33,327,94,7191,6847,95.22,
+grocery,Gurmar,2026-12-13,2926,2709,92.58,217,50,3265,3012,92.25,
+grocery,Hakmar,2026-12-11,1072,1015,94.68,57,27,1154,1079,93.5,
+grocery,HappyCenter,2026-12-11,5890,1578,26.79,4312,1080,5966,1586,26.58,
+grocery,Macrocenter,2026-12-13,7707,5781,75.01,1926,213,9131,6824,74.73,
+grocery,Marketzade,2026-12-13,2712,2133,78.65,579,92,2773,2178,78.54,
+grocery,Migros,2026-12-11,7199,6093,84.64,1106,219,8064,6675,82.78,
+grocery,Mopas,2026-12-13,5120,4767,93.11,353,47,5476,5087,92.9,
+grocery,Sariyer,2026-12-13,6011,5544,92.23,467,92,6357,5850,92.02,
+grocery,Sehzade,2026-12-13,7500,7190,95.87,310,11,9202,8785,95.47,
+health,Baymedikal,2026-12-13,560,382,68.21,178,0,574,382,66.55,
+health,GozumOptik,2026-12-13,31,7,22.58,24,0,32,7,21.88,
+health,LensMarket,2026-12-13,135,110,81.48,25,4,137,111,81.02,
+health,LensOptik,2026-12-13,177,17,9.6,160,41,180,17,9.44,
+health,LensOptikal,2026-12-13,103,55,53.4,48,13,107,59,55.14,
+health,Lensci,2026-12-13,63,48,76.19,15,4,63,48,76.19,
+health,Medikalcim,2026-12-13,799,83,10.39,716,18,813,83,10.21,No manufacturer barcode exposed on public site/feed
+health,Poylin,2026-12-13,158,0,0.0,158,20,158,0,0.0,No manufacturer barcode exposed on public site/feed
+health,SelcukEcza,2026-12-13,5679,5676,99.95,3,0,5880,5676,96.53,
 hobby,Avansas,2026-12-11,498,0,0.0,498,3,529,0,0.0,No manufacturer barcode exposed on public site/feed
 hobby,DR,2026-12-11,114122,5013,4.39,109109,170,141194,5240,3.71,Targeted priced non-books + overlapping books (only 0.1% remaining overlap)
 hobby,Decathlon,2026-12-11,3082,0,0.0,3082,0,3565,0,0.0,HTTP 403 / WAF blocked on public requests
@@ -56,32 +56,32 @@ hobby,Korayspor,2026-12-11,8,0,0.0,8,0,8,0,0.0,No manufacturer barcode exposed o
 hobby,Sportive,2026-12-11,1369,0,0.0,1369,0,1636,0,0.0,No manufacturer barcode exposed on public site/feed
 hobby,ToyzzShop,2026-12-11,10086,0,0.0,10086,41,16096,0,0.0,No manufacturer barcode exposed on public site/feed
 hobby,ZuhalMuzik,2026-12-11,4687,1786,38.11,2901,103,4740,1787,37.7,
-homegoods,Bellona,2026-12-12,1336,0,0.0,1336,3,1561,0,0.0,No manufacturer barcode exposed on public site/feed
-homegoods,Chakra,2026-12-12,942,887,94.16,55,0,3772,1847,48.97,Collected from product URLs and Akinon JSON catalog sku
-homegoods,EnglishHome,2026-12-12,4787,4285,89.51,502,0,11754,4320,36.75,Collected from priced product pages
-homegoods,Ikea,2026-12-12,9245,0,0.0,9245,0,10526,0,0.0,"Uses IKEA article codes (sprCode), no EAN barcode exposed"
-homegoods,Istikbal,2026-12-12,1293,0,0.0,1293,13,1350,0,0.0,No manufacturer barcode exposed on public site/feed
-homegoods,Jysk,2026-12-12,3388,0,0.0,3388,0,4855,0,0.0,No manufacturer barcode exposed on public site/feed
-homegoods,Karaca,2026-12-12,19532,11274,57.72,8258,36,37130,22544,60.72,
-homegoods,LCWHome,2026-12-12,1559,0,0.0,1559,0,4496,0,0.0,"Uses internal OzelKodRenkKod, no EAN barcode exposed"
-homegoods,MadameCoco,2026-12-12,3565,3158,88.58,407,0,7757,3208,41.36,Collected from Akinon JSON catalog sku
-homegoods,MediaMarkt,2026-12-12,491,177,36.05,314,8,660,198,30.0,
-homegoods,OnlineKombi,2026-12-12,85,0,0.0,85,0,85,0,0.0,No manufacturer barcode exposed on public site/feed
-homegoods,Tchibo,2026-12-12,459,0,0.0,459,5,984,0,0.0,No manufacturer barcode exposed on public site/feed
-homegoods,Vestel,2026-12-12,315,0,0.0,315,0,318,0,0.0,No manufacturer barcode exposed on public site/feed
-homegoods,Vivense,2026-12-12,26265,0,0.0,26265,175,56687,0,0.0,Own-brand / marketplace furniture; no barcode on site
-pet,Getir,2026-12-05,110,0,0.0,110,5,111,0,0.0,No manufacturer barcode exposed on public site/feed
-pet,Petchef,2026-12-04,350,0,0.0,350,0,359,0,0.0,Own-brand pet food; no barcode on site
-pet,Petlebi,2026-12-04,8856,8505,96.04,351,1,11453,10291,89.85,
-pet,Petzzshop,2026-12-04,2901,1372,47.29,1529,5,4293,1935,45.07,
-pet,TemizMama,2026-12-04,222,0,0.0,222,0,239,0,0.0,Own-brand pet food; no barcode on site
-tech,Beymen,2026-11-29,11897,0,0.0,11897,378,15327,0,0.0,No barcode on site; matched via model_code
-tech,DR,2026-11-29,1599,1536,96.06,63,10,2480,2379,95.93,
-tech,Huawei,2026-11-29,116,0,0.0,116,1,118,0,0.0,No barcode on site; matched via model_code
-tech,MediaMarkt,2026-12-13,11677,11414,97.75,263,0,11736,11425,97.35,EAN-13 barcodes directly from MediaMarkt category Apollo state
+homegoods,Bellona,2026-12-13,1336,0,0.0,1336,3,1561,0,0.0,No manufacturer barcode exposed on public site/feed
+homegoods,Chakra,2026-12-13,974,893,91.68,81,0,3816,1847,48.4,Collected from product URLs and Akinon JSON catalog sku
+homegoods,EnglishHome,2026-12-13,4838,4790,99.01,48,0,11775,5052,42.9,Collected from priced product pages
+homegoods,Ikea,2026-12-13,9245,0,0.0,9245,0,10526,0,0.0,"Uses IKEA article codes (sprCode), no EAN barcode exposed"
+homegoods,Istikbal,2026-12-13,1293,0,0.0,1293,13,1350,0,0.0,No manufacturer barcode exposed on public site/feed
+homegoods,Jysk,2026-12-13,3389,0,0.0,3389,0,4855,0,0.0,No manufacturer barcode exposed on public site/feed
+homegoods,Karaca,2026-12-13,19057,10912,57.26,8145,36,37138,22544,60.7,
+homegoods,LCWHome,2026-12-13,1401,0,0.0,1401,0,4507,0,0.0,"Uses internal OzelKodRenkKod, no EAN barcode exposed"
+homegoods,MadameCoco,2026-12-13,3538,3127,88.38,411,0,7774,3208,41.27,Collected from Akinon JSON catalog sku
+homegoods,MediaMarkt,2026-12-13,486,173,35.6,313,8,661,198,29.95,
+homegoods,OnlineKombi,2026-12-13,85,0,0.0,85,0,85,0,0.0,No manufacturer barcode exposed on public site/feed
+homegoods,Tchibo,2026-12-13,453,0,0.0,453,5,985,0,0.0,No manufacturer barcode exposed on public site/feed
+homegoods,Vestel,2026-12-13,315,0,0.0,315,0,318,0,0.0,No manufacturer barcode exposed on public site/feed
+homegoods,Vivense,2026-12-13,26264,0,0.0,26264,175,57030,0,0.0,Own-brand / marketplace furniture; no barcode on site
+pet,Getir,2026-12-13,110,0,0.0,110,5,111,0,0.0,No manufacturer barcode exposed on public site/feed
+pet,Petchef,2026-12-11,351,0,0.0,351,0,359,0,0.0,Own-brand pet food; no barcode on site
+pet,Petlebi,2026-12-11,8609,8303,96.45,306,1,11453,10291,89.85,
+pet,Petzzshop,2026-12-11,2857,1360,47.6,1497,5,4293,1935,45.07,
+pet,TemizMama,2026-12-11,214,0,0.0,214,0,239,0,0.0,Own-brand pet food; no barcode on site
+tech,Beymen,2026-12-11,12101,0,0.0,12101,378,15861,0,0.0,No barcode on site; matched via model_code
+tech,DR,2026-12-11,1603,1542,96.19,61,10,2480,2379,95.93,
+tech,Huawei,2026-12-11,116,0,0.0,116,1,118,0,0.0,No barcode on site; matched via model_code
+tech,MediaMarkt,2026-12-13,11677,11414,97.75,263,0,11736,11425,97.35,EAN-13/UPC barcodes directly from MediaMarkt category Apollo state
 tech,Pazarama,2026-12-13,8260,4224,51.14,4036,9,12778,4575,35.8,Validated EAN-13 productcodes from Pazarama K04 tech category pages
-tech,Pozitif,2026-11-29,635,541,85.2,94,16,1411,971,68.82,
-tech,Samsung,2026-11-29,321,0,0.0,321,143,1399,0,0.0,No barcode on site; matched via model_code
-tech,Vatan,2026-11-29,4542,4292,94.5,250,4,7199,5784,80.34,
-tech,Xiaomi,2026-11-29,551,0,0.0,551,0,559,0,0.0,No barcode on site; matched via model_code
-TOTAL,85 stores,,518694,207272,39.96,311422,10290,701876,231182,32.94,~96.7% of priced products without a barcode have no match in any other store
+tech,Pozitif,2026-12-11,605,509,84.13,96,16,1411,971,68.82,
+tech,Samsung,2026-12-11,329,0,0.0,329,143,1399,0,0.0,No barcode on site; matched via model_code
+tech,Vatan,2026-12-11,4206,3977,94.56,229,4,7199,5784,80.34,
+tech,Xiaomi,2026-12-11,567,0,0.0,567,0,580,0,0.0,No barcode on site; matched via model_code
+TOTAL,85 stores,,515689,202637,39.29,313052,10290,702932,231914,32.99,~96.7% of priced products without a barcode have no match in any other store

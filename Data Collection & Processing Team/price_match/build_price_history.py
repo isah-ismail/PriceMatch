@@ -36,7 +36,9 @@ TECH_STORES = [
     ("DR", "08_Communication/DR", "dr", "Product ID", "In Stock"),
     ("Pazarama", "08_Communication/Pazarama", "pazarama", "__name_md5__", None),
     ("MediaMarkt", "08_Communication/MediaMarkt", "mediamarkt", "product_id", "in_stock"),
+    ("Teknosa", "08_Communication/Teknosa", "teknosa", "product_id", "in_stock"),
 ]
+LOCAL_TECH = {"mediamarkt", "teknosa"}
 
 GROCERY_STORES = [
     ("A101", "01_Food/A101", "a101"),
@@ -108,6 +110,16 @@ def list_dated_files(datas_dir, folder, prefix_template):
     return sorted((m.group(1), p) for p in d.glob("*.csv") if (m := pat.match(p.name)))
 
 
+def daily_files(datas_dir, folder, prefix):
+    """Use the local catalog for days without an inflation-study copy."""
+    if prefix not in LOCAL_TECH or not folder.startswith("08_Communication/"):
+        return list_dated_files(datas_dir, folder, prefix)
+    files = dict(list_dated_files(TEAM_ROOT / "data/tech", "raw", prefix))
+    if (datas_dir / folder).is_dir():
+        files.update(list_dated_files(datas_dir, folder, prefix))
+    return sorted(files.items())
+
+
 def latest_global_date(datas_dir):
     latest = ""
     checks = [(f, p) for _, f, p, _, _ in TECH_STORES]
@@ -117,7 +129,7 @@ def latest_global_date(datas_dir):
         for cfg in cat.stores.values():
             checks.append((cfg[0], cfg[1]))
     for folder, pfx in checks:
-        files = list_dated_files(datas_dir, folder, pfx)
+        files = daily_files(datas_dir, folder, pfx)
         if files and files[-1][0] > latest:
             latest = files[-1][0]
     return latest
@@ -135,10 +147,7 @@ def collect_tech(datas_dir, start_date, end_date):
             for r in csv.DictReader(f):
                 if r.get("condition") == "new" and r.get("is_bundle") == "False" and r.get("quality_status") == "ok":
                     id_to_lid[base_product_id(r["retailer_product_id"])] = r["listing_id"]
-        files = [(dt, p) for dt, p in list_dated_files(datas_dir, folder, pfx) if start_date <= dt <= end_date]
-        if not files and retailer == "MediaMarkt":
-            files = [(dt, p) for dt, p in list_dated_files(TEAM_ROOT / "data/tech", "raw", pfx)
-                     if start_date <= dt <= end_date]
+        files = [(dt, p) for dt, p in daily_files(datas_dir, folder, pfx) if start_date <= dt <= end_date]
         store_rows = 0
         for dt, path in files:
             day_best = {}

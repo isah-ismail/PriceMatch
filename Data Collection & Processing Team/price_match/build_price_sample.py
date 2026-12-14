@@ -323,13 +323,16 @@ def pazarama_match():
     save(day, "Pazarama", date)
 
 
-def mediamarkt_tech_match():
-    specs_file = SPECS / "mediamarkt_specs.csv"
+def catalog_tech_match(retailer):
+    """Join a locally scraped tech snapshot by the store's product id."""
+    prefix = retailer.lower()
+    specs_file = SPECS / f"{prefix}_specs.csv"
     if not specs_file.exists():
-        log.warning("MediaMarkt (tech): no %s yet (run scrapers/mediamarkt_tech_specs.py first); skipped", specs_file.name)
+        log.warning("%s (tech): no %s yet (run scrapers/%s_tech_specs.py first); skipped",
+                    retailer, specs_file.name, prefix)
         return
-    date, path = latest_raw_file("mediamarkt")
-    log.info("MediaMarkt (tech) %s %s", date, path.name)
+    date, path = latest_raw_file(prefix, RAW)
+    log.info("%s (tech) %s %s", retailer, date, path.name)
 
     day = pd.read_csv(path, dtype= str, encoding= "utf-8-sig", usecols=["product_id", "price", "in_stock"])
     day = day.rename(columns={"product_id": "retailer_product_id"})
@@ -353,7 +356,15 @@ def mediamarkt_tech_match():
     day = keep_new_products(day)
     log.info("New, non-bundle products: %s", len(day))
 
-    save(day, "MediaMarkt", date)
+    save(day, retailer, date, OUT)
+
+
+def mediamarkt_tech_match():
+    catalog_tech_match("MediaMarkt")
+
+
+def teknosa_tech_match():
+    catalog_tech_match("Teknosa")
 
 
 def grocery_match(retailer, file_prefix):
@@ -489,6 +500,7 @@ def main():
     dr_match()
     pazarama_match()
     mediamarkt_tech_match()
+    teknosa_tech_match()
     grocery_match("Marketzade", "marketzade")
     grocery_match("Hakmar", "hakmar")
     grocery_match("Sariyer", "sariyer")

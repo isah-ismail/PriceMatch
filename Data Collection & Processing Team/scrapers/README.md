@@ -14,6 +14,8 @@ Columns: [DATA_DICTIONARY.md](../DATA_DICTIONARY.md).
 | Xiaomi (mi.com/tr) | `xiaomi_specs.py` | Names in the inflation study's daily files | none | `Commodity ID` |
 | Huawei (consumer.huawei.com/tr) | `huawei_specs.py` | Daily files + catalogue API + public spec pages | ~125 the first time, ~7 after | `Product ID` |
 | D&R (dr.com.tr) | `dr_specs.py` | Daily files + category pages + product pages (barcode) | ~2,500 the first time (~1 h), ~70 + new products after | `Product ID` |
+| MediaMarkt | `mediamarkt_tech_specs.py` | Category pages, including prices | Up to 30 pages per category | `product_id` |
+| [Teknosa](#teknosa) | `teknosa_tech_specs.py` | Category pages, including prices | Up to 30 pages per category by default | `product_id` |
 
 Grocery stores save to `data/grocery/clean/<store>_specs.csv` with their own columns
 (`grocery.py`). Their daily files have no id, so the join is by name:
@@ -32,6 +34,44 @@ Grocery stores save to `data/grocery/clean/<store>_specs.csv` with their own col
 | Başdaş (basdasonline.com) | `basdas_specs.py` | Sitemap + product pages (Next.js record: barcode, brand) | ~3 + one per new product (first run ~6,100, ~2.4 h) | `product_name` |
 | Gürmar (gurmar.com.tr) | `gurmar_specs.py` | Same as Hakmar: sitemap + product pages | 1 + one per new product (first run ~3,300, ~1.2 h) | `product_name` |
 | Çağrı (cagri.com) | `cagri_specs.py` | Product API: catalogue, each category, each brand | ~1,100, ~20 min | `product_name` |
+
+## Teknosa
+
+Install the root requirements and Google Chrome. Run from the repository root
+in a desktop session. Playwright opens a separate Chrome window with one tab by default
+and reads the HTML of public [Teknosa categories](https://www.teknosa.com/cep-telefonu-c-100001).
+The browser skips images and scripts. No sign-in or product detail requests are needed.
+
+```bash
+python scrapers/teknosa_tech_specs.py --cache-dir /tmp/teknosa-pages
+python price_match/build_price_sample.py
+python price_match/build_price_history.py
+```
+
+The first command creates `data/tech/raw/teknosa_YYYY-MM-DD.csv` for the Istanbul
+date and merges the specs into `data/tech/clean/teknosa_specs.csv`. The second
+builds daily prices, including `data/tech/prices/teknosa_prices_YYYY-MM-DD.csv`.
+The third rebuilds **all categories** and needs the study's `Datas` folder for
+the other retailers. Keep local raw files for the history window. An optional
+`--datas-out PATH` on the scraper also writes a copy to the specified directory.
+History uses the study copy when both sources contain the same day.
+
+- The 61 categories span the seven TÜİK 08 groups used by MediaMarkt.
+  `--max-pages` defaults to 30 per category. Larger categories are sampled in
+  the site's default order. Sponsored placements are skipped.
+- The raw file records the displayed offer after discounts. Availability comes
+  from the add-to-cart control for that SKU and seller. Repeated SKUs are
+  ranked by availability with a price, direct retail, then lowest price.
+  `--own-only` restricts output to Teknosa. A successful rerun replaces the
+  same day's raw file, including when using a smaller page limit or this filter.
+- `--cache-dir` is optional. Repeat the command to resume using the same day's
+  successful pages. Add `--offline` to require a complete cache. Omit the cache
+  for fresh prices. Failed pages prevent CSV publication. If the site returns
+  HTTP 429, wait for the rate limit to clear before resuming from the cache.
+- The spec file uses the card's part number when available and otherwise
+  parses the title. The original barcode field, seller and category are kept
+  in `attributes`. Condition and bundle detection use title keywords. Daily
+  prices include only new, in-stock, non-bundle products passing quality checks.
 
 ## Pozitif
 

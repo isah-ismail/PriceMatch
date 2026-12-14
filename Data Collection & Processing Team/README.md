@@ -5,7 +5,7 @@ collects product details for the MVP stores, cleans them, and joins them to the 
 prices so the other teams get one file per store and day: what the product is, where to
 buy it and what it costs.
 
-MVP stores: **Beymen** and **Pozitif**, plus **Samsung**, **Vatan**, **Xiaomi**, **Huawei** and **D&R**.
+Tech stores include **Beymen**, **Pozitif**, **Samsung**, **Vatan**, **Xiaomi**, **Huawei**, **D&R**, **Pazarama**, **MediaMarkt** and **Teknosa**.
 Grocery stores: **Marketzade**, **Hakmar**, **Sarıyer**, **HappyCenter**, **A101**, **Migros**,
 **Macrocenter**, **Mopaş**, **Şehzade**, **Başdaş**, **Gürmar** and **Çağrı** (in `data/grocery/`).
 Cosmetics stores: **Gratis**, **Watsons**, **Rossmann**, **Eveshop**, **Dermomarket**, **Dermoeczanem**, **Kozmela**,
@@ -43,10 +43,10 @@ same brands, so their products are matched by `barcode`.
           listing_id, price, currency, name, brand, model_code, url
 ```
 
-We do not scrape prices. A separate inflation research project already scrapes about
-110 Turkish stores every day (`InflationResearchStudy/InflationItems/Datas`). Its files
-have the price and the store's product id but almost nothing else, so our scrapers
-collect the product details once per product and the price builder joins the two.
+Most daily prices come from `InflationResearchStudy/InflationItems/Datas`.
+For MediaMarkt and [Teknosa](scrapers/README.md#teknosa), the tech scrapers
+collect prices and specs together from public category pages. The price builder
+joins each day's offers to the clean catalog using the store's product id.
 
 Every new price CSV includes `image_url` after `url`. The builder copies the value from
 the matching clean spec and leaves it blank when the spec has no image. Each run
@@ -54,12 +54,11 @@ rebuilds only the latest daily file for each store. Across cosmetics, constructi
 hobby and health, an image can be matched even when the barcode is blank or ambiguous.
 See [image collection](scrapers/README.md#product-images-store_imagespy),
 [image coverage](image_coverage.csv) (78.8% of priced listings across the 5 daily-file categories),
-and [barcode coverage](barcode_coverage.csv) (38.9% across all 83 stores; ~92.9% of remaining
-barcode-less listings have no cross-store match).
+and [barcode coverage](barcode_coverage.csv) for current totals.
 
 For the 1-month price-change chart, each category also includes a compact gzipped history file
-`data/<category>/prices/price_history_30d.csv.gz` (`listing_id`, `date`, `price` for `2026-11-10`
-to `2026-12-09`, built directly from `InflationResearchStudy` by `price_match/build_price_history.py`).
+`data/<category>/prices/price_history_30d.csv.gz` (`listing_id`, `date`, `price`).
+`price_match/build_price_history.py` uses the study files and local daily tech snapshots.
 
 ## Layout
 
@@ -71,6 +70,8 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   xiaomi_specs.py    no requests: reads the names in the inflation study's daily files
   huawei_specs.py    the study's daily files + Huawei's catalogue API and public spec pages (model, screen, RAM, storage)
   dr_specs.py        the study's daily files + D&R's category and product pages (barcode, colour, spec list)
+  mediamarkt_tech_specs.py  tech prices and specs from MediaMarkt category pages
+  teknosa_tech_specs.py     tech prices and specs from Teknosa category pages
   marketzade_specs.py  grocery: Marketzade's public WooCommerce API
   hakmar_specs.py    grocery: Hakmar's sitemap and product pages
   sariyer_specs.py   grocery: Sarıyer's category listings and product pages (GTIN, manufacturer)
@@ -104,12 +105,12 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   catalog_barcodes.py   barcode collection (URL/filename EAN-13s, Akinon/Ticimax APIs, targeted priced pages)
 price_match/
   build_price_sample.py   data/<category>/raw + data/<category>/clean -> data/<category>/prices
-  build_price_history.py  last 30 days of InflationResearchStudy/Datas -> data/<category>/prices/price_history_30d.csv.gz
+  build_price_history.py  last 30 days of available prices -> data/<category>/prices/price_history_30d.csv.gz
 tests/
   test_store_images.py    offline unit tests for image, barcode, and prefixed ID pipelines
 data/                one folder per store category
-  tech/              Beymen, Pozitif, Samsung, Vatan, Xiaomi, Huawei, D&R
-    raw/             daily price files copied unchanged from the inflation study
+  tech/              Beymen, Pozitif, Samsung, Vatan, Xiaomi, Huawei, D&R, Pazarama, MediaMarkt, Teknosa
+    raw/             daily price files from the inflation study and local scrapers
     clean/           cleaned spec files, one per store
     prices/          price files: one per store and day, plus `price_history_30d.csv.gz`
   grocery/           Marketzade, Hakmar, Sarıyer, HappyCenter, A101, Migros, Macrocenter, Mopaş, Şehzade, Başdaş, Gürmar, Çağrı (same three folders)
@@ -126,7 +127,7 @@ docs/                weekly reports, scraper notes and week 1 audits (history)
 Archive/ideal/       İdeal, taken out of the data (not in data/ any more)
 DATA_DICTIONARY.md   every column of every file
 image_coverage.csv   image URL coverage across the 59 daily-file stores
-barcode_coverage.csv barcode coverage and cross-store overlap across all 83 stores
+barcode_coverage.csv barcode coverage and cross-store overlap by store
 ```
 
 ## Setup
@@ -158,6 +159,8 @@ python scrapers/vatan_specs.py              # no requests; reads every Vatan dai
 python scrapers/xiaomi_specs.py             # no requests; reads every Xiaomi daily file since 2026-11-02
 python scrapers/huawei_specs.py             # ~125 requests the first time (~3 min), ~7 after; reads Huawei daily files since 2026-09-28
 python scrapers/dr_specs.py                 # ~2,500 product pages the first time (~1 h), then ~70 + new products; reads D&R daily files since 2026-05-31
+python scrapers/mediamarkt_tech_specs.py   # daily prices and specs
+python scrapers/teknosa_tech_specs.py      # daily prices and specs, requires Google Chrome
 python scrapers/marketzade_specs.py         # grocery; ~29 requests, ~1 min
 python scrapers/hakmar_specs.py             # grocery; 1 request + one per new product (first run ~1,200, ~40 min)
 python scrapers/sariyer_specs.py            # grocery; ~350 requests + one per new product (first run ~6,300, ~2.5 h)
@@ -294,10 +297,11 @@ both). Pozitif and Samsung share none: Pozitif sells mostly Apple, Samsung only 
   table and text; D&R's (2,362 of 2,480) its spec list (`Güç: 24W | Batarya: 7.4V 3000mAh`);
   Huawei's (77 of 118) the page's summary. They can fill in what the columns miss. Samsung's
   product API gives none, and Beymen's, Vatan's and Xiaomi's daily files have only the name.
-- **Barcodes (GTIN/EAN) only at D&R.** D&R's product pages give one for 2,379 of 2,480 products
+- **Barcodes (GTIN/EAN).** MediaMarkt and Teknosa expose codes on category pages.
+  D&R's product pages give one for 2,379 of 2,480 products
   (1,536 of the 1,599 priced on 2026-11-29), in the `barcode` column of the spec and price files.
   The store's in-store numbers (Volkano's `2789…` codes) are left out, since other stores cannot
-  share them. The other tech stores give none as a field. Pozitif uses the EAN-13 barcode as the
+  share them. Pozitif uses the EAN-13 barcode as the
   SKU for 41 accessories (Zore, I-Pro, Lito), so for those `model_code` is the barcode.
 - **Grocery prices join by name.** The grocery daily files have no id, so a price links to a
   product only when its name belongs to exactly one product: 99.1% (Hakmar), 99.2% (Sarıyer),

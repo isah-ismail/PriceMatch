@@ -11,17 +11,17 @@ Files are grouped by store category under `data/<category>/`. All current stores
 |---|---|---|
 | `data/tech/clean/<store>_specs.csv` | Product the store has listed (including ones no longer listed) | `listing_id` |
 | `data/tech/prices/<store>_prices_<date>.csv` | Product with a valid price that day | `listing_id` + `date` |
-| `data/tech/raw/<file>_<date>.csv` | Row of the inflation study's daily file | the store's id column |
+| `data/tech/raw/<file>_<date>.csv` | Daily record from the study or a local catalog scraper | the store's id column |
 
 ## Spec files: `data/tech/clean/<store>_specs.csv`
 
-`beymen_specs.csv`, `pozitif_specs.csv`, `samsung_specs.csv`, `vatan_specs.csv`, `xiaomi_specs.csv`, `huawei_specs.csv`, `dr_specs.csv`. Written by the scrapers and
+`beymen_specs.csv`, `pozitif_specs.csv`, `samsung_specs.csv`, `vatan_specs.csv`, `xiaomi_specs.csv`, `huawei_specs.csv`, `dr_specs.csv`, `pazarama_specs.csv`, `mediamarkt_specs.csv`, `teknosa_specs.csv`. Written by the scrapers and
 cleaned by `scrapers/clean_tech.py` on every save. No prices.
 
 | Column | Type | Meaning |
 |---|---|---|
 | `listing_id` | text | `<STORE>-<retailer_product_id>`, e.g. `BEYMEN-8812002-1865279`. One per store listing; never empty, never repeated |
-| `retailer` | text | `Beymen`, `Pozitif`, `Samsung`, `Vatan`, `Xiaomi`, `Huawei` or `DR` |
+| `retailer` | text | `Beymen`, `Pozitif`, `Samsung`, `Vatan`, `Xiaomi`, `Huawei`, `DR`, `Pazarama`, `MediaMarkt` or `Teknosa` |
 | `retailer_product_id` | text | `<category_number><sub_category_number>-<base_id>` (leading zeros stripped from each code, e.g. `8` + `0812002` → `8812002-1865279`; `0` when missing). `<base_id>` is the store's own product id (Beymen `UrunID`, Pozitif `product_id`, Samsung `id`, Xiaomi `Commodity ID`, Huawei and D&R `Product ID`; Vatan: path of `product_url` without `.html`) |
 | `model_code` | text | Manufacturer part number, e.g. `MG8H4TU/A`, `SM-A185FLBDTUR`. The key for matching across stores. Empty when the store gives none or gives its own code (see `quality_reason`). Huawei: the device model from the spec page (`SCA-LX9`), phones only |
 | `barcode` | text | EAN-13 / EAN-8 / UPC with a valid check digit (`8683789039212`). The strongest key for matching across stores when both have one. D&R and Vatan: from the product page (Vatan's hidden `flixinpage` tag); Pozitif: the description's `EAN veya UPC Kodu` row, else an SKU that is a barcode. Empty for Beymen, Samsung, Huawei and Xiaomi, whose sites give none. A store code that fails the check digit, or lies in GS1's in-store ranges (D&R's own `2789...` labels), is dropped here and kept in `attributes` |
@@ -50,8 +50,8 @@ cleaned by `scrapers/clean_tech.py` on every save. No prices.
 ## Price files: `data/tech/prices/<store>_prices_<date>.csv`
 
 Written by `price_match/build_price_sample.py`, which prints the row count after each step.
-Only rows that pass every step are saved: price above 0, in stock (Pozitif and D&R; the other
-files have no stock flag), id found in the spec file, `condition = new`, not a bundle,
+Only rows that pass every step are saved: price above 0, in stock where reported
+(Pozitif, D&R, MediaMarkt and Teknosa), id found in the spec file, `condition = new`, not a bundle,
 `quality_status = ok`.
 
 | Column | Type | Meaning |
@@ -65,14 +65,21 @@ files have no stock flag), id found in the spec file, `condition = new`, not a b
 | `name` | text | From the spec file |
 | `brand` | text | From the spec file |
 | `model_code` | text | From the spec file |
-| `barcode` | text | From the spec file (D&R, Pozitif, Vatan) |
+| `barcode` | text | From the spec file when available |
 | `url` | text | From the spec file |
 | `image_url` | text | Main image URL copied from the spec file. Empty when the spec has no image. |
 
 ## Raw daily files: `data/tech/raw/`
 
-Copied unchanged from the inflation study (`InflationItems/Datas/08_Communication/<Store>/`).
-Prices are in TL with a dot as the decimal separator.
+Prices are in TL with a dot as the decimal separator. MediaMarkt and Teknosa
+produce local snapshots keyed by `product_id`. Both record `product_name`, `price`,
+`currency`, `category_number`, `sub_category_number`, `ean`, `brand`, `url`, `image_url`,
+`in_stock`, `is_marketplace`, `is_bundle` and `category_slug`. Teknosa also records
+`mpn`, `shop_id`, `shop_name` and `category_path`. Its raw `ean` may contain multiple
+values separated by pipes. Only an unambiguous, valid manufacturer barcode reaches
+the clean and price files.
+
+The following columns come from the inflation study (`InflationItems/Datas/08_Communication/<Store>/`).
 
 | Column | Beymen | Pozitif | Samsung | Vatan | Xiaomi | Huawei | D&R | Meaning |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---|

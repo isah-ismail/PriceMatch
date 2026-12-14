@@ -127,9 +127,15 @@ def in_store_number(code):
 def barcode(code):
     """code when it is a manufacturer barcode (8, 12, 13 or 14 digits with a valid check digit,
     outside the in-store ranges), else ''. Stores' own codes ("91562", produce PLUs like
-    "1036223", weighed-goods labels like "2910259000004") do not match other stores."""
+    "1036223", weighed-goods labels like "2910259000004") do not match other stores.
+    A 0-padded 13-digit UPC-A (e.g. MediaMarkt's "0195950627404") is normalized to its
+    12-digit canonical form ("195950627404") so all stores match identically."""
     code = (code or "").strip()
-    return code if BARCODE_RE.match(code) and valid_check_digit(code) and not in_store_number(code) else ""
+    if not (BARCODE_RE.match(code) and valid_check_digit(code) and not in_store_number(code)):
+        return ""
+    if len(code) == 13 and code[0] == "0":
+        return code[1:]
+    return code
 
 
 def not_a_product(name):
