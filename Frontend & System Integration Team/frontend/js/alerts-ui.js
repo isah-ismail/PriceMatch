@@ -29,6 +29,16 @@
         modal.querySelector("#pmAlertForm").addEventListener("submit", submitAlert);
     }
 
+    function updateModalText() {
+        if (!modal || modal.hidden || !currentProduct) return;
+        modal.querySelector("#pmAlertTitle").textContent = t("Set price alert");
+        modal.querySelector(".pm-alert-product-name").textContent = currentProduct.name || "";
+        modal.querySelector(".pm-alert-note").textContent = t("Price alerts are evaluated against recorded observations. Email delivery is not available yet.");
+        modal.querySelector(".pm-alert-target-label").textContent = t("Target price");
+        modal.querySelector(".pm-alert-watch-label").textContent = t("Watch");
+        modal.querySelector("#pmAlertForm button[type=submit]").textContent = t("Create alert");
+    }
+
     function openAlert(product) {
         if (!product) return;
         if (!PriceMatchAPI.isAuthenticated()) {
@@ -37,12 +47,7 @@
         }
         buildModal();
         currentProduct = product;
-        modal.querySelector("#pmAlertTitle").textContent = t("Set price alert");
-        modal.querySelector(".pm-alert-product-name").textContent = product.name || "";
-        modal.querySelector(".pm-alert-note").textContent = t("Price alerts are evaluated against recorded observations. Email delivery is not available yet.");
-        modal.querySelector(".pm-alert-target-label").textContent = t("Target price");
-        modal.querySelector(".pm-alert-watch-label").textContent = t("Watch");
-        modal.querySelector("#pmAlertForm button[type=submit]").textContent = t("Create alert");
+        updateModalText();
         const select = modal.querySelector('select[name="listing_id"]');
         select.replaceChildren();
         const lowest = document.createElement("option");
@@ -113,8 +118,6 @@
 
     window.pmOpenPriceAlert = openAlert;
     document.addEventListener("pm:open-alert-modal", event => openAlert(event.detail?.product));
-    document.addEventListener("pm:language-change", () => {
-        if (modal && !modal.hidden && currentProduct) openAlert(currentProduct);
-    });
+    document.addEventListener("pm:language-change", updateModalText);
     document.addEventListener("DOMContentLoaded", buildModal);
 })();
