@@ -102,6 +102,41 @@
         "Category": ["Kategori", "الفئة"], "Model": ["Model", "الطراز"], "Variant": ["Varyant", "النوع"], "retailer offers found": ["mağaza teklifi bulundu", "عرض من المتاجر"], "offer": ["teklif", "عرض"], "offers": ["teklif", "عروض"], "Product categories": ["Ürün kategorileri", "فئات المنتجات"], "Close category menu": ["Kategori menüsünü kapat", "إغلاق قائمة الفئات"], "Show ": ["Göster: ", "عرض "], "Hide ": ["Gizle: ", "إخفاء "], " subcategories": [" alt kategorileri", " فئات فرعية"],
         "Showing the verified 88-category hierarchy from the supplied database snapshot. The live category service is unavailable.": ["Doğrulanmış 88 kategorili veritabanı hiyerarşisi gösteriliyor. Canlı kategori hizmeti kullanılamıyor.", "يتم عرض التسلسل الهرمي الموثق المكوّن من 88 فئة. خدمة الفئات المباشرة غير متاحة."],
         "Sign in": ["Giriş Yap", "تسجيل الدخول"], "Register": ["Kayıt Ol", "إنشاء حساب"], "Favorites": ["Favoriler", "المفضلة"],
+        "Price alerts": ["Fiyat alarmları", "تنبيهات الأسعار"],
+        "Log out": ["Çıkış yap", "تسجيل الخروج"],
+        "Email address": ["E-posta adresi", "البريد الإلكتروني"],
+        "Password": ["Şifre", "كلمة المرور"],
+        "Email me about product updates": ["Ürün güncellemeleri hakkında e-posta gönder", "أرسل لي تحديثات المنتجات عبر البريد الإلكتروني"],
+        "Secure sign-in is not available yet.": ["Güvenli giriş henüz kullanılamıyor.", "تسجيل الدخول الآمن غير متاح بعد."],
+        "Authentication has not been enabled for this deployment yet.": ["Bu dağıtımda kimlik doğrulama henüz etkinleştirilmedi.", "لم يتم تفعيل المصادقة لهذا النشر بعد."],
+        "Sign-in requires both the website and API to use HTTPS.": ["Giriş için hem web sitesinin hem API'nin HTTPS kullanması gerekir.", "يتطلب تسجيل الدخول استخدام HTTPS في الموقع وواجهة API."],
+        "Registration is not enabled for this deployment yet.": ["Bu dağıtımda kayıt henüz etkinleştirilmedi.", "لم يتم تفعيل التسجيل لهذا النشر بعد."],
+        "Passwords must be between 15 and 128 characters.": ["Şifre 15 ile 128 karakter arasında olmalıdır.", "يجب أن تتراوح كلمة المرور بين 15 و128 حرفًا."],
+        "Account created. Please sign in.": ["Hesabınız oluşturuldu. Lütfen giriş yapın.", "تم إنشاء الحساب. يرجى تسجيل الدخول."],
+        "Don't have an account?": ["Hesabınız yok mu?", "ليس لديك حساب؟"],
+        "Already have an account?": ["Zaten hesabınız var mı?", "لديك حساب بالفعل؟"],
+        "Create your PriceMatch account": ["PriceMatch hesabınızı oluşturun", "أنشئ حساب PriceMatch"],
+        "Welcome back": ["Tekrar hoş geldiniz", "مرحبًا بعودتك"],
+        "Set price alert": ["Fiyat alarmı kur", "إعداد تنبيه سعر"],
+        "Target price": ["Hedef fiyat", "السعر المستهدف"],
+        "Watch": ["Takip et", "متابعة"],
+        "Lowest price for this product": ["Bu ürünün en düşük fiyatı", "أقل سعر لهذا المنتج"],
+        "Create alert": ["Alarm oluştur", "إنشاء تنبيه"],
+        "Price alerts are evaluated against recorded observations. Email delivery is not available yet.": ["Fiyat alarmları kaydedilmiş fiyat gözlemlerine göre değerlendirilir. E-posta bildirimi henüz kullanılamıyor.", "يتم تقييم تنبيهات الأسعار وفق الأسعار المسجلة. إرسال التنبيهات عبر البريد الإلكتروني غير متاح بعد."],
+        "No price alerts yet": ["Henüz fiyat alarmınız yok", "لا توجد تنبيهات أسعار بعد"],
+        "Sign in to manage your price alerts": ["Fiyat alarmlarınızı yönetmek için giriş yapın", "سجل الدخول لإدارة تنبيهات الأسعار"],
+        "Sign in to see your favorites": ["Favorilerinizi görmek için giriş yapın", "سجل الدخول لرؤية المفضلة"],
+        "Pause alert": ["Alarmı duraklat", "إيقاف التنبيه مؤقتًا"],
+        "Resume alert": ["Alarmı sürdür", "استئناف التنبيه"],
+        "Delete alert": ["Alarmı sil", "حذف التنبيه"],
+        "Triggered": ["Tetiklendi", "تم التفعيل"],
+        "Active": ["Aktif", "نشط"],
+        "Paused": ["Duraklatıldı", "متوقف مؤقتًا"],
+        "Observed price": ["Gözlemlenen fiyat", "السعر المرصود"],
+        "Target": ["Hedef", "الهدف"],
+        "Account": ["Hesap", "الحساب"],
+        "Secure connection required": ["Güvenli bağlantı gerekli", "يلزم اتصال آمن"],
+
         "My brochure tracking list": ["Broşür Takip Listem", "قائمة متابعة الكتيبات"], "Coming soon": ["Çok yakında", "قريبًا"],
         "Sign in is not available yet.": ["Giriş yapma özelliği henüz kullanılamıyor.", "تسجيل الدخول غير متاح بعد."], "Registration is not available yet.": ["Kayıt özelliği henüz kullanılamıyor.", "إنشاء الحساب غير متاح بعد."],
         "Brochure tracking is not available yet.": ["Broşür takibi henüz kullanılamıyor.", "متابعة الكتيبات غير متاحة بعد."], "Account menu": ["Hesap menüsü", "قائمة الحساب"], "Choose language": ["Dil seçin", "اختر اللغة"], "Language": ["Dil", "اللغة"],
@@ -177,14 +212,15 @@
             [["tr", "Türkçe"], ["en", "English"], ["ar", "العربية"]].forEach(([value, label]) => { const option = document.createElement("option"); option.value = value; option.textContent = label; language.appendChild(option); });
             language.addEventListener("change", () => window.pmSetLanguage(language.value));
             const account = document.createElement("div"); account.className = "account-menu";
-            account.innerHTML = '<button class="account-toggle" type="button" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">👤</span><span data-pm-key="Account menu"></span><span aria-hidden="true">⌄</span></button><div class="account-panel" hidden><button type="button" data-unavailable="signin"><span data-pm-key="Sign in"></span><small data-pm-key="Coming soon"></small></button><button type="button" data-unavailable="register"><span data-pm-key="Register"></span><small data-pm-key="Coming soon"></small></button><a href="' + (location.pathname.includes("/pages/") ? "favorites.html" : "pages/favorites.html") + '"><span data-pm-key="Favorites"></span></a><button type="button" data-unavailable="brochures"><span data-pm-key="My brochure tracking list"></span><small data-pm-key="Coming soon"></small></button></div>';
+            const favoritesHref = location.pathname.includes("/pages/") ? "favorites.html" : "pages/favorites.html";
+            const alertsHref = location.pathname.includes("/pages/") ? "alerts.html" : "pages/alerts.html";
+            account.innerHTML = '<button class="account-toggle" type="button" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">👤</span><span data-pm-key="Account menu"></span><span aria-hidden="true">⌄</span></button><div class="account-panel" hidden><p class="account-user-label" data-account-user hidden></p><button type="button" data-auth-action="login"><span data-pm-key="Sign in"></span><small data-auth-status="login"></small></button><button type="button" data-auth-action="register"><span data-pm-key="Register"></span><small data-auth-status="register"></small></button><a href="' + favoritesHref + '"><span data-pm-key="Favorites"></span></a><a href="' + alertsHref + '"><span data-pm-key="Price alerts"></span></a><button type="button" data-auth-action="logout" hidden><span data-pm-key="Log out"></span></button></div>';
             controls.append(language, account); navbar.appendChild(controls);
             const toggle = account.querySelector(".account-toggle"), panel = account.querySelector(".account-panel");
             const close = () => { panel.hidden = true; toggle.setAttribute("aria-expanded", "false"); };
             toggle.addEventListener("click", () => { panel.hidden = !panel.hidden; toggle.setAttribute("aria-expanded", String(!panel.hidden)); if (!panel.hidden) panel.querySelector("a,button")?.focus(); });
             account.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { close(); toggle.focus(); } });
             document.addEventListener("pointerdown", e => { if (!account.contains(e.target)) close(); });
-            account.querySelectorAll("[data-unavailable]").forEach(button => button.addEventListener("click", () => window.alert(window.pmT(button.dataset.unavailable === "brochures" ? "Brochure tracking is not available yet." : button.dataset.unavailable === "register" ? "Registration is not available yet." : "Sign in is not available yet."))));
         }
         controls.querySelectorAll("[data-pm-key]").forEach(el => el.textContent = window.pmT(el.dataset.pmKey));
         controls.querySelectorAll("small[data-pm-key]").forEach(el => el.textContent = window.pmT(el.dataset.pmKey));
