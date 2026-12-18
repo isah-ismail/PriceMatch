@@ -1,48 +1,155 @@
 /*
- * The deployed service address is supplied at deployment time by a small
- * config script that sets window.PRICE_MATCH_API_BASE to the API /api/v1 URL.
- * Do not put the database host or credentials in this file.
+ * PriceMatch API client.
+ * Product/catalog routes stay public. Account, favorites and alert routes
+ * use the documented Bearer-token contract.
  */
 window.PRICE_MATCH_API_BASE = window.PRICE_MATCH_API_BASE || "";
+window.PRICE_MATCH_AUTH_ENABLED = window.PRICE_MATCH_AUTH_ENABLED === true;
+window.PRICE_MATCH_REGISTRATION_ENABLED = window.PRICE_MATCH_REGISTRATION_ENABLED === true;
 
 const PriceMatchAPI = (() => {
+    const SESSION_KEY = "pricematch-auth-session";
+    let memorySession = null;
+
     const baseUrl = () => {
         const configured = String(window.PRICE_MATCH_API_BASE || "").trim().replace(/\/+$/, "");
         if (!configured) throw new Error("The product service address has not been configured yet.");
         return configured;
     };
 
-    async function get(path, params = {}) {
+    function authConfiguration() {
+        if (window.PRICE_MATCH_AUTH_ENABLED !== true) {
+            return { enabled: false, registrationEnabled: false, reason: "Authentication has not been enabled for this deployment yet." };
+        }
+        try {
+            const apiIsHttps = new URL(baseUrl(), window.location.href).protocol === "https:";
+            if (window.location.protocol !== "https:" || !apiIsHttps) {
+                return { enabled: false, registrationEnabled: false, reason: "Sign-in requires both the website and API to use HTTPS." };
+            }
+        } catch {
+            return { enabled: false, registrationEnabled: false, reason: "The secure API address is not configured." };
+        }
+        return {
+            enabled: true,
+            registrationEnabled: window.PRICE_MATCH_REGISTRATION_ENABLED === true,
+            reason: ""
+        };
+    }
+
+    function readSession() {
+        let session = memorySession;
+        try {
+            const saved = sessionStorage.getItem(SESSION_KEY);
+            session = saved ? JSON.parse(saved) : session;
+        } catch {
+            // Use the in-memory session when browser storage is unavailable.
+        }
+        if (!session?.access_token || !session?.user?.id) return null;
+        const expiry = session.expires_at ? Date.parse(session.expires_at) : NaN;
+        if (Number.isFinite(expiry) && expiry <= Date.now()) {
+            clearSession();
+            return null;
+        }
+        memorySession = session;
+        return session;
+    }
+
+    function saveSession(payload) {
+        if (!payload?.access_token || !payload?.user?.id) {
+            throw new Error("The sign-in response did not contain a valid session.");
+        }
+        const session = {
+            access_token: payload.access_token,
+            token_type: payload.token_type || "bearer",
+            expires_at: payload.expires_at || new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+            user: payload.user
+        };
+        memorySession = session;
+        try {
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        } catch {
+            // The current page can still use the in-memory session.
+        }
+        return session;
+    }
+
+    function clearSession() {
+        memorySession = null;
+        try { sessionStorage.removeItem(SESSION_KEY); } catch { /* ignore storage failures */ }
+    }
+
+    function makeError(message, code, status, details) {
+        const error = new Error(message || "The PriceMatch service returned an error.");
+        error.code = code || "request_failed";
+        error.status = status || 0;
+        error.details = details ?? null;
+        return error;
+    }
+
+    function requireSession() {
+        const configuration = authConfiguration();
+        if (!configuration.enabled) {
+            throw makeError(configuration.reason, "auth_unavailable", 0);
+        }
+        const session = readSession();
+        if (!session) {
+            throw makeError("Please sign in to use favorites and price alerts.", "auth_required", 401);
+        }
+        return session;
+    }
+
+    async function request(path, { method = "GET", params = {}, body, authenticated = false } = {}) {
         const url = new URL(baseUrl() + path);
         Object.entries(params).forEach(([key, value]) => {
             if (value !== undefined && value !== null && value !== "") url.searchParams.set(key, value);
         });
 
+        const headers = { Accept: "application/json" };
+        if (body !== undefined) headers["Content-Type"] = "application/json";
+        if (authenticated) {
+            const session = requireSession();
+            headers.Authorization = "Bearer " + session.access_token;
+        }
+
         let response;
         try {
-            response = await fetch(url, { headers: { Accept: "application/json" } });
+            response = await fetch(url, {
+                method,
+                headers,
+                ...(body !== undefined ? { body: JSON.stringify(body) } : {})
+            });
         } catch {
-            throw new Error("PriceMatch could not reach the product service. Check the API address and server connection.");
+            throw makeError("PriceMatch could not reach the API. Check the API address and server connection.", "network_error");
         }
-        if (!response.ok) {
-            let apiMessage = "";
-            try {
-                const payload = await response.json();
-                apiMessage = payload?.error?.message || "";
-            } catch {
-                // The service may return an empty or non-JSON error response.
-            }
-            if (response.status === 401 || response.status === 403) {
-                throw new Error(apiMessage || "The product service requires access that is not configured yet.");
-            }
-            if (response.status === 404) throw new Error(apiMessage || "The requested product or API route was not found.");
-            throw new Error(apiMessage || "The product service returned an error (HTTP " + response.status + "). Please try again later.");
-        }
+
+        if (response.status === 204) return null;
+
+        let payload = null;
         try {
-            return await response.json();
+            const text = await response.text();
+            payload = text ? JSON.parse(text) : null;
         } catch {
-            throw new Error("The product service returned an unreadable response.");
+            if (response.ok) throw makeError("The PriceMatch API returned an unreadable response.", "invalid_response", response.status);
         }
+
+        if (!response.ok) {
+            const apiError = payload?.error || {};
+            if (authenticated && response.status === 401) {
+                clearSession();
+                throw makeError(apiError.message || "Your session has expired. Please sign in again.", "auth_required", 401, apiError.details);
+            }
+            throw makeError(
+                apiError.message || "The PriceMatch API returned an error (HTTP " + response.status + ").",
+                apiError.code || "request_failed",
+                response.status,
+                apiError.details
+            );
+        }
+        return payload;
+    }
+
+    async function get(path, params = {}) {
+        return request(path, { params });
     }
 
     function itemsFrom(payload) {
@@ -69,7 +176,8 @@ const PriceMatchAPI = (() => {
             retailer: {
                 ...retailer,
                 retailer_id: first(retailer, ["retailer_id", "id"]) ?? first(offer, ["retailer_id", "source_id"]),
-                name: first(retailer, ["name", "retailer_name", "display_name"]) || first(offer, ["retailer_name", "source_name"]) || "Retailer"
+                name: first(retailer, ["name", "retailer_name", "display_name"]) || first(offer, ["retailer_name", "source_name"]) || "Retailer",
+                logo_url: first(retailer, ["logo_url", "logo"]) || first(offer, ["retailer_logo_url"])
             },
             price: first(offer, ["price", "latest_price", "current_price"]),
             currency: first(offer, ["currency"]) || "TRY",
@@ -105,6 +213,7 @@ const PriceMatchAPI = (() => {
     }
 
     let categoriesPromise;
+    let retailersPromise;
 
     async function categories() {
         if (!categoriesPromise) {
@@ -114,6 +223,16 @@ const PriceMatchAPI = (() => {
             });
         }
         return categoriesPromise;
+    }
+
+    async function retailers() {
+        if (!retailersPromise) {
+            retailersPromise = get("/retailers").then(itemsFrom).catch(error => {
+                retailersPromise = null;
+                throw error;
+            });
+        }
+        return retailersPromise;
     }
 
     async function search({ query = "", categoryId = "", limit = 24, offset = 0, sort = "relevance" } = {}) {
@@ -142,49 +261,133 @@ const PriceMatchAPI = (() => {
         return itemsFrom(payload).map(normalizeOffer);
     }
 
-    function userKey() {
-        let key = localStorage.getItem("pricematch-user-key");
-        if (!key) {
-            key = crypto.randomUUID ? crypto.randomUUID() : "pm-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
-            localStorage.setItem("pricematch-user-key", key);
+    async function login(email, password) {
+        const configuration = authConfiguration();
+        if (!configuration.enabled) throw makeError(configuration.reason, "auth_unavailable", 0);
+        const payload = await request("/auth/login", { method: "POST", body: { email: String(email).trim(), password: String(password) } });
+        const session = saveSession(payload);
+        return session.user;
+    }
+
+    async function register(email, password, emailOptIn = false) {
+        const configuration = authConfiguration();
+        if (!configuration.enabled) throw makeError(configuration.reason, "auth_unavailable", 0);
+        if (!configuration.registrationEnabled) {
+            throw makeError("Registration is not enabled for this deployment yet.", "registration_unavailable", 0);
         }
-        return key;
+        return request("/auth/register", {
+            method: "POST",
+            body: { email: String(email).trim(), password: String(password), email_opt_in: Boolean(emailOptIn) }
+        });
+    }
+
+    function currentUser() {
+        if (!authConfiguration().enabled) return null;
+        return readSession()?.user || null;
+    }
+
+    function isAuthenticated() {
+        return Boolean(authConfiguration().enabled && readSession());
+    }
+
+    async function me() {
+        if (!authConfiguration().enabled || !readSession()) return null;
+        try {
+            const user = await request("/auth/me", { authenticated: true });
+            const session = readSession();
+            if (session) saveSession({ ...session, user });
+            return user;
+        } catch (error) {
+            if (error.status === 401) clearSession();
+            throw error;
+        }
+    }
+
+    async function logout() {
+        const session = readSession();
+        if (!session) return;
+        try {
+            if (authConfiguration().enabled) await request("/auth/logout", { method: "POST", authenticated: true });
+        } finally {
+            clearSession();
+        }
+    }
+
+    function currentUserId() {
+        const user = currentUser();
+        if (!user?.id) throw makeError("Please sign in to use favorites and price alerts.", "auth_required", 401);
+        return user.id;
     }
 
     async function favorites() {
-        const url = new URL(baseUrl() + "/favorites");
-        url.searchParams.set("user_key", userKey());
-        return itemsFrom(await favoriteRequest(url.toString(), "GET")).map(item => normalizeProduct(item.product || item));
-    }
-
-    async function favoriteRequest(url, method, body) {
-        let response;
-        try {
-            response = await fetch(url, { method, headers: { Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
-        } catch { throw new Error("PriceMatch could not reach the favorites service."); }
-        if (!response.ok) {
-            let message = "";
-            try {
-                const payload = await response.json();
-                message = payload?.error?.message || "";
-                if (response.status === 422 && payload?.error?.details?.some(detail => detail.field === "user_id")) {
-                    throw new Error("Favorites are unavailable because the server still expects the legacy user_id parameter.");
-                }
-            } catch (error) { if (error instanceof Error && error.message.startsWith("Favorites are unavailable")) throw error; }
-            throw new Error(message || "The favorites service returned an error (HTTP " + response.status + ").");
-        }
-        return response.status === 204 ? null : response.json();
+        const userId = currentUserId();
+        return itemsFrom(await request("/favorites", {
+            params: { user_id: userId },
+            authenticated: true
+        })).map(item => normalizeProduct(item.product || item));
     }
 
     async function addFavorite(productId) {
-        return favoriteRequest(baseUrl() + "/favorites", "POST", { user_key: userKey(), product_id: Number(productId) });
+        const userId = currentUserId();
+        return request("/favorites", {
+            method: "POST",
+            authenticated: true,
+            body: { user_id: userId, product_id: Number(productId) }
+        });
     }
 
     async function removeFavorite(productId) {
-        const url = new URL(baseUrl() + "/favorites/" + encodeURIComponent(productId));
-        url.searchParams.set("user_key", userKey());
-        return favoriteRequest(url.toString(), "DELETE");
+        const userId = currentUserId();
+        return request("/favorites/" + encodeURIComponent(productId), {
+            method: "DELETE",
+            authenticated: true,
+            params: { user_id: userId }
+        });
     }
 
-    return { search, categories, product, offers, normalizeProduct, favorites, addFavorite, removeFavorite };
+    async function alerts(activeOnly = false) {
+        const userId = currentUserId();
+        const payload = await request("/alerts", {
+            params: { user_id: userId, active_only: activeOnly },
+            authenticated: true
+        });
+        return itemsFrom(payload);
+    }
+
+    async function createAlert({ productId, targetPrice, listingId = null, currency = "TRY" }) {
+        const userId = currentUserId();
+        const body = {
+            user_id: userId,
+            product_id: Number(productId),
+            target_price: String(targetPrice),
+            currency
+        };
+        if (listingId !== null && listingId !== undefined && listingId !== "") body.listing_id = Number(listingId);
+        return request("/alerts", { method: "POST", authenticated: true, body });
+    }
+
+    async function updateAlert(alertId, isActive) {
+        const userId = currentUserId();
+        return request("/alerts/" + encodeURIComponent(alertId), {
+            method: "PATCH",
+            authenticated: true,
+            params: { user_id: userId },
+            body: { is_active: Boolean(isActive) }
+        });
+    }
+
+    async function deleteAlert(alertId) {
+        const userId = currentUserId();
+        return request("/alerts/" + encodeURIComponent(alertId), {
+            method: "DELETE",
+            authenticated: true,
+            params: { user_id: userId }
+        });
+    }
+
+    return {
+        search, categories, retailers, product, offers, normalizeProduct, normalizeOffer,
+        authConfiguration, login, register, currentUser, isAuthenticated, me, logout,
+        favorites, addFavorite, removeFavorite, alerts, createAlert, updateAlert, deleteAlert
+    };
 })();
