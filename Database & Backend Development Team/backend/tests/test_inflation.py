@@ -64,7 +64,8 @@ def test_catalog_item_and_history(client):
     assert client.get(f"{API}/catalog/abc").status_code == 422
 
 
-def test_raw_ids_are_not_products(client, ids):
+def test_raw_ids_are_not_products(authenticated_client, ids):
+    client = authenticated_client
     assert client.get("/api/v1/products/10000000001").status_code == 404
     r = client.post("/api/v1/favorites", json={"user_id": ids["user"], "product_id": 10000000001})
     assert r.status_code == 404
