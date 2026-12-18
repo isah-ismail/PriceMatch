@@ -4,7 +4,7 @@
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Compare product prices across Turkish online stores with PriceMatch.">
     <title>PriceMatch — Find the Best Price</title>
-    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/premium.css?v=auth1">
+    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/premium.css?v=marketplace2">
 </head>
 <body class="home-page">
     <div class="announcement-bar">
@@ -30,37 +30,21 @@
 <main>
     <section class="hero hero-home">
         <div class="hero-copy">
-            <span class="hero-kicker"><span class="kicker-line"></span> THE SMARTER WAY TO SHOP</span>
-            <h1>Good choices.<br><span>Better prices.</span></h1>
-            <p class="hero-description">Find the products you love, compare offers from different stores, and choose with confidence.</p>
+            <span class="hero-kicker"><span class="kicker-line"></span> PRICE COMPARISON ACROSS TÜRKİYE</span>
+            <h1>Compare prices.<br><span>Choose with confidence.</span></h1>
+            <p class="hero-description">Search products across different retailers in Türkiye and compare their latest recorded offers before you buy.</p>
             <form class="search-form hero-search" id="searchForm" action="pages/search.html">
                 <span class="search-icon" aria-hidden="true">⌕</span>
                 <input type="text" id="searchInput" placeholder="Search for a product..." aria-label="Search for a product" required>
                 <button type="submit"><span>Search</span><span aria-hidden="true">↗</span></button>
             </form>
-            <div class="hero-assurances"><span><i>✓</i> Compare prices</span><span><i>✓</i> Explore retailers</span><span><i>✓</i> Shop smarter</span></div>
-        </div>
-        <div class="hero-stage" aria-label="Illustrative product comparison preview">
-            <div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div><div class="hero-stage-glow"></div>
-            <div class="floating-note floating-note-top"><span class="floating-note-icon">↗</span><span><strong>One search</strong><small>Multiple stores</small></span></div>
-            <div class="comparison-preview">
-                <div class="preview-topline"><span class="preview-brand-mark">PM</span><span>PRICE COMPARISON</span><span class="preview-status">PREVIEW</span></div>
-                <div class="preview-product"><div class="preview-product-art"><span>⌁</span><b>✦</b></div><div><small>YOUR NEXT FIND</small><strong>Compare with clarity.</strong><span>Offers at a glance</span></div></div>
-                <div class="preview-divider"></div>
-                <div class="preview-offer-row"><span class="preview-store-mark">A</span><span class="preview-bar"><i style="width:78%"></i></span><span class="preview-dot"></span></div>
-                <div class="preview-offer-row preview-offer-best"><span class="preview-store-mark">B</span><span class="preview-bar"><i style="width:55%"></i></span><span class="preview-best-label">BEST VALUE</span></div>
-                <div class="preview-offer-row"><span class="preview-store-mark">C</span><span class="preview-bar"><i style="width:88%"></i></span><span class="preview-dot"></span></div>
-                <div class="preview-footer"><span>Compare retailer offers</span><span>→</span></div>
+            <div class="hero-assurances">
+                <span><i>✓</i> Retailer offers</span>
+                <span><i>✓</i> Recorded prices</span>
+                <span><i>✓</i> Links to stores</span>
             </div>
-            <div class="floating-note floating-note-bottom"><span class="floating-heart">♡</span><span><strong>Your favourites</strong><small>Keep them close</small></span></div>
-            <span class="stage-orbit-label">PRICE / VALUE / CHOICE</span>
+            <p class="hero-price-note">Prices are recorded observations. Check the retailer for the latest price.</p>
         </div>
-        <div class="hero-bottom-rule"><span>DISCOVER MORE</span><span class="hero-scroll-line"></span><span>SCROLL TO EXPLORE</span></div>
-    </section>
-    <section class="trust-strip" aria-label="PriceMatch features">
-        <div><span class="trust-number">01</span><span><strong>Search once</strong><small>Start with what you need</small></span></div>
-        <div><span class="trust-number">02</span><span><strong>Compare options</strong><small>See offers side by side</small></span></div>
-        <div><span class="trust-number">03</span><span><strong>Choose confidently</strong><small>Go to the retailer</small></span></div>
     </section>
     <section class="categories-section" aria-labelledby="homeCategoriesTitle">
         <div class="section-heading section-heading-premium">
@@ -74,12 +58,48 @@
             <div class="category-card category-card-loading"><span class="category-icon">✦</span><h3>Loading categories…</h3></div>
         </div>
     </section>
-    <section class="manifesto-section">
-        <div class="manifesto-mark">PM<span>✦</span></div>
-        <div class="manifesto-copy"><span class="section-index section-index-light">02 / THE IDEA</span><h2>Shopping should feel good.<br><em>Overpaying shouldn't.</em></h2><p>PriceMatch brings product choices and retailer offers into one clear place, so you can spend less time searching and more time choosing.</p><a href="pages/search.html" class="manifesto-link">Start comparing <span>↗</span></a></div>
-        <div class="manifesto-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+    <section class="home-catalog-section" aria-labelledby="homeProductsTitle">
+        <div class="section-heading section-heading-premium">
+            <div>
+                <span class="section-index">02 / PRODUCT CATALOGUE</span>
+                <h2 id="homeProductsTitle">Products in our catalogue.</h2>
+                <p>Browse a selection of products currently listed on PriceMatch.</p>
+            </div>
+            <a href="pages/search.html" class="text-link">See all products → <span>↗</span></a>
+        </div>
+        <p id="homeProductsStatus" class="home-products-status" role="status" aria-live="polite">Loading products…</p>
+        <div id="homeProductGrid" class="product-grid home-product-grid" aria-live="polite"></div>
     </section>
+    <section class="home-how-section" aria-labelledby="howItWorksTitle">
+        <div class="home-how-inner">
+            <div class="section-heading section-heading-premium">
+                <div>
+                    <span class="section-index">03 / HOW IT WORKS</span>
+                    <h2 id="howItWorksTitle">A clearer way to compare.</h2>
+                    <p>Three simple steps from your search to the retailer.</p>
+                </div>
+            </div>
+            <div class="home-how-grid">
+                <article class="home-how-card">
+                    <span>01</span>
+                    <h3>Search for a product</h3>
+                    <p>Find an item by name or browse the product categories.</p>
+                </article>
+                <article class="home-how-card">
+                    <span>02</span>
+                    <h3>Compare recorded offers</h3>
+                    <p>Review available retailer offers and their latest recorded prices.</p>
+                </article>
+                <article class="home-how-card">
+                    <span>03</span>
+                    <h3>Open the retailer page</h3>
+                    <p>Continue to the store to check the current price and product details.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
 </main>
 <footer class="site-footer"><div class="footer-main"><a href="index.html" class="logo">Price<span>Match</span><i class="logo-spark">✦</i></a><p>Compare with clarity. Choose with confidence.</p><a href="pages/search.html">Explore products ↗</a></div><div class="footer-bottom"><span>© 2026 PriceMatch. All rights reserved.</span><span>Made for smarter shopping.</span></div></footer>
-<script src="js/deployment-config.js?v=auth1"></script><script src="js/api.js?v=auth1"></script><script src="js/i18n.js?v=auth1"></script><script src="js/auth-ui.js?v=auth1"></script><script src="js/category-dropdown.js?v=categories-premium1"></script><script src="js/app.js"></script>
+<script src="js/deployment-config.js?v=auth1"></script><script src="js/api.js?v=auth1"></script><script src="js/i18n.js?v=marketplace2"></script><script src="js/auth-ui.js?v=auth1"></script><script src="js/category-dropdown.js?v=categories-premium1"></script><script src="js/components.js?v=marketplace2"></script><script src="js/app.js?v=marketplace2"></script><script src="js/home.js?v=marketplace2"></script>
 </body></html>
