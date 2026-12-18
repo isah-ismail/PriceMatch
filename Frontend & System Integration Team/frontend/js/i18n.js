@@ -198,7 +198,7 @@
         "Page number": ["Sayfa numarası", "رقم الصفحة"],
         "Go to page": ["Sayfaya git", "انتقل إلى الصفحة"],
         "Go": ["Git", "انتقل"],
-        "Enter a valid page number within the available range.": ["Lütfen mevcut aralıkta geçerli bir sayfa numarası girin.", "يرجى إدخال رقم صفحة صالح ضمن النطاق المتاح."]
+        "Enter a valid page number within the available range.": ["Lütfen mevcut aralıkta geçerli bir sayfa numarası girin.", "يرجى إدخال رقم صفحة صالح ضمن النطاق المتاح."],
         "DISCOVER VALUE ACROSS TÜRKİYE": ["TÜRKİYE'DE DEĞERİ KEŞFEDİN", "اكتشف القيمة في تركيا"],
         "Find it. Compare it.": ["Arayın. Karşılaştırın.", "ابحث. قارن."],
         "Buy it smarter.": ["Daha akıllıca satın alın.", "اشترِ بذكاء أكبر."],
@@ -242,7 +242,6 @@
         "No products with multiple retailer offers were found in this selection.": ["Bu seçimde birden fazla mağaza teklifi bulunan ürün bulunamadı.", "لم يتم العثور على منتجات بعروض من عدة متاجر ضمن هذه المجموعة."],
         "Some homepage sections could not be loaded.": ["Ana sayfanın bazı bölümleri yüklenemedi.", "تعذر تحميل بعض أقسام الصفحة الرئيسية."],
         "Search products": ["Ürün ara", "ابحث عن المنتجات"],
-        "Search products": ["Ürün ara", "ابحث عن المنتجات"]
     };
     const langs = { tr: 0, en: -1, ar: 1 };
     const supported = Object.keys(langs);
