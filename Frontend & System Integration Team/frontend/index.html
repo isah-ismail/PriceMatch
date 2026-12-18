@@ -46,7 +46,7 @@
         </div>
         <aside class="home-hero-panel">
             <div class="home-hero-panel-top">
-                <span class="home-panel-kicker">THE FIYATO WAY</span>
+                <span class="home-panel-kicker">THE PRICEMATCH WAY</span>
                 <span class="home-panel-mark">PM</span>
             </div>
             <h2>One product.<br><strong>More ways to compare.</strong></h2>
@@ -98,15 +98,17 @@
             <p>See product details, retailer options and the latest price observations together. Then check the retailer for the current offer.</p>
             <a href="pages/search.html" class="home-discovery-button">Start comparing <span>↗</span></a>
         </div>
-        <div class="home-discovery-art" aria-hidden="true">
-            <div class="home-discovery-card home-discovery-card-back"></div>
-            <div class="home-discovery-card home-discovery-card-front">
-                <span>COMPARE OFFERS</span>
-                <div class="home-discovery-row"><i></i><b></b><em></em></div>
-                <div class="home-discovery-row is-best"><i></i><b></b><em></em></div>
-                <div class="home-discovery-row"><i></i><b></b><em></em></div>
-                <small>PRODUCT · RETAILER · PRICE</small>
-            </div>
+        <div class="home-discovery-art">
+            <article id="homeSpotlightProduct" class="home-spotlight-product" hidden>
+                <div id="homeSpotlightImage" class="home-spotlight-image"></div>
+                <div class="home-spotlight-details">
+                    <span>ONE FROM THE CATALOGUE</span>
+                    <h3 id="homeSpotlightName"></h3>
+                    <small>Lowest recorded price</small>
+                    <strong id="homeSpotlightPrice"></strong>
+                    <a id="homeSpotlightLink" href="pages/search.html">Compare retailers ↗</a>
+                </div>
+            </article>
         </div>
     </section>
 
