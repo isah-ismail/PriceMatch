@@ -119,7 +119,11 @@ function renderProduct(product) {
                 favoriteButton.textContent = removing ? "♡" : "♥";
                 favoriteButton.setAttribute("aria-label", window.pmT(removing ? "Add to favorites" : "Remove favorite"));
             } catch (error) {
-                window.alert(window.pmT(error.message) || window.pmT("Favorite could not be updated. Please try again."));
+                if (error.code === "auth_required" || error.code === "auth_unavailable") {
+                    document.dispatchEvent(new CustomEvent("pm:auth-required", { detail: { reason: error.code } }));
+                } else {
+                    window.alert(window.pmT(error.message) || window.pmT("Favorite could not be updated. Please try again."));
+                }
             } finally {
                 favoriteButton.disabled = false;
             }
@@ -131,6 +135,14 @@ function renderProduct(product) {
     favoriteButton.setAttribute("aria-label", window.pmT(isFavorite ? "Remove favorite" : "Add to favorites"));
     favoriteButton.setAttribute("aria-pressed", String(isFavorite));
     favoriteButton.textContent = isFavorite ? "♥" : "♡";
+
+    const alertButton = document.getElementById("priceAlertButton");
+    if (alertButton && alertButton.dataset.bound !== "true") {
+        alertButton.dataset.bound = "true";
+        alertButton.addEventListener("click", () => {
+            document.dispatchEvent(new CustomEvent("pm:open-alert-modal", { detail: { product } }));
+        });
+    }
 
     loadingState.hidden = true;
     errorState.hidden = true;
