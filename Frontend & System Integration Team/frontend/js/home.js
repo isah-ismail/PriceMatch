@@ -15,7 +15,7 @@
         { slug: "home-living", tone: "mint", icon: "⌂", title: "Home & living", subtitle: "Appliances and everyday home" },
         { slug: "fashion", tone: "coral", icon: "◇", title: "Fashion", subtitle: "Clothing, shoes and accessories" },
         { slug: "groceries", tone: "amber", icon: "▤", title: "Groceries", subtitle: "Food and daily essentials" },
-        { slug: "beauty", tone: "blue", icon: "✳", title: "Beauty & care", subtitle: "Personal care and cosmetics" },
+        { slug: "personal-care", tone: "blue", icon: "✳", title: "Beauty & care", subtitle: "Personal care and cosmetics" },
         { slug: "recreation", tone: "lilac", icon: "◎", title: "Sports & leisure", subtitle: "Books, sport and recreation" }
     ];
 
