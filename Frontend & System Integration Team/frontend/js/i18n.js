@@ -299,6 +299,11 @@
         "Explore winter picks": ["Kış seçkisini keşfet","اكتشف اختيارات الشتاء"],
         "Finding winter picks…": ["Kış ürünleri bulunuyor…","جارٍ العثور على منتجات الشتاء…"],
         "Seasonal products are not available in the catalogue right now.": ["Katalogda şu anda mevsimlik ürün bulunmuyor.","لا توجد منتجات موسمية في الكتالوج حاليًا."],
+        "WINTER FAVOURITES": ["KIŞ FAVORİLERİ","اختيارات الشتاء"],
+        "Ready for colder days?": ["Soğuk günlere hazır mısınız?","هل أنتم مستعدون للأيام الباردة؟"],
+        "Winter footwear, warm layers and cosy home essentials.": ["Kışlık ayakkabılar, sıcak tutan giysiler ve konforlu ev ürünleri.","أحذية شتوية وملابس دافئة ومستلزمات منزلية مريحة."],
+        "Shop winter picks": ["Kış ürünlerini keşfet","تسوق اختيارات الشتاء"],
+        "Winter products are not currently available in the catalogue.": ["Katalogda şu anda kış ürünleri bulunmuyor.","لا تتوفر منتجات شتوية في الكتالوج حاليًا."],
     };
     const langs = { tr: 0, en: -1, ar: 1 };
     const supported = Object.keys(langs);
