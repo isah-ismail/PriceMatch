@@ -30,6 +30,12 @@
     <section class="catalog-hero favorites-hero"><div class="catalog-hero-inner"><div><span class="hero-kicker"><span class="kicker-line"></span> YOUR PERSONAL COLLECTION</span><h1>Things you<br><em>love.</em></h1><p>Your saved products, gathered in one place.</p></div><div class="favorites-hero-mark" aria-hidden="true">♡</div></div></section>
     <section class="results-section favorites-results">
         <div class="results-heading results-heading-premium"><div><span class="section-index">SAVED FOR LATER</span><h2>My favorites</h2><p>Your favorite products, saved in this browser.</p></div><a href="search.html" class="text-link">Continue exploring ↗</a></div>
+        <div id="favoritesAuthState" class="premium-state favorites-auth-state" hidden>
+            <span class="empty-symbol">♡</span>
+            <h2>Sign in to see your favorites</h2>
+            <p>Your saved products are linked to your PriceMatch account.</p>
+            <button id="favoritesSignInButton" class="primary-link" type="button">Sign in</button>
+        </div>
         <div id="loadingState" class="page-state premium-state" role="status"><span class="state-spinner"></span><p>Loading favorites…</p></div>
         <div id="errorState" class="page-state premium-state" role="alert" hidden><span class="state-icon">!</span><h2>Favorites could not be loaded.</h2><p id="errorMessage"></p><button id="retryButton" class="primary-link" type="button">Try again</button></div>
         <div id="productGrid" class="product-grid"></div>
@@ -37,5 +43,5 @@
     </section>
 </main>
 <footer class="site-footer"><div class="footer-main"><a href="../index.html" class="logo">Price<span>Match</span><i class="logo-spark">✦</i></a><p>Compare with clarity. Choose with confidence.</p><a href="search.html">Explore products ↗</a></div><div class="footer-bottom"><span>© 2026 PriceMatch. All rights reserved.</span><span>Made for smarter shopping.</span></div></footer>
-<script src="../js/deployment-config.js?v=20261209-api1"></script><script src="../js/api.js"></script><script src="../js/i18n.js?v=redesign4"></script><script src="../js/components.js?v=redesign4"></script><script src="../js/category-dropdown.js?v=categories-premium1"></script><script src="../js/favorites.js"></script>
+<script src="../js/deployment-config.js?v=auth1"></script><script src="../js/api.js?v=auth1"></script><script src="../js/i18n.js?v=auth1"></script><script src="../js/components.js?v=auth1"></script><script src="../js/category-dropdown.js?v=categories-premium1"></script><script src="../js/favorites.js?v=auth1"></script>
 </body></html>
