@@ -13,7 +13,9 @@ const sortSelect = document.getElementById("sortSelect");
 const pagination = document.getElementById("pagination");
 const firstPageButton = document.getElementById("firstPageButton");
 const previousPageButton = document.getElementById("previousPageButton");
-const pageIndicator = document.getElementById("pageIndicator");
+const pageJumpForm = document.getElementById("pageJumpForm");
+const pageJumpInput = document.getElementById("pageJumpInput");
+const pageTotal = document.getElementById("pageTotal");
 const nextPageButton = document.getElementById("nextPageButton");
 const lastPageButton = document.getElementById("lastPageButton");
 
@@ -51,10 +53,15 @@ function updatePaginationControls() {
     const visible = currentTotalPages > 1;
     if (pagination) pagination.hidden = !visible;
 
-    if (pageIndicator) {
-        pageIndicator.textContent = currentPage + " / " + currentTotalPages;
-        pageIndicator.setAttribute("aria-label",
-            (window.pmT?.("Page") || "Page") + " " + currentPage + " / " + currentTotalPages);
+    if (pageJumpInput) {
+        pageJumpInput.min = "1";
+        pageJumpInput.max = String(Math.max(1, currentTotalPages));
+        pageJumpInput.value = String(currentPage);
+        pageJumpInput.disabled = currentTotalPages <= 1;
+    }
+    if (pageTotal) {
+        const locale = document.documentElement.lang === "ar" ? "ar" : document.documentElement.lang === "en" ? "en-GB" : "tr-TR";
+        pageTotal.textContent = currentTotalPages.toLocaleString(locale);
     }
 
     if (firstPageButton) firstPageButton.disabled = currentPage <= 1;
@@ -170,6 +177,24 @@ firstPageButton?.addEventListener("click", () => goToPage(1));
 previousPageButton?.addEventListener("click", () => goToPage(currentPage - 1));
 nextPageButton?.addEventListener("click", () => goToPage(currentPage + 1));
 lastPageButton?.addEventListener("click", () => goToPage(currentTotalPages));
+pageJumpInput?.addEventListener("input", () => pageJumpInput.setCustomValidity(""));
+pageJumpForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!pageJumpInput) return;
+
+    const rawPage = pageJumpInput.value.trim();
+    const targetPage = Number(rawPage);
+    const digitsOnly = rawPage.length > 0 && Array.from(rawPage).every(char => char >= "0" && char <= "9");
+    if (!digitsOnly || !Number.isSafeInteger(targetPage) || targetPage < 1 || targetPage > currentTotalPages) {
+        pageJumpInput.setCustomValidity(window.pmT?.("Enter a valid page number within the available range.") ||
+            "Enter a valid page number within the available range.");
+        pageJumpInput.reportValidity();
+        return;
+    }
+
+    pageJumpInput.setCustomValidity("");
+    await goToPage(targetPage);
+});
 window.addEventListener("popstate", () => loadProducts());
 
 if (productGrid) loadProducts();
