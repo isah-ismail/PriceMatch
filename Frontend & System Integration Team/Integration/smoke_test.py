@@ -1,21 +1,20 @@
-"""PriceMatch System Integration Smoke & Week 6 End-to-End Verification Runner.
+"""PriceMatch System Integration Smoke & Week 7 Regression Runner.
 
 Author: System Integration, Testing & Deployment (Ayşe Özmen)
-Milestone: Week 6 - Full Pipeline Verification (Collection -> Cleaning -> Matching -> DB -> API -> Frontend)
+Milestone: Week 7 - Testing, Quality, Regression & Reliability Evidence
 Description:
-    1. Verifies upstream pipeline data contracts & freshness on disk (Team 1 clean/prices, Team 2 matches).
-    2. Verifies Backend API end-to-end routes: search, 3-level recursive categories, multi-offer sorting,
+    1. Verifies upstream pipeline data contracts, Team 1 quality reports (format_check.csv),
+       and Team 2 generic matching outputs (canonical_groups.csv / matching_run.json).
+    2. Checks Python virtual environment setup parity (Backend + Matching dependencies).
+    3. Verifies Backend API end-to-end routes: search, 3-level recursive categories, multi-offer sorting,
        three-valued stock_status filtering, price history, nullable URLs, favorites, price alerts, and errors.
-    3. Supports live server testing (--url) and v0.5.0 shared-schema checks (--v05).
+    4. Supports live server testing (--url) and v0.5.0 shared-schema checks (--v05).
 
 Usage:
     # Run full in-process + upstream boundary check:
     python smoke_test.py
 
-    # Fail if upstream pipeline warnings (DEF-16/17/18) exist:
-    python smoke_test.py --strict-pipeline
-
-    # Run against a live local or deployed server:
+    # Run against live deployment:
     python smoke_test.py --url http://185.254.28.195:8000 --v05
 """
 
@@ -23,6 +22,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import importlib.util
+import json
 import sys
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -35,15 +36,18 @@ sys.path.insert(0, str(backend_dir))
 
 
 def run_upstream_pipeline_checks():
-    """Audit Stage 1 (Collection/Cleaning) and Stage 2 (Matching) boundary contracts."""
+    """Audit Stage 1 (Collection/Cleaning), Stage 2 (Matching), and setup parity."""
     data_root = repo_root / "Data Collection & Processing Team" / "data"
     tech_clean = data_root / "tech" / "clean"
     tech_prices = data_root / "tech" / "prices"
+    format_check_csv = data_root / "reports" / "format_check.csv"
     matches_csv = repo_root / "Product Matching & Hierarchy Problem Team" / "data" / "results" / "product_matches.csv"
+    generic_run_json = repo_root / "Product Matching & Hierarchy Problem Team" / "data" / "results" / "generic" / "matching_run.json"
+    generic_groups_csv = repo_root / "Product Matching & Hierarchy Problem Team" / "data" / "results" / "generic" / "canonical_groups.csv"
 
     results = []  # tuples of (status, name, detail) where status in {"PASS", "WARN", "FAIL"}
 
-    # 1. Domain directory coverage (Team 1 Dec 5-10 refactor)
+    # 1. Domain directory coverage (Team 1 Dec 5-14 layout)
     expected_domains = ["tech", "grocery", "cosmetics", "construction", "homegoods", "hobby", "health", "pet"]
     present_domains = [d for d in expected_domains if (data_root / d).is_dir()]
     results.append((
@@ -68,7 +72,20 @@ def run_upstream_pipeline_checks():
     else:
         results.append(("FAIL", "Stage 1: Tech Clean Specs", "Missing data/tech/clean specs"))
 
-    # 3. Latest fresh price date vs legacy path check (DEF-16 / DEF-17)
+    # 3. Team 1 quality report check (format_check.csv)
+    if format_check_csv.is_file():
+        with format_check_csv.open(encoding="utf-8-sig", newline="") as f:
+            qc_rows = list(csv.DictReader(f))
+        dates = sorted({r.get("price_date", "") for r in qc_rows if r.get("price_date")})
+        results.append((
+            "PASS" if qc_rows else "WARN",
+            "Stage 1: Quality Audit (format_check)",
+            f"{len(qc_rows)} shop datasets audited; price_date={dates}",
+        ))
+    else:
+        results.append(("WARN", "Stage 1: Quality Audit (format_check)", "format_check.csv missing"))
+
+    # 4. Latest price date & legacy path boundary check (DEF-16 / DEF-17)
     price_files = sorted(tech_prices.glob("beymen_prices_*.csv")) if tech_prices.is_dir() else []
     latest_price_name = price_files[-1].name if price_files else "none"
     legacy_clean_exists = (data_root / "clean").is_dir()
@@ -80,8 +97,8 @@ def run_upstream_pipeline_checks():
         if not legacy_clean_exists:
             results.append((
                 "WARN",
-                "Stage 1->2/3 Path Boundary (DEF-16)",
-                f"Latest={latest_price_name}; data/clean moved to data/tech/clean (Team 2/3 defaults broken)",
+                "Stage 1->2/3 Legacy Paths (DEF-16)",
+                f"Latest={latest_price_name}; legacy scripts still read data/clean",
             ))
         if has_date_col and not has_obs_col:
             results.append((
@@ -92,19 +109,44 @@ def run_upstream_pipeline_checks():
     else:
         results.append(("FAIL", "Stage 1: Fresh Price Files", "No beymen_prices_*.csv found in data/tech/prices"))
 
-    # 4. Matching output freshness check (DEF-18)
+    # 5. Generic matcher evaluation output check (generic_matcher.py)
+    if generic_run_json.is_file() and generic_groups_csv.is_file():
+        meta = json.loads(generic_run_json.read_text(encoding="utf-8"))
+        total_listings = meta.get("listings", 0)
+        groups = meta.get("product_groups", 0)
+        grouped = meta.get("listings_in_groups", 0)
+        results.append((
+            "PASS" if groups > 0 else "WARN",
+            "Stage 2: Generic Matcher (generic-v2)",
+            f"{groups} groups ({grouped}/{total_listings} listings) across {len(meta.get('groups_matched', []))} domains",
+        ))
+    else:
+        results.append(("WARN", "Stage 2: Generic Matcher", "generic/matching_run.json or canonical_groups.csv missing"))
+
+    # 6. Legacy phone matching freshness check (DEF-18)
     if matches_csv.is_file():
         with matches_csv.open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
         sources = sorted({r.get("beymen_price_source", "") for r in rows if r.get("beymen_price_source")})
-        fresh_match = any("2026-11-29" in s for s in sources)
+        fresh_match = any("2026-12-" in s for s in sources)
         results.append((
             "PASS" if fresh_match else "WARN",
-            "Stage 2: Matching Output Freshness (DEF-18)",
+            "Stage 2: Legacy Phone Matches (DEF-18)",
             f"{len(rows)} pairs; price_source={sources}",
         ))
     else:
         results.append(("FAIL", "Stage 2: product_matches.csv", "Matching output CSV missing"))
+
+    # 7. Setup parity check (DEF-20)
+    missing_matching_deps = [pkg for pkg in ("pandas", "rapidfuzz", "sklearn") if importlib.util.find_spec(pkg) is None]
+    if missing_matching_deps:
+        results.append((
+            "WARN",
+            "Setup Parity: Matching Deps (DEF-20)",
+            f"Missing in active Python env: {missing_matching_deps} (install root requirements.txt)",
+        ))
+    else:
+        results.append(("PASS", "Setup Parity: Full Env Deps", "Backend + Matching packages available"))
 
     return results
 
@@ -217,7 +259,6 @@ def setup_in_memory_db():
 
 
 def make_live_client(base_url: str):
-    import json
     import urllib.error
     import urllib.request
 
@@ -264,26 +305,26 @@ def run_standalone_smoke(
     skip_pipeline: bool = False,
     strict_pipeline: bool = False,
 ):
-    print("=" * 76)
-    print("        PRICEMATCH SYSTEM INTEGRATION TEST SUITE (WEEK 6)")
+    print("=" * 78)
+    print("        PRICEMATCH SYSTEM INTEGRATION & REGRESSION SUITE (WEEK 7)")
     print("        Author: Ayşe Özmen (System Integration & Testing)")
-    print("=" * 76)
+    print("=" * 78)
 
     pipeline_warnings = 0
     pipeline_failures = 0
 
     if not skip_pipeline:
-        print("[SECTION 1] Upstream Data Pipeline Boundaries (Collection -> Cleaning -> Matching)")
+        print("[SECTION 1] Upstream Data, Matching & Setup Boundary Verification")
         for status, name, detail in run_upstream_pipeline_checks():
             print(f"[{status}] {name:<44} ({detail})")
             if status == "WARN":
                 pipeline_warnings += 1
             elif status == "FAIL":
                 pipeline_failures += 1
-        print("-" * 76)
+        print("-" * 78)
 
     is_live = bool(base_url and not in_memory)
-    print("[SECTION 2] Backend & API End-to-End Journey")
+    print("[SECTION 2] Backend & API End-to-End Regression")
     if not is_live:
         print("[INFO] Initializing in-process TestClient with SQLite test fixture...")
         try:
@@ -292,7 +333,7 @@ def run_standalone_smoke(
             print(f"[FAIL] Failed to initialize in-process test client: {e}")
             sys.exit(1)
     else:
-        print(f"[INFO] Running live integration checks against: {base_url}")
+        print(f"[INFO] Running live regression checks against: {base_url}")
         client = make_live_client(base_url)
 
     checks_passed = 0
@@ -331,12 +372,22 @@ def run_standalone_smoke(
     stores = ", ".join(x.get("name", "?") for x in ret[:3])
     check("GET /api/v1/retailers", r.status_code == 200 and len(ret) >= 3, f"{len(ret)} stores ({stores})")
 
-    # 3. Search Journey & Sorting
+    # 3. Search Journey, Empty Search & Validation Edge Cases
     r = client.get("/api/v1/products?q=iPhone&sort=price_asc")
     search_data = r.json() if r.status_code == 200 else {}
     items = search_data.get("items", [])
     check("Search Journey: ?q=iPhone&sort=price_asc", r.status_code == 200 and len(items) >= 1,
           f"{len(items)} item(s) returned, total={search_data.get('meta', {}).get('total_items')}")
+
+    r_empty = client.get("/api/v1/products?q=nonexistent_xyz_product_999")
+    empty_items = r_empty.json().get("items", []) if r_empty.status_code == 200 else None
+    check("Edge Case: Empty Search Result", r_empty.status_code == 200 and empty_items == [],
+          "Returns 200 with items=[] cleanly")
+
+    r_bad_price = client.get("/api/v1/products?min_price=5000&max_price=1000")
+    bad_code = r_bad_price.json().get("error", {}).get("code") if r_bad_price.status_code == 422 else None
+    check("Edge Case: min_price > max_price (422)", r_bad_price.status_code == 422 and bad_code == "validation_error",
+          f"code='{bad_code}'")
 
     multi_item = max(
         items,
@@ -417,22 +468,22 @@ def run_standalone_smoke(
     code = err.get("error", {}).get("code")
     check("Error Envelope: 404 Not Found", r.status_code == 404 and code == "not_found", f"code='{code}'")
 
-    print("-" * 76)
-    print(f"API SUITE RESULT: {checks_passed}/{checks_total} CHECKS PASSED!")
+    print("-" * 78)
+    print(f"API REGRESSION RESULT: {checks_passed}/{checks_total} CHECKS PASSED!")
     if not skip_pipeline:
-        print(f"UPSTREAM BOUNDARIES: {pipeline_warnings} warning(s), {pipeline_failures} failure(s)")
+        print(f"UPSTREAM & ENV CHECKS: {pipeline_warnings} warning(s), {pipeline_failures} failure(s)")
     if checks_passed == checks_total and pipeline_failures == 0 and (not strict_pipeline or pipeline_warnings == 0):
-        print(">> INTEGRATION API HEALTHY (See WARN items above for open Week 6 defects) <<")
+        print(">> INTEGRATION REGRESSION HEALTHY (See WARN items above for open defects) <<")
     else:
         print(">> ATTENTION: INTEGRATION CHECKS FAILED <<")
-    print("=" * 76)
+    print("=" * 78)
 
     if checks_passed != checks_total or pipeline_failures > 0 or (strict_pipeline and pipeline_warnings > 0):
         sys.exit(1)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="PriceMatch Week 6 Integration & E2E Smoke Runner")
+    parser = argparse.ArgumentParser(description="PriceMatch Week 7 Regression & E2E Smoke Runner")
     parser.add_argument("--url", type=str, default=None, help="Base URL of live backend (e.g. http://185.254.28.195:8000)")
     parser.add_argument("--in-memory", action="store_true", help="Force in-process SQLite execution")
     parser.add_argument("--v05", action="store_true", help="Also run v0.5.0 shared-schema checks (/financial, /inflation)")
