@@ -1578,3 +1578,50 @@ body.home-page { background:#f5f6f8; }
 }
 html.rtl .home-quick-arrow { right:auto; left:9px; }
 html.rtl .home-navbar .home-header-search { padding-left:6px; padding-right:16px; }
+
+
+/* Mobile search header: keep logo, category, account controls and search clear of one another. */
+@media(max-width:760px) {
+    .home-navbar {
+        display:grid;
+        grid-template-columns:minmax(0,1fr);
+        grid-template-areas:"brand" "controls" "search";
+        align-items:center;
+        gap:9px;
+    }
+    .home-navbar .header-start {
+        grid-area:brand;
+        display:flex;
+        grid-column:auto;
+        grid-row:auto;
+        justify-content:space-between;
+        width:100%;
+    }
+    .home-navbar .home-header-search {
+        grid-area:search;
+        grid-column:auto;
+        grid-row:auto;
+        width:100%;
+    }
+    .home-navbar .header-controls {
+        display:flex;
+        grid-area:controls;
+        grid-column:auto;
+        grid-row:auto;
+        justify-content:flex-end;
+        width:100%;
+    }
+    .home-navbar .home-nav-links { display:none; }
+}
+@media(max-width:430px) {
+    .home-navbar { padding:10px 5%; }
+    .home-navbar .header-start { gap:9px; }
+    .home-navbar .header-start .logo { font-size:23px; }
+    .home-navbar .category-toggle { min-height:36px; padding-inline:9px; font-size:9px; }
+    .home-navbar .header-controls { gap:6px; }
+    .home-navbar .language-switcher { width:88px; min-width:88px; }
+    .home-navbar .account-toggle { min-height:38px; padding-inline:9px; }
+    .home-navbar .home-header-search { min-height:46px; }
+    .home-navbar .home-header-search input { font-size:11px; }
+    .home-navbar .home-header-search button { min-height:36px; padding-inline:11px; font-size:9px; }
+}
