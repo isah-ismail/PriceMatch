@@ -1,15 +1,15 @@
 (() => {
     const categoryGrid = document.getElementById("homeCategoryTiles");
-    const featureTrack = document.getElementById("homeFeatureTrack");
-    const featureDots = document.getElementById("homeFeatureDots");
-    const featureViewport = document.getElementById("homeFeatureViewport");
-    const mixedGrid = document.getElementById("homeMixedGrid");
-    const mixedStatus = document.getElementById("homeMixedStatus");
+    const browseGrid = document.getElementById("homeMixedGrid");
+    const browseStatus = document.getElementById("homeMixedStatus");
+    const winterGrid = document.getElementById("homeWinterGrid");
+    const winterStatus = document.getElementById("homeWinterStatus");
     const retailerViewport = document.getElementById("homeRetailerViewport");
     const retailerRail = document.getElementById("homeRetailerRail");
     const retailerStatus = document.getElementById("homeRetailerStatus");
-    if (!categoryGrid || !featureTrack || !featureDots || !featureViewport ||
-        !mixedGrid || !mixedStatus || !retailerViewport || !retailerRail || !retailerStatus) return;
+
+    if (!categoryGrid || !browseGrid || !browseStatus || !winterGrid ||
+        !winterStatus || !retailerViewport || !retailerRail || !retailerStatus) return;
 
     const categoryDefinitions = [
         { slug:"electronics", hint:"Phones, computers and more" },
@@ -20,15 +20,20 @@
         { slug:"recreation", hint:"Books, sport and recreation" }
     ];
 
-    let categories = [];
-    let featuredProducts = [];
-    let mixedProducts = [];
-    let activeFeature = 0;
-    let featureTimer = null;
-    let featureTouchStart = null;
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+    const winterSearches = [
+        { query:"mont", categorySlug:"fashion" },
+        { query:"kaban", categorySlug:"fashion" },
+        { query:"kazak", categorySlug:"fashion" },
+        { query:"battaniye", categorySlug:"home-living" },
+        { query:"ısıtıcı", categorySlug:"home-living" }
+    ];
 
-    // Keep homepage category icons identical to the category-menu SVGs.
+    let categories = [];
+    let browseProducts = [];
+    let winterProducts = [];
+    let retailers = [];
+    const savingsCache = new Map();
+
     const categoryIconMarkup = {
         101: '<path d="M4 9h16l-1.2 11H5.2L4 9Z"/><path d="M3 9 7 4h10l4 5M9 13v3M15 13v3"/>',
         100: '<path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3Z"/><path d="M12 13v7M8 21h8"/>',
@@ -67,21 +72,45 @@
         return url.href;
     }
 
+    function validProduct(product) {
+        return product &&
+            product.product_id !== null &&
+            product.product_id !== undefined &&
+            product.image_url &&
+            product.lowest_price !== null &&
+            product.lowest_price !== undefined &&
+            Number.isFinite(Number(product.lowest_price)) &&
+            Number(product.lowest_price) > 0;
+    }
+
+    function uniqueProducts(products) {
+        const seen = new Set();
+        return products.filter(product => {
+            const key = String(product.product_id);
+            if (seen.has(key) || !validProduct(product)) return false;
+            seen.add(key);
+            return true;
+        });
+    }
+
     function renderCategories() {
         categoryGrid.replaceChildren();
         const roots = new Map(categories
             .filter(item => item && item.parent_category_id == null)
             .map(item => [String(item.slug || ""), item]));
+
         categoryDefinitions.forEach(definition => {
             const category = roots.get(definition.slug);
             if (!category) return;
             const link = document.createElement("a");
             link.className = "home-category-tile";
             link.href = categoryUrl(category);
+
             const symbol = document.createElement("span");
             symbol.className = "category-option-icon home-category-symbol";
             symbol.setAttribute("aria-hidden", "true");
             symbol.appendChild(makeCategoryIcon(category.category_id));
+
             const copy = document.createElement("span");
             copy.className = "home-category-copy";
             const name = document.createElement("strong");
@@ -89,6 +118,7 @@
             const hint = document.createElement("small");
             hint.textContent = window.pmT?.(definition.hint) || definition.hint;
             copy.append(name, hint);
+
             const arrow = document.createElement("span");
             arrow.className = "home-category-arrow";
             arrow.textContent = "↗";
@@ -98,142 +128,102 @@
         });
     }
 
-    function makeSafeImage(url, alt, className) {
-        if (!url) return null;
-        try {
-            const parsed = new URL(url, window.location.href);
-            if (!["http:", "https:"].includes(parsed.protocol)) return null;
-            const image = document.createElement("img");
-            image.className = className;
-            image.src = parsed.href;
-            image.alt = alt || "";
-            image.loading = "lazy";
-            image.decoding = "async";
-            return image;
-        } catch {
-            return null;
-        }
+    function calculateSavings(offers) {
+        const byRetailer = new Map();
+
+        offers.forEach(offer => {
+            const amount = Number(offer.price);
+            if (!Number.isFinite(amount) || amount <= 0 || offer.in_stock === false) return;
+
+            const currency = /^[A-Z]{3}$/.test(offer.currency || "") ? offer.currency : "TRY";
+            const retailerName = String(offer.retailer?.name || "Retailer").trim();
+            const retailerKey = String(offer.retailer?.retailer_id || retailerName.toLowerCase());
+            const key = currency + ":" + retailerKey;
+            const current = byRetailer.get(key);
+
+            if (!current || amount < current.amount) {
+                byRetailer.set(key, { amount, currency, retailerName });
+            }
+        });
+
+        const comparable = Array.from(byRetailer.values()).sort((a, b) => a.amount - b.amount);
+        if (comparable.length < 2 || comparable[1].currency !== comparable[0].currency) return null;
+
+        const cheapest = comparable[0];
+        const nextCheapest = comparable[1];
+        const saved = nextCheapest.amount - cheapest.amount;
+        if (!(saved > 0)) return null;
+
+        return {
+            amount:saved,
+            percentage:(saved / nextCheapest.amount) * 100,
+            currency:cheapest.currency,
+            nextRetailer:nextCheapest.retailerName
+        };
     }
 
-    function makeFeatureSlide(product) {
-        const slide = document.createElement("article");
-        slide.className = "home-feature-slide";
-
-        const copy = document.createElement("div");
-        copy.className = "home-feature-copy";
-        const label = document.createElement("span");
-        label.className = "home-feature-label";
-        const category = product.homeCategory || product.category;
-        label.textContent = window.pmCategoryName?.(category) || category?.name ||
-            window.pmT?.("From the catalogue") || "From the catalogue";
-
-        const title = document.createElement("h3");
-        title.textContent = product.name || "Product";
-        const priceLabel = document.createElement("small");
-        priceLabel.className = "home-feature-price-label";
-        priceLabel.textContent = window.pmT?.("Latest recorded price") || "Latest recorded price";
-        const price = document.createElement("strong");
-        price.className = "home-feature-price";
-        price.textContent = window.pmFormatPrice?.(product.lowest_price, product.currency) ||
-            String(product.lowest_price ?? "");
-
-        const actions = document.createElement("div");
-        actions.className = "home-feature-actions";
-        const productLink = document.createElement("a");
-        productLink.className = "home-feature-primary";
-        productLink.href = "pages/product.html?id=" + encodeURIComponent(product.product_id);
-        productLink.textContent = window.pmT?.("Compare offers") || "Compare offers";
-
-        const categoryLink = document.createElement("a");
-        categoryLink.className = "home-feature-secondary";
-        categoryLink.href = category?.category_id ? categoryUrl(category) : "pages/search.html";
-        categoryLink.textContent = window.pmT?.("Explore category") || "Explore category";
-        actions.append(productLink, categoryLink);
-        copy.append(label, title, priceLabel, price, actions);
-
-        const visual = document.createElement("div");
-        visual.className = "home-feature-visual";
-        const imageWrap = document.createElement("div");
-        imageWrap.className = "home-feature-image-wrap";
-        const image = makeSafeImage(product.image_url, product.name, "home-feature-image");
-        if (image) {
-            image.addEventListener("error", () => {
-                image.remove();
-                imageWrap.classList.add("has-fallback");
-                imageWrap.textContent = "PM";
-            }, { once:true });
-            imageWrap.appendChild(image);
-        } else {
-            imageWrap.classList.add("has-fallback");
-            imageWrap.textContent = "PM";
+    function getSavings(product) {
+        const id = String(product.product_id);
+        if (!savingsCache.has(id)) {
+            const request = Number(product.retailer_count) < 2
+                ? Promise.resolve(null)
+                : PriceMatchAPI.offers(product.product_id)
+                    .then(calculateSavings)
+                    .catch(() => null);
+            savingsCache.set(id, request);
         }
-        visual.appendChild(imageWrap);
-        slide.append(copy, visual);
-        return slide;
+        return savingsCache.get(id);
     }
 
-    function stopFeatureTimer() {
-        if (featureTimer) {
-            window.clearInterval(featureTimer);
-            featureTimer = null;
-        }
-    }
+    function attachSavingsBadge(card, product) {
+        if (Number(product.retailer_count) < 2) return;
+        const media = card.querySelector(".product-card-media");
+        if (!media) return;
 
-    function setFeature(index) {
-        const slides = Array.from(featureTrack.children).filter(node => node.classList.contains("home-feature-slide"));
-        if (!slides.length) return;
-        activeFeature = (index + slides.length) % slides.length;
-        featureTrack.style.transform = "translateX(-" + (activeFeature * 100) + "%)";
-        featureDots.querySelectorAll("button").forEach((dot, dotIndex) => {
-            dot.classList.toggle("is-active", dotIndex === activeFeature);
-            dot.setAttribute("aria-current", dotIndex === activeFeature ? "true" : "false");
+        getSavings(product).then(saving => {
+            if (!saving || !card.isConnected || media.querySelector(".home-savings-badge")) return;
+
+            const badge = document.createElement("span");
+            badge.className = "home-savings-badge";
+            const value = window.pmFormatPrice?.(saving.amount, saving.currency) ||
+                saving.amount.toFixed(2) + " " + saving.currency;
+            badge.textContent = (window.pmT?.("SAVE") || "SAVE") + " " +
+                value + " · " + saving.percentage.toFixed(1) + "%";
+            badge.title = (window.pmT?.("Compared with the next-lowest retailer using latest recorded prices.") ||
+                "Compared with the next-lowest retailer using latest recorded prices.") +
+                " " + saving.nextRetailer;
+            badge.setAttribute("aria-label", badge.title + ": " + badge.textContent);
+            media.appendChild(badge);
         });
     }
 
-    function startFeatureTimer() {
-        stopFeatureTimer();
-        if (reduceMotion || featureTrack.querySelectorAll(".home-feature-slide").length < 2) return;
-        featureTimer = window.setInterval(() => setFeature(activeFeature + 1), 6500);
-    }
-
-    function renderFeatureCarousel(products) {
-        stopFeatureTimer();
-        featureTrack.replaceChildren();
-        featureDots.replaceChildren();
-        if (!products.length) {
-            const empty = document.createElement("p");
-            empty.className = "home-feature-empty";
-            empty.textContent = window.pmT?.("Featured products are not available right now.") ||
-                "Featured products are not available right now.";
-            featureTrack.appendChild(empty);
-            return;
-        }
-        products.slice(0,6).forEach((product,index) => {
-            featureTrack.appendChild(makeFeatureSlide(product));
-            const dot = document.createElement("button");
-            dot.type = "button";
-            dot.className = "home-feature-dot";
-            dot.setAttribute("aria-label", (window.pmT?.("Show featured product") || "Show featured product") + " " + (index + 1));
-            dot.addEventListener("click", () => {
-                setFeature(index);
-                startFeatureTimer();
-            });
-            featureDots.appendChild(dot);
+    function renderProductCards(grid, products, extraClass = "") {
+        grid.replaceChildren();
+        products.forEach(product => {
+            const card = createProductCard(product, "pages/product.html");
+            card.classList.add("home-browse-card");
+            if (extraClass) card.classList.add(extraClass);
+            grid.appendChild(card);
+            attachSavingsBadge(card, product);
         });
-        setFeature(0);
-        startFeatureTimer();
     }
 
-    function renderMixedProducts() {
-        mixedGrid.replaceChildren();
-        mixedProducts.forEach(product => mixedGrid.appendChild(createProductCard(product, "pages/product.html")));
+    function renderBrowseProducts() {
+        renderProductCards(browseGrid, browseProducts);
     }
 
-    function updateRailButtons() {
-        const previous = document.getElementById("homeRetailerPrev");
-        const next = document.getElementById("homeRetailerNext");
-        previous.disabled = retailerViewport.scrollLeft <= 2;
-        next.disabled = retailerViewport.scrollLeft + retailerViewport.clientWidth >= retailerViewport.scrollWidth - 2;
+    function renderWinterProducts() {
+        renderProductCards(winterGrid, winterProducts, "home-winter-product");
+        winterStatus.hidden = winterProducts.length > 0;
+        winterStatus.textContent = winterProducts.length
+            ? ""
+            : (window.pmT?.("Seasonal products are not available in the catalogue right now.") ||
+                "Seasonal products are not available in the catalogue right now.");
+        if (winterProducts.length) {
+            const firstCategory = winterProducts[0].category;
+            const link = document.getElementById("homeWinterLink");
+            if (firstCategory?.category_id) link.href = categoryUrl(firstCategory);
+        }
     }
 
     function renderRetailers(items) {
@@ -244,14 +234,23 @@
             const item = document.createElement("div");
             item.className = "home-retailer-item";
             item.title = name;
-            const image = makeSafeImage(retailer.logo_url || retailer.logo, name + " logo", "home-retailer-logo");
-            if (image) {
+
+            const url = retailer.logo_url || retailer.logo;
+            try {
+                const imageUrl = new URL(url, window.location.href);
+                if (!["http:", "https:"].includes(imageUrl.protocol)) throw new Error("Invalid logo URL");
+                const image = document.createElement("img");
+                image.className = "home-retailer-logo";
+                image.src = imageUrl.href;
+                image.alt = name + " logo";
+                image.loading = "lazy";
+                image.decoding = "async";
                 image.addEventListener("error", () => {
                     image.remove();
                     item.textContent = name;
                 }, { once:true });
                 item.appendChild(image);
-            } else {
+            } catch {
                 item.textContent = name;
             }
             retailerRail.appendChild(item);
@@ -260,8 +259,16 @@
         retailerStatus.hidden = logoRetailers.length > 0;
         retailerStatus.textContent = logoRetailers.length
             ? ""
-            : (window.pmT?.("Retailer logos are not available right now.") || "Retailer logos are not available right now.");
-        requestAnimationFrame(updateRailButtons);
+            : (window.pmT?.("Retailer logos are not available right now.") ||
+                "Retailer logos are not available right now.");
+        requestAnimationFrame(updateRetailerButtons);
+    }
+
+    function updateRetailerButtons() {
+        const previous = document.getElementById("homeRetailerPrev");
+        const next = document.getElementById("homeRetailerNext");
+        previous.disabled = retailerViewport.scrollLeft <= 2;
+        next.disabled = retailerViewport.scrollLeft + retailerViewport.clientWidth >= retailerViewport.scrollWidth - 2;
     }
 
     function connectRetailerRail() {
@@ -270,17 +277,19 @@
         const amount = () => Math.max(240, Math.round(retailerViewport.clientWidth * 0.72));
         previous.addEventListener("click", () => retailerViewport.scrollBy({ left:-amount(), behavior:"smooth" }));
         next.addEventListener("click", () => retailerViewport.scrollBy({ left:amount(), behavior:"smooth" }));
-        retailerViewport.addEventListener("scroll", updateRailButtons, { passive:true });
+        retailerViewport.addEventListener("scroll", updateRetailerButtons, { passive:true });
         retailerViewport.addEventListener("keydown", event => {
             if (event.key === "ArrowRight") retailerViewport.scrollBy({ left:amount(), behavior:"smooth" });
             if (event.key === "ArrowLeft") retailerViewport.scrollBy({ left:-amount(), behavior:"smooth" });
         });
-        window.addEventListener("resize", updateRailButtons);
+        window.addEventListener("resize", updateRetailerButtons);
     }
 
     async function loadHome() {
-        mixedStatus.hidden = false;
-        mixedStatus.textContent = window.pmT?.("Finding products…") || "Finding products…";
+        browseStatus.hidden = false;
+        browseStatus.textContent = window.pmT?.("Finding products…") || "Finding products…";
+        winterStatus.hidden = false;
+        winterStatus.textContent = window.pmT?.("Finding winter picks…") || "Finding winter picks…";
         retailerStatus.hidden = false;
         retailerStatus.textContent = window.pmT?.("Loading retailer logos…") || "Loading retailer logos…";
 
@@ -300,54 +309,66 @@
             .map(definition => roots.get(definition.slug))
             .filter(Boolean);
 
-        const results = await Promise.allSettled(selectedCategories.map(category =>
+        const browseRequests = selectedCategories.map(category =>
             PriceMatchAPI.search({
                 categoryId:category.category_id,
-                limit:12,
+                limit:10,
                 offset:0,
                 sort:"relevance"
             })
-        ));
+        );
 
-        const seen = new Set();
-        mixedProducts = [];
-        featuredProducts = [];
+        const seasonRequests = winterSearches
+            .map(item => ({ ...item, category:roots.get(item.categorySlug) }))
+            .filter(item => item.category)
+            .map(item => PriceMatchAPI.search({
+                query:item.query,
+                categoryId:item.category.category_id,
+                limit:8,
+                offset:0,
+                sort:"relevance"
+            }));
 
-        results.forEach((result,index) => {
+        const [browseResults, winterResults] = await Promise.all([
+            Promise.allSettled(browseRequests),
+            Promise.allSettled(seasonRequests)
+        ]);
+
+        const seenBrowse = new Set();
+        browseProducts = [];
+        browseResults.forEach(result => {
             if (result.status !== "fulfilled") return;
-            const sourceCategory = selectedCategories[index];
-            const products = (result.value.products || []).filter(product => {
-                const validPrice = product.lowest_price !== null &&
-                    product.lowest_price !== undefined &&
-                    Number.isFinite(Number(product.lowest_price));
-                const key = String(product.product_id);
-                if (!validPrice || seen.has(key)) return false;
-                seen.add(key);
-                return true;
-            });
-
-            const mixedFromCategory = products.slice(0,2);
-            mixedProducts.push(...mixedFromCategory);
-
-            const visualProduct = products.find(product => product.image_url);
-            if (visualProduct) {
-                featuredProducts.push({
-                    ...visualProduct,
-                    homeCategory:sourceCategory
-                });
-            }
+            const categoryProducts = uniqueProducts(result.value.products || [])
+                .filter(product => !seenBrowse.has(String(product.product_id)));
+            categoryProducts.forEach(product => seenBrowse.add(String(product.product_id)));
+            browseProducts.push(...categoryProducts.slice(0,2));
         });
+        browseProducts = browseProducts.slice(0,12);
 
-        renderFeatureCarousel(featuredProducts);
-        renderMixedProducts();
-        mixedStatus.hidden = mixedProducts.length > 0;
-        mixedStatus.textContent = mixedProducts.length
+        const seenWinter = new Set(browseProducts.map(product => String(product.product_id)));
+        winterProducts = [];
+        winterResults.forEach(result => {
+            if (result.status !== "fulfilled") return;
+            uniqueProducts(result.value.products || []).forEach(product => {
+                const key = String(product.product_id);
+                if (seenWinter.has(key)) return;
+                seenWinter.add(key);
+                winterProducts.push(product);
+            });
+        });
+        winterProducts = winterProducts.slice(0,4);
+
+        renderBrowseProducts();
+        browseStatus.hidden = browseProducts.length > 0;
+        browseStatus.textContent = browseProducts.length
             ? ""
-            : (window.pmT?.("No products are currently available in this selection.") ||
-                "No products are currently available in this selection.");
+            : (window.pmT?.("No products are currently listed.") || "No products are currently listed.");
+
+        renderWinterProducts();
 
         if (initial[1].status === "fulfilled") {
-            renderRetailers(initial[1].value);
+            retailers = initial[1].value;
+            renderRetailers(retailers);
         } else {
             retailerRail.replaceChildren();
             retailerStatus.hidden = false;
@@ -358,14 +379,16 @@
         window.pmFavoriteIds = initial[2].status === "fulfilled"
             ? new Set(initial[2].value.map(product => String(product.product_id)))
             : new Set();
-        renderMixedProducts();
+        renderBrowseProducts();
+        renderWinterProducts();
     }
 
     document.addEventListener("pm:language-change", () => {
         renderCategories();
-        renderFeatureCarousel(featuredProducts);
-        renderMixedProducts();
+        renderBrowseProducts();
+        renderWinterProducts();
     });
+
     document.addEventListener("pm:auth-change", async () => {
         try {
             const favorites = await PriceMatchAPI.favorites();
@@ -373,41 +396,8 @@
         } catch {
             window.pmFavoriteIds = new Set();
         }
-        renderMixedProducts();
-    });
-
-    document.getElementById("homeFeaturePrev")?.addEventListener("click", () => {
-        setFeature(activeFeature - 1);
-        startFeatureTimer();
-    });
-    document.getElementById("homeFeatureNext")?.addEventListener("click", () => {
-        setFeature(activeFeature + 1);
-        startFeatureTimer();
-    });
-    featureViewport.addEventListener("mouseenter", stopFeatureTimer);
-    featureViewport.addEventListener("mouseleave", startFeatureTimer);
-    featureViewport.addEventListener("focusin", stopFeatureTimer);
-    featureViewport.addEventListener("focusout", event => {
-        if (!featureViewport.contains(event.relatedTarget)) startFeatureTimer();
-    });
-    featureViewport.addEventListener("keydown", event => {
-        if (event.key === "ArrowRight") { setFeature(activeFeature + 1); startFeatureTimer(); }
-        if (event.key === "ArrowLeft") { setFeature(activeFeature - 1); startFeatureTimer(); }
-    });
-    featureViewport.addEventListener("touchstart", event => {
-        featureTouchStart = event.changedTouches[0]?.clientX ?? null;
-        stopFeatureTimer();
-    }, { passive:true });
-    featureViewport.addEventListener("touchend", event => {
-        if (featureTouchStart === null) { startFeatureTimer(); return; }
-        const delta = featureTouchStart - (event.changedTouches[0]?.clientX ?? featureTouchStart);
-        if (Math.abs(delta) > 45) setFeature(activeFeature + (delta > 0 ? 1 : -1));
-        featureTouchStart = null;
-        startFeatureTimer();
-    }, { passive:true });
-    document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopFeatureTimer();
-        else startFeatureTimer();
+        renderBrowseProducts();
+        renderWinterProducts();
     });
 
     connectRetailerRail();
