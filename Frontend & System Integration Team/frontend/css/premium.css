@@ -2650,3 +2650,8 @@ html.rtl .home-category-tile { direction:rtl; }
     .home-winter-grid .product-details h3 { font-size:9px; }
     .home-winter-tree { opacity:.72; }
 }
+
+/* Subtle warm glow on the tree lights; restrained rather than blinking. */
+.home-winter-tree circle {
+    filter:drop-shadow(0 0 3px rgba(255,218,128,.8));
+}
