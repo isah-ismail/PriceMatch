@@ -4,7 +4,7 @@
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Compare product prices across Turkish online stores with PriceMatch.">
     <title>PriceMatch — Find the Best Price</title>
-    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/premium.css?v=marketplace2">
+    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/premium.css?v=marketplace3">
 </head>
 <body class="home-page">
     <div class="announcement-bar">
@@ -27,79 +27,108 @@
         </nav>
         <a href="pages/search.html" class="nav-button">Explore Products</a>
     </header>
-<main>
-    <section class="hero hero-home">
-        <div class="hero-copy">
-            <span class="hero-kicker"><span class="kicker-line"></span> PRICE COMPARISON ACROSS TÜRKİYE</span>
-            <h1>Compare prices.<br><span>Choose with confidence.</span></h1>
-            <p class="hero-description">Search products across different retailers in Türkiye and compare their latest recorded offers before you buy.</p>
-            <form class="search-form hero-search" id="searchForm" action="pages/search.html">
+<main class="home-marketplace">
+    <section class="home-hero">
+        <div class="home-hero-copy">
+            <span class="home-eyebrow"><span></span> DISCOVER VALUE ACROSS TÜRKİYE</span>
+            <h1>Find it. Compare it.<br><em>Buy it smarter.</em></h1>
+            <p>Search products from different retailers, compare their latest recorded prices, and decide where to shop.</p>
+            <form class="search-form home-main-search" id="searchForm" action="pages/search.html">
                 <span class="search-icon" aria-hidden="true">⌕</span>
                 <input type="text" id="searchInput" placeholder="Search for a product..." aria-label="Search for a product" required>
-                <button type="submit"><span>Search</span><span aria-hidden="true">↗</span></button>
+                <button type="submit"><span>Search products</span><span aria-hidden="true">↗</span></button>
             </form>
-            <div class="hero-assurances">
-                <span><i>✓</i> Retailer offers</span>
-                <span><i>✓</i> Recorded prices</span>
-                <span><i>✓</i> Links to stores</span>
+            <div class="home-hero-foot">
+                <span><i>✓</i> Compare retailer offers</span>
+                <span><i>✓</i> See recorded prices</span>
+                <span><i>✓</i> Visit the store directly</span>
             </div>
-            <p class="hero-price-note">Prices are recorded observations. Check the retailer for the latest price.</p>
         </div>
+        <aside class="home-hero-panel">
+            <div class="home-hero-panel-top">
+                <span class="home-panel-kicker">THE FIYATO WAY</span>
+                <span class="home-panel-mark">PM</span>
+            </div>
+            <h2>One product.<br><strong>More ways to compare.</strong></h2>
+            <div class="home-hero-steps">
+                <div><span>01</span><p><b>Search</b><small>Find the product you want.</small></p></div>
+                <div><span>02</span><p><b>Compare</b><small>Review offers side by side.</small></p></div>
+                <div><span>03</span><p><b>Choose</b><small>Continue to the retailer.</small></p></div>
+            </div>
+            <a href="pages/search.html" class="home-panel-link">Browse the catalogue <span>↗</span></a>
+            <div class="home-panel-decoration" aria-hidden="true"></div>
+        </aside>
     </section>
-    <section class="categories-section" aria-labelledby="homeCategoriesTitle">
-        <div class="section-heading section-heading-premium">
-            <div><span class="section-index">01 / EXPLORE</span><h2 id="homeCategoriesTitle">Find your category.</h2><p>From everyday essentials to the latest technology.</p></div>
-            <a href="pages/search.html" class="text-link">Explore all products <span>↗</span></a>
-        </div>
-        <div class="category-grid" id="homeCategoryGrid" aria-live="polite">
-            <div class="category-card category-card-loading"><span class="category-icon">✦</span><h3>Loading categories…</h3></div>
-            <div class="category-card category-card-loading"><span class="category-icon">✦</span><h3>Loading categories…</h3></div>
-            <div class="category-card category-card-loading"><span class="category-icon">✦</span><h3>Loading categories…</h3></div>
-            <div class="category-card category-card-loading"><span class="category-icon">✦</span><h3>Loading categories…</h3></div>
-        </div>
-    </section>
-    <section class="home-catalog-section" aria-labelledby="homeProductsTitle">
-        <div class="section-heading section-heading-premium">
+
+    <section class="home-category-section" aria-labelledby="homeCategoryTitle">
+        <div class="home-section-heading">
             <div>
-                <span class="section-index">02 / PRODUCT CATALOGUE</span>
-                <h2 id="homeProductsTitle">Products in our catalogue.</h2>
-                <p>Browse a selection of products currently listed on PriceMatch.</p>
+                <span class="home-section-kicker">FIND YOUR NEXT BUY</span>
+                <h2 id="homeCategoryTitle">What are you shopping for?</h2>
             </div>
-            <a href="pages/search.html" class="text-link">See all products → <span>↗</span></a>
+            <a href="pages/search.html" class="home-section-link">All products <span>↗</span></a>
         </div>
-        <p id="homeProductsStatus" class="home-products-status" role="status" aria-live="polite">Loading products…</p>
-        <div id="homeProductGrid" class="product-grid home-product-grid" aria-live="polite"></div>
+        <div id="homeCategoryTiles" class="home-category-tiles" aria-live="polite">
+            <div class="home-category-loading"></div>
+            <div class="home-category-loading"></div>
+            <div class="home-category-loading"></div>
+            <div class="home-category-loading"></div>
+            <div class="home-category-loading"></div>
+            <div class="home-category-loading"></div>
+        </div>
     </section>
-    <section class="home-how-section" aria-labelledby="howItWorksTitle">
-        <div class="home-how-inner">
-            <div class="section-heading section-heading-premium">
-                <div>
-                    <span class="section-index">03 / HOW IT WORKS</span>
-                    <h2 id="howItWorksTitle">A clearer way to compare.</h2>
-                    <p>Three simple steps from your search to the retailer.</p>
-                </div>
+
+    <section class="home-shelf-section home-shelf-low" aria-labelledby="homeLowTitle">
+        <div class="home-section-heading">
+            <div>
+                <span class="home-section-kicker">PRICE WATCH</span>
+                <h2 id="homeLowTitle">Lowest recorded prices</h2>
+                <p>Products ordered by their lowest recorded price in the catalogue.</p>
             </div>
-            <div class="home-how-grid">
-                <article class="home-how-card">
-                    <span>01</span>
-                    <h3>Search for a product</h3>
-                    <p>Find an item by name or browse the product categories.</p>
-                </article>
-                <article class="home-how-card">
-                    <span>02</span>
-                    <h3>Compare recorded offers</h3>
-                    <p>Review available retailer offers and their latest recorded prices.</p>
-                </article>
-                <article class="home-how-card">
-                    <span>03</span>
-                    <h3>Open the retailer page</h3>
-                    <p>Continue to the store to check the current price and product details.</p>
-                </article>
+            <a href="pages/search.html" class="home-section-link">Explore products <span>↗</span></a>
+        </div>
+        <p id="homeLowStatus" class="home-shelf-status" role="status" aria-live="polite">Loading products…</p>
+        <div id="homeLowGrid" class="product-grid home-product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="home-discovery-band">
+        <div class="home-discovery-copy">
+            <span class="home-section-kicker">COMPARE BEFORE YOU BUY</span>
+            <h2>A better purchase starts with a better comparison.</h2>
+            <p>See product details, retailer options and the latest price observations together. Then check the retailer for the current offer.</p>
+            <a href="pages/search.html" class="home-discovery-button">Start comparing <span>↗</span></a>
+        </div>
+        <div class="home-discovery-art" aria-hidden="true">
+            <div class="home-discovery-card home-discovery-card-back"></div>
+            <div class="home-discovery-card home-discovery-card-front">
+                <span>COMPARE OFFERS</span>
+                <div class="home-discovery-row"><i></i><b></b><em></em></div>
+                <div class="home-discovery-row is-best"><i></i><b></b><em></em></div>
+                <div class="home-discovery-row"><i></i><b></b><em></em></div>
+                <small>PRODUCT · RETAILER · PRICE</small>
             </div>
         </div>
     </section>
 
-</main>
+    <section class="home-shelf-section home-shelf-multi" aria-labelledby="homeMultiTitle">
+        <div class="home-section-heading">
+            <div>
+                <span class="home-section-kicker">MORE CHOICE, SIDE BY SIDE</span>
+                <h2 id="homeMultiTitle">Compare across retailers</h2>
+                <p>Products with offers from more than one retailer.</p>
+            </div>
+            <a href="pages/search.html" class="home-section-link">Browse the catalogue <span>↗</span></a>
+        </div>
+        <p id="homeMultiStatus" class="home-shelf-status" role="status" aria-live="polite">Finding products…</p>
+        <div id="homeMultiGrid" class="product-grid home-product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="home-how-strip" aria-label="How PriceMatch works">
+        <div><span>01</span><b>Search products</b><small>Start with a name or category.</small></div>
+        <div><span>02</span><b>Compare retailers</b><small>Review available offers together.</small></div>
+        <div><span>03</span><b>Check the price</b><small>Confirm the latest price with the store.</small></div>
+    </section>
+</main></main>
 <footer class="site-footer"><div class="footer-main"><a href="index.html" class="logo">Price<span>Match</span><i class="logo-spark">✦</i></a><p>Compare with clarity. Choose with confidence.</p><a href="pages/search.html">Explore products ↗</a></div><div class="footer-bottom"><span>© 2026 PriceMatch. All rights reserved.</span><span>Made for smarter shopping.</span></div></footer>
-<script src="js/deployment-config.js?v=auth1"></script><script src="js/api.js?v=auth1"></script><script src="js/i18n.js?v=marketplace2"></script><script src="js/auth-ui.js?v=auth1"></script><script src="js/category-dropdown.js?v=categories-premium1"></script><script src="js/components.js?v=marketplace2"></script><script src="js/app.js?v=marketplace2"></script><script src="js/home.js?v=marketplace2"></script>
+<script src="js/deployment-config.js?v=auth1"></script><script src="js/api.js?v=auth1"></script><script src="js/i18n.js?v=marketplace3"></script><script src="js/auth-ui.js?v=auth1"></script><script src="js/category-dropdown.js?v=categories-premium1"></script><script src="js/components.js?v=marketplace2"></script><script src="js/app.js?v=marketplace2"></script><script src="js/home.js?v=marketplace3"></script>
 </body></html>
