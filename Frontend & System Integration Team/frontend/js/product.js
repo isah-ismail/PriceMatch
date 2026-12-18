@@ -181,6 +181,22 @@ offerSort?.addEventListener("change", () => {
 });
 retryButton?.addEventListener("click", loadProduct);
 loadProduct();
+document.addEventListener("pm:auth-change", async event => {
+    if (!loadedProduct) return;
+    if (!event.detail?.user) {
+        window.pmFavoriteIds = new Set();
+        renderProduct(loadedProduct);
+        return;
+    }
+    try {
+        const favorites = await PriceMatchAPI.favorites();
+        window.pmFavoriteIds = new Set(favorites.map(item => String(item.product_id)));
+    } catch {
+        window.pmFavoriteIds = new Set();
+    }
+    renderProduct(loadedProduct);
+});
+
 document.addEventListener("pm:language-change", () => {
     if (loadedProduct) renderProduct(loadedProduct);
 });
