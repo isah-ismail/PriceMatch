@@ -287,7 +287,18 @@
         "Scroll retailer logos left": ["Mağaza logolarını sola kaydır","مرر شعارات المتاجر إلى اليسار"],
         "Scroll retailer logos right": ["Mağaza logolarını sağa kaydır","مرر شعارات المتاجر إلى اليمين"],
         "Previous featured product": ["Önceki öne çıkan ürün","المنتج المميز السابق"],
-        "Next featured product": ["Sonraki öne çıkan ürün","المنتج المميز التالي"]
+        "Next featured product": ["Sonraki öne çıkan ürün","المنتج المميز التالي"],
+        "TODAY'S PICKS": ["BUGÜNÜN SEÇKİSİ","اختيارات اليوم"],
+        "Discover products from across the catalogue and compare their latest recorded offers.": ["Katalogdaki ürünleri keşfedin ve en son kaydedilen tekliflerini karşılaştırın.","اكتشف المنتجات من الكتالوج وقارن أحدث عروضها المسجلة."],
+        "See all products": ["Tüm ürünleri gör","عرض جميع المنتجات"],
+        "SAVE": ["TASARRUF","وفّر"],
+        "Compared with the next-lowest retailer using latest recorded prices.": ["En son kaydedilen fiyatlara göre bir sonraki en düşük mağaza teklifiyle karşılaştırılır.","مقارنةً بالعرض التالي الأقل سعرًا وفق أحدث الأسعار المسجلة."],
+        "WINTER & CHRISTMAS EDIT": ["KIŞ VE YILBAŞI SEÇKİSİ","مجموعة الشتاء والكريسماس"],
+        "Make the season warmer.": ["Mevsimi daha sıcak karşılayın.","اجعل هذا الموسم أكثر دفئًا."],
+        "Winter layers and cosy home picks, brought together from the catalogue.": ["Katalogdan kışlık giysiler ve ev konforu ürünleri bir araya getirildi.","تشكيلة من الملابس الشتوية ومنتجات المنزل المريحة من الكتالوج."],
+        "Explore winter picks": ["Kış seçkisini keşfet","اكتشف اختيارات الشتاء"],
+        "Finding winter picks…": ["Kış ürünleri bulunuyor…","جارٍ العثور على منتجات الشتاء…"],
+        "Seasonal products are not available in the catalogue right now.": ["Katalogda şu anda mevsimlik ürün bulunmuyor.","لا توجد منتجات موسمية في الكتالوج حاليًا."],
     };
     const langs = { tr: 0, en: -1, ar: 1 };
     const supported = Object.keys(langs);
