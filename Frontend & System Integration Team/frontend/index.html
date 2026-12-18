@@ -6,7 +6,7 @@
     <meta name="description" content="Compare product prices across Turkish online stores with PriceMatch.">
     <title>PriceMatch — Find the Best Price</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/premium.css?v=marketplace6">
+    <link rel="stylesheet" href="css/premium.css?v=marketplace7">
 </head>
 <body class="home-page">
     <header class="navbar home-navbar">
@@ -33,12 +33,42 @@
     </header>
 
     <main class="home-marketplace">
-        <section class="home-category-section" aria-labelledby="homeCategoryTitle">
+        <section class="home-browse-section" aria-labelledby="homeBrowseTitle">
+            <div class="home-section-heading home-browse-heading">
+                <div>
+                    <span class="home-section-kicker">TODAY'S PICKS</span>
+                    <h1 id="homeBrowseTitle">Browse products</h1>
+                    <p>Discover products from across the catalogue and compare their latest recorded offers.</p>
+                </div>
+                <a href="pages/search.html" class="home-section-link">See all products <span>↗</span></a>
+            </div>
+            <p id="homeMixedStatus" class="home-shelf-status" role="status" aria-live="polite">Finding products…</p>
+            <div id="homeMixedGrid" class="home-browse-grid" aria-live="polite">
+                <div class="home-browse-loading"></div><div class="home-browse-loading"></div>
+                <div class="home-browse-loading"></div><div class="home-browse-loading"></div>
+                <div class="home-browse-loading"></div>
+            </div>
+        </section>
+
+        <section class="home-winter-section" aria-labelledby="homeWinterTitle">
+            <div class="home-winter-heading">
+                <div class="home-winter-mark" aria-hidden="true">🎄</div>
+                <div class="home-winter-copy">
+                    <span class="home-winter-kicker">WINTER &amp; CHRISTMAS EDIT</span>
+                    <h2 id="homeWinterTitle">Make the season warmer.</h2>
+                    <p>Winter layers and cosy home picks, brought together from the catalogue.</p>
+                </div>
+                <a href="pages/search.html" id="homeWinterLink" class="home-winter-link">Explore winter picks <span>↗</span></a>
+            </div>
+            <p id="homeWinterStatus" class="home-winter-status" role="status" aria-live="polite">Finding winter picks…</p>
+            <div id="homeWinterGrid" class="home-winter-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="home-category-section home-category-section-compact" aria-labelledby="homeCategoryTitle">
             <div class="home-section-heading">
                 <div>
                     <span class="home-section-kicker">FIND YOUR NEXT BUY</span>
                     <h2 id="homeCategoryTitle">What are you shopping for?</h2>
-                    <p>Explore the categories available on PriceMatch.</p>
                 </div>
                 <a href="pages/search.html" class="home-section-link">All categories <span>↗</span></a>
             </div>
@@ -47,39 +77,6 @@
                 <div class="home-category-loading"></div><div class="home-category-loading"></div>
                 <div class="home-category-loading"></div><div class="home-category-loading"></div>
             </div>
-        </section>
-
-        <section class="home-feature-section" aria-label="Featured products">
-            <div class="home-feature-heading">
-                <div>
-                    <span class="home-section-kicker">A CLOSER LOOK</span>
-                    <h2>Products worth comparing</h2>
-                    <p>Explore a rotating selection from the catalogue.</p>
-                </div>
-                <div class="home-feature-controls">
-                    <button type="button" id="homeFeaturePrev" aria-label="Previous featured product">‹</button>
-                    <button type="button" id="homeFeatureNext" aria-label="Next featured product">›</button>
-                </div>
-            </div>
-            <div class="home-feature-viewport" id="homeFeatureViewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured products">
-                <div class="home-feature-track" id="homeFeatureTrack" aria-live="polite">
-                    <div class="home-feature-loading">Loading featured products…</div>
-                </div>
-            </div>
-            <div class="home-feature-dots" id="homeFeatureDots" aria-label="Choose featured product"></div>
-        </section>
-
-        <section class="home-shelf-section home-shelf-mixed" aria-labelledby="homeMixedTitle">
-            <div class="home-section-heading">
-                <div>
-                    <span class="home-section-kicker">A MIX FROM THE CATALOGUE</span>
-                    <h2 id="homeMixedTitle">Explore products across categories</h2>
-                    <p>A changing selection from technology, home, fashion, groceries and more.</p>
-                </div>
-                <a href="pages/search.html" class="home-section-link">Browse all products <span>↗</span></a>
-            </div>
-            <p id="homeMixedStatus" class="home-shelf-status" role="status" aria-live="polite">Finding products…</p>
-            <div id="homeMixedGrid" class="home-product-rail" aria-live="polite"></div>
         </section>
 
         <section class="home-retailers-section" aria-labelledby="homeRetailersTitle">
@@ -118,11 +115,11 @@
 
     <script src="js/deployment-config.js?v=auth1"></script>
     <script src="js/api.js?v=auth1"></script>
-    <script src="js/i18n.js?v=marketplace5"></script>
+    <script src="js/i18n.js?v=marketplace7"></script>
     <script src="js/auth-ui.js?v=auth1"></script>
     <script src="js/category-dropdown.js?v=categories-premium1"></script>
     <script src="js/components.js?v=marketplace2"></script>
     <script src="js/app.js?v=marketplace3"></script>
-    <script src="js/home.js?v=marketplace6"></script>
+    <script src="js/home.js?v=marketplace7"></script>
 </body>
 </html>
