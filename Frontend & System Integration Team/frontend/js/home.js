@@ -1,28 +1,31 @@
 (() => {
-    const quickGrid = document.getElementById("homeQuickLinks");
     const categoryGrid = document.getElementById("homeCategoryTiles");
-    const lowGrid = document.getElementById("homeLowGrid");
-    const lowStatus = document.getElementById("homeLowStatus");
-    const multiGrid = document.getElementById("homeMultiGrid");
-    const multiStatus = document.getElementById("homeMultiStatus");
+    const featureTrack = document.getElementById("homeFeatureTrack");
+    const featureDots = document.getElementById("homeFeatureDots");
+    const featureViewport = document.getElementById("homeFeatureViewport");
+    const mixedGrid = document.getElementById("homeMixedGrid");
+    const mixedStatus = document.getElementById("homeMixedStatus");
+    const retailerViewport = document.getElementById("homeRetailerViewport");
     const retailerRail = document.getElementById("homeRetailerRail");
+    const retailerStatus = document.getElementById("homeRetailerStatus");
+    if (!categoryGrid || !featureTrack || !featureDots || !featureViewport ||
+        !mixedGrid || !mixedStatus || !retailerViewport || !retailerRail || !retailerStatus) return;
 
-    if (!quickGrid || !categoryGrid || !lowGrid || !lowStatus ||
-        !multiGrid || !multiStatus || !retailerRail) return;
-
-    const featured = [
-        { slug: "electronics", tone: "violet", icon: "▣", title: "Technology", subtitle: "Phones, computers and more" },
-        { slug: "home-living", tone: "mint", icon: "⌂", title: "Home & living", subtitle: "Appliances and everyday home" },
-        { slug: "fashion", tone: "coral", icon: "◇", title: "Fashion", subtitle: "Clothing, shoes and accessories" },
-        { slug: "groceries", tone: "amber", icon: "▤", title: "Groceries", subtitle: "Food and daily essentials" },
-        { slug: "personal-care", tone: "blue", icon: "✳", title: "Beauty & care", subtitle: "Personal care and cosmetics" },
-        { slug: "recreation", tone: "lilac", icon: "◎", title: "Sports & leisure", subtitle: "Books, sport and recreation" }
+    const categoryDefinitions = [
+        { slug:"electronics", icon:"▣", hint:"Phones, computers and more" },
+        { slug:"home-living", icon:"⌂", hint:"Appliances and everyday home" },
+        { slug:"fashion", icon:"◇", hint:"Clothing, shoes and accessories" },
+        { slug:"groceries", icon:"▤", hint:"Food and daily essentials" },
+        { slug:"personal-care", icon:"✳", hint:"Personal care and cosmetics" },
+        { slug:"recreation", icon:"◎", hint:"Books, sport and recreation" }
     ];
 
     let categories = [];
-    let lowProducts = [];
-    let multiProducts = [];
-    let retailers = [];
+    let featuredProducts = [];
+    let mixedProducts = [];
+    let activeFeature = 0;
+    let featureTimer = null;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
 
     function categoryUrl(category) {
         const url = new URL("pages/search.html", window.location.href);
@@ -31,87 +34,28 @@
         return url.href;
     }
 
-    function searchUrl(sort) {
-        const url = new URL("pages/search.html", window.location.href);
-        if (sort) url.searchParams.set("sort", sort);
-        return url.href;
-    }
-
-    function makeQuickLink({ title, subtitle, tone, icon, href }) {
-        const link = document.createElement("a");
-        link.className = "home-quick-card tone-" + tone;
-        link.href = href;
-        const symbol = document.createElement("span");
-        symbol.className = "home-quick-icon";
-        symbol.setAttribute("aria-hidden", "true");
-        symbol.textContent = icon;
-        const copy = document.createElement("span");
-        copy.className = "home-quick-copy";
-        const heading = document.createElement("strong");
-        heading.textContent = window.pmT?.(title) || title;
-        const note = document.createElement("small");
-        note.textContent = window.pmT?.(subtitle) || subtitle;
-        copy.append(heading, note);
-        const arrow = document.createElement("span");
-        arrow.className = "home-quick-arrow";
-        arrow.textContent = "↗";
-        link.append(symbol, copy, arrow);
-        return link;
-    }
-
-    function renderQuickLinks() {
-        quickGrid.replaceChildren();
-        const roots = new Map(categories
-            .filter(item => item && item.parent_category_id == null)
-            .map(item => [String(item.slug || ""), item]));
-
-        quickGrid.appendChild(makeQuickLink({
-            title: "Lowest prices",
-            subtitle: "Browse by recorded price",
-            tone: "green",
-            icon: "↓",
-            href: searchUrl("price_asc")
-        }));
-        quickGrid.appendChild(makeQuickLink({
-            title: "All products",
-            subtitle: "Explore the full catalogue",
-            tone: "sky",
-            icon: "▦",
-            href: "pages/search.html"
-        }));
-
-        featured.slice(0, 4).forEach(item => {
-            const category = roots.get(item.slug);
-            if (category) quickGrid.appendChild(makeQuickLink({ ...item, href: categoryUrl(category) }));
-        });
-    }
-
     function renderCategories() {
         categoryGrid.replaceChildren();
         const roots = new Map(categories
             .filter(item => item && item.parent_category_id == null)
             .map(item => [String(item.slug || ""), item]));
-
-        featured.forEach(item => {
-            const category = roots.get(item.slug);
+        categoryDefinitions.forEach(definition => {
+            const category = roots.get(definition.slug);
             if (!category) return;
             const link = document.createElement("a");
-            link.className = "home-category-tile tone-" + item.tone;
+            link.className = "home-category-tile";
             link.href = categoryUrl(category);
-
             const symbol = document.createElement("span");
             symbol.className = "home-category-symbol";
             symbol.setAttribute("aria-hidden", "true");
-            symbol.textContent = item.icon;
-
+            symbol.textContent = definition.icon;
             const copy = document.createElement("span");
             copy.className = "home-category-copy";
             const name = document.createElement("strong");
             name.textContent = window.pmCategoryName?.(category) || category.name;
-            const note = document.createElement("small");
-            note.textContent = window.pmT?.(item.subtitle) || item.subtitle;
-            copy.append(name, note);
-
+            const hint = document.createElement("small");
+            hint.textContent = window.pmT?.(definition.hint) || definition.hint;
+            copy.append(name, hint);
             const arrow = document.createElement("span");
             arrow.className = "home-category-arrow";
             arrow.textContent = "↗";
@@ -121,156 +65,276 @@
         });
     }
 
-    function renderProductGrid(grid, products) {
-        grid.replaceChildren();
-        products.forEach(product => grid.appendChild(createProductCard(product, "pages/product.html")));
+    function makeSafeImage(url, alt, className) {
+        if (!url) return null;
+        try {
+            const parsed = new URL(url, window.location.href);
+            if (!["http:", "https:"].includes(parsed.protocol)) return null;
+            const image = document.createElement("img");
+            image.className = className;
+            image.src = parsed.href;
+            image.alt = alt || "";
+            image.loading = "lazy";
+            image.decoding = "async";
+            return image;
+        } catch {
+            return null;
+        }
     }
 
-    function setStatus(element, message, hidden = false) {
-        element.textContent = message;
-        element.hidden = hidden;
+    function makeFeatureSlide(product) {
+        const slide = document.createElement("article");
+        slide.className = "home-feature-slide";
+
+        const copy = document.createElement("div");
+        copy.className = "home-feature-copy";
+        const label = document.createElement("span");
+        label.className = "home-feature-label";
+        const category = product.homeCategory || product.category;
+        label.textContent = window.pmCategoryName?.(category) || category?.name ||
+            window.pmT?.("From the catalogue") || "From the catalogue";
+
+        const title = document.createElement("h3");
+        title.textContent = product.name || "Product";
+        const priceLabel = document.createElement("small");
+        priceLabel.className = "home-feature-price-label";
+        priceLabel.textContent = window.pmT?.("Latest recorded price") || "Latest recorded price";
+        const price = document.createElement("strong");
+        price.className = "home-feature-price";
+        price.textContent = window.pmFormatPrice?.(product.lowest_price, product.currency) ||
+            String(product.lowest_price ?? "");
+
+        const actions = document.createElement("div");
+        actions.className = "home-feature-actions";
+        const productLink = document.createElement("a");
+        productLink.className = "home-feature-primary";
+        productLink.href = "pages/product.html?id=" + encodeURIComponent(product.product_id);
+        productLink.textContent = window.pmT?.("Compare offers") || "Compare offers";
+
+        const categoryLink = document.createElement("a");
+        categoryLink.className = "home-feature-secondary";
+        categoryLink.href = category?.category_id ? categoryUrl(category) : "pages/search.html";
+        categoryLink.textContent = window.pmT?.("Explore category") || "Explore category";
+        actions.append(productLink, categoryLink);
+        copy.append(label, title, priceLabel, price, actions);
+
+        const visual = document.createElement("div");
+        visual.className = "home-feature-visual";
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "home-feature-image-wrap";
+        const image = makeSafeImage(product.image_url, product.name, "home-feature-image");
+        if (image) {
+            image.addEventListener("error", () => {
+                image.remove();
+                imageWrap.classList.add("has-fallback");
+                imageWrap.textContent = "PM";
+            }, { once:true });
+            imageWrap.appendChild(image);
+        } else {
+            imageWrap.classList.add("has-fallback");
+            imageWrap.textContent = "PM";
+        }
+        const caption = document.createElement("span");
+        caption.textContent = window.pmT?.("Product from the catalogue") || "Product from the catalogue";
+        visual.append(imageWrap, caption);
+        slide.append(copy, visual);
+        return slide;
     }
 
-    function renderRetailers() {
+    function stopFeatureTimer() {
+        if (featureTimer) {
+            window.clearInterval(featureTimer);
+            featureTimer = null;
+        }
+    }
+
+    function setFeature(index) {
+        const slides = Array.from(featureTrack.children).filter(node => node.classList.contains("home-feature-slide"));
+        if (!slides.length) return;
+        activeFeature = (index + slides.length) % slides.length;
+        featureTrack.style.transform = "translateX(-" + (activeFeature * 100) + "%)";
+        featureDots.querySelectorAll("button").forEach((dot, dotIndex) => {
+            dot.classList.toggle("is-active", dotIndex === activeFeature);
+            dot.setAttribute("aria-current", dotIndex === activeFeature ? "true" : "false");
+        });
+    }
+
+    function startFeatureTimer() {
+        stopFeatureTimer();
+        if (reduceMotion || featureTrack.querySelectorAll(".home-feature-slide").length < 2) return;
+        featureTimer = window.setInterval(() => setFeature(activeFeature + 1), 6500);
+    }
+
+    function renderFeatureCarousel(products) {
+        stopFeatureTimer();
+        featureTrack.replaceChildren();
+        featureDots.replaceChildren();
+        if (!products.length) {
+            const empty = document.createElement("p");
+            empty.className = "home-feature-empty";
+            empty.textContent = window.pmT?.("Featured products are not available right now.") ||
+                "Featured products are not available right now.";
+            featureTrack.appendChild(empty);
+            return;
+        }
+        products.slice(0,6).forEach((product,index) => {
+            featureTrack.appendChild(makeFeatureSlide(product));
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "home-feature-dot";
+            dot.setAttribute("aria-label", (window.pmT?.("Show featured product") || "Show featured product") + " " + (index + 1));
+            dot.addEventListener("click", () => {
+                setFeature(index);
+                startFeatureTimer();
+            });
+            featureDots.appendChild(dot);
+        });
+        setFeature(0);
+        startFeatureTimer();
+    }
+
+    function renderMixedProducts() {
+        mixedGrid.replaceChildren();
+        mixedProducts.forEach(product => mixedGrid.appendChild(createProductCard(product, "pages/product.html")));
+    }
+
+    function updateRailButtons() {
+        const previous = document.getElementById("homeRetailerPrev");
+        const next = document.getElementById("homeRetailerNext");
+        previous.disabled = retailerViewport.scrollLeft <= 2;
+        next.disabled = retailerViewport.scrollLeft + retailerViewport.clientWidth >= retailerViewport.scrollWidth - 2;
+    }
+
+    function renderRetailers(items) {
         retailerRail.replaceChildren();
-        const visible = retailers.filter(item =>
-            item && (item.logo_url || item.logo || item.name || item.retailer_name)
-        ).slice(0, 12);
-
-        visible.forEach(retailer => {
+        const logoRetailers = items.filter(item => item && (item.logo_url || item.logo));
+        logoRetailers.forEach(retailer => {
             const name = String(retailer.name || retailer.retailer_name || "Retailer");
             const item = document.createElement("div");
             item.className = "home-retailer-item";
-            const logoUrl = retailer.logo_url || retailer.logo;
-            if (logoUrl) {
-                try {
-                    const safeUrl = new URL(logoUrl, window.location.href);
-                    if (!["http:", "https:"].includes(safeUrl.protocol)) throw new Error("Unsupported logo URL");
-                    const logo = document.createElement("img");
-                    logo.src = safeUrl.href;
-                    logo.alt = name;
-                    logo.loading = "lazy";
-                    logo.decoding = "async";
-                    logo.addEventListener("error", () => {
-                        logo.remove();
-                        item.textContent = name;
-                    }, { once: true });
-                    item.appendChild(logo);
-                } catch {
+            item.title = name;
+            const image = makeSafeImage(retailer.logo_url || retailer.logo, name + " logo", "home-retailer-logo");
+            if (image) {
+                image.addEventListener("error", () => {
+                    image.remove();
                     item.textContent = name;
-                }
+                }, { once:true });
+                item.appendChild(image);
             } else {
                 item.textContent = name;
             }
             retailerRail.appendChild(item);
         });
+
+        retailerStatus.hidden = logoRetailers.length > 0;
+        retailerStatus.textContent = logoRetailers.length
+            ? ""
+            : (window.pmT?.("Retailer logos are not available right now.") || "Retailer logos are not available right now.");
+        requestAnimationFrame(updateRailButtons);
     }
 
-    function updateCarouselButtons(trackId, previousId, nextId) {
-        const track = document.getElementById(trackId);
-        const previous = document.getElementById(previousId);
-        const next = document.getElementById(nextId);
-        if (!track || !previous || !next) return;
-        previous.disabled = track.scrollLeft <= 2;
-        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-    }
-
-    function renderShelves() {
-        renderProductGrid(lowGrid, lowProducts);
-        renderProductGrid(multiGrid, multiProducts);
-        updateCarouselButtons("homeLowGrid", "homeLowPrev", "homeLowNext");
-        updateCarouselButtons("homeMultiGrid", "homeMultiPrev", "homeMultiNext");
-    }
-
-    function connectCarousel(trackId, previousId, nextId) {
-        const track = document.getElementById(trackId);
-        const previous = document.getElementById(previousId);
-        const next = document.getElementById(nextId);
-        if (!track || !previous || !next) return;
-        const amount = () => Math.max(230, Math.round(track.clientWidth * 0.78));
-        previous.addEventListener("click", () => track.scrollBy({ left: -amount(), behavior: "smooth" }));
-        next.addEventListener("click", () => track.scrollBy({ left: amount(), behavior: "smooth" }));
-        track.addEventListener("scroll", () => updateCarouselButtons(trackId, previousId, nextId), { passive: true });
-        window.addEventListener("resize", () => updateCarouselButtons(trackId, previousId, nextId));
+    function connectRetailerRail() {
+        const previous = document.getElementById("homeRetailerPrev");
+        const next = document.getElementById("homeRetailerNext");
+        const amount = () => Math.max(240, Math.round(retailerViewport.clientWidth * 0.72));
+        previous.addEventListener("click", () => retailerViewport.scrollBy({ left:-amount(), behavior:"smooth" }));
+        next.addEventListener("click", () => retailerViewport.scrollBy({ left:amount(), behavior:"smooth" }));
+        retailerViewport.addEventListener("scroll", updateRailButtons, { passive:true });
+        retailerViewport.addEventListener("keydown", event => {
+            if (event.key === "ArrowRight") retailerViewport.scrollBy({ left:amount(), behavior:"smooth" });
+            if (event.key === "ArrowLeft") retailerViewport.scrollBy({ left:-amount(), behavior:"smooth" });
+        });
+        window.addEventListener("resize", updateRailButtons);
     }
 
     async function loadHome() {
-        setStatus(lowStatus, window.pmT?.("Loading products…") || "Loading products…");
-        setStatus(multiStatus, window.pmT?.("Finding products…") || "Finding products…");
+        mixedStatus.hidden = false;
+        mixedStatus.textContent = window.pmT?.("Finding products…") || "Finding products…";
+        retailerStatus.hidden = false;
+        retailerStatus.textContent = window.pmT?.("Loading retailer logos…") || "Loading retailer logos…";
 
-        const results = await Promise.allSettled([
+        const initial = await Promise.allSettled([
             PriceMatchAPI.categories(),
-            PriceMatchAPI.search({ limit: 24, offset: 0, sort: "price_asc" }),
-            PriceMatchAPI.search({ limit: 100, offset: 0, sort: "relevance" }),
             PriceMatchAPI.retailers(),
             PriceMatchAPI.favorites().catch(() => [])
         ]);
 
-        if (results[0].status === "fulfilled") {
-            categories = results[0].value;
-            renderQuickLinks();
-            renderCategories();
-        } else {
-            quickGrid.replaceChildren();
-            categoryGrid.replaceChildren();
-        }
+        categories = initial[0].status === "fulfilled" ? initial[0].value : [];
+        renderCategories();
 
-        if (results[1].status === "fulfilled") {
-            lowProducts = results[1].value.products
-                .filter(product => product.lowest_price !== null &&
+        const roots = new Map(categories
+            .filter(category => category && category.parent_category_id == null)
+            .map(category => [String(category.slug || ""), category]));
+        const selectedCategories = categoryDefinitions
+            .map(definition => roots.get(definition.slug))
+            .filter(Boolean);
+
+        const results = await Promise.allSettled(selectedCategories.map(category =>
+            PriceMatchAPI.search({
+                categoryId:category.category_id,
+                limit:12,
+                offset:0,
+                sort:"relevance"
+            })
+        ));
+
+        const seen = new Set();
+        mixedProducts = [];
+        featuredProducts = [];
+
+        results.forEach((result,index) => {
+            if (result.status !== "fulfilled") return;
+            const sourceCategory = selectedCategories[index];
+            const products = (result.value.products || []).filter(product => {
+                const validPrice = product.lowest_price !== null &&
                     product.lowest_price !== undefined &&
-                    Number.isFinite(Number(product.lowest_price)))
-                .slice(0, 12);
-            setStatus(lowStatus,
-                lowProducts.length ? "" : (window.pmT?.("No products are currently listed.") || "No products are currently listed."),
-                lowProducts.length > 0);
-        } else {
-            setStatus(lowStatus, window.pmT?.("The product catalogue is temporarily unavailable.") ||
-                "The product catalogue is temporarily unavailable.");
-        }
-
-        if (results[2].status === "fulfilled") {
-            const seen = new Set();
-            multiProducts = (results[2].value.products || []).filter(product => {
+                    Number.isFinite(Number(product.lowest_price));
                 const key = String(product.product_id);
-                if (seen.has(key) || Number(product.retailer_count) < 2) return false;
+                if (!validPrice || seen.has(key)) return false;
                 seen.add(key);
                 return true;
-            }).slice(0, 12);
-            setStatus(multiStatus,
-                multiProducts.length ? "" :
-                    (window.pmT?.("No products with multiple retailer offers were found in this selection.") ||
-                    "No products with multiple retailer offers were found in this selection."),
-                multiProducts.length > 0);
-        } else {
-            setStatus(multiStatus, window.pmT?.("The product catalogue is temporarily unavailable.") ||
-                "The product catalogue is temporarily unavailable.");
-        }
+            });
 
-        if (results[3].status === "fulfilled") {
-            retailers = results[3].value;
-            renderRetailers();
+            const mixedFromCategory = products.slice(0,2);
+            mixedProducts.push(...mixedFromCategory);
+
+            const visualProduct = products.find(product => product.image_url);
+            if (visualProduct) {
+                featuredProducts.push({
+                    ...visualProduct,
+                    homeCategory:sourceCategory
+                });
+            }
+        });
+
+        renderFeatureCarousel(featuredProducts);
+        renderMixedProducts();
+        mixedStatus.hidden = mixedProducts.length > 0;
+        mixedStatus.textContent = mixedProducts.length
+            ? ""
+            : (window.pmT?.("No products are currently available in this selection.") ||
+                "No products are currently available in this selection.");
+
+        if (initial[1].status === "fulfilled") {
+            renderRetailers(initial[1].value);
         } else {
             retailerRail.replaceChildren();
+            retailerStatus.hidden = false;
+            retailerStatus.textContent = window.pmT?.("Retailer logos could not be loaded.") ||
+                "Retailer logos could not be loaded.";
         }
 
-        window.pmFavoriteIds = results[4].status === "fulfilled"
-            ? new Set(results[4].value.map(product => String(product.product_id)))
+        window.pmFavoriteIds = initial[2].status === "fulfilled"
+            ? new Set(initial[2].value.map(product => String(product.product_id)))
             : new Set();
-
-        renderShelves();
-        requestAnimationFrame(() => {
-            updateCarouselButtons("homeLowGrid", "homeLowPrev", "homeLowNext");
-            updateCarouselButtons("homeMultiGrid", "homeMultiPrev", "homeMultiNext");
-        });
+        renderMixedProducts();
     }
 
     document.addEventListener("pm:language-change", () => {
-        renderQuickLinks();
         renderCategories();
-        renderShelves();
+        renderFeatureCarousel(featuredProducts);
+        renderMixedProducts();
     });
-
     document.addEventListener("pm:auth-change", async () => {
         try {
             const favorites = await PriceMatchAPI.favorites();
@@ -278,10 +342,28 @@
         } catch {
             window.pmFavoriteIds = new Set();
         }
-        renderShelves();
+        renderMixedProducts();
     });
 
-    connectCarousel("homeLowGrid", "homeLowPrev", "homeLowNext");
-    connectCarousel("homeMultiGrid", "homeMultiPrev", "homeMultiNext");
+    document.getElementById("homeFeaturePrev")?.addEventListener("click", () => {
+        setFeature(activeFeature - 1);
+        startFeatureTimer();
+    });
+    document.getElementById("homeFeatureNext")?.addEventListener("click", () => {
+        setFeature(activeFeature + 1);
+        startFeatureTimer();
+    });
+    featureViewport.addEventListener("mouseenter", stopFeatureTimer);
+    featureViewport.addEventListener("mouseleave", startFeatureTimer);
+    featureViewport.addEventListener("focusin", stopFeatureTimer);
+    featureViewport.addEventListener("focusout", event => {
+        if (!featureViewport.contains(event.relatedTarget)) startFeatureTimer();
+    });
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopFeatureTimer();
+        else startFeatureTimer();
+    });
+
+    connectRetailerRail();
     loadHome();
 })();
