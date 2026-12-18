@@ -207,7 +207,7 @@
         "Compare retailer offers": ["Mağaza tekliflerini karşılaştırın", "قارن عروض المتاجر"],
         "See recorded prices": ["Kaydedilen fiyatları görün", "اطلع على الأسعار المسجلة"],
         "Visit the store directly": ["Doğrudan mağazaya gidin", "انتقل إلى المتجر مباشرة"],
-        "THE FIYATO WAY": ["FIYATO YÖNTEMİ", "طريقة FIYATO"],
+        "THE PRICEMATCH WAY": ["PRICEMATCH YÖNTEMİ", "طريقة PRICEMATCH"],
         "One product.": ["Tek ürün.", "منتج واحد."],
         "More ways to compare.": ["Daha fazla karşılaştırma seçeneği.", "طرق أكثر للمقارنة."],
         "Search": ["Ara", "بحث"],
@@ -233,8 +233,7 @@
         "A better purchase starts with a better comparison.": ["İyi bir alışveriş, iyi bir karşılaştırmayla başlar.", "الشراء الأفضل يبدأ بمقارنة أفضل."],
         "See product details, retailer options and the latest price observations together. Then check the retailer for the current offer.": ["Ürün ayrıntılarını, mağaza seçeneklerini ve en son fiyat gözlemlerini bir arada görün. Ardından güncel teklif için mağazayı kontrol edin.", "اطلع على تفاصيل المنتج وخيارات المتاجر وأحدث الأسعار المسجلة معًا. ثم تحقق من المتجر لمعرفة العرض الحالي."],
         "Start comparing": ["Karşılaştırmaya başlayın", "ابدأ المقارنة"],
-        "COMPARE OFFERS": ["TEKLİFLERİ KARŞILAŞTIRIN", "قارن العروض"],
-        "PRODUCT · RETAILER · PRICE": ["ÜRÜN · MAĞAZA · FİYAT", "المنتج · المتجر · السعر"],
+
         "MORE CHOICE, SIDE BY SIDE": ["DAHA FAZLA SEÇENEK, YAN YANA", "خيارات أكثر جنبًا إلى جنب"],
         "Compare across retailers": ["Mağazaları karşılaştırın", "قارن بين المتاجر"],
         "Products with offers from more than one retailer.": ["Birden fazla mağazada teklifi bulunan ürünler.", "منتجات لها عروض لدى أكثر من متجر."],
