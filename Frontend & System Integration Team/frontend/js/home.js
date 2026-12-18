@@ -25,6 +25,7 @@
     let mixedProducts = [];
     let activeFeature = 0;
     let featureTimer = null;
+    let featureTouchStart = null;
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
 
     function categoryUrl(category) {
@@ -359,6 +360,21 @@
     featureViewport.addEventListener("focusout", event => {
         if (!featureViewport.contains(event.relatedTarget)) startFeatureTimer();
     });
+    featureViewport.addEventListener("keydown", event => {
+        if (event.key === "ArrowRight") { setFeature(activeFeature + 1); startFeatureTimer(); }
+        if (event.key === "ArrowLeft") { setFeature(activeFeature - 1); startFeatureTimer(); }
+    });
+    featureViewport.addEventListener("touchstart", event => {
+        featureTouchStart = event.changedTouches[0]?.clientX ?? null;
+        stopFeatureTimer();
+    }, { passive:true });
+    featureViewport.addEventListener("touchend", event => {
+        if (featureTouchStart === null) { startFeatureTimer(); return; }
+        const delta = featureTouchStart - (event.changedTouches[0]?.clientX ?? featureTouchStart);
+        if (Math.abs(delta) > 45) setFeature(activeFeature + (delta > 0 ? 1 : -1));
+        featureTouchStart = null;
+        startFeatureTimer();
+    }, { passive:true });
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) stopFeatureTimer();
         else startFeatureTimer();
