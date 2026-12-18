@@ -171,7 +171,7 @@
         "Remove favorite": ["Favorilerden kaldır", "إزالة من المفضلة"], "Add to favorites": ["Favorilere ekle", "أضف إلى المفضلة"], "Favorite could not be updated. Please try again.": ["Favori güncellenemedi. Lütfen tekrar deneyin.", "تعذر تحديث المفضلة. حاول مرة أخرى."],
         "Loading favorites…": ["Favoriler yükleniyor…", "جارٍ تحميل المفضلة…"], "Favorites could not be loaded.": ["Favoriler yüklenemedi.", "تعذر تحميل المفضلة."], "Back to shopping": ["Alışverişe Dön", "العودة للتسوق"],
         "Favorites are unavailable because the server still expects the legacy user_id parameter.": ["Sunucu hâlâ eski user_id parametresini beklediği için favoriler kullanılamıyor.", "المفضلة غير متاحة لأن الخادم لا يزال يتوقع معامل user_id القديم."],
-        "product": ["Ürün", "منتج"], " product": [" ürün", " منتج"], " products": [" ürün", " منتجات"], " from ": [" mağazadan ", " من "], " found · showing ": [" bulundu · gösterilen: ", " تم العثور عليها · المعروض: "], " products shown": [" ürün gösteriliyor", " منتج معروض"]
+        "product": ["Ürün", "منتج"], " product": [" ürün", " منتج"], " products": [" ürün", " منتجات"], " from ": [" mağazadan ", " من "], " found · showing ": [" bulundu · gösterilen: ", " تم العثور عليها · المعروض: "], " products shown": [" ürün gösteriliyor", " منتج معروض"],
         "PRICE COMPARISON ACROSS TÜRKİYE": ["TÜRKİYE'DE FİYAT KARŞILAŞTIRMASI", "مقارنة الأسعار في تركيا"],
         "Compare prices.": ["Fiyatları karşılaştırın.", "قارن الأسعار."],
         "Choose with confidence.": ["Güvenle seçim yapın.", "اختر بثقة."],
