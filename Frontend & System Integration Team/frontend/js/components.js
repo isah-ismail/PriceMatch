@@ -39,7 +39,7 @@ function populateProductImage(container, imageUrl, categoryName, altText) {
     renderImageFallback(container, categoryName);
 }
 
-function createProductCard(product) {
+function createProductCard(product, productPath = "product.html") {
     const card = document.createElement("article");
     card.className = "product-card";
 
@@ -149,7 +149,7 @@ function createProductCard(product) {
 
     const link = document.createElement("a");
     link.className = "compare-button";
-    link.href = "product.html?id=" + encodeURIComponent(product.product_id);
+    link.href = productPath + "?id=" + encodeURIComponent(product.product_id);
     const linkText = document.createElement("span");
     linkText.textContent = window.pmT?.("Compare sellers →") || "Compare sellers →";
     const linkArrow = document.createElement("span");
