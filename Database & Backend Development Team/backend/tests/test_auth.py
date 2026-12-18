@@ -228,3 +228,34 @@ def test_http_rejected(auth_client):
         "http://testserver" + BASE + "/login",
         json=ACCOUNT
     ).status_code == 403
+
+
+def test_registration_disabled(auth_client, monkeypatch):
+    client, engine = auth_client
+
+    monkeypatch.setenv(
+        "PRICEMATCH_REGISTRATION_ENABLED", "0"
+    )
+
+    assert client.post(
+        BASE + "/register", json=ACCOUNT
+    ).status_code == 503
+
+
+def test_database_error_is_generic(auth_client, monkeypatch):
+    from sqlalchemy.exc import SQLAlchemyError
+    from app.services import auth as svc
+
+    client, engine = auth_client
+
+    def unavailable(*args):
+        raise SQLAlchemyError("TEST_INTERNAL_DETAIL")
+
+    monkeypatch.setattr(svc, "login", unavailable)
+
+    response = client.post(
+        BASE + "/login", json=ACCOUNT
+    )
+
+    assert response.status_code == 503
+    assert "TEST_INTERNAL_DETAIL" not in response.text

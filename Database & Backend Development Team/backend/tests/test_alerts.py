@@ -1,3 +1,9 @@
+import pytest
+
+@pytest.fixture
+def client(authenticated_client):
+    return authenticated_client
+
 from datetime import date, timedelta
 
 from sqlalchemy import select
@@ -28,7 +34,7 @@ def test_alerts_flow(client, engine, ids, clean_user_tables):
 
     mine = client.get(f"{API}?user_id={user}").json()
     assert {a["alert_id"] for a in mine} == {none["alert_id"], high["alert_id"], low["alert_id"]}
-    assert client.get(f"{API}?user_id={ids['other_user']}").json() == []
+    assert client.get(f"{API}?user_id={ids['other_user']}", headers=client.other_user_headers).json() == []
 
     paused = client.patch(f"{API}/{high['alert_id']}?user_id={user}", json={"is_active": False}).json()
     assert paused["is_active"] is False and paused["triggered"] is False
@@ -38,7 +44,7 @@ def test_alerts_flow(client, engine, ids, clean_user_tables):
 
     assert client.delete(f"{API}/{high['alert_id']}?user_id={user}").status_code == 204
     assert client.delete(f"{API}/{high['alert_id']}?user_id={user}").status_code == 404
-    assert client.patch(f"{API}/{low['alert_id']}?user_id={ids['other_user']}", json={"is_active": False}).status_code == 404
+    assert client.patch(f"{API}/{low['alert_id']}?user_id={ids['other_user']}", json={"is_active": False}, headers=client.other_user_headers).status_code == 404
 
 
 def test_triggered_alert_writes_one_event_per_price_date(client, engine, ids, clean_user_tables):

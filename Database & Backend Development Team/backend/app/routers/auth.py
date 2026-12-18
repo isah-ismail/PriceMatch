@@ -7,6 +7,7 @@ from fastapi.security import (
     HTTPBearer, HTTPAuthorizationCredentials
 )
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import SQLAlchemyError
 
 from ..database import get_db
 from ..auth_limits import check_auth_rate
@@ -14,10 +15,25 @@ from ..auth_schemas import (
     RegisterIn, LoginIn, UserOut, TokenOut
 )
 from ..services import auth as svc
-from ..errors import ApiError
+from ..errors import ApiError, ServiceUnavailableError
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 bearer = HTTPBearer(auto_error=False)
+
+
+
+def call_auth(db, operation, *args):
+    try:
+        return operation(db, *args)
+    except SQLAlchemyError:
+        try:
+            db.rollback()
+        except SQLAlchemyError:
+            pass
+
+        raise ServiceUnavailableError(
+            "Authentication service temporarily unavailable"
+        ) from None
 
 
 def require_transport(request: Request):
@@ -49,7 +65,7 @@ def require_user(
     db: Session = Depends(get_db),
     _: None = Depends(require_transport)
 ):
-    return svc.current_user(db, token)
+    return call_auth(db, svc.current_user, token)
 
 
 @router.post("/register", status_code=202)
@@ -69,7 +85,7 @@ def register(
             code="service_unavailable"
         )
     check_auth_rate(request, "register", str(body.email))
-    return svc.register(db, body)
+    return call_auth(db, svc.register, body)
 
 
 @router.post("/login", response_model=TokenOut)
@@ -82,7 +98,7 @@ def login(
 ):
     response.headers["Cache-Control"] = "no-store"
     check_auth_rate(request, "login", str(body.email))
-    return svc.login(db, body)
+    return call_auth(db, svc.login, body)
 
 
 @router.get("/me", response_model=UserOut)
@@ -100,8 +116,19 @@ def logout(
     db: Session = Depends(get_db),
     _: None = Depends(require_transport)
 ):
-    svc.logout(db, token)
+    call_auth(db, svc.logout, token)
     return Response(
         status_code=204,
         headers={"Cache-Control": "no-store"}
     )
+
+
+def require_owner(actor: dict, requested_id):
+    if actor["id"] != requested_id:
+        raise ApiError(
+            "Access denied",
+            status_code=403,
+            code="forbidden"
+        )
+
+    return actor["id"]

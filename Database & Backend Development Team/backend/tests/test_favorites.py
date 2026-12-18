@@ -1,3 +1,9 @@
+import pytest
+
+@pytest.fixture
+def client(authenticated_client):
+    return authenticated_client
+
 API = "/api/v1/favorites"
 
 
@@ -18,12 +24,12 @@ def test_favorites_flow(client, ids, clean_user_tables):
     client.post(API, json={"user_id": user, "product_id": ids["p_bare"]})
     mine = client.get(f"{API}?user_id={user}").json()
     assert {f["product"]["product_id"] for f in mine} == {ids["p_bare"], ids["p_multi"]}
-    assert client.get(f"{API}?user_id={ids['other_user']}").json() == []
+    assert client.get(f"{API}?user_id={ids['other_user']}", headers=client.other_user_headers).json() == []
 
     assert client.delete(f"{API}/{ids['p_multi']}?user_id={user}").status_code == 204
     assert [f["product"]["product_id"] for f in client.get(f"{API}?user_id={user}").json()] == [ids["p_bare"]]
     assert client.delete(f"{API}/{ids['p_multi']}?user_id={user}").status_code == 404
-    assert client.delete(f"{API}/{ids['p_bare']}?user_id={ids['other_user']}").status_code == 404
+    assert client.delete(f"{API}/{ids['p_bare']}?user_id={ids['other_user']}", headers=client.other_user_headers).status_code == 404
 
 
 def test_favorite_of_superseded_product_is_stored_as_canonical(client, ids, clean_user_tables):

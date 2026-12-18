@@ -347,3 +347,76 @@ def clean_user_tables(engine):
         db.query(PriceAlert).delete()
         db.query(Favorite).delete()
         db.commit()
+
+
+@pytest.fixture
+def authenticated_client(engine, ids, monkeypatch):
+    from uuid import UUID
+    from app.auth_tables import auth_metadata, users, sessions
+    from app.security import generate_session_token
+    from app.services.auth import (
+        session_hash, utcnow, DUMMY_HASH
+    )
+
+    monkeypatch.setenv("PRICEMATCH_AUTH_ENABLED", "1")
+
+    bind = engine.execution_options(
+        schema_translate_map={"public": None}
+    )
+
+    auth_metadata.create_all(bind, checkfirst=False)
+
+    try:
+        tokens = {}
+
+        with Session(bind) as db:
+            for key in ["user", "other_user"]:
+                uid = UUID(ids[key])
+                token = "pm_" + generate_session_token()
+                now = utcnow()
+
+                db.execute(users.insert().values(
+                    id=uid,
+                    email=f"{key}@example.com",
+                    password_hash=DUMMY_HASH,
+                    email_opt_in=False,
+                    created_at=now,
+                    is_active=True
+                ))
+
+                db.execute(sessions.insert().values(
+                    id=uuid4(),
+                    user_id=uid,
+                    token_hash=session_hash(token),
+                    created_at=now,
+                    expires_at=now + timedelta(hours=24)
+                ))
+
+                tokens[key] = token
+
+            db.commit()
+
+        def override_db():
+            with Session(bind) as db:
+                yield db
+
+        app.dependency_overrides[get_db] = override_db
+
+        with TestClient(
+            app,
+            base_url="https://testserver",
+            headers={
+                "Authorization": "Bearer " + tokens["user"]
+            }
+        ) as c:
+
+            c.other_user_headers = {
+                "Authorization":
+                    "Bearer " + tokens["other_user"]
+            }
+
+            yield c
+
+    finally:
+        app.dependency_overrides.clear()
+        auth_metadata.drop_all(bind)
