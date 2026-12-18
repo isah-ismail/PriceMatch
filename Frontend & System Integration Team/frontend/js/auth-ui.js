@@ -236,7 +236,10 @@
     window.pmOpenAuth = openAuth;
     document.addEventListener("click", handleAccountAction);
     document.addEventListener("pm:auth-required", () => openAuth("login"));
-    document.addEventListener("pm:language-change", renderAccountMenu);
+    document.addEventListener("pm:language-change", () => {
+        if (modal && !modal.hidden) updateModalText();
+        renderAccountMenu();
+    });
     document.addEventListener("pm:auth-change", renderAccountMenu);
     document.addEventListener("DOMContentLoaded", () => {
         buildModal();
