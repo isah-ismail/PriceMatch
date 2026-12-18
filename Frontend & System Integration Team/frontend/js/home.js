@@ -4,6 +4,11 @@
     const lowStatus = document.getElementById("homeLowStatus");
     const multiGrid = document.getElementById("homeMultiGrid");
     const multiStatus = document.getElementById("homeMultiStatus");
+    const spotlight = document.getElementById("homeSpotlightProduct");
+    const spotlightImage = document.getElementById("homeSpotlightImage");
+    const spotlightName = document.getElementById("homeSpotlightName");
+    const spotlightPrice = document.getElementById("homeSpotlightPrice");
+    const spotlightLink = document.getElementById("homeSpotlightLink");
     if (!categoryGrid || !lowGrid || !lowStatus || !multiGrid || !multiStatus) return;
 
     const categoryPresentation = [
@@ -67,6 +72,40 @@
         products.forEach(product => grid.appendChild(createProductCard(product, "pages/product.html")));
     }
 
+    function renderSpotlight() {
+        if (!spotlight || !lowProducts.length) {
+            if (spotlight) spotlight.hidden = true;
+            return;
+        }
+        const product = lowProducts[0];
+        spotlight.hidden = false;
+        spotlightName.textContent = product.name || window.pmT?.("Product") || "Product";
+        spotlightPrice.textContent = window.pmFormatPrice?.(product.lowest_price, product.currency) ||
+            String(product.lowest_price ?? "");
+        spotlightLink.href = "pages/product.html?id=" + encodeURIComponent(product.product_id);
+        spotlightImage.replaceChildren();
+        if (product.image_url) {
+            try {
+                const imageUrl = new URL(product.image_url, window.location.href);
+                if (imageUrl.protocol === "http:" || imageUrl.protocol === "https:") {
+                    const image = document.createElement("img");
+                    image.src = imageUrl.toString();
+                    image.alt = product.name || "Product image";
+                    image.loading = "lazy";
+                    image.decoding = "async";
+                    image.addEventListener("error", () => {
+                        spotlightImage.textContent = "▣";
+                    }, { once: true });
+                    spotlightImage.appendChild(image);
+                    return;
+                }
+            } catch {
+                // Keep the category placeholder if the image URL is malformed.
+            }
+        }
+        spotlightImage.textContent = "▣";
+    }
+
     function setStatus(element, message, hidden = false) {
         element.textContent = message;
         element.hidden = hidden;
@@ -128,12 +167,14 @@
         }
         renderProductGrid(lowGrid, lowProducts);
         renderProductGrid(multiGrid, multiProducts);
+        renderSpotlight();
     }
 
     document.addEventListener("pm:language-change", () => {
         renderCategories();
         renderProductGrid(lowGrid, lowProducts);
         renderProductGrid(multiGrid, multiProducts);
+        renderSpotlight();
     });
 
     document.addEventListener("pm:auth-change", async () => {
@@ -145,6 +186,7 @@
         }
         renderProductGrid(lowGrid, lowProducts);
         renderProductGrid(multiGrid, multiProducts);
+        renderSpotlight();
     });
 
     loadHome();
