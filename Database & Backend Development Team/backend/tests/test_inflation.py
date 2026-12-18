@@ -12,7 +12,7 @@ def test_catalog_page_with_latest_prices(client, ids):
     items = {i["raw_product_id"]: i for i in body["items"]}
 
     milk = items[10000000001]
-    assert milk["retailer"] == {"retailer_id": "migros", "name": "Migros"}
+    assert milk["retailer"] == {"retailer_id": "migros", "name": "Migros", "logo_url": None}
     assert milk["brand"] == "Sütaş" and milk["pack"] == {"qty": 1, "unit": "L"}
     assert milk["category"] == {"category_id": ids["c_food"], "name": "Food", "slug": "food"}
     assert milk["classification_status"] == "coicop_mapped" and milk["integration_status"] == "raw_only"

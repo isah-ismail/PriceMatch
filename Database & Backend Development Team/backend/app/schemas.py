@@ -86,6 +86,7 @@ class BrandOut(BaseModel):
 
 
 class RetailerOut(BaseModel):
+    logo_url: str | None = None
     retailer_id: str = Field(description="Shared retailer id, e.g. `beymen`")
     name: str
     website_url: str | None = None
@@ -93,6 +94,7 @@ class RetailerOut(BaseModel):
 
 
 class RetailerRef(BaseModel):
+    logo_url: str | None = None
     retailer_id: str
     name: str
 

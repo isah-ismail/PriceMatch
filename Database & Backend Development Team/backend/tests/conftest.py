@@ -33,6 +33,7 @@ from app.views import (
     inflation_price_history,
     price_history,
     product_canonical_map,
+    retailer_branding,
 )
 
 FINANCIAL = [financial_latest_fees, financial_fee_history, financial_comparisons, inflation_catalog, inflation_price_history]
@@ -101,6 +102,7 @@ def engine():
     Base.metadata.create_all(eng)
     shared.create_all(eng)
     price_history.create(eng, checkfirst=True)
+    retailer_branding.create(eng, checkfirst=True)
     product_canonical_map.create(eng, checkfirst=True)
     for table in FINANCIAL:
         table.create(eng, checkfirst=True)
@@ -118,6 +120,7 @@ def engine():
     for table in FINANCIAL:
         table.drop(eng)
     product_canonical_map.drop(eng)
+    retailer_branding.drop(eng)
     price_history.drop(eng)
     shared.drop_all(eng)
     Base.metadata.drop_all(eng)

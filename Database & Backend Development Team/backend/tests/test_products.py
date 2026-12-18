@@ -245,7 +245,7 @@ def test_history_default_window_and_ordering(client, ids):
     by_offer = {s["offer_id"]: s for s in body["series"]}
     assert set(by_offer) == {ids["l_pozitif"], ids["l_beymen"], ids["l_samsung"]}
     pozitif = by_offer[ids["l_pozitif"]]
-    assert pozitif["retailer"] == {"retailer_id": "pozitifteknoloji", "name": "Pozitif Teknoloji"}
+    assert pozitif["retailer"] == {"retailer_id": "pozitifteknoloji", "name": "Pozitif Teknoloji", "logo_url": None}
     assert [p["price"] for p in pozitif["points"]] == ["129999.00", "127999.00", "125999.00"]  # 100-day-old point excluded
     assert pozitif["points"][-1]["recorded_at"] == TODAY.isoformat()
     assert [p["price"] for p in by_offer[ids["l_beymen"]]["points"]] == ["119999.00"]

@@ -21,6 +21,7 @@ from ..schemas import OfferSortOption, SortOption, StockStatus
 from ..views import canonical_products as cp
 from ..views import catalog_browse as cb
 from ..views import latest_prices as lp
+from ..views import retailer_branding as rb
 from ..views import price_history as ph
 from ..views import product_canonical_map as pcm
 
@@ -261,13 +262,20 @@ def get_product(db: Session, product_id: int):
 
 
 def product_offers(db: Session, product_id: int) -> list:
-    return db.execute(select(lp).where(lp.c.product_id == product_id).order_by(lp.c.listing_id)).all()
+    retailer = func.coalesce(lp.c.retailer_id, lp.c.source_id)
+    stmt = (
+        select(lp, rb.c.logo_url.label("logo_url"))
+        .select_from(lp.outerjoin(rb, rb.c.retailer_id == retailer))
+        .where(lp.c.product_id == product_id)
+        .order_by(lp.c.listing_id)
+    )
+    return db.execute(stmt).all()
 
 
 def _offer_dict(row, lowest_id: int | None) -> dict:
     return {
         "offer_id": row.listing_id,
-        "retailer": {"retailer_id": row.retailer_id or row.source_id, "name": row.retailer_name or row.source_id},
+        "retailer": {"retailer_id": row.retailer_id or row.source_id, "name": row.retailer_name or row.source_id, "logo_url": getattr(row, "logo_url", None)},
         "retailer_product_id": row.retailer_product_id,
         "listing_id": row.listing_key,
         "retailer_product_name": row.title,
@@ -350,7 +358,7 @@ def price_history(db: Session, offers: list, *, days: int = 30, retailer_id: str
     return [
         {
             "offer_id": o.listing_id,
-            "retailer": {"retailer_id": o.retailer_id or o.source_id, "name": o.retailer_name or o.source_id},
+            "retailer": {"retailer_id": o.retailer_id or o.source_id, "name": o.retailer_name or o.source_id, "logo_url": getattr(o, "logo_url", None)},
             "currency": o.currency,
             "points": by_listing[o.listing_id],
         }
@@ -401,4 +409,17 @@ def list_retailers(db: Session) -> list[dict]:
     rows = db.execute(
         select(retailer, name, func.max(lp.c.retailer_website), func.count(lp.c.listing_id)).group_by(retailer).order_by(name)
     ).all()
-    return [{"retailer_id": rid, "name": n, "website_url": site, "offer_count": int(c)} for rid, n, site, c in rows]
+    logos = dict(db.execute(
+        select(rb.c.retailer_id, rb.c.logo_url)
+    ).all())
+
+    return [
+        {
+            "retailer_id": rid,
+            "name": n,
+            "website_url": site,
+            "offer_count": int(c),
+            "logo_url": logos.get(rid),
+        }
+        for rid, n, site, c in rows
+    ]

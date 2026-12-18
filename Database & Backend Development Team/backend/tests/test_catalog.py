@@ -29,5 +29,5 @@ def test_retailers(client):
     assert retailers["Pozitif Teknoloji"]["offer_count"] == 4
     assert retailers["Samsung"]["offer_count"] == 2
     assert retailers["Beymen"] == {
-        "retailer_id": "beymen", "name": "Beymen", "website_url": "https://www.beymen.com", "offer_count": 1,
+        "retailer_id": "beymen", "name": "Beymen", "website_url": "https://www.beymen.com", "offer_count": 1, "logo_url": None,
     }

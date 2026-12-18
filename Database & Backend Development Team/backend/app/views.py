@@ -213,3 +213,11 @@ inflation_price_history = Table(
     Column("price_date", Date),
     Column("price", Numeric(12, 2)),
 )
+
+
+retailer_branding = Table(
+    "retailer_branding",
+    views,
+    Column("retailer_id", Text),
+    Column("logo_url", Text),
+)
