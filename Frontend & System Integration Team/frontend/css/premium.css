@@ -1895,3 +1895,192 @@ html.rtl .home-category-tile { direction:rtl; }
 
 /* Homepage search header: the input is the search affordance; no decorative magnifier. */
 .home-header-search .search-icon { display:none !important; }
+
+
+/* Visual cleanup requested: quieter product presentation, true menu SVGs and a single search surface. */
+
+/* Do not leave a half-hero introduction between the header and the shopping categories. */
+.home-welcome { display:none !important; }
+.home-category-section { padding-top:32px; }
+
+/* The category cards use the exact outlined SVG icon treatment from the category dropdown. */
+.home-category-tiles { grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+.home-category-tile {
+    min-height:98px;
+    background:#f7f5fb !important;
+    border:1px solid #e2dced !important;
+    box-shadow:none !important;
+}
+.home-category-tile:nth-child(2n) { background:#f7f5fb !important; }
+.home-category-tile:hover {
+    background:#f1edfb !important;
+    border-color:#c9bdf0 !important;
+    box-shadow:0 6px 16px rgba(43,32,91,.06) !important;
+}
+.home-category-symbol {
+    flex:0 0 42px;
+    width:42px;
+    height:42px;
+    border:1px solid rgba(118,101,246,.12);
+    border-radius:13px;
+    background:linear-gradient(145deg,#f3f1ff,#fbfaff) !important;
+    color:#7665f6 !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9) !important;
+    font-size:15px;
+}
+.home-category-symbol svg { display:block; width:21px; height:21px; }
+
+/* Featured product carousel: remove decorative rings and floating card-like product frames. */
+.home-feature-viewport {
+    border:1px solid #ded8ec;
+    border-radius:13px;
+    background:#f1eef7 !important;
+    box-shadow:none !important;
+}
+.home-feature-slide {
+    display:grid;
+    grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr);
+    align-items:center;
+    gap:28px;
+    min-height:300px;
+    padding:30px clamp(26px,4vw,58px);
+    background:#f1eef7 !important;
+    color:#211b3b !important;
+}
+.home-feature-slide::before,
+.home-feature-slide::after { display:none !important; content:none !important; }
+.home-feature-copy { display:flex; flex-direction:column; align-items:flex-start; min-width:0; max-width:650px; }
+.home-feature-label {
+    display:inline-block;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    color:#7055e8;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1.3px;
+}
+.home-feature-copy h3 {
+    margin:15px 0 13px;
+    color:#211b3b !important;
+    font-size:clamp(25px,3vw,37px);
+    font-weight:900;
+    line-height:1.13;
+    letter-spacing:-1px;
+}
+.home-feature-price-label { color:#777286 !important; font-size:12px; }
+.home-feature-price { color:#211b3b !important; font-size:clamp(22px,2.5vw,29px); }
+.home-feature-actions { gap:9px; margin-top:18px; }
+.home-feature-primary {
+    background:#7055e8 !important;
+    color:white !important;
+    border-radius:7px;
+    box-shadow:none !important;
+}
+.home-feature-primary:hover { background:#5c43d2 !important; }
+.home-feature-secondary {
+    border-color:#cfc8df !important;
+    background:transparent !important;
+    color:#51466f !important;
+}
+.home-feature-secondary:hover { background:#e7e2f2 !important; }
+.home-feature-visual {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:0;
+    width:100%;
+}
+.home-feature-image-wrap {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    max-width:390px;
+    height:245px;
+    padding:0;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+}
+.home-feature-image {
+    display:block;
+    width:100%;
+    height:100%;
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    background:transparent !important;
+    mix-blend-mode:multiply;
+}
+.home-feature-image-wrap.has-fallback {
+    color:#7055e8;
+    font-size:44px;
+    font-weight:900;
+}
+.home-feature-dots { margin-top:12px; }
+.home-feature-dot { background:#c8c2d6; }
+.home-feature-dot.is-active { background:#7055e8; }
+.home-feature-empty,.home-feature-loading { color:#777286; }
+
+/* Product overview: flat, restrained image area; no radial wash or orbit/ring artwork. */
+.comparison-visual {
+    background:#f5f3f8 !important;
+    border:1px solid #e7e3ed;
+    border-radius:14px !important;
+    box-shadow:none !important;
+}
+.comparison-visual::before,
+.comparison-visual::after { display:none !important; content:none !important; }
+.comparison-product-image {
+    background:transparent !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+}
+.comparison-product-image img {
+    background:transparent !important;
+    mix-blend-mode:multiply;
+}
+
+/* A single continuous header search control: the input itself has no separate white box. */
+.home-navbar .home-header-search {
+    background:#f6f4fa !important;
+    border:1px solid #d8d2e8 !important;
+    box-shadow:none !important;
+}
+.home-navbar .home-header-search input,
+.home-navbar .home-header-search input:focus {
+    background:transparent !important;
+    border:0 !important;
+    outline:none !important;
+    box-shadow:none !important;
+    border-radius:0 !important;
+}
+.home-navbar .home-header-search input:focus-visible {
+    outline:2px solid rgba(112,85,232,.18) !important;
+    outline-offset:2px;
+}
+
+/* Mobile layout for the simplified category grid and flatter product carousel. */
+@media(max-width:1120px) {
+    .home-category-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:760px) {
+    .home-feature-slide {
+        grid-template-columns:minmax(0,1fr) minmax(135px,.72fr);
+        gap:14px;
+        min-height:245px;
+        padding:22px 19px;
+    }
+    .home-feature-image-wrap { height:175px; }
+    .home-category-section { padding-top:24px; }
+}
+@media(max-width:480px) {
+    .home-category-tiles { grid-template-columns:1fr; }
+    .home-feature-slide { grid-template-columns:1fr; min-height:0; padding:21px 19px 18px; }
+    .home-feature-visual { min-height:125px; }
+    .home-feature-image-wrap { width:100%; height:145px; }
+}
