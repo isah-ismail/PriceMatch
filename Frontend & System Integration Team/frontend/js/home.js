@@ -12,12 +12,12 @@
         !mixedGrid || !mixedStatus || !retailerViewport || !retailerRail || !retailerStatus) return;
 
     const categoryDefinitions = [
-        { slug:"electronics", icon:"▣", hint:"Phones, computers and more" },
-        { slug:"home-living", icon:"⌂", hint:"Appliances and everyday home" },
-        { slug:"fashion", icon:"◇", hint:"Clothing, shoes and accessories" },
-        { slug:"groceries", icon:"▤", hint:"Food and daily essentials" },
-        { slug:"personal-care", icon:"✳", hint:"Personal care and cosmetics" },
-        { slug:"recreation", icon:"◎", hint:"Books, sport and recreation" }
+        { slug:"electronics", hint:"Phones, computers and more" },
+        { slug:"home-living", hint:"Appliances and everyday home" },
+        { slug:"fashion", hint:"Clothing, shoes and accessories" },
+        { slug:"groceries", hint:"Food and daily essentials" },
+        { slug:"personal-care", hint:"Personal care and cosmetics" },
+        { slug:"recreation", hint:"Books, sport and recreation" }
     ];
 
     let categories = [];
@@ -27,6 +27,38 @@
     let featureTimer = null;
     let featureTouchStart = null;
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+
+    // Keep homepage category icons identical to the category-menu SVGs.
+    const categoryIconMarkup = {
+        101: '<path d="M4 9h16l-1.2 11H5.2L4 9Z"/><path d="M3 9 7 4h10l4 5M9 13v3M15 13v3"/>',
+        100: '<path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3Z"/><path d="M12 13v7M8 21h8"/>',
+        99: '<path d="m8 4 4 2 4-2 5 4-3 4-2-1v10H8V11l-2 1-3-4 5-4Z"/><path d="m8 4 4 4 4-4"/>',
+        98: '<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>',
+        97: '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8H4v-5Z"/><path d="M4 12H2v5h20v-5h-2M6 17v3M18 17v3"/>',
+        96: '<path d="M20.5 8.5c0 5.2-8.5 11-8.5 11s-8.5-5.8-8.5-11A4.5 4.5 0 0 1 12 6.3a4.5 4.5 0 0 1 8.5 2.2Z"/><path d="M3 12h4l2-3 3 6 2-3h7"/>',
+        95: '<path d="M5 17h14l1.5-5.5a2 2 0 0 0-1.9-2.5H5.4a2 2 0 0 0-1.9 2.5L5 17Z"/><path d="M6 17v2M18 17v2M4 13h16M7 9l1-3h8l1 3"/><circle cx="7" cy="15" r=".8"/><circle cx="17" cy="15" r=".8"/>',
+        94: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/>',
+        93: '<path d="M8 4h8l-1 6a3 3 0 0 1-6 0L8 4Z"/><path d="M8 6H5a3 3 0 0 0 3 5M16 6h3a3 3 0 0 1-3 5M12 13v5M8 21h8M9 18h6"/>',
+        92: '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22V5.5ZM21 5.5A2.5 2.5 0 0 0 18.5 3H13v17h5.5A2.5 2.5 0 0 1 21 22V5.5Z"/>',
+        91: '<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c-2 2-3 4-3 7h3"/>',
+        90: '<path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>',
+        89: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 2.6-5 6-5 2 0 3.4.5 4.4 1.6M17 3v6M14 6h6M18 13v7M14.5 16.5h7"/>'
+    };
+
+    function makeCategoryIcon(categoryId) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("width", "22");
+        svg.setAttribute("height", "22");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.65");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = categoryIconMarkup[Number(categoryId)] || '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>';
+        return svg;
+    }
 
     function categoryUrl(category) {
         const url = new URL("pages/search.html", window.location.href);
@@ -47,9 +79,9 @@
             link.className = "home-category-tile";
             link.href = categoryUrl(category);
             const symbol = document.createElement("span");
-            symbol.className = "home-category-symbol";
+            symbol.className = "category-option-icon home-category-symbol";
             symbol.setAttribute("aria-hidden", "true");
-            symbol.textContent = definition.icon;
+            symbol.appendChild(makeCategoryIcon(category.category_id));
             const copy = document.createElement("span");
             copy.className = "home-category-copy";
             const name = document.createElement("strong");
@@ -135,9 +167,7 @@
             imageWrap.classList.add("has-fallback");
             imageWrap.textContent = "PM";
         }
-        const caption = document.createElement("span");
-        caption.textContent = window.pmT?.("Product from the catalogue") || "Product from the catalogue";
-        visual.append(imageWrap, caption);
+        visual.appendChild(imageWrap);
         slide.append(copy, visual);
         return slide;
     }
