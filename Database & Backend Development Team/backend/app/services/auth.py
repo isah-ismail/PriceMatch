@@ -101,6 +101,10 @@ def login(db, body):
     if not user or not valid or not user["is_active"]:
         raise invalid_credentials()
 
+    return issue_session(db, user)
+
+
+def issue_session(db, user):
     now = utcnow()
     expires = now + timedelta(hours=24)
     token = "pm_" + generate_session_token()

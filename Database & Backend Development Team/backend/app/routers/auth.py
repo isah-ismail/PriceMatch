@@ -132,3 +132,104 @@ def require_owner(actor: dict, requested_id):
         )
 
     return actor["id"]
+
+
+from .. import auth_limits as google_limits
+from ..services import google_auth as google_svc
+from ..google_auth_schemas import (
+    GoogleChallengeOut,
+    GoogleLoginIn
+)
+
+
+def require_google(
+    request: Request,
+    _: None = Depends(require_transport)
+):
+    if os.getenv("PRICEMATCH_GOOGLE_AUTH_ENABLED") != "1":
+        raise ServiceUnavailableError(
+            "Google authentication is not enabled"
+        )
+
+    client_id = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+
+    if not client_id.endswith(".apps.googleusercontent.com"):
+        raise ServiceUnavailableError(
+            "Google authentication is not configured"
+        )
+
+    allowed = {
+        origin.strip()
+        for origin in os.getenv(
+            "PRICEMATCH_GOOGLE_ORIGINS", ""
+        ).split(",")
+        if origin.strip()
+    }
+
+    origin = request.headers.get("Origin", "")
+
+    if not origin or origin not in allowed:
+        raise ApiError(
+            "Origin not allowed",
+            status_code=403,
+            code="forbidden"
+        )
+
+    return client_id, origin
+
+
+def check_google_rate(request, action):
+
+    ip = request.client.host if request.client else "unknown"
+
+    google_limits.auth_rate_limiter.check([
+        ((action, "ip", ip), 30),
+        ((action, "global"), 1000)
+    ])
+
+
+@router.post(
+    "/google/challenge",
+    response_model=GoogleChallengeOut
+)
+def google_challenge(
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_db),
+    config: tuple = Depends(require_google)
+):
+    response.headers["Cache-Control"] = "no-store"
+
+    check_google_rate(request, "google_challenge")
+
+    client_id, origin = config
+
+    return call_auth(
+        db,
+        google_svc.create_challenge,
+        client_id,
+        origin
+    )
+
+
+@router.post("/google", response_model=TokenOut)
+def google_login(
+    body: GoogleLoginIn,
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_db),
+    config: tuple = Depends(require_google)
+):
+    response.headers["Cache-Control"] = "no-store"
+
+    check_google_rate(request, "google_login")
+
+    client_id, origin = config
+
+    return call_auth(
+        db,
+        google_svc.login,
+        body,
+        client_id,
+        origin
+    )
