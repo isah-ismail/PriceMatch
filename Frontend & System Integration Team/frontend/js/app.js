@@ -31,7 +31,8 @@ window.pmFavoriteIds = new Set();
 function selectedSort() {
     if (sortSelect?.value === "low") return "price_asc";
     if (sortSelect?.value === "high") return "price_desc";
-    return "relevance";
+    const requestedSort = new URLSearchParams(window.location.search).get("sort");
+    return ["price_asc", "price_desc"].includes(requestedSort) ? requestedSort : "relevance";
 }
 
 function updateResultsCount() {
@@ -197,6 +198,11 @@ pageJumpForm?.addEventListener("submit", async event => {
 });
 window.addEventListener("popstate", () => loadProducts());
 
+if (sortSelect) {
+    const requestedSort = new URLSearchParams(window.location.search).get("sort");
+    if (requestedSort === "price_asc") sortSelect.value = "low";
+    else if (requestedSort === "price_desc") sortSelect.value = "high";
+}
 if (productGrid) loadProducts();
 
 document.addEventListener("pm:auth-change", async () => {
