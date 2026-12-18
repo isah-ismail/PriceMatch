@@ -88,7 +88,11 @@ function createProductCard(product) {
                 }
             }
         } catch (error) {
-            window.alert(window.pmT?.(error.message) || window.pmT?.("Favorite could not be updated. Please try again.") || "Favorite could not be updated. Please try again.");
+            if (error.code === "auth_required" || error.code === "auth_unavailable") {
+                document.dispatchEvent(new CustomEvent("pm:auth-required", { detail: { reason: error.code } }));
+            } else {
+                window.alert(window.pmT?.(error.message) || window.pmT?.("Favorite could not be updated. Please try again.") || "Favorite could not be updated. Please try again.");
+            }
         } finally {
             favorite.disabled = false;
         }
@@ -172,7 +176,30 @@ function createOfferCard(offer) {
     icon.className = "store-icon";
     icon.setAttribute("aria-hidden", "true");
     const retailerName = offer.retailer?.name || "Retailer";
-    icon.textContent = retailerName.trim().charAt(0).toLocaleUpperCase() || "•";
+    const retailerInitial = document.createElement("span");
+    retailerInitial.className = "retailer-logo-fallback";
+    retailerInitial.textContent = retailerName.trim().charAt(0).toLocaleUpperCase() || "•";
+    icon.appendChild(retailerInitial);
+
+    const logoUrl = offer.retailer?.logo_url;
+    if (logoUrl) {
+        try {
+            const safeLogoUrl = new URL(logoUrl, window.location.href);
+            if (safeLogoUrl.protocol === "https:" || safeLogoUrl.protocol === "http:") {
+                const logo = document.createElement("img");
+                logo.className = "retailer-logo-image";
+                logo.src = safeLogoUrl.toString();
+                logo.alt = retailerName + " logo";
+                logo.loading = "lazy";
+                logo.decoding = "async";
+                logo.addEventListener("load", () => { retailerInitial.hidden = true; }, { once: true });
+                logo.addEventListener("error", () => { logo.remove(); retailerInitial.hidden = false; }, { once: true });
+                icon.appendChild(logo);
+            }
+        } catch {
+            // Invalid logo URLs leave the retailer initial visible.
+        }
+    }
 
     const details = document.createElement("div");
     details.className = "offer-store-copy";
