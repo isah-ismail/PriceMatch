@@ -1625,3 +1625,11 @@ html.rtl .home-navbar .home-header-search { padding-left:6px; padding-right:16px
     .home-navbar .home-header-search input { font-size:11px; }
     .home-navbar .home-header-search button { min-height:36px; padding-inline:11px; font-size:9px; }
 }
+
+
+@media(max-width:620px) {
+    .home-navbar .category-menu { width:auto; min-width:0; flex:0 0 auto; }
+    .home-navbar .category-toggle { width:auto; }
+    .home-navbar .header-controls .account-menu { width:auto; flex:0 0 auto; }
+    .home-navbar .account-toggle { width:auto; }
+}
