@@ -174,6 +174,17 @@ window.addEventListener("popstate", () => loadProducts());
 
 if (productGrid) loadProducts();
 
+document.addEventListener("pm:auth-change", async () => {
+    if (!productGrid) return;
+    try {
+        const favorites = await PriceMatchAPI.favorites();
+        window.pmFavoriteIds = new Set(favorites.map(product => String(product.product_id)));
+    } catch {
+        window.pmFavoriteIds = new Set();
+    }
+    if (currentProducts.length) displayProducts();
+});
+
 document.addEventListener("pm:language-change", () => {
     if (productGrid && currentProducts.length) {
         const params = new URLSearchParams(window.location.search);
