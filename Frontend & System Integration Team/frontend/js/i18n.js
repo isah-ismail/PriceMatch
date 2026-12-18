@@ -241,7 +241,7 @@
         "Finding products…": ["Ürünler aranıyor…", "جارٍ البحث عن المنتجات…"],
         "No products with multiple retailer offers were found in this selection.": ["Bu seçimde birden fazla mağaza teklifi bulunan ürün bulunamadı.", "لم يتم العثور على منتجات بعروض من عدة متاجر ضمن هذه المجموعة."],
         "Some homepage sections could not be loaded.": ["Ana sayfanın bazı bölümleri yüklenemedi.", "تعذر تحميل بعض أقسام الصفحة الرئيسية."],
-        "Search products": ["Ürün ara", "ابحث عن المنتجات"],
+
     };
     const langs = { tr: 0, en: -1, ar: 1 };
     const supported = Object.keys(langs);
