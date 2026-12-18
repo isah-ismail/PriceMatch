@@ -153,8 +153,8 @@
         errorBox.hidden = true;
         const email = emailInput.value.trim();
         const password = passwordInput.value;
-        if (!email || !password) {
-            errorBox.textContent = t("Please enter your email address and password.");
+        if (!email || !emailInput.validity.valid || !password) {
+            errorBox.textContent = t("Please enter a valid email address and password.");
             errorBox.hidden = false;
             return;
         }
