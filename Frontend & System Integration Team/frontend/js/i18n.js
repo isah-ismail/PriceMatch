@@ -172,6 +172,33 @@
         "Loading favorites…": ["Favoriler yükleniyor…", "جارٍ تحميل المفضلة…"], "Favorites could not be loaded.": ["Favoriler yüklenemedi.", "تعذر تحميل المفضلة."], "Back to shopping": ["Alışverişe Dön", "العودة للتسوق"],
         "Favorites are unavailable because the server still expects the legacy user_id parameter.": ["Sunucu hâlâ eski user_id parametresini beklediği için favoriler kullanılamıyor.", "المفضلة غير متاحة لأن الخادم لا يزال يتوقع معامل user_id القديم."],
         "product": ["Ürün", "منتج"], " product": [" ürün", " منتج"], " products": [" ürün", " منتجات"], " from ": [" mağazadan ", " من "], " found · showing ": [" bulundu · gösterilen: ", " تم العثور عليها · المعروض: "], " products shown": [" ürün gösteriliyor", " منتج معروض"]
+        "PRICE COMPARISON ACROSS TÜRKİYE": ["TÜRKİYE'DE FİYAT KARŞILAŞTIRMASI", "مقارنة الأسعار في تركيا"],
+        "Compare prices.": ["Fiyatları karşılaştırın.", "قارن الأسعار."],
+        "Choose with confidence.": ["Güvenle seçim yapın.", "اختر بثقة."],
+        "Search products across different retailers in Türkiye and compare their latest recorded offers before you buy.": ["Türkiye'deki farklı mağazalarda ürün arayın ve satın almadan önce en son kaydedilen teklifleri karşılaştırın.", "ابحث عن المنتجات لدى متاجر مختلفة في تركيا وقارن أحدث العروض المسجلة قبل الشراء."],
+        "Retailer offers": ["Mağaza teklifleri", "عروض المتاجر"],
+        "Recorded prices": ["Kaydedilen fiyatlar", "الأسعار المسجلة"],
+        "Links to stores": ["Mağaza bağlantıları", "روابط المتاجر"],
+        "Prices are recorded observations. Check the retailer for the latest price.": ["Fiyatlar kaydedilmiş gözlemlerdir. En güncel fiyat için mağazayı kontrol edin.", "الأسعار هي بيانات مسجلة. تحقق من المتجر لمعرفة أحدث سعر."],
+        "PRODUCT CATALOGUE": ["ÜRÜN KATALOĞU", "كتالوج المنتجات"],
+        "Products in our catalogue.": ["Kataloğumuzdaki ürünler.", "المنتجات في كتالوجنا."],
+        "Browse a selection of products currently listed on PriceMatch.": ["PriceMatch'te şu anda listelenen ürünlerden bir seçkiye göz atın.", "تصفح مجموعة من المنتجات المدرجة حاليًا في PriceMatch."],
+        "See all products →": ["Tüm ürünleri görün →", "عرض جميع المنتجات ←"],
+        "No products are currently listed.": ["Şu anda listelenen ürün yok.", "لا توجد منتجات مدرجة حاليًا."],
+        "The product catalogue is temporarily unavailable.": ["Ürün kataloğuna şu anda ulaşılamıyor.", "كتالوج المنتجات غير متاح مؤقتًا."],
+        "HOW IT WORKS": ["NASIL ÇALIŞIR", "كيف يعمل"],
+        "A clearer way to compare.": ["Karşılaştırmanın daha kolay yolu.", "طريقة أوضح للمقارنة."],
+        "Three simple steps from your search to the retailer.": ["Aramanızdan mağazaya kadar üç kolay adım.", "ثلاث خطوات بسيطة من البحث إلى المتجر."],
+        "Search for a product": ["Bir ürün arayın", "ابحث عن منتج"],
+        "Find an item by name or browse the product categories.": ["Bir ürünü adına göre bulun veya ürün kategorilerine göz atın.", "اعثر على منتج باسمه أو تصفح فئات المنتجات."],
+        "Compare recorded offers": ["Kaydedilen teklifleri karşılaştırın", "قارن العروض المسجلة"],
+        "Review available retailer offers and their latest recorded prices.": ["Mevcut mağaza tekliflerini ve en son kaydedilen fiyatlarını inceleyin.", "راجع عروض المتاجر المتاحة وأحدث أسعارها المسجلة."],
+        "Open the retailer page": ["Mağaza sayfasını açın", "افتح صفحة المتجر"],
+        "Continue to the store to check the current price and product details.": ["Güncel fiyatı ve ürün ayrıntılarını kontrol etmek için mağazaya geçin.", "انتقل إلى المتجر للتحقق من السعر الحالي وتفاصيل المنتج."],
+        "Page number": ["Sayfa numarası", "رقم الصفحة"],
+        "Go to page": ["Sayfaya git", "انتقل إلى الصفحة"],
+        "Go": ["Git", "انتقل"],
+        "Enter a valid page number within the available range.": ["Lütfen mevcut aralıkta geçerli bir sayfa numarası girin.", "يرجى إدخال رقم صفحة صالح ضمن النطاق المتاح."]
     };
     const langs = { tr: 0, en: -1, ar: 1 };
     const supported = Object.keys(langs);
