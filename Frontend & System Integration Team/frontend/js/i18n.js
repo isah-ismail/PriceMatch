@@ -336,6 +336,13 @@
         "Save choices": ["Seçimleri kaydet","حفظ الاختيارات"],
         "Allow optional analytics": ["İsteğe bağlı analizlere izin ver","السماح بالتحليلات الاختيارية"],
         "Browse products from": ["Şu mağazanın ürünlerine göz at:","تصفح منتجات المتجر"],
+        "Cookie & browser storage choices": ["Çerez ve tarayıcı depolama tercihleri","خيارات ملفات تعريف الارتباط وتخزين المتصفح"],
+        "Essential browser storage": ["Gerekli tarayıcı depolaması","التخزين الأساسي في المتصفح"],
+        "PriceMatch uses essential browser storage for site preferences and a short-lived product cache. These functions help the site remember your choices and load catalogue pages more smoothly.": ["PriceMatch, site tercihleri ve kısa süreli ürün önbelleği için gerekli tarayıcı depolamasını kullanır. Bu işlevler seçimlerinizi hatırlamaya ve katalog sayfalarının daha akıcı yüklenmesine yardımcı olur.","يستخدم PriceMatch التخزين الأساسي في المتصفح لتفضيلات الموقع وذاكرة مؤقتة قصيرة الأجل للمنتجات. تساعد هذه الوظائف الموقع على تذكر اختياراتك وتحميل صفحات الكتالوج بسلاسة أكبر."],
+        "No third-party analytics or advertising scripts are currently loaded. If optional analytics are introduced later, they will only run when you allow them.": ["Şu anda üçüncü taraf analiz veya reklam komut dosyaları yüklenmemektedir. İleride isteğe bağlı analiz hizmetleri eklenirse yalnızca izin verdiğinizde çalışırlar.","لا يتم حاليًا تحميل أي نصوص برمجية للتحليلات أو الإعلانات من جهات خارجية. وإذا أُضيفت تحليلات اختيارية لاحقًا، فلن تعمل إلا عند السماح بها."],
+        "Change your choice": ["Tercihinizi değiştirin","غيّر اختيارك"],
+        "Use the Cookie settings button below to reopen your preferences at any time.": ["Tercihlerinizi istediğiniz zaman yeniden açmak için aşağıdaki Çerez ayarları düğmesini kullanın.","استخدم زر إعدادات ملفات تعريف الارتباط أدناه لإعادة فتح تفضيلاتك في أي وقت."],
+        "Back to PriceMatch": ["PriceMatch'e dön","العودة إلى PriceMatch"],
     };
     const langs = { tr: 0, en: -1, ar: 1 };
     const supported = Object.keys(langs);
