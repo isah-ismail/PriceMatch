@@ -6,7 +6,11 @@ const productContent = document.getElementById("productContent");
 const offerList = document.getElementById("offerList");
 const offerSort = document.getElementById("offerSort");
 const noOffersState = document.getElementById("noOffersState");
+const similarProductsSection = document.getElementById("similarProductsSection");
+const similarProductsGrid = document.getElementById("similarProductsGrid");
 let loadedProduct = null;
+let similarProducts = [];
+let similarProductsGeneration = 0;
 
 function getValidPrice(value) {
     if (value === null || value === undefined) return null;
@@ -72,6 +76,127 @@ function updateProductSummary(product) {
     if (offerTotal) offerTotal.textContent = String(offerCount);
 }
 
+
+function normalizeSimilarText(value) {
+    return String(value || "")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim();
+}
+
+function getSimilarFamilyToken(product) {
+    const brandTokens = new Set(normalizeSimilarText(product.brand?.name).split(/\s+/).filter(Boolean));
+    const ignored = new Set([
+        "gb", "tb", "mb", "ml", "cm", "mm", "kg", "inch", "inches", "black", "white",
+        "silver", "gray", "grey", "blue", "red", "green", "gold", "siyah", "beyaz",
+        "mavi", "kirmizi", "yesil", "altin", "pro", "max", "plus", "ultra", "mini"
+    ]);
+    const tokens = normalizeSimilarText((product.name || "") + " " + (product.model || "")).split(/\s+/);
+    return tokens.find(token =>
+        token.length >= 2 &&
+        !brandTokens.has(token) &&
+        !ignored.has(token) &&
+        !/^\d+$/.test(token) &&
+        !/\d/.test(token)
+    ) || "";
+}
+
+function renderSimilarProducts() {
+    if (!similarProductsSection || !similarProductsGrid) return;
+    const title = document.getElementById("similarProductsTitle");
+    const eyebrow = document.getElementById("similarProductsEyebrow");
+    const description = document.getElementById("similarProductsDescription");
+    if (eyebrow) eyebrow.textContent = window.pmT?.("DISCOVER SIMILAR PRODUCTS") || "DISCOVER SIMILAR PRODUCTS";
+    if (title) title.textContent = window.pmT?.("Similar products") || "Similar products";
+    if (description) description.textContent = window.pmT?.("Compare similar products from the same brand and category.") ||
+        "Compare similar products from the same brand and category.";
+
+    similarProductsGrid.replaceChildren();
+    similarProductsSection.hidden = similarProducts.length === 0;
+    similarProducts.forEach(product => {
+        const card = createProductCard(product, "product.html");
+        similarProductsGrid.appendChild(card);
+        window.pmAttachSavingsBadge?.(card.querySelector(".product-card-media"), product);
+    });
+}
+
+function isSimilarCategory(product, currentProduct) {
+    const currentId = currentProduct.category?.category_id ?? currentProduct.category?.id;
+    const currentParentId = currentProduct.category?.parent_category_id;
+    const candidateId = product.category?.category_id ?? product.category?.id;
+    const candidateParentId = product.category?.parent_category_id;
+
+    if (currentId !== null && currentId !== undefined && candidateId !== null && candidateId !== undefined) {
+        if (String(currentId) === String(candidateId)) return true;
+        if (currentParentId !== null && currentParentId !== undefined &&
+            candidateParentId !== null && candidateParentId !== undefined &&
+            String(currentParentId) === String(candidateParentId)) return true;
+        if (currentId !== null && currentId !== undefined &&
+            candidateParentId !== null && candidateParentId !== undefined &&
+            String(currentId) === String(candidateParentId)) return true;
+        if (currentParentId !== null && currentParentId !== undefined &&
+            String(currentParentId) === String(candidateId)) return true;
+        return false;
+    }
+
+    const currentName = normalizeSimilarText(currentProduct.category?.name);
+    const candidateName = normalizeSimilarText(product.category?.name);
+    return !currentName || !candidateName || currentName === candidateName;
+}
+
+function isSimilarBrand(product, currentProduct) {
+    const currentId = currentProduct.brand?.brand_id ?? currentProduct.brand?.id;
+    const candidateId = product.brand?.brand_id ?? product.brand?.id;
+    if (currentId !== null && currentId !== undefined && candidateId !== null && candidateId !== undefined) {
+        return String(currentId) === String(candidateId);
+    }
+
+    const currentName = normalizeSimilarText(currentProduct.brand?.name);
+    const candidateName = normalizeSimilarText(product.brand?.name);
+    return !currentName || !candidateName || currentName === candidateName;
+}
+
+async function loadSimilarProducts(product) {
+    const generation = ++similarProductsGeneration;
+    similarProducts = [];
+    renderSimilarProducts();
+
+    const brandName = product.brand?.name || "";
+    const familyToken = getSimilarFamilyToken(product);
+    const query = [brandName, familyToken].filter(Boolean).join(" ").trim();
+    if (!query) return;
+
+    try {
+        const result = await PriceMatchAPI.search({
+            query,
+            categoryId: product.category?.parent_category_id ?? product.category?.category_id ?? product.category?.id ?? "",
+            limit: 100,
+            offset: 0,
+            sort: "relevance"
+        });
+        if (generation !== similarProductsGeneration) return;
+
+        const currentId = String(product.product_id);
+        const familyTokens = new Set(normalizeSimilarText(familyToken).split(/\s+/).filter(Boolean));
+        const seen = new Set([currentId]);
+        similarProducts = (result.products || []).filter(candidate => {
+            const id = String(candidate.product_id);
+            if (!candidate.product_id || seen.has(id) || !isSimilarCategory(candidate, product) || !isSimilarBrand(candidate, product)) return false;
+            const candidateText = normalizeSimilarText((candidate.name || "") + " " + (candidate.model || ""));
+            if (familyTokens.size && !Array.from(familyTokens).some(token => candidateText.split(/\s+/).includes(token))) return false;
+            seen.add(id);
+            return true;
+        }).slice(0, 6);
+
+        renderSimilarProducts();
+    } catch {
+        if (generation === similarProductsGeneration) {
+            similarProducts = [];
+            renderSimilarProducts();
+        }
+    }
+}
+
 function renderProduct(product) {
     const productImage = document.getElementById("productImage");
     populateProductImage(productImage, product.image_url, product.category?.name, product.name);
@@ -100,6 +225,7 @@ function renderProduct(product) {
 
     updateProductSummary(product);
     displayOffers(product);
+    renderSimilarProducts();
 
     let favoriteButton = document.getElementById("productFavorite");
     if (!favoriteButton) {
@@ -153,6 +279,8 @@ async function loadProduct() {
     loadingState.hidden = false;
     productContent.hidden = true;
     errorState.hidden = true;
+    similarProducts = [];
+    renderSimilarProducts();
 
     const productId = new URLSearchParams(window.location.search).get("id");
     if (!productId) {
@@ -171,6 +299,7 @@ async function loadProduct() {
         product.offer_count = offers.length;
         loadedProduct = product;
         renderProduct(product);
+        loadSimilarProducts(product);
     } catch (error) {
         showError(window.pmT?.("We couldn't load this product.") || error.message);
     }

@@ -75,10 +75,54 @@
     const focusableOptions = () => Array.from(panel.querySelectorAll("a.category-option, button.category-expand"))
         .filter(element => !element.closest("[hidden]"));
 
+    function clearMobilePanelPosition() {
+        ["position", "top", "left", "right", "width"].forEach(property => panel.style.removeProperty(property));
+        panel.style.maxHeight = "70vh";
+    }
+
+    function positionMobilePanel() {
+        if (!window.matchMedia("(max-width: 620px)").matches) {
+            clearMobilePanelPosition();
+            return;
+        }
+
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = window.innerHeight;
+        const margin = 12;
+        const width = Math.min(370, Math.max(0, viewportWidth - margin * 2));
+        const triggerRect = toggle.getBoundingClientRect();
+        let top = Math.max(8, Math.min(triggerRect.bottom + 8, viewportHeight - 180));
+        let bottomLimit = viewportHeight - margin;
+
+        // Keep the open menu clear of the fixed cookie banner when it is visible.
+        const cookieBanner = document.querySelector(".cookie-consent-banner");
+        if (cookieBanner) {
+            const bannerRect = cookieBanner.getBoundingClientRect();
+            const bannerStyle = window.getComputedStyle(cookieBanner);
+            if (bannerStyle.display !== "none" && bannerStyle.visibility !== "hidden" && bannerRect.height > 0) {
+                bottomLimit = Math.min(bottomLimit, bannerRect.top - margin);
+            }
+        }
+
+        const maxHeight = Math.max(160, Math.min(620, viewportHeight * 0.7, bottomLimit - top));
+        if (top + maxHeight > bottomLimit) top = Math.max(8, bottomLimit - maxHeight);
+        const maxLeft = Math.max(margin, viewportWidth - width - margin);
+        const left = Math.max(margin, Math.min(triggerRect.left, maxLeft));
+
+        panel.style.position = "fixed";
+        panel.style.top = top + "px";
+        panel.style.left = left + "px";
+        panel.style.right = "auto";
+        panel.style.width = width + "px";
+        panel.style.maxHeight = maxHeight + "px";
+    }
+
     function setOpen(open, focusTarget) {
         toggle.setAttribute("aria-expanded", String(open));
         panel.hidden = !open;
         backdrop.hidden = !open;
+        if (open) positionMobilePanel();
+        else clearMobilePanelPosition();
         if (open && focusTarget === "first") focusableOptions()[0]?.focus();
         else if (open && focusTarget === "last") focusableOptions().at(-1)?.focus();
         else if (!open && focusTarget === "toggle") toggle.focus();
@@ -236,6 +280,10 @@
         panel.setAttribute("aria-label", window.pmT?.("Product categories") || "Product categories");
         backdrop.setAttribute("aria-label", window.pmT?.("Close category menu") || "Close category menu");
         if (activeCategories.length) render(activeCategories, activeFallback);
+    });
+
+    window.addEventListener("resize", () => {
+        if (isOpen()) positionMobilePanel();
     });
 
     toggle.addEventListener("click", () => setOpen(!isOpen()));
