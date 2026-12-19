@@ -2847,7 +2847,7 @@ html.rtl .home-category-tile { direction:rtl; }
 /* Final header alignment: one clean desktop row; deliberate stacking on narrow screens. */
 .home-navbar {
     display:grid !important;
-    grid-template-columns:max-content minmax(220px,760px) max-content !important;
+    grid-template-columns:max-content minmax(0,1fr) max-content !important;
     grid-template-areas:"brand search controls";
     align-items:center;
     justify-content:space-between;
