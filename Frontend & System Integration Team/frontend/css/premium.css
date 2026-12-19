@@ -2655,3 +2655,7 @@ html.rtl .home-category-tile { direction:rtl; }
 .home-winter-tree circle {
     filter:drop-shadow(0 0 3px rgba(255,218,128,.8));
 }
+
+
+/* Hide the seasonal campaign entirely when there are no matching catalogue products. */
+.home-winter-section[hidden] { display:none !important; }
