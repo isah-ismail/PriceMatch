@@ -3546,3 +3546,84 @@ html.rtl .home-navbar .language-switcher {
         column-gap:12px;
     }
 }
+
+
+/* Winter collection carousel: three cards visible, soft slide, touch-friendly controls. */
+.home-winter-carousel {
+    display:grid;
+    grid-template-columns:34px minmax(0,1fr) 34px;
+    align-items:center;
+    gap:12px;
+    padding-top:17px;
+}
+.home-winter-viewport {
+    min-width:0;
+    overflow:hidden;
+    touch-action:pan-y;
+    outline:none;
+}
+.home-winter-viewport:focus-visible {
+    outline:2px solid rgba(244,217,143,.72);
+    outline-offset:4px;
+    border-radius:10px;
+}
+.home-winter-grid {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    gap:14px;
+    padding:0 !important;
+    width:100%;
+    direction:ltr;
+    transition:transform .56s cubic-bezier(.2,.72,.25,1);
+    will-change:transform;
+}
+.home-winter-grid .product-card {
+    flex:0 0 calc((100% - 28px)/3);
+    min-width:0;
+    direction:inherit;
+}
+.home-winter-nav {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:42px;
+    border:1px solid rgba(239,222,177,.45);
+    border-radius:8px;
+    background:rgba(255,255,255,.08);
+    color:#f6e8bd;
+    font-size:25px;
+    line-height:1;
+    cursor:pointer;
+    transition:background .18s,opacity .18s,transform .18s;
+}
+.home-winter-nav:hover:not(:disabled) {
+    background:rgba(255,255,255,.17);
+    transform:translateY(-1px);
+}
+.home-winter-nav:disabled { opacity:.28; cursor:default; }
+.home-winter-nav[hidden] { display:none !important; }
+.home-winter-section .compare-button {
+    background:#b32636 !important;
+    color:#fff !important;
+}
+.home-winter-section .compare-button:hover {
+    background:#941c2a !important;
+}
+@media(max-width:900px) {
+    .home-winter-grid { gap:10px; }
+    .home-winter-grid .product-card { flex-basis:calc((100% - 10px)/2); }
+}
+@media(max-width:480px) {
+    .home-winter-carousel {
+        grid-template-columns:27px minmax(0,1fr) 27px;
+        gap:7px;
+        padding-top:12px;
+    }
+    .home-winter-grid { gap:0; }
+    .home-winter-grid .product-card { flex-basis:100%; }
+    .home-winter-nav { width:27px; height:36px; font-size:21px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .home-winter-grid { transition:none; }
+}
