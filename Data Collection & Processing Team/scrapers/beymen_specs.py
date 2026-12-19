@@ -8,8 +8,8 @@ the specs out of them with name_parser. For phones, computers and TVs the
 names carry storage, RAM, screen size, colour and the manufacturer part
 number ("iPhone 17 Pro 1TB Kozmik Turuncu Akıllı Cep Telefonu MG8Q4TU/A").
 
-The link is built from the id: beymen.com/tr/p_x_<UrunID> redirects to the
-product page. There is no image in the daily data.
+Daily files can include product_url and image_url. An older file uses the
+ID-based redirect. Retain saved media when a subsequent export lacks it.
 
 Join key: retailer_product_id == `UrunID` in the daily CSV.
 Every daily file is read, oldest first, so products that have left the site
@@ -25,9 +25,12 @@ import logging
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
+import clean
 import common
 import name_parser
+from product_images import image_url
 
 PRODUCT_URL = "https://www.beymen.com/tr/p_x_{}"
 DAILY_RE = re.compile(r"^beymen_(\d{4}-\d{2}-\d{2})\.csv$")  # not beymen_tech_ / beymen_enflasyon_
@@ -45,6 +48,12 @@ def daily_files(datas):
 def to_spec(row, date):
     name = " ".join(row["product_name"].split())
     item = row["sub_category_number"]
+    pid = row["UrunID"].strip()
+    link = (row.get("product_url") or "").strip()
+    valid_link = link.startswith("https://www.beymen.com/tr/p_") and urlsplit(link).path.endswith("_" + pid)
+    photo = row.get("image_url") if not link or valid_link else ""
+    if not valid_link:
+        link = PRODUCT_URL.format(pid)
     specs = name_parser.parse_name(name, device=item != common.TUIK08_ACCESSORIES)
     return {
         **specs,
@@ -59,8 +68,8 @@ def to_spec(row, date):
         "connectivity": "",
         "condition": "display" if "teşhir" in name.lower() else "new",
         "is_bundle": False,
-        "url": PRODUCT_URL.format(row["UrunID"]),
-        "image_url": "",
+        "url": link,
+        "image_url": image_url(photo, link),
         "attributes": {"source": "name", "tuik_item": item},
         "first_seen": date,
         "last_seen": date,
@@ -80,6 +89,8 @@ def main():
         log.error("no beymen_YYYY-MM-DD.csv in %s; set --datas or INFLATION_DATAS", folder)
         sys.exit(1)
 
+    saved = {clean.base_product_id(pid): r for pid, r in
+             common.load_specs(common.specs_path("Beymen")).items()}
     products = {}  # UrunID -> spec row, with the first and last file date
     for date, path in files:
         with open(path, newline="", encoding="utf-8-sig") as f:
@@ -90,6 +101,12 @@ def main():
                 old = products.get(row["UrunID"])
                 if old:
                     spec["first_seen"] = old["first_seen"]
+                previous = old or saved.get(row["UrunID"])
+                if previous:
+                    if not spec["image_url"]:
+                        spec["image_url"] = previous.get("image_url", "")
+                    if not row.get("product_url") and previous.get("url"):
+                        spec["url"] = previous["url"]
                 products[row["UrunID"]] = spec
     log.info("%d daily files (%s .. %s), %d products", len(files), files[0][0], files[-1][0], len(products))
 

@@ -53,7 +53,7 @@ the matching clean spec and leaves it blank when the spec has no image. Each run
 rebuilds only the latest daily file for each store. Across cosmetics, construction, home goods,
 hobby and health, an image can be matched even when the barcode is blank or ambiguous.
 See [image collection](scrapers/README.md#product-images-store_imagespy),
-[image coverage](image_coverage.csv) (78.8% of priced listings across the 5 daily-file categories),
+[image coverage](image_coverage.csv) (priced listings across the five daily-file categories),
 and [barcode coverage](barcode_coverage.csv) for current totals.
 
 For the 1-month price-change chart, each category also includes a compact gzipped history file

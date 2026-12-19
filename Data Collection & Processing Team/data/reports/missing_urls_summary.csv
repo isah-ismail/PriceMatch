@@ -1,8 +1,8 @@
 ﻿group,shop,listings,with_url,missing_url,missing_url_pct,with_barcode,missing_barcode
-construction,bauhaus,33147,0,33147,100.0,0,33147
-construction,koctas,12176,0,12176,100.0,0,12176
+construction,koctas,12176,4253,7923,65.1,0,12176
 construction,sanatyapi,7483,1699,5784,77.3,627,6856
 construction,nalburtek,6769,2175,4594,67.9,0,6769
+construction,bauhaus,33147,29539,3608,10.9,0,33147
 construction,nalburcuk,19388,16936,2452,12.6,13717,5671
 construction,ereyon,3594,1873,1721,47.9,2,3592
 construction,nalburadam,2843,1843,1000,35.2,1764,1079
@@ -14,9 +14,9 @@ construction,hancivata,1151,1068,83,7.2,0,1151
 construction,loyamakina,1679,1646,33,2.0,316,1363
 construction,filtasyapi,305,289,16,5.2,12,293
 construction,yapimaks,10763,10751,12,0.1,7218,3545
-cosmetics,watsons,12039,0,12039,100.0,0,12039
-cosmetics,beymenbeauty,29167,19550,9617,33.0,3817,25350
+cosmetics,beymenbeauty,29167,19559,9608,32.9,3817,25350
 cosmetics,gratis,16737,10173,6564,39.2,8769,7968
+cosmetics,watsons,12039,8106,3933,32.7,0,12039
 cosmetics,dermomarket,16537,12736,3801,23.0,10579,5958
 cosmetics,rossmann,12004,8713,3291,27.4,0,12004
 cosmetics,goldenrose,4506,1893,2613,58.0,1785,2721
@@ -56,7 +56,7 @@ hobby,decathlon,3565,3469,96,2.7,0,3565
 hobby,zuhalmuzik,4740,4686,54,1.1,1787,2953
 hobby,avansas,529,501,28,5.3,0,529
 hobby,korayspor,8,8,0,0.0,0,8
-homegoods,vivense,57030,25201,31829,55.8,0,57030
+homegoods,vivense,57030,33441,23589,41.4,0,57030
 homegoods,englishhome,11775,5132,6643,56.4,5052,6723
 homegoods,ikea,10526,6032,4494,42.7,0,10526
 homegoods,madamecoco,7774,3320,4454,57.3,3208,4566

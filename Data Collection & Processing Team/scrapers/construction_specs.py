@@ -4,9 +4,9 @@ only (no requests), the same way as the cosmetics stores (see cosmetics_specs.py
 
 Stores: Bauhaus, Koçtaş, Nalburcuk, Afeks, Yapimaks, Nalburtek, Nalburadam, SanatYapi, LoyaMakina,
 TasciYapi, Ereyon, HanCivata, Yapiyoz, FiltasYapi and Hausmart, read from
-<INFLATION_DATAS>/05_Furnishings/ConstructionSuppliesMarkets/<Store>/. Their daily files have only
-the name, price and TÜİK codes, so a product's id is its name as a slug and a price joins
-through the name. The brand is read from the start of the name, learned from these stores' names.
+<INFLATION_DATAS>/05_Furnishings/ConstructionSuppliesMarkets/<Store>/. Daily files start
+with the name, price and TÜİK codes. Bauhaus also exports sku, product_url and image_url.
+PriceMatch uses a slug for its ID and joins on the name. The brand is read from the start of the name, learned from these stores' names.
 Yapimaks (2026-12-04.csv), Ereyon (2026-12-04_Ereyonprices.csv) and FiltasYapi
 (FiltaşYapı_2026-12-04.csv) name their files differently; their copy in raw/ is named
 <store>_<date>.csv like the others.

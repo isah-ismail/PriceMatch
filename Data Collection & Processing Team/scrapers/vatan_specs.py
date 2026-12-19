@@ -16,6 +16,7 @@ are skipped. Every usable file is read, oldest first, so products that have left
 the site are kept and a product's latest name wins; first_seen / last_seen are
 the dates of the first and last daily file that listed it.
 
+Product images come from the daily card or the cached product gallery.
 Barcode: the daily files have none, but every product page has a hidden
 `<input class="flixinpage" ean="194253939665" brand="APPLE">`. Each page is opened once
 (one a second) and its ean kept in data/tech/clean/vatan_pages.json, so later runs only
@@ -43,8 +44,12 @@ import time
 from pathlib import Path
 from urllib.parse import urlparse
 
+from bs4 import BeautifulSoup
+
+import clean
 import common
 import name_parser
+from product_images import image_url
 
 DAILY_RE = re.compile(r"^vatan_computer_(\d{4}-\d{2}-\d{2})\.csv$")
 OUTLET_RE = re.compile(r"\s+outlet\s+\d+\s*$", re.IGNORECASE)  # "MG2P4TU/A outlet 49257" (2026-11-01 file)
@@ -117,18 +122,55 @@ def to_spec(row, date):
         "condition": "new",
         "is_bundle": False,
         "url": row["product_url"],
-        "image_url": "",
+        "image_url": vatan_image(row.get("image_url"), row["product_url"]),
         "attributes": attributes,
         "first_seen": date,
         "last_seen": date,
     }
 
 
-def parse_page(text, date):
-    """{'fetched', 'ean'}; ean is '' when the page has no flixinpage tag or an empty one."""
+def vatan_image(value, url):
+    photo = image_url(value, url)
+    parts = urlparse(photo)
+    if parts.netloc == "cdn.vatanbilgisayar.com" and parts.path.lower().startswith("/upload/product/"):
+        return photo
+    return ""
+
+
+def parse_page(text, date, url=""):
+    """Read the EAN and the main gallery, excluding redirects and recommendation cards."""
     tag = FLIX_RE.search(text)
     ean = EAN_ATTR_RE.search(tag.group(0)) if tag else None
-    return {"fetched": date, "ean": ean.group(1).strip() if ean else ""}
+    page = {"fetched": date, "ean": ean.group(1).strip() if ean else "", "image_url": ""}
+    soup = BeautifulSoup(text, "lxml")
+    canonical = soup.select_one('link[rel="canonical"][href]')
+    if url and canonical and product_id(canonical["href"]) != product_id(url):
+        return {"fetched": date, "ean": "", "image_url": "", "missing": True}
+    for element in soup.select('a[data-fancybox="images"][href], img.wrapper-main-slider__image'):
+        for key in ("href", "data-src", "data-srcset", "src"):
+            value = (element.get(key) or "").split(",", 1)[0].strip()
+            if key == "data-srcset" and value:
+                value = value.split()[0]
+            photo = vatan_image(value, url)
+            if photo:
+                page["image_url"] = photo
+                return page
+    return page
+
+
+def apply_page(spec, page, saved):
+    """Prefer current card or gallery photos. Keep a prior match only for this product URL."""
+    spec["barcode"] = page.get("ean", "")
+    if spec["barcode"]:
+        spec["attributes"]["ean"] = spec["barcode"]
+    if not spec["image_url"]:
+        spec["image_url"] = vatan_image(page.get("image_url"), spec["url"])
+    if not spec["image_url"] and saved and saved.get("url") == spec["url"]:
+        prior = image_url(saved.get("image_url"))
+        # A saved cross-store photo depends on the barcode that justified the match.
+        gtin = clean.barcode(saved.get("barcode"))
+        if vatan_image(prior, spec["url"]) or (gtin and gtin == clean.barcode(spec["barcode"])):
+            spec["image_url"] = prior
 
 
 def load_pages():
@@ -148,11 +190,15 @@ def fetch_pages(todo, pages, date):
     for i, (pid, url) in enumerate(todo, 1):
         try:
             response = session.get(url, timeout=30)
-            if response.status_code == 404:
+            if response.status_code in (403, 429):
+                log.warning("Vatan returned %s, stopping. Retry-After: %s",
+                            response.status_code, response.headers.get("Retry-After"))
+                break
+            if response.status_code == 404 or product_id(response.url) != pid:
                 pages[pid] = {"fetched": date, "ean": "", "missing": True}
             else:
                 response.raise_for_status()
-                pages[pid] = parse_page(response.text, date)
+                pages[pid] = parse_page(response.text, date, url)
             failures = 0
         except Exception as e:  # noqa: BLE001 - one bad page must not stop the run
             failures += 1
@@ -194,6 +240,8 @@ def main():
                 old = products.get(spec["retailer_product_id"])
                 if old:
                     spec["first_seen"] = old["first_seen"]
+                    if not spec["image_url"] and old["url"] == spec["url"]:
+                        spec["image_url"] = old["image_url"]
                 products[spec["retailer_product_id"]] = spec
 
     if not used:
@@ -211,10 +259,9 @@ def main():
             todo = todo[:args.limit]
         log.info("product pages to open: %d (%d already saved)", len(todo), len(pages))
         fetch_pages(todo, pages, common.today())
+    saved = {row["url"]: row for row in common.load_specs(common.specs_path("Vatan")).values()}
     for pid, spec in products.items():
-        spec["barcode"] = (pages.get(pid) or {}).get("ean", "")
-        if spec["barcode"]:
-            spec["attributes"]["ean"] = spec["barcode"]  # the raw value, kept if clean.barcode() drops it
+        apply_page(spec, pages.get(pid) or {}, saved.get(spec["url"]))
 
     path, added, updated, kept = common.merge_and_save("Vatan", list(products.values()))
     log.info("%s: %d new, %d updated, %d not in the daily files (kept)", path, added, updated, kept)

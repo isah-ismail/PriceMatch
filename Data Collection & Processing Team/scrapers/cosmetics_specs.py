@@ -3,10 +3,9 @@ Spec files for the cosmetics stores, from the inflation study's daily files only
 
 Stores: Gratis, Watsons, Rossmann, Eveshop, Dermomarket, Dermoeczanem, Kozmela, BeymenBeauty,
 GoldenRose, Flormar, LOccitane, Pazarium and Avon, read from
-<INFLATION_DATAS>/13_Personal_Care/Cosmetics/<Store>/<prefix>_YYYY-MM-DD.csv. Like the grocery
-files, these have only product_name, price and the two TÜİK codes (Flormar: a link instead of
-the codes): no brand or barcode. So, as for the grocery stores, a price is joined to its product
-through the name.
+<INFLATION_DATAS>/13_Personal_Care/Cosmetics/<Store>/<prefix>_YYYY-MM-DD.csv. Daily files
+join to prices through the name. New Watsons and BeymenBeauty files include the SKU and
+product and image URLs alongside the price and TÜİK codes.
 
 Each store is saved to data/cosmetics/clean/<store>_specs.csv with the grocery columns
 (grocery.GROCERY_FIELDS) and cleaned by clean_grocery.clean_row() (size, brand spelling,
@@ -38,6 +37,8 @@ import logging
 import re
 import sys
 from collections import Counter, defaultdict
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
 
 import brands
 import clean
@@ -141,11 +142,43 @@ def daily_name(name):
     return grocery.daily_name(repair_mojibake(BROKEN_PRICE_RE.sub("", html.unescape(name or ""))))
 
 
+def decathlon_price_rows(reader):
+    """Keep the photo and URL of the lowest positive price, as in cosmetics_match."""
+    by_name = defaultdict(list)
+    for row in reader:
+        by_name[daily_name(row.get("product_name"))].append(row)
+    for group in by_name.values():
+        if len(group) == 1:
+            yield group[0]
+            continue
+        priced = []
+        for row in group:
+            try:
+                price = Decimal(row.get("price") or "")
+            except InvalidOperation:
+                continue
+            if price.is_finite() and price > 0:
+                priced.append((price, row))
+        if not priced:
+            yield from group
+            continue
+        lowest = min(price for price, _ in priced)
+        winners = [row for price, row in priced if price == lowest]
+        if "image_url" not in group[-1] and group[-1] not in winners:
+            # Legacy specs used the last URL. Keep that ID and flag the conflict
+            # instead of transferring another variant's photo to an existing listing.
+            yield from group
+        else:
+            yield from winners
+
+
 def read_rows(path):
     """Read codes, links and photos by daily name, flagging conflicting identities or photos."""
     rows = {}
     with open(path, newline="", encoding="utf-8-sig") as f:
-        for row in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        daily = decathlon_price_rows(reader) if Path(path).name.lower().startswith("decathlon_") else reader
+        for row in daily:
             if not row.get("product_name"):
                 continue
             name = daily_name(row["product_name"])
@@ -153,10 +186,14 @@ def read_rows(path):
             pid = (row.get("product_id") or "").strip()
             image = product_images.image_url([row.get("image_url"), row.get("Image URL"), row.get("resim")], link)
             old = rows.get(name)
-            identity = (pid or row.get("Product ID") or "").strip()
+            # Card SKUs distinguish variants without replacing the historical name-based IDs.
+            sku = (row.get("sku") or "").strip()
+            identity = (pid or row.get("Product ID") or sku).strip()
             ambiguous = bool(old and (old["ambiguous"] or old["id"] != pid or old["url"] != link
                                       or old["photo_id"] != identity
                                       or (old["image_url"] and image and old["image_url"] != image)))
+            if ambiguous and "sku" in row:
+                link = ""
             if old and not image:
                 image = old["image_url"]
             rows[name] = {"cat": (row.get("category_number") or "").strip(),
@@ -359,7 +396,8 @@ def build(retailer, files, find_brand, store_brand, default_cat="0"):
             first.setdefault(name, date)
             last[name] = date
             previous = info.get(name)
-            if previous and not row["url"] and previous["url"]:
+            if (previous and not row["ambiguous"] and not row["url"] and previous["url"]
+                    and (not row["photo_id"] or row["photo_id"] == previous["photo_id"])):
                 # keep the last known link: newer daily files can drop the column (Flormar, December)
                 row["url"] = previous["url"]
             if (previous and not row["ambiguous"] and not row["image_url"]
@@ -394,6 +432,23 @@ def build(retailer, files, find_brand, store_brand, default_cat="0"):
     return rows
 
 
+def same_media_sku(retailer, latest, link, photo):
+    """A reused name must not carry an earlier variant's links into a new daily export."""
+    sku = latest.get("photo_id")
+    if not sku or retailer not in ("Koctas", "Watsons", "BeymenBeauty"):
+        return True
+    if link:
+        suffix = {"Koctas": "/p/", "Watsons": "/p/BP_", "BeymenBeauty": "_"}[retailer]
+        path = link.split("?", 1)[0].rstrip("/")
+        return path.endswith(suffix + sku) or (retailer == "Watsons" and path.endswith("/p/" + sku))
+    # Some older rows have a product image but no product link.
+    if retailer == "Koctas":
+        return f"/productimages/{sku}/" in photo
+    if retailer == "Watsons":
+        return bool(re.search(r"prd-front-" + re.escape(sku) + r"[-_]", photo))
+    return False
+
+
 def save(category, retailer, rows, latest_rows):
     """Write data/<category>/clean/<retailer>_specs.csv (cleaned like the grocery files)."""
     category.clean_dir.mkdir(parents=True, exist_ok=True)
@@ -403,6 +458,8 @@ def save(category, retailer, rows, latest_rows):
     # Preserve independent image/url/barcode runs when the daily specs are regenerated.
     saved, saved_urls, saved_barcodes = {}, {}, {}
     for pid, r in common.load_specs(path).items():
+        if not same_media_sku(retailer, latest_rows.get(r["name"], {}), r.get("url", ""), r.get("image_url", "")):
+            continue
         if r.get("image_url"):
             saved[pid] = (r["name"], r["image_url"])
             saved.setdefault(clean.base_product_id(pid), (r["name"], r["image_url"]))
@@ -420,24 +477,28 @@ def save(category, retailer, rows, latest_rows):
             row["retailer_product_id"] = clean.prefixed_product_id(
                 base_id, latest_item.get("cat", ""), latest_item["tuik"], default_cat=default_cat
             )
-        if row["name"] in from_pages:
+        latest = latest_rows.get(row["name"], {})
+        if (row["name"] in from_pages and not latest.get("ambiguous")
+                and same_media_sku(retailer, latest, from_pages[row["name"]][1], "")):
             row["barcode"], link = from_pages[row["name"]]
             if "#" not in link:  # a row of a list page (selcukecza_barcodes.py) is no product link
                 row["url"] = row.get("url") or link
         name, pid = row["name"], row["retailer_product_id"]
         base_id = clean.base_product_id(pid)
-        latest = latest_rows.get(name, {})
         if not row.get("barcode") and not latest.get("ambiguous"):
             if pid in saved_barcodes and saved_barcodes[pid][0] == name:
                 row["barcode"] = saved_barcodes[pid][1]
             elif base_id in saved_barcodes and saved_barcodes[base_id][0] == name:
                 row["barcode"] = saved_barcodes[base_id][1]
         if not row.get("image_url") and not latest.get("ambiguous"):
-            if name in photos and (not row.get("url") or row["url"] == photos[name][0]):
+            if (name in photos and (not row.get("url") or row["url"] == photos[name][0])
+                    and same_media_sku(retailer, latest, *photos[name])):
                 row["url"], row["image_url"] = photos[name]
-            elif pid in saved and saved[pid][0] == name:
+            elif (pid in saved and saved[pid][0] == name
+                  and (not row.get("url") or saved_urls.get(pid) == (name, row["url"]))):
                 row["image_url"] = saved[pid][1]
-            elif base_id in saved and saved[base_id][0] == name:
+            elif (base_id in saved and saved[base_id][0] == name
+                  and (not row.get("url") or saved_urls.get(base_id) == (name, row["url"]))):
                 row["image_url"] = saved[base_id][1]
         if not row.get("url") and not latest.get("ambiguous"):
             if pid in saved_urls and saved_urls[pid][0] == name:

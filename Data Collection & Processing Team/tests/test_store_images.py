@@ -9,6 +9,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scrapers"))
+import beymen_specs
+import vatan_specs
 import catalog_barcodes
 import clean
 import cosmetics_specs as specs
@@ -28,6 +30,43 @@ def sitemap(url, name="Krem"):
 
 
 class Photos(unittest.TestCase):
+    def test_vatan_gallery_and_saved_image(self):
+        link = "https://www.vatanbilgisayar.com/phone.html"
+        photo = "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/apple/thumb/phone_large.jpg"
+        html = (f'<link rel="canonical" href="{link}"><input class="flixinpage" ean="123">'
+                f'<a data-fancybox="images" href="{photo}"><img></a>')
+        page = vatan_specs.parse_page(html, "2026-12-11", link)
+        self.assertEqual((page["ean"], page["image_url"]), ("123", photo))
+        self.assertFalse(vatan_specs.parse_page(html, "2026-12-11", link + "2")["image_url"])
+        spec = {"url": link, "image_url": "", "attributes": {}}
+        vatan_specs.apply_page(spec, {}, {"url": link + "2", "image_url": PHOTO})
+        self.assertFalse(spec["image_url"])
+        saved = {"url": link, "image_url": PHOTO, "barcode": "4006381333931"}
+        vatan_specs.apply_page(spec, {"ean": "194253939665"}, saved)
+        self.assertFalse(spec["image_url"])
+        vatan_specs.apply_page(spec, {"ean": saved["barcode"]}, saved)
+        self.assertEqual(spec["image_url"], PHOTO)
+        spec["image_url"] = photo
+        vatan_specs.apply_page(spec, {}, {"url": link, "image_url": PHOTO})
+        self.assertEqual(spec["image_url"], photo)
+
+    def test_decathlon_price_and_photo_must_identify_same_variant(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decathlon_day.csv"
+            header = "product_name,price,product_id,product_url"
+            low = "Band,19.90,c2,https://www.decathlon.com.tr/p/band/1/c2"
+            high = "Band,102.00,c5,https://www.decathlon.com.tr/p/band/1/c5"
+            path.write_text(f"{header},image_url\n{low},{PHOTO}\n{high},https://example.com/c5.jpg\n")
+            item = specs.read_rows(path)["Band"]
+            self.assertEqual((item["id"], item["image_url"]), ("c2", PHOTO))
+            path.write_text(f"{header}\n{low}\n{high}\n")
+            self.assertTrue(specs.read_rows(path)["Band"]["ambiguous"])
+            path.write_text(f"{header}\n{high}\n{low}\n")
+            self.assertFalse(specs.read_rows(path)["Band"]["ambiguous"])
+            tie = high.replace("102.00", "19.90")
+            path.write_text(f"{header},image_url\n{low},{PHOTO}\n{tie},https://example.com/c5.jpg\n")
+            self.assertFalse(specs.read_rows(path)["Band"]["image_url"])
+
     def test_product_graph_without_barcode(self):
         data = {"@graph": [{"@type": "Organization", "image": "/brand.jpg"},
                            {"@type": ["Product"], "image": [None, {"contentUrl": PHOTO}]}]}
@@ -55,6 +94,24 @@ class Photos(unittest.TestCase):
         self.assertEqual(len(store_barcodes.CATEGORIES), 5)
         self.assertEqual(len(store_images.ALL), 59)
         self.assertEqual(set(store_images.ALL), set(store_images.SITEMAPS))
+
+    def test_koctas_gallery_uses_exact_sku_and_photo_number(self):
+        link = "https://www.koctas.com.tr/kirmizi-matkap/p/001"
+        image = "https://koctas-img.mncdn.com/mnpadding/600/600/ffffff/productimages/001/001_1_MC/123_45.jpg"
+        doc = (f"<url><loc>{link}</loc><image:title>Matkap &amp; Çanta</image:title>"
+               f"<image:loc>{image.replace('_1_MC', '_4_MC')}</image:loc>"
+               f"<image:loc>{image}</image:loc></url>")
+        self.assertEqual(list(store_images.koctas_sitemap_entries(doc, {"001"})),
+                         [("001", link, "Matkap & Çanta", image)])
+        self.assertFalse(list(store_images.koctas_sitemap_entries(doc, {"01"})))
+        self.assertFalse(list(store_images.koctas_sitemap_entries(doc.replace("www.", "other."), {"001"})))
+
+    def test_koctas_does_not_borrow_another_products_photo(self):
+        link = "https://www.koctas.com.tr/test/p/123"
+        img = "https://koctas-img.mncdn.com/productimages/123/456_1_MC/111.jpg"
+        doc = (f"<url><loc>{link}</loc><image:loc>{img}</image:loc></url>"
+               f"<url><loc>{link}4</loc><image:loc>{img.replace('456', '123')}</image:loc></url>")
+        self.assertEqual(list(store_images.koctas_sitemap_entries(doc, {"123"})), [("123", link, "", "")])
 
     def test_sitemap_is_scoped_to_one_unambiguous_product(self):
         doc = sitemap(LINK)
@@ -94,6 +151,31 @@ class Photos(unittest.TestCase):
         catalog = {url: (title, img) for url, title, img in image_catalogs.products("ToyzzShop", data)}
         self.assertEqual(len(catalog), 2)
         self.assertFalse(store_images.resolve("ToyzzShop", [ROW], {}, [], {}, catalog))
+
+    def test_bauhaus_pagination_and_sku(self):
+        base = "https://www.bauhaus.com.tr"
+        route = base + "/bauhaus-bahce"
+        first = ('<li class="col-6 col-sm-4"><a href="/saksi-00123456 ">'
+                 '<span class="addToWishlist" data-sku="00123456"></span><h3 class="prodName">Saksı</h3>'
+                 '<img class="owl-lazy" src="data:image/gif,foo" data-src="//cdn.example.org/00123456.jpg">'
+                 '</a></li><a href="/bauhaus-bahce?pg=2">2</a>')
+        second = first.replace("00123456", "00223456").replace("Saksı", "Vazo").replace(
+            "saksi-", "vazo-").replace("00223456.jpg", "group_1/00123456.jpg")
+        pages = [SimpleNamespace(content=s.encode(), text=s, status_code=200) for s in (first, second)]
+        with patch.object(image_catalogs, "routes", return_value=[(route, {})]), \
+                patch.object(image_catalogs.time, "sleep"), \
+                patch.object(image_catalogs, "_get_with_retry", side_effect=pages) as get:
+            result = image_catalogs.collect("Bauhaus")
+        self.assertEqual([c.kwargs["params"] for c in get.call_args_list], [{"pg": 1}, {"pg": 2}])
+        self.assertEqual(result[base + "/saksi-00123456"], ("Saksı", "https://cdn.example.org/00123456.jpg"))
+        self.assertEqual(result[base + "/vazo-00223456"], ("Vazo", ""))
+
+    def test_vivense_product_url_survives_missing_image(self):
+        card = ('<div class="product-card" data-product-name="Masa">'
+                '<a class="product-link" href="/masa-modeli.html"></a></div>')
+        base = "https://www.vivense.com"
+        records = list(image_catalogs.parse_cards("Vivense", card, base))
+        self.assertEqual(records, [(base + "/masa-modeli.html", "Masa", "")])
 
     def test_new_catalog_parsers(self):
         # BeymenBeauty JSON
@@ -167,6 +249,50 @@ class Photos(unittest.TestCase):
                     "product_name,Product ID,Product URL,Image URL\n"
                     f"Krem,{day},{LINK},{PHOTO}\nMilk,123,{LINK}2,{PHOTO}\n", encoding="utf-8")
             self.assertEqual(store_images.historical_images(folder, "karaca"), {"Milk": (LINK + "2", PHOTO)})
+
+    def test_card_sku_preserves_listing_identity_and_rejects_conflicts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / "vivense.csv"
+            files = [("2026-12-13", raw)]
+            raw.write_text("product_name,price,category_number,sub_category_number\nMasa,500,05,0\n")
+            original = specs.build("Vivense", files, lambda _: "", {})[0]
+            header = "product_name,price,category_number,sub_category_number,sku,product_url,image_url\n"
+            url = "https://www.vivense.com/masa-modeli.html"
+            first = f"Masa,500,05,0,001,{url},{PHOTO}\n"
+            raw.write_text(header + first)
+            current = specs.build("Vivense", files, lambda _: "", {})[0]
+            self.assertEqual(current["retailer_product_id"], original["retailer_product_id"])
+            self.assertEqual((current["url"], current["image_url"]), (url, PHOTO))
+            for other in (first.replace("001", "002"), first.replace("masa-", "masa-2-")):
+                raw.write_text(header + first + other)
+                self.assertTrue(specs.read_rows(raw)["Masa"]["ambiguous"])
+                result = specs.build("Vivense", files, lambda _: "", {})[0]
+                self.assertEqual((result["url"], result["image_url"]), ("", ""))
+
+    def test_beymen_tech_daily_links_and_legacy_id(self):
+        row = {"UrunID": "001", "product_name": "USB Kablo", "sub_category_number": "0819201"}
+        before = beymen_specs.to_spec(row, "2026-12-11")
+        self.assertEqual(before["url"], "https://www.beymen.com/tr/p_x_001")
+        row.update(product_url="https://www.beymen.com/tr/p_kablo_001", image_url=PHOTO)
+        now = beymen_specs.to_spec(row, "2026-12-12")
+        self.assertEqual(now["retailer_product_id"], before["retailer_product_id"])
+        self.assertEqual((now["url"], now["image_url"]), (row["product_url"], PHOTO))
+        row.update(product_url="https://www.beymen.com/tr/p_kablo_002", image_url=PHOTO)
+        invalid = beymen_specs.to_spec(row, "2026-12-13")
+        self.assertEqual((invalid["url"], invalid["image_url"]), (before["url"], ""))
+
+    def test_reused_title_does_not_restore_older_sku_media(self):
+        for store, link in [
+            ("Koctas", "https://www.koctas.com.tr/test/p/001"),
+            ("Watsons", "https://www.watsons.com.tr/test/p/BP_001"),
+            ("BeymenBeauty", "https://www.beymen.com/tr/p_test_001"),
+        ]:
+            self.assertTrue(specs.same_media_sku(store, {"photo_id": "001"}, link, PHOTO))
+            self.assertFalse(specs.same_media_sku(store, {"photo_id": "002"}, link, PHOTO))
+            self.assertTrue(specs.same_media_sku(store, {}, link, PHOTO))
+        photo = "https://koctas-img.mncdn.com/productimages/001/001_1/photo.jpg"
+        self.assertTrue(specs.same_media_sku("Koctas", {"photo_id": "001"}, "", photo))
+        self.assertFalse(specs.same_media_sku("Koctas", {"photo_id": "002"}, "", photo))
 
     def test_daily_image_survives_blank_day_for_same_product(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -9,8 +9,8 @@ Columns: [DATA_DICTIONARY.md](../DATA_DICTIONARY.md).
 |---|---|---|---|---|
 | Pozitif (pt.com.tr) | `pozitif_specs.py` | Store's public WooCommerce API | ~15, ~1 min | `product_id` |
 | Samsung (samsung.com/tr) | `samsung_specs.py` | Samsung's public product finder API | 21, ~1 min | `id` |
-| Beymen (beymen.com) | `beymen_specs.py` | Names in the inflation study's daily files | none | `UrunID` |
-| Vatan (vatanbilgisayar.com) | `vatan_specs.py` | Names and codes in the inflation study's daily files + product pages (barcode) | one per new product (first run ~7,200, ~2 h) | `product_url` (path without `.html`) |
+| Beymen (beymen.com) | `beymen_specs.py` | Names and links from the daily files | none | `UrunID` |
+| Vatan (vatanbilgisayar.com) | `vatan_specs.py` | Daily names, codes and images + product pages (barcode and gallery) | one per new product (first run ~7,200, ~2 h) | `product_url` (path without `.html`) |
 | Xiaomi (mi.com/tr) | `xiaomi_specs.py` | Names in the inflation study's daily files | none | `Commodity ID` |
 | Huawei (consumer.huawei.com/tr) | `huawei_specs.py` | Daily files + catalogue API + public spec pages | ~125 the first time, ~7 after | `Product ID` |
 | D&R (dr.com.tr) | `dr_specs.py` | Daily files + category pages + product pages (barcode) | ~2,500 the first time (~1 h), ~70 + new products after | `Product ID` |
@@ -138,9 +138,9 @@ already collected and extracts the specs from them with `name_parser.py`.
 3. `first_seen` and `last_seen` are the dates of the first and last file that listed it.
 
 For accessories (TÜİK item `0819201`), sizes in the name describe what the accessory fits
-("15" Laptop Kılıfı"), so storage, RAM, screen size and family are left empty. The link is
-built from the id (`https://www.beymen.com/tr/p_x_<UrunID>` redirects to the product).
-There are no images in the daily data.
+("15" Laptop Kılıfı"), so storage, RAM, screen size and family are left empty. The daily scraper
+saves the product URL and the primary photo alongside `UrunID`. Older exports use the
+ID-based product redirect. Reading an older file preserves a saved photo for the same ID.
 
 Example: `iPhone 17 Pro 256GB Kozmik Turuncu Akıllı Cep Telefonu MG8H4TU/A` gives
 `model_code MG8H4TU/A`, `brand Apple`, `family iPhone 17 Pro`, `storage_gb 256`,
@@ -150,7 +150,7 @@ Example: `iPhone 17 Pro 256GB Kozmik Turuncu Akıllı Cep Telefonu MG8H4TU/A` gi
 
 Like `beymen_specs.py`, `vatan_specs.py` reads the inflation study's daily files
 (`<INFLATION_DATAS>/08_Communication/VatanComputer/vatan_computer_YYYY-MM-DD.csv`). The only
-requests are for barcodes (step 6).
+requests are for the product pages in step 6.
 
 1. Only files from 2026-11-01 on are read: older ones have no `product_code` or `product_url`.
 2. Vatan has no product id in the daily data, so `retailer_product_id` is the link's path
@@ -162,7 +162,11 @@ requests are for barcodes (step 6).
    the name's first word, because Vatan names start with the brand (`THERMALTAKE CT120 ...` →
    `Thermaltake`; two-word brands are listed in `TWO_WORD_BRANDS`). Vatan's own PC bundles
    (codes starting `VTN`) get none.
-5. Specs, categories and `first_seen` / `last_seen` work as for Beymen. No images.
+5. Specs, categories and `first_seen` / `last_seen` work as for Beymen. Read `image_url`
+   from the daily card, then the cached product gallery. During an offline rebuild keep
+   the existing photo for the same product URL when both sources lack an image.
+   A saved cross-store photo also requires the same valid manufacturer barcode. The
+   2026-12-19 backfill records sources in `data/reports/vatan_decathlon_images_2026-12-19.csv`.
 6. `barcode`: every product page has a hidden `<input class="flixinpage" ean="..." brand="...">`.
    Each page is opened once, one a second, products in the newest daily file first, and its
    ean is kept in `data/tech/clean/vatan_pages.json`; later runs open only new products' pages.
@@ -494,6 +498,10 @@ the grocery columns and cleaning (`grocery.GROCERY_FIELDS`, `clean_grocery.clean
 | Pazarium | `Pazarium/pazarium_YYYY-MM-DD.csv` | `product_name` |
 | Avon | `Avon/avon_YYYY-MM-DD.csv` | `product_name` |
 
+Watsons and BeymenBeauty daily exports include `sku`, `product_url` and `image_url`
+after the four price and TÜİK fields. The SKU identifies conflicting offers while the name
+remains the join key. Watsons exports both cached and newly retrieved links.
+
 1. Every daily file of the store is read, oldest first, with HTML codes in names decoded (Watsons
    writes `Arm&amp;Hammer`; the name becomes `Arm&Hammer`, and the price builder reads the daily
    file the same way so it still joins). Each name seen once is a product;
@@ -558,10 +566,11 @@ renames many products, so its spec file keeps 4,506 names for 1,934 listed now.
 
 **`construction_specs.py` makes no requests.** It runs the same code as `cosmetics_specs.py` (the
 `Category` class and `run()`) on fifteen hardware and DIY stores in the inflation study
-(`<INFLATION_DATAS>/05_Furnishings/ConstructionSuppliesMarkets/<Store>/`). Their daily files also have
-only `product_name`, `price` and the two TÜİK codes, so steps 1, 2, 4 and 5 above are the same: one
-product per name, the name as a slug for the id, size from the name, grocery columns, and a price that
-joins through the name. Files go to `data/construction/clean/<store>_specs.csv`.
+(`<INFLATION_DATAS>/05_Furnishings/ConstructionSuppliesMarkets/<Store>/`). The first four daily fields are
+`product_name`, `price` and two TÜİK codes. Bauhaus and Koctas also save `sku`, `product_url`
+and `image_url` from the product card. The SKU distinguishes variants with the same name.
+PriceMatch keeps one product per name, a slug for its ID, size from the name and grocery columns.
+The daily price still joins by name. Files go to `data/construction/clean/<store>_specs.csv`.
 
 | Store | Daily files | Copy in `data/construction/raw/` |
 |---|---|---|
@@ -621,6 +630,8 @@ On 2026-12-04 (Bauhaus and Koçtaş 2026-12-05):
 (`<INFLATION_DATAS>/05_Furnishings/HomeGoods/<Store>/`): furniture, textiles, kitchenware and home
 appliances. One product per name, the name as a slug for the id, size from the name, grocery columns,
 a price that joins through the name. Files go to `data/homegoods/clean/<store>_specs.csv`.
+The Vivense collector also saves `sku`, `product_url` and `image_url`. As for Bauhaus, conflicting
+cards with the same name leave both links empty. Older four-column files remain supported.
 
 | Store | Daily files | Copy in `data/homegoods/raw/` |
 |---|---|---|
@@ -688,7 +699,7 @@ joins through the name.
 | DR | `DR/dr_YYYY-MM-DD.csv` | `product_id` (`0002190575001`, the same ids as D&R's tech file) |
 | ToyzzShop | `ToyzzShop/toyzzshop_YYYY-MM-DD.csv` | none: the name as a slug |
 | ZuhalMuzik | `Zuhal_Muzik/zuhal_muzik_YYYY-MM-DD.csv` | none |
-| Decathlon | `Decathlon/decathlon_YYYY-MM-DD.csv` | `product_id` (a link path) and `product_url` |
+| Decathlon | `Decathlon/decathlon_YYYY-MM-DD.csv` | `product_id` (a link path), `product_url` and the card’s `image_url` when available |
 | Kitapyurdu | `Kitapyurdu/kitapyurdu_YYYY-MM-DD.csv` | none |
 | Sportive | `Sportive/sportive_YYYY-MM-DD.csv` | none |
 | Avansas | `Avansas/avansas_YYYY-MM-DD.csv` | none |
@@ -787,8 +798,9 @@ python price_match/build_price_sample.py
 - Match within a store by product link or a unique name, title or URL slug. D&R uses
   the exact daily product ID including leading zeros. Older Karaca files must agree
   on the product ID and link. Conflicting matches are skipped.
-- `--catalogs` adds IKEA, Madame Coco, ToyzzShop, HanCivata, Tchibo, Vestel, Korayspor
-  and Sportive. `--sitemap-dir DIR` replaces live sitemap requests with `Store.xml`
+- `--catalogs` reads product cards for supported stores, including Bauhaus and Vivense.
+  Use `python scrapers/store_images.py Bauhaus Vivense --catalogs` for older files without photos.
+  The daily spec build reads the new image and product URL columns directly. `--sitemap-dir DIR` replaces live sitemap requests with `Store.xml`
   and `Store_*.xml` files. It can also read `Store.catalog.json` containing product
   URLs mapped to `[name, image_url]`. Use `--offline` to prevent all network requests.
 - `--pages` visits matched product links still missing a photo in the current daily
@@ -800,6 +812,19 @@ python price_match/build_price_sample.py
   the same product ID and name. Detail requests pause between pages and stop for a
   store on HTTP 403 or 429. Same-day misses are recorded in `<store>_image_misses.json`.
   A later run skips saved photos. Avoid running two writers on the same store.
+- [Archived media](../data/reports/archived_media_2026-12-19.csv) lists the Watsons and Koctas
+  additions to the 13 December snapshot by listing ID, SKU, source and date. Match the URL
+  as well as the listing ID when checking provenance. These addresses came from historical
+  exports or archived retailer pages and indexes. Live availability remains unverified.
+- [Koçtaş ID matches](../data/reports/koctas_id_matches_2026-12-19.csv) records a second pass
+  over 3,352 priced listings that still lacked both links. For each one, the historical
+  exports identified a unique SKU for the name. Only blank fields were eligible.
+  `store_images.koctas_sitemap_entries(xml, skus)` reads Koçtaş product sitemaps and
+  prefers the first numbered gallery photo with the SKU in both parts of its path.
+  The import also checked the title against the priced name, allowing a brand prefix.
+  Archived category cards provide a second source. Indexed Koçtaş results with the
+  exact product code and matching title supply product URLs only. The audit distinguishes
+  capture dates from the lookup date. Live product availability remains unverified.
 - [Coverage by store](../image_coverage.csv) counts populated URL fields, including
   rows with blank barcodes. The image files themselves are not downloaded by the collector.
 

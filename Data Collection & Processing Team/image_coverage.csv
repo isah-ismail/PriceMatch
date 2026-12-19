@@ -1,11 +1,11 @@
 ﻿category,store,price_date,priced_listings,priced_with_image,priced_image_pct,priced_with_image_without_barcode,priced_missing_image,clean_listings,clean_with_image,note
 construction,Afeks,2026-12-13,12222,12104,99.03,831,118,13165,12240,
-construction,Bauhaus,2026-12-13,30361,0,0.0,0,30361,33147,0,Sitemap supplied links without images and detail access was unavailable
+construction,Bauhaus,2026-12-13,30361,29455,97.02,29455,906,33147,29455,Product cards matched to priced listings on 2026-12-18
 construction,Ereyon,2026-12-13,1334,1329,99.63,1327,5,3594,1334,
 construction,FiltasYapi,2026-12-13,291,287,98.63,275,4,305,289,
 construction,HanCivata,2026-12-13,1058,1050,99.24,1050,8,1151,1068,
 construction,Hausmart,2026-12-13,236,220,93.22,42,16,485,220,
-construction,Koctas,2026-12-13,6366,0,0.0,0,6366,12176,0,No accessible image feed matched
+construction,Koctas,2026-12-13,6366,3610,56.71,3610,2756,12176,3610,Includes archived and indexed links matched by SKU. See data/reports/archived_media_2026-12-19.csv and koctas_id_matches_2026-12-19.csv
 construction,LoyaMakina,2026-12-13,1645,1628,98.97,1312,17,1679,1629,
 construction,Nalburadam,2026-12-13,2295,1593,69.41,75,702,2843,1837,
 construction,Nalburcuk,2026-12-13,19046,16889,88.67,3175,2157,19388,16933,
@@ -15,7 +15,7 @@ construction,TasciYapi,2026-12-13,1457,1456,99.93,1456,1,1739,1480,
 construction,Yapimaks,2026-12-13,8274,8260,99.83,1075,14,10763,8273,Catalog search stopped at rate limit on final pages
 construction,Yapiyoz,2026-12-13,673,587,87.22,107,86,976,784,
 cosmetics,Avon,2026-12-13,501,469,93.61,469,32,1256,548,
-cosmetics,BeymenBeauty,2026-12-13,19122,18973,99.22,15169,149,29167,19034,
+cosmetics,BeymenBeauty,2026-12-13,19122,18977,99.24,15173,145,29167,19038,Beymen product cards matched to priced listings on 2026-12-19
 cosmetics,Dermoeczanem,2026-12-13,11295,11265,99.73,1857,30,11738,11297,
 cosmetics,Dermomarket,2026-12-13,12431,12110,97.42,1833,321,16537,12230,
 cosmetics,Eveshop,2026-12-13,8220,8114,98.71,2890,106,8409,8114,
@@ -26,7 +26,7 @@ cosmetics,Kozmela,2026-12-13,8194,7986,97.46,127,208,9682,8154,
 cosmetics,LOccitane,2026-12-13,387,377,97.42,127,10,813,380,
 cosmetics,Pazarium,2026-12-13,423,421,99.53,87,2,783,650,
 cosmetics,Rossmann,2026-12-13,9091,8665,95.31,8665,426,12004,8739,
-cosmetics,Watsons,2026-12-13,8117,0,0.0,0,8117,12039,0,No accessible image feed matched
+cosmetics,Watsons,2026-12-13,8117,4406,54.28,4406,3711,12039,4406,Archived links matched by SKU. Live availability unverified. See data/reports/archived_media_2026-12-19.csv
 health,Baymedikal,2026-12-13,560,559,99.82,177,1,574,559,
 health,GozumOptik,2026-12-13,31,7,22.58,0,24,32,7,
 health,Lensci,2026-12-13,63,63,100.0,15,0,63,63,
@@ -37,7 +37,7 @@ health,Medikalcim,2026-12-13,799,718,89.86,635,81,813,724,
 health,Poylin,2026-12-13,158,133,84.18,133,25,158,133,
 health,SelcukEcza,2026-12-13,5679,0,0.0,0,5679,5880,0,Saved records point to list rows without product photos
 hobby,Avansas,2026-12-11,498,497,99.8,497,1,529,501,
-hobby,Decathlon,2026-12-11,3082,0,0.0,0,3082,3565,0,Product links available but no usable photo returned
+hobby,Decathlon,2026-12-11,3082,2987,96.92,2987,95,3565,2987,Matched by product and variant. See data/reports/vatan_decathlon_images_2026-12-19.csv for sources and archived photos.
 hobby,DR,2026-12-11,114122,110896,97.17,106014,3226,141194,129672,
 hobby,Kitapyurdu,2026-12-11,1170,331,28.29,13,839,1665,360,
 hobby,Korayspor,2026-12-11,8,8,100.0,8,0,8,8,
@@ -57,4 +57,4 @@ homegoods,MediaMarkt,2026-12-13,486,218,44.86,46,268,661,237,
 homegoods,OnlineKombi,2026-12-13,85,42,49.41,42,43,85,42,
 homegoods,Tchibo,2026-12-13,453,423,93.38,423,30,985,743,
 homegoods,Vestel,2026-12-13,315,315,100.0,315,0,318,315,
-homegoods,Vivense,2026-12-13,26264,17214,65.54,17214,9050,57030,25979,
+homegoods,Vivense,2026-12-13,26264,25450,96.9,25450,814,57030,34215,Product cards matched to priced listings on 2026-12-18

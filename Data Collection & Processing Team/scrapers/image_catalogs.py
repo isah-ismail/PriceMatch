@@ -18,7 +18,7 @@ from product_images import image_url
 
 STORES = (
     "Ikea", "MadameCoco", "ToyzzShop", "HanCivata", "Tchibo", "Vestel", "Korayspor", "Sportive",
-    "BeymenBeauty", "Vivense", "Afeks", "Yapimaks", "EnglishHome", "ZuhalMuzik",
+    "BeymenBeauty", "Bauhaus", "Vivense", "Afeks", "Yapimaks", "EnglishHome", "ZuhalMuzik",
     "LCWHome", "Chakra", "TasciYapi", "Ereyon", "Baymedikal",
 )
 SPORT_CATEGORIES = (
@@ -29,6 +29,11 @@ SPORT_CATEGORIES = (
     "sporlar-kamp-sandalyesi-ve-masasi sporlar-masa-tenisi-raketi sporlar-masa-tenisi-topu sporlar-paten-kaykay "
     "sporlar-scooter sporlar-boks sporlar-hentbol sporlar-voleybol sporlar-snorkel sporlar-diger-ekipmanlar"
 ).split()
+BAUHAUS_CATEGORIES = (
+    "isitma-ve-sogutma", "bahce", "hirdavat", "makine-ve-el-aletleri", "mobilya", "banyo",
+    "aydinlatma-ve-elektro", "mutfak", "dekorasyon-ve-ev-gerecleri", "parke-ve-kapilar",
+    "boya-ve-insaat", "guvenlik-ekipmanlari", "oto", "yilbasi",
+)
 VIVENSE_CATEGORIES = (
     "oturma-odasi-mobilyalari", "yatak-odasi", "yemek-odasi-mutfak", "bebek-cocuk-ve-genc-odalari",
     "calisma-odasi", "bahce-mobilyalari", "aydinlatma-modelleri", "hali-modelleri",
@@ -94,6 +99,7 @@ CARDS = {
     "HanCivata": ("div.main-products-wrapper div.product-layout", ".name a[href]", "img.img-first"),
     "Vestel": ("li.product-list-item-wrap", "a[data-id][href]", "img#product-image"),
     "Korayspor": ("li[data-productid]", "a[title][href]", "img"),
+    "Bauhaus": ("li.col-6.col-sm-4", "a[href]", "img.owl-lazy"),
     "Vivense": ("div.product-card[data-product-name], div.product-content[data-product-name]", "", "img.main_image, img"),
     "Afeks": ("div.productItem", "div.productDetail a[href], div.productName a[href]", "img"),
     "Yapimaks": ("div.card", "a[href]", "img[alt]"),
@@ -148,6 +154,9 @@ def routes(store):
             "urunSayisi": 48, "categoryId": 30894, "includeFacets": "",
             "includeDocuments": "true", "currentScrollCount": 1, "siralama": "akillisiralama",
         }
+    elif store == "Bauhaus":
+        for slug in BAUHAUS_CATEGORIES:
+            yield f"https://www.bauhaus.com.tr/bauhaus-{slug}", {}
     elif store == "Vivense":
         for slug in VIVENSE_CATEGORIES:
             yield f"https://www.vivense.com/{slug}.html", {}
@@ -172,15 +181,35 @@ def routes(store):
 def parse_cards(store, text, base):
     selector, anchor, photo = CARDS[store]
     for card in BeautifulSoup(text, "html.parser").select(selector):
+        if store == "Bauhaus":
+            link = card.select_one(anchor)
+            title = card.select_one("h3.prodName")
+            wishlist = card.select_one("span.addToWishlist[data-sku]")
+            if not link or not title or not wishlist:
+                continue
+            sku = wishlist["data-sku"].strip()
+            url = urljoin(base, link["href"].strip())
+            if not sku.isdigit() or not url.rstrip("/").endswith("-" + sku):
+                continue
+            # A group thumbnail can depict a different SKU. Keep the URL even without a photo.
+            image = ""
+            for img in card.select(photo):
+                candidate = image_url([img.get("data-src"), img.get("src")], url)
+                if candidate and ("/group_" not in candidate or re.search(r"(?<!\d)" + sku + r"(?!\d)", candidate)):
+                    image = candidate
+                    break
+            yield url, title.get_text(strip=True), image
+            continue
         if store == "Vivense":
-            href = card.get("data-url") or ""
+            link = card.select_one("a.product-link[href]")
+            href = (card.get("data-url") or (link.get("href") if link else "")).strip()
             name = (card.get("data-product-name") or "").strip()
-            img = card.select_one("img.main_image") or card.select_one("img")
-            if not href or not name or not img:
+            if not href or not name:
                 continue
             url = urljoin(base, href)
+            img = card.select_one("img.main_image") or card.select_one("img.active-img") or card.select_one("img")
             yield url, name, image_url([img.get("data-main-img"), img.get("data-original"),
-                                        img.get("data-src"), img.get("src")], url)
+                                        img.get("data-src"), img.get("src")], url) if img else ""
             continue
         if store == "ZuhalMuzik":
             name = html.unescape(card.get("data-name") or "").strip()
@@ -511,7 +540,7 @@ def collect(store):
         if store == "ZuhalMuzik":
             return _collect_zuhal(session, result)
 
-        delay = {"Ikea": 2.5, "BeymenBeauty": 0.25, "Yapimaks": 1.5, "Vivense": 1.0,
+        delay = {"Bauhaus": 2.0, "Ikea": 2.5, "BeymenBeauty": 0.25, "Yapimaks": 1.5, "Vivense": 1.0,
                  "TasciYapi": 1.5, "Afeks": 1.0, "Ereyon": 1.0, "Chakra": 1.0, "Baymedikal": 1.0}.get(store, 1.0)
         max_pages = 700 if store == "BeymenBeauty" else 501
         for url, params in routes(store):
@@ -523,6 +552,10 @@ def collect(store):
                     if store == "TasciYapi":
                         req_url = url if page == 1 else f"{url}/sayfa/{(page - 1) * 15}"
                         query = {}
+                    elif store == "Bauhaus":
+                        query = {"pg": page}
+                    elif store == "Vivense":
+                        query = {"page": page, "sort": "newest"}
                     elif store in ("Afeks", "Ereyon", "Baymedikal"):
                         query = {} if page == 1 else {"sayfa": page}
                     elif store == "BeymenBeauty":
@@ -533,7 +566,7 @@ def collect(store):
                         query = {"page": page}
                     response = _get_with_retry(
                         session, req_url, params={**params, **query}, store=store,
-                        retry_403=(store == "Vivense"),
+                        retry_403=(store == "Vivense"), max_attempts=1 if store == "Bauhaus" else 5,
                     )
                     if response.status_code == 404 and store in ("Ikea", "BeymenBeauty"):
                         break
@@ -541,6 +574,10 @@ def collect(store):
                         batch = list(parse_cards(store, response.content.decode("utf-8", "replace"), req_url))
                         if store == "HanCivata":
                             count = page + 1 if len(batch) == 100 else page
+                        elif store == "Bauhaus":
+                            # Some cards have truncated links. Use the pager, not the parsed batch size.
+                            pattern = re.escape(url.rsplit("/", 1)[-1]) + r"\?pg=(\d+)"
+                            count = max([page] + [int(n) for n in re.findall(pattern, response.text)])
                         elif store in ("Vivense", "Afeks", "Yapimaks", "TasciYapi", "Ereyon", "Baymedikal"):
                             count = max_pages
                         else:
@@ -564,17 +601,20 @@ def collect(store):
                             count = int(data["pagination"]["num_pages"])
                 except (requests.RequestException, KeyError, TypeError, ValueError) as exc:
                     log.warning("%s: catalog interrupted at %s page %s (%s)", store, url, page, exc)
+                    status = getattr(getattr(exc, "response", None), "status_code", None)
+                    if store in ("Bauhaus", "Vivense") and status in (403, 429):
+                        return {}  # A partial catalog cannot prove a title is unique.
                     break
                 new_in_route = 0
                 for link, name, photo in batch:
                     if link not in seen_route:
                         seen_route.add(link)
                         new_in_route += 1
-                    if name and photo:
+                    if name and (photo or store in ("Bauhaus", "Vivense")):
                         result[link] = (name, photo)
                 if page >= count or not batch:
                     break
-                if store in ("Vivense", "Afeks", "Yapimaks", "TasciYapi", "Ereyon", "Baymedikal", "BeymenBeauty") and new_in_route == 0:
+                if store in ("Bauhaus", "Vivense", "Afeks", "Yapimaks", "TasciYapi", "Ereyon", "Baymedikal", "BeymenBeauty") and new_in_route == 0:
                     break
             log.info("%s: %d catalog records", store, len(result))
     return result

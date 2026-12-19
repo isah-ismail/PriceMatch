@@ -5,8 +5,9 @@ cosmetics_specs.py).
 
 Stores: Bellona, Chakra, English Home, IKEA, İstikbal, Karaca, LCW Home, Madame Coco, MediaMarkt,
 OnlineKombi, Tchibo, Vestel, Vivense and Jysk, read from
-<INFLATION_DATAS>/05_Furnishings/HomeGoods/<Store>/. Their daily files have only the name, price
-and TÜİK codes, so a product's id is its name as a slug and a price joins through the name.
+<INFLATION_DATAS>/05_Furnishings/HomeGoods/<Store>/. Daily files start with the name, price
+and TÜİK codes. Vivense also exports sku, product_url and image_url. PriceMatch uses a slug
+for its ID and joins on the name.
 Stores that sell only their own brand get it as the brand (IKEA's names start with the product
 line, "SPRUTTIG giysi askısı"); at the others the brand is a known brand at the start of the
 name (known_brands(): the other categories' brands and HOME_BRANDS), not one learned from the names.

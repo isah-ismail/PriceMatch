@@ -62,6 +62,35 @@ def entries(text):
         yield url, xml_text(title.group(1)) if title else "", image
 
 
+def koctas_sitemap_entries(text, skus):
+    """Yield SKU, product URL, title and best matching photo from Koçtaş sitemap XML.
+
+    Only accept explicit retailer URLs. The gallery is unordered, so prefer the
+    photo numbered 1, then the lowest available number for that same SKU.
+    """
+    for entry in URL_BLOCK.finditer(text):
+        block = entry.group(1)
+        loc = LOC.search(block)
+        if not loc:
+            continue
+        url = xml_text(loc[1])
+        match = re.fullmatch(r"https://www\.koctas\.com\.tr/[^/?#\s<>]+/p/([0-9]+)", url)
+        if not match or match[1] not in skus:
+            continue
+        sku = match[1]
+        title = TITLE.search(block)
+        options = []
+        for raw in IMAGE.findall(block):
+            link = xml_text(raw)
+            photo = re.fullmatch(
+                r"https://koctas-img\.mncdn\.com/(?:[^/?#\s<>]+/)*productimages/"
+                r"([0-9]+)/\1_([1-9][0-9]*)_MC/[0-9_]+\.(?:jpg|jpeg|png|webp)", link, re.I
+            )
+            if photo and photo[1] == sku:
+                options.append((int(photo[2]), link))
+        yield sku, url, xml_text(title[1]) if title else "", min(options)[1] if options else ""
+
+
 def same_site(store, url):
     try:
         parts = urlsplit(url)
