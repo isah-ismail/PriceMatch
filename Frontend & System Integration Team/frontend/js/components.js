@@ -24,15 +24,89 @@ function renderImageFallback(container, categoryName) {
     container.replaceChildren(placeholder);
 }
 
+let productImageViewer = null;
+let productImageViewerOpener = null;
+
+function getProductImageViewer() {
+    if (productImageViewer) return productImageViewer;
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "product-image-lightbox";
+    dialog.setAttribute("aria-label", window.pmT?.("Product image preview") || "Product image preview");
+
+    const close = document.createElement("button");
+    close.className = "product-image-lightbox-close";
+    close.type = "button";
+    close.setAttribute("aria-label", window.pmT?.("Close image preview") || "Close image preview");
+    close.textContent = "×";
+
+    const image = document.createElement("img");
+    image.alt = "";
+    image.decoding = "async";
+
+    dialog.append(close, image);
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+        document.body.classList.remove("product-image-viewer-open");
+        if (productImageViewerOpener?.isConnected) productImageViewerOpener.focus();
+        productImageViewerOpener = null;
+    });
+    document.body.appendChild(dialog);
+    productImageViewer = { dialog, image, close };
+    return productImageViewer;
+}
+
+function openProductImageViewer(source, altText, opener) {
+    const viewer = getProductImageViewer();
+    productImageViewerOpener = opener;
+    viewer.image.src = source;
+    viewer.image.alt = altText || window.pmT?.("Product image") || "Product image";
+    viewer.dialog.setAttribute("aria-label", window.pmT?.("Product image preview") || "Product image preview");
+    viewer.close.setAttribute("aria-label", window.pmT?.("Close image preview") || "Close image preview");
+    document.body.classList.add("product-image-viewer-open");
+    if (!viewer.dialog.open) viewer.dialog.showModal();
+    viewer.close.focus({ preventScroll: true });
+}
+
+function clearProductImageZoom(container) {
+    container.classList.remove("product-image-zoomable");
+    container.removeAttribute("role");
+    container.removeAttribute("tabindex");
+    container.removeAttribute("aria-label");
+    container.removeAttribute("title");
+    container.onclick = null;
+    container.onkeydown = null;
+}
+
 function populateProductImage(container, imageUrl, categoryName, altText) {
     container.replaceChildren();
+    clearProductImageZoom(container);
     if (imageUrl) {
         const image = document.createElement("img");
         image.src = imageUrl;
         image.alt = altText || window.pmT?.("Product image") || "Product image";
         image.loading = "lazy";
         image.decoding = "async";
-        image.addEventListener("error", () => renderImageFallback(container, categoryName), { once: true });
+        container.classList.add("product-image-zoomable");
+        container.setAttribute("role", "button");
+        container.setAttribute("tabindex", "0");
+        container.setAttribute("aria-label", window.pmT?.("Enlarge product image") || "Enlarge product image");
+        container.setAttribute("title", window.pmT?.("Enlarge product image") || "Enlarge product image");
+        const openViewer = event => {
+            event.preventDefault();
+            openProductImageViewer(image.currentSrc || image.src, image.alt, container);
+        };
+        container.onclick = openViewer;
+        container.onkeydown = event => {
+            if (event.key === "Enter" || event.key === " ") openViewer(event);
+        };
+        image.addEventListener("error", () => {
+            clearProductImageZoom(container);
+            renderImageFallback(container, categoryName);
+        }, { once: true });
         container.appendChild(image);
         return;
     }
@@ -457,29 +531,6 @@ window.pmCreateFinancialRecordCard = function (record) {
     feeValue.textContent = formatPrice(item.price, item.currency);
     fee.append(feeLabel, feeValue);
 
-    const metadata = document.createElement("div");
-    metadata.className = "financial-record-meta";
-
-    const variant = document.createElement("div");
-    variant.className = "financial-record-field";
-    const variantLabel = document.createElement("span");
-    variantLabel.className = "financial-record-label";
-    variantLabel.textContent = window.pmT?.("Variant") || "Variant";
-    const variantValue = document.createElement("strong");
-    variantValue.className = "api-source-text";
-    variantValue.textContent = item.variant || "—";
-    variant.append(variantLabel, variantValue);
-
-    const observed = document.createElement("div");
-    observed.className = "financial-record-field";
-    const observedLabel = document.createElement("span");
-    observedLabel.className = "financial-record-label";
-    observedLabel.textContent = window.pmT?.("OBSERVATION DATE") || "OBSERVATION DATE";
-    const observedValue = document.createElement("strong");
-    observedValue.textContent = formatFinancialObservationDate(item.observationDate);
-    observed.append(observedLabel, observedValue);
-
-    card.append(heading, service, fee, metadata);
-    metadata.append(variant, observed);
+    card.append(heading, service, fee);
     return card;
 };
