@@ -421,6 +421,12 @@
         }
         controls.querySelectorAll("[data-pm-key]").forEach(el => el.textContent = window.pmT(el.dataset.pmKey));
         controls.querySelectorAll("small[data-pm-key]").forEach(el => el.textContent = window.pmT(el.dataset.pmKey));
+        const accountToggle = controls.querySelector(".account-toggle");
+        if (accountToggle) {
+            const accountLabel = window.pmT("Account menu");
+            accountToggle.setAttribute("aria-label", accountLabel);
+            accountToggle.title = accountLabel;
+        }
     }
     document.addEventListener("DOMContentLoaded", () => { addControls(); translateDocument(); });
     document.addEventListener("pm:language-change", () => addControls());
