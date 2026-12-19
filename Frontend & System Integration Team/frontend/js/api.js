@@ -19,19 +19,20 @@ const PriceMatchAPI = (() => {
 
     function authConfiguration() {
         if (window.PRICE_MATCH_AUTH_ENABLED !== true) {
-            return { enabled: false, registrationEnabled: false, reason: "Authentication has not been enabled for this deployment yet." };
+            return { enabled: false, registrationEnabled: false, googleEnabled: false, reason: "Authentication has not been enabled for this deployment yet." };
         }
         try {
             const apiIsHttps = new URL(baseUrl(), window.location.href).protocol === "https:";
             if (window.location.protocol !== "https:" || !apiIsHttps) {
-                return { enabled: false, registrationEnabled: false, reason: "Sign-in requires both the website and API to use HTTPS." };
+                return { enabled: false, registrationEnabled: false, googleEnabled: false, reason: "Sign-in requires both the website and API to use HTTPS." };
             }
         } catch {
-            return { enabled: false, registrationEnabled: false, reason: "The secure API address is not configured." };
+            return { enabled: false, registrationEnabled: false, googleEnabled: false, reason: "The secure API address is not configured." };
         }
         return {
             enabled: true,
             registrationEnabled: window.PRICE_MATCH_REGISTRATION_ENABLED === true,
+            googleEnabled: window.PRICE_MATCH_GOOGLE_AUTH_ENABLED === true,
             reason: ""
         };
     }
@@ -281,6 +282,31 @@ const PriceMatchAPI = (() => {
         });
     }
 
+    async function googleChallenge() {
+        const configuration = authConfiguration();
+        if (!configuration.enabled) throw makeError(configuration.reason, "auth_unavailable", 0);
+        if (!configuration.googleEnabled) {
+            throw makeError("Google sign-in is not enabled for this deployment yet.", "google_auth_unavailable", 0);
+        }
+        return request("/auth/google/challenge", { method: "POST" });
+    }
+
+    async function googleLogin(credential, challenge) {
+        const configuration = authConfiguration();
+        if (!configuration.enabled) throw makeError(configuration.reason, "auth_unavailable", 0);
+        if (!configuration.googleEnabled) {
+            throw makeError("Google sign-in is not enabled for this deployment yet.", "google_auth_unavailable", 0);
+        }
+        if (!credential || !challenge) {
+            throw makeError("Google sign-in could not be completed. Please try again.", "invalid_google_response", 400);
+        }
+        const payload = await request("/auth/google", {
+            method: "POST",
+            body: { credential: String(credential), challenge: String(challenge) }
+        });
+        return saveSession(payload).user;
+    }
+
     function currentUser() {
         if (!authConfiguration().enabled) return null;
         return readSession()?.user || null;
@@ -387,7 +413,7 @@ const PriceMatchAPI = (() => {
 
     return {
         search, categories, retailers, product, offers, normalizeProduct, normalizeOffer,
-        authConfiguration, login, register, currentUser, isAuthenticated, me, logout,
+        authConfiguration, login, register, googleChallenge, googleLogin, currentUser, isAuthenticated, me, logout,
         favorites, addFavorite, removeFavorite, alerts, createAlert, updateAlert, deleteAlert
     };
 })();
