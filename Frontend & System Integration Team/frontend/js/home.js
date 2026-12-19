@@ -4,12 +4,15 @@
     const browseStatus = document.getElementById("homeMixedStatus");
     const winterGrid = document.getElementById("homeWinterGrid");
     const winterStatus = document.getElementById("homeWinterStatus");
+    const winterViewport = document.getElementById("homeWinterViewport");
+    const winterPrev = document.getElementById("homeWinterPrev");
+    const winterNext = document.getElementById("homeWinterNext");
     const retailerViewport = document.getElementById("homeRetailerViewport");
     const retailerRail = document.getElementById("homeRetailerRail");
     const retailerStatus = document.getElementById("homeRetailerStatus");
 
     if (!categoryGrid || !browseGrid || !browseStatus || !winterGrid ||
-        !winterStatus || !retailerViewport || !retailerRail || !retailerStatus) return;
+        !winterStatus || !winterViewport || !winterPrev || !winterNext || !retailerViewport || !retailerRail || !retailerStatus) return;
 
     const categoryDefinitions = [
         { slug:"electronics", hint:"Phones, computers and more" },
@@ -33,6 +36,9 @@
     let categories = [];
     let browseProducts = [];
     let winterProducts = [];
+    let winterCarouselIndex = 0;
+    let winterAutoplayTimer = null;
+    let winterSwipeStartX = null;
     let retailers = [];
     const savingsCache = new Map();
     const HOME_CACHE_KEY = "pricematch-home-cache-v3";
@@ -396,8 +402,97 @@
         winterStatus.hidden = true;
         winterStatus.textContent = "";
         winterGrid.replaceChildren();
-        if (!hasProducts) return;
+        winterCarouselIndex = 0;
+        if (!hasProducts) {
+            updateWinterCarousel();
+            stopWinterAutoplay();
+            return;
+        }
         renderProductCards(winterGrid, winterProducts, "home-winter-product");
+        requestAnimationFrame(() => {
+            updateWinterCarousel();
+            startWinterAutoplay();
+        });
+    }
+
+    function winterVisibleCount() {
+        if (window.innerWidth <= 480) return 1;
+        if (window.innerWidth <= 900) return 2;
+        return 3;
+    }
+
+    function updateWinterCarousel() {
+        const cards = Array.from(winterGrid.children);
+        const visible = winterVisibleCount();
+        const maxIndex = Math.max(0, cards.length - visible);
+        winterCarouselIndex = Math.max(0, Math.min(winterCarouselIndex, maxIndex));
+
+        cards.forEach(card => { card.dir = document.documentElement.dir || "ltr"; });
+        const firstCard = cards[0];
+        const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 0;
+        const styles = getComputedStyle(winterGrid);
+        const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+        const offset = winterCarouselIndex * (cardWidth + gap);
+        winterGrid.style.transform = "translate3d(" + (document.documentElement.dir === "rtl" ? offset : -offset) + "px,0,0)";
+
+        const hasOverflow = cards.length > visible;
+        winterPrev.hidden = !hasOverflow;
+        winterNext.hidden = !hasOverflow;
+        winterPrev.disabled = !hasOverflow || winterCarouselIndex === 0;
+        winterNext.disabled = !hasOverflow || winterCarouselIndex >= maxIndex;
+        winterPrev.setAttribute("aria-disabled", String(winterPrev.disabled));
+        winterNext.setAttribute("aria-disabled", String(winterNext.disabled));
+    }
+
+    function stopWinterAutoplay() {
+        if (winterAutoplayTimer) window.clearInterval(winterAutoplayTimer);
+        winterAutoplayTimer = null;
+    }
+
+    function startWinterAutoplay() {
+        stopWinterAutoplay();
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+        if (document.hidden || winterProducts.length <= winterVisibleCount()) return;
+        winterAutoplayTimer = window.setInterval(() => {
+            const maxIndex = Math.max(0, winterGrid.children.length - winterVisibleCount());
+            winterCarouselIndex = winterCarouselIndex >= maxIndex ? 0 : winterCarouselIndex + 1;
+            updateWinterCarousel();
+        }, 5600);
+    }
+
+    function moveWinterCarousel(direction) {
+        const maxIndex = Math.max(0, winterGrid.children.length - winterVisibleCount());
+        winterCarouselIndex = Math.max(0, Math.min(maxIndex, winterCarouselIndex + direction));
+        updateWinterCarousel();
+        startWinterAutoplay();
+    }
+
+    function connectWinterCarousel() {
+        winterPrev.addEventListener("click", () => moveWinterCarousel(-1));
+        winterNext.addEventListener("click", () => moveWinterCarousel(1));
+
+        winterViewport.addEventListener("mouseenter", stopWinterAutoplay);
+        winterViewport.addEventListener("mouseleave", startWinterAutoplay);
+        winterViewport.addEventListener("focusin", stopWinterAutoplay);
+        winterViewport.addEventListener("focusout", startWinterAutoplay);
+        winterViewport.addEventListener("touchstart", event => {
+            winterSwipeStartX = event.changedTouches?.[0]?.clientX ?? null;
+            stopWinterAutoplay();
+        }, { passive:true });
+        winterViewport.addEventListener("touchend", event => {
+            const endX = event.changedTouches?.[0]?.clientX;
+            if (winterSwipeStartX !== null && Number.isFinite(endX)) {
+                const distance = endX - winterSwipeStartX;
+                if (Math.abs(distance) > 42) moveWinterCarousel(distance > 0 ? -1 : 1);
+            }
+            winterSwipeStartX = null;
+            startWinterAutoplay();
+        }, { passive:true });
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) stopWinterAutoplay();
+            else startWinterAutoplay();
+        });
+        window.addEventListener("resize", updateWinterCarousel);
     }
 
     function renderRetailers(items) {
@@ -632,6 +727,7 @@
         renderCategories();
         renderBrowseProducts();
         renderWinterProducts();
+        updateWinterCarousel();
     });
 
     document.addEventListener("pm:auth-change", async () => {
@@ -655,5 +751,6 @@
     });
 
     connectRetailerRail();
+    connectWinterCarousel();
     loadHome();
 })();
