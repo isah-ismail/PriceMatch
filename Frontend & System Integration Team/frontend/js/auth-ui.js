@@ -11,6 +11,10 @@
     let mode = "login";
     let notice = "";
     let returnFocus = null;
+    let googleContainer = null;
+    let googleChallengeData = null;
+    let googlePreparing = false;
+    let googleScriptPromise = null;
 
     const t = value => window.pmT?.(value) || value;
 
@@ -79,6 +83,11 @@
                     <p class="pm-auth-error" role="alert" hidden></p>
                     <button class="pm-auth-submit" type="submit"></button>
                 </form>
+                <div class="pm-google-auth">
+                    <div class="pm-auth-divider"><span></span></div>
+                    <div id="pmGoogleButton" class="pm-google-button-host"></div>
+                    <p class="pm-google-note" role="status"></p>
+                </div>
                 <p class="pm-auth-switch"><span></span><button type="button"></button></p>
                 <p class="pm-auth-footnote"></p>
             </section>`;
@@ -91,6 +100,7 @@
         noteBox = modal.querySelector(".pm-auth-note");
         submitButton = modal.querySelector(".pm-auth-submit");
         switchButton = modal.querySelector(".pm-auth-switch button");
+        googleContainer = modal.querySelector("#pmGoogleButton");
 
         modal.querySelector(".pm-modal-close").addEventListener("click", closeModal);
         modal.addEventListener("click", event => {
@@ -101,6 +111,134 @@
         });
         switchButton.addEventListener("click", () => openAuth(mode === "login" ? "register" : "login"));
         form.addEventListener("submit", submitAuth);
+    }
+
+    function loadGoogleIdentityServices() {
+        if (window.google?.accounts?.id) return Promise.resolve();
+        if (googleScriptPromise) return googleScriptPromise;
+
+        googleScriptPromise = new Promise((resolve, reject) => {
+            let script = document.getElementById("pmGoogleIdentityScript");
+            if (!script) {
+                script = document.createElement("script");
+                script.id = "pmGoogleIdentityScript";
+                script.src = "https://accounts.google.com/gsi/client";
+                script.async = true;
+                script.defer = true;
+                document.head.appendChild(script);
+            }
+            const ready = () => window.google?.accounts?.id ? resolve() : reject(new Error(t("Google sign-in could not be completed. Please try again.")));
+            script.addEventListener("load", ready, { once:true });
+            script.addEventListener("error", () => reject(new Error(t("Google sign-in is temporarily unavailable. Please try again."))), { once:true });
+            if (window.google?.accounts?.id) resolve();
+        }).catch(error => {
+            googleScriptPromise = null;
+            throw error;
+        });
+        return googleScriptPromise;
+    }
+
+    function renderGoogleUnavailable(message) {
+        if (!googleContainer) return;
+        googleChallengeData = null;
+        googleContainer.replaceChildren();
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "pm-google-fallback";
+        button.disabled = true;
+        button.setAttribute("aria-label", t("Continue with Google"));
+
+        const logo = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        logo.setAttribute("viewBox", "0 0 48 48");
+        logo.setAttribute("aria-hidden", "true");
+        logo.innerHTML = '<path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4V15H5.8a20 20 0 0 0 0 18l6.8-5.3Z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8A19.3 19.3 0 0 0 24 4a20 20 0 0 0-18.2 11l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4Z"/>';
+        const label = document.createElement("span");
+        label.textContent = t("Continue with Google");
+        button.append(logo, label);
+        googleContainer.appendChild(button);
+
+        const note = modal?.querySelector(".pm-google-note");
+        if (note) {
+            note.textContent = t(message || "Google sign-in is not enabled for this deployment yet.");
+            note.hidden = false;
+        }
+    }
+
+    async function prepareGoogleSignIn() {
+        if (!googleContainer || googlePreparing) return;
+        const status = configuration();
+        if (!status.enabled || !status.googleEnabled) {
+            renderGoogleUnavailable("Google sign-in is not enabled for this deployment yet.");
+            return;
+        }
+
+        googlePreparing = true;
+        googleChallengeData = null;
+        const note = modal.querySelector(".pm-google-note");
+        if (note) {
+            note.textContent = t("Loading Google sign-in…");
+            note.hidden = false;
+        }
+        googleContainer.replaceChildren();
+
+        try {
+            const challenge = await PriceMatchAPI.googleChallenge();
+            await loadGoogleIdentityServices();
+            googleChallengeData = challenge;
+
+            const width = Math.max(220, Math.min(360, Math.floor(googleContainer.getBoundingClientRect().width || 320)));
+            window.google.accounts.id.initialize({
+                client_id: challenge.client_id,
+                nonce: challenge.nonce,
+                callback: handleGoogleCredential
+            });
+            window.google.accounts.id.renderButton(googleContainer, {
+                type: "standard",
+                theme: "outline",
+                size: "large",
+                text: "continue_with",
+                shape: "rectangular",
+                logo_alignment: "left",
+                width
+            });
+            if (note) {
+                note.textContent = "";
+                note.hidden = true;
+            }
+        } catch (error) {
+            renderGoogleUnavailable(error.message || "Google sign-in could not be completed. Please try again.");
+        } finally {
+            googlePreparing = false;
+        }
+    }
+
+    async function handleGoogleCredential(response) {
+        const challenge = googleChallengeData?.challenge;
+        if (!response?.credential || !challenge) {
+            renderGoogleUnavailable("Google sign-in could not be completed. Please try again.");
+            return;
+        }
+
+        googleChallengeData = null;
+        const note = modal?.querySelector(".pm-google-note");
+        if (note) {
+            note.textContent = t("Loading Google sign-in…");
+            note.hidden = false;
+        }
+        try {
+            const user = await PriceMatchAPI.googleLogin(response.credential, challenge);
+            renderAccountMenu();
+            closeModal();
+            document.dispatchEvent(new CustomEvent("pm:auth-change", { detail: { user } }));
+        } catch (error) {
+            renderGoogleUnavailable(error.message || "Google sign-in could not be completed. Please try again.");
+            if (configuration().enabled && configuration().googleEnabled) {
+                window.setTimeout(() => {
+                    if (modal && !modal.hidden) prepareGoogleSignIn();
+                }, 0);
+            }
+        }
     }
 
     function updateModalText() {
@@ -119,6 +257,8 @@
         switchButton.textContent = t(isRegister ? "Sign in" : "Register");
         modal.querySelector(".pm-auth-footnote").textContent = t("Email verification and password recovery are not available yet.");
         const blocked = !status.enabled || (isRegister && !status.registrationEnabled);
+        const googleAuth = modal.querySelector(".pm-google-auth");
+        if (googleAuth) googleAuth.hidden = isRegister;
         submitButton.disabled = blocked;
         noteBox.textContent = notice || (blocked
             ? t(!status.enabled ? status.reason : "Registration is not enabled for this deployment yet.")
@@ -137,6 +277,7 @@
         optInInput.checked = false;
         updateModalText();
         modal.hidden = false;
+        prepareGoogleSignIn();
         document.body.classList.add("pm-modal-open");
         emailInput.focus();
     }
