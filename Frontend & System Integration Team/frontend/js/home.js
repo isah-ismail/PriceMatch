@@ -525,20 +525,35 @@
         const categoryResults = new Map();
         let completedBrowseRequests = 0;
 
+        let firstBrowsePaintLogged = false;
         function publishBrowseResults(force = false) {
+            const seenProducts = new Set();
             browseProducts = selectedCategories.flatMap(category => {
                 const result = categoryResults.get(String(category.category_id));
                 if (!result) return [];
-                return uniqueProducts(result.products || []).slice(0,3);
+                return uniqueProducts(result.products || [])
+                    .filter(product => {
+                        const id = String(product.product_id);
+                        if (seenProducts.has(id)) return false;
+                        seenProducts.add(id);
+                        return true;
+                    })
+                    .slice(0,3);
             }).slice(0,15);
 
-            // Preserve full rows: show the first row as soon as it can be filled.
+            // Preserve complete rows, but do not wait for the slowest category request.
             if (force || browseProducts.length >= getBrowseColumnCount()) {
                 renderBrowseProducts();
                 browseStatus.hidden = browseProducts.length > 0;
                 browseStatus.textContent = browseProducts.length
                     ? ""
                     : (window.pmT?.("No products are currently listed.") || "No products are currently listed.");
+                if (!firstBrowsePaintLogged && browseProducts.length) {
+                    firstBrowsePaintLogged = true;
+                    console.info("[PriceMatch] First browse row rendered in " +
+                        Math.round(performance.now() - homeLoadStartedAt) + "ms" +
+                        (hadFreshCache ? " after cached first paint" : ""));
+                }
             }
         }
 
@@ -565,30 +580,50 @@
         saveHomeCache();
         console.info("[PriceMatch] Browse products ready in " + Math.round(performance.now() - homeLoadStartedAt) + "ms" + (hadFreshCache ? " (cached first paint)" : ""));
 
-        // Seasonal searches only start after the main product shelf has appeared.
-        const winterPromise = Promise.all(winterSlots.map(slot => findWinterProducts(slot)));
+        // Seasonal searches start only after the browse shelf appears, then publish as each returns.
+        const winterResultsByKey = new Map();
+        let completedWinterRequests = 0;
 
-        winterPromise.then(results => {
+        function publishWinterResults() {
             const seenWinterIds = new Set(browseProducts.map(product => String(product.product_id)));
             const seenWinterNames = new Set();
             winterProducts = [];
-            results.flat().forEach(product => {
-                if (!product) return;
-                const id = String(product.product_id);
-                const nameKey = winterProductKey(product);
-                if (seenWinterIds.has(id) || !nameKey || seenWinterNames.has(nameKey) ||
-                    isWorkwearProduct(product)) return;
-                seenWinterIds.add(id);
-                seenWinterNames.add(nameKey);
-                winterProducts.push(product);
+            winterSlots.forEach(slot => {
+                (winterResultsByKey.get(slot.key) || []).forEach(product => {
+                    if (!product) return;
+                    const id = String(product.product_id);
+                    const nameKey = winterProductKey(product);
+                    if (seenWinterIds.has(id) || !nameKey || seenWinterNames.has(nameKey) ||
+                        isWorkwearProduct(product)) return;
+                    seenWinterIds.add(id);
+                    seenWinterNames.add(nameKey);
+                    winterProducts.push(product);
+                });
             });
             winterProducts = winterProducts.slice(0,10);
             renderWinterProducts();
-            saveHomeCache();
-            console.info("[PriceMatch] Winter collection ready in " + Math.round(performance.now() - homeLoadStartedAt) + "ms");
-        }).catch(() => {
-            winterProducts = [];
-            renderWinterProducts();
+            if (winterProducts.length) saveHomeCache();
+        }
+
+        const winterRequests = winterSlots.map(slot =>
+            findWinterProducts(slot).then(products => {
+                winterResultsByKey.set(slot.key, products);
+                completedWinterRequests += 1;
+                publishWinterResults();
+                if (completedWinterRequests === winterSlots.length) {
+                    console.info("[PriceMatch] Winter collection ready in " +
+                        Math.round(performance.now() - homeLoadStartedAt) + "ms");
+                }
+                return products;
+            }).catch(() => {
+                winterResultsByKey.set(slot.key, []);
+                completedWinterRequests += 1;
+                if (completedWinterRequests === winterSlots.length) publishWinterResults();
+                return [];
+            })
+        );
+        Promise.allSettled(winterRequests).then(() => {
+            publishWinterResults();
             saveHomeCache();
         });
     }
