@@ -2779,3 +2779,66 @@ html.rtl .home-category-tile { direction:rtl; }
     .home-footer-brand { grid-column:1/-1; }
     .home-site-footer .footer-bottom { flex-direction:column; align-items:flex-start; }
 }
+
+
+/* Cookie policy page layout. */
+.cookie-policy-page {
+    max-width:980px;
+    min-height:65vh;
+    margin:0 auto;
+    padding:54px clamp(22px,5vw,60px) 80px;
+    color:#292342;
+}
+.cookie-policy-back {
+    display:inline-block;
+    margin-bottom:34px;
+    color:#7055e8;
+    font-size:12px;
+    font-weight:850;
+}
+.cookie-policy-page > h1 {
+    margin:0;
+    color:#211b3b;
+    font-size:clamp(27px,4vw,42px);
+    font-weight:950;
+    letter-spacing:-1.2px;
+}
+.cookie-policy-lead {
+    margin:13px 0 30px;
+    color:#777286;
+    font-size:15px;
+    line-height:1.7;
+}
+.cookie-policy-page section {
+    max-width:760px;
+    padding:21px 0;
+    border-top:1px solid #e2deeb;
+}
+.cookie-policy-page section h2 {
+    margin:0 0 9px;
+    color:#292342;
+    font-size:16px;
+    font-weight:900;
+}
+.cookie-policy-page section p {
+    margin:0 0 10px;
+    color:#706b7d;
+    font-size:13px;
+    line-height:1.8;
+}
+.cookie-policy-page .cookie-button { margin-top:9px; }
+
+/* Keep the header search comfortably sized at every desktop breakpoint. */
+@media(min-width:761px) {
+    .home-navbar .home-header-search {
+        max-width:min(760px,58vw);
+        justify-self:center;
+    }
+}
+@media(max-width:1500px) and (min-width:761px) {
+    .home-navbar .home-header-search {
+        width:100%;
+        max-width:min(760px,78vw);
+        justify-self:center;
+    }
+}
