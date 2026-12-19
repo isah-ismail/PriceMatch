@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Search Products | Fiyatto</title>
-    <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/premium.css?v=marketplace17">
+    <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/premium.css?v=marketplace18">
 </head>
 <body class="catalog-page">
     <div class="announcement-bar">
-        <span class="announcement-mark">PM</span><span>SMARTER SHOPPING STARTS HERE</span><span class="announcement-separator">—</span><span>Compare stores. Choose with confidence.</span>
+        <span class="announcement-mark" aria-label="Fiyatto">Fiyatto</span><span>SMARTER SHOPPING STARTS HERE</span><span class="announcement-separator">—</span><span>Compare stores. Choose with confidence.</span>
     </div>
     <header class="navbar">
         <div class="header-start">
@@ -27,17 +27,16 @@
         <a href="../pages/search.html" class="nav-button">All Products</a>
     </header>
 <main class="search-page">
-    <section class="catalog-hero">
-        <div class="catalog-hero-inner">
-            <div><span class="hero-kicker"><span class="kicker-line"></span> PRODUCT DISCOVERY</span><h1>Find what<br><em>fits you.</em></h1><p>Explore products, compare retailers, and discover the offer that feels right.</p></div>
-            <form class="search-form catalog-search" id="searchForm" action="search.html"><span class="search-icon">⌕</span><input type="text" id="searchInput" placeholder="Search products..." aria-label="Search products" required><button type="submit"><span>Search</span><span>↗</span></button></form>
-        </div>
-        <div class="catalog-hero-index"><span>PRICE</span><span>COMPARE</span><span>CHOOSE</span></div>
-    </section>
     <section class="results-section catalog-results-section">
-        <div class="results-heading results-heading-premium">
+        <div class="results-heading results-heading-premium catalog-results-heading">
             <div class="results-title-block"><span class="section-index">YOUR RESULTS</span><h2 id="resultsTitle">Products</h2><p id="resultsCount" aria-live="polite">Loading products…</p></div>
-            <div class="results-toolbar"><label for="sortSelect">Sort by</label><select id="sortSelect" class="sort-select" aria-label="Sort products"><option value="default">Recommended</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
+            <div class="catalog-results-tools">
+                <form class="catalog-quick-search" id="searchForm" action="search.html" role="search">
+                    <input type="text" id="searchInput" placeholder="Search products..." aria-label="Search products" required>
+                    <button type="submit">Search</button>
+                </form>
+                <div class="results-toolbar"><label for="sortSelect">Sort by</label><select id="sortSelect" class="sort-select" aria-label="Sort products"><option value="default">Recommended</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
+            </div>
         </div>
         <div id="loadingState" class="page-state premium-state" role="status"><span class="state-spinner"></span><p>Loading products…</p></div>
         <div id="errorState" class="page-state premium-state" role="alert" hidden><span class="state-icon">!</span><h2>Products are temporarily unavailable</h2><p id="errorMessage">The product service could not be reached.</p><button id="retryButton" class="primary-link" type="button">Try again</button></div>
