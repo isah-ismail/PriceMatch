@@ -1,161 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Compare product prices across Turkish online stores with PriceMatch.">
-    <title>PriceMatch — Find the Best Price</title>
+    <meta name="description" content="Compare product prices across Turkish online stores with Fiyatto.">
+    <title>Fiyatto — Find the Best Price</title>
+    <link rel="dns-prefetch" href="//185.254.28.195">
+    <link rel="preconnect" href="http://185.254.28.195:8000" crossorigin>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/premium.css?v=marketplace17">
 </head>
-<body>
-
-    <header class="navbar">
+<body class="home-page">
+    <header class="navbar home-navbar">
         <div class="header-start">
-            <a href="index.html" class="logo">Price<span>Match</span></a>
+            <a href="index.html" class="logo" aria-label="Fiyatto home">Fiyat<span>to</span><i class="logo-spark" aria-hidden="true">✦</i></a>
             <div class="category-menu">
-                <button
-                    class="category-toggle"
-                    id="categoryToggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="categoryPanel"
-                >
+                <button class="category-toggle" id="categoryToggle" type="button" aria-expanded="false" aria-controls="categoryPanel">
                     <span>Categories</span>
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
                 </button>
                 <div class="category-panel" id="categoryPanel" hidden>
-                    <div class="category-panel-heading">
-                        <span class="eyebrow">SHOP BY CATEGORY</span>
-                        <span>Browse popular sections</span>
-                    </div>
-                    <div class="category-options">
-                    <a class="category-option" href="pages/search.html?category=Electronics">
-                        <span class="category-option-icon" aria-hidden="true">💻</span>
-                        <span class="category-option-copy">
-                            <strong>Electronics</strong>
-                            <small>Computers, phones and more</small>
-                        </span>
-                        <span class="category-option-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="category-option" href="pages/search.html?category=Fashion">
-                        <span class="category-option-icon" aria-hidden="true">👕</span>
-                        <span class="category-option-copy">
-                            <strong>Fashion</strong>
-                            <small>Clothing and accessories</small>
-                        </span>
-                        <span class="category-option-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="category-option" href="pages/search.html?category=Home">
-                        <span class="category-option-icon" aria-hidden="true">🏠</span>
-                        <span class="category-option-copy">
-                            <strong>Home & Living</strong>
-                            <small>Everything for your home</small>
-                        </span>
-                        <span class="category-option-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="category-option" href="pages/search.html?category=Gaming">
-                        <span class="category-option-icon" aria-hidden="true">🎮</span>
-                        <span class="category-option-copy">
-                            <strong>Gaming</strong>
-                            <small>Games and accessories</small>
-                        </span>
-                        <span class="category-option-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    </div>
+                    <div class="category-panel-heading"><span class="eyebrow">SHOP BY CATEGORY</span><span>Browse all departments</span></div>
+                    <div class="category-options"></div>
                 </div>
             </div>
         </div>
-
-        <nav class="nav-links">
-            <a href="index.html" class="active">Home</a>
+        <form class="search-form home-header-search" id="searchForm" action="pages/search.html" role="search">
+            <input type="text" id="searchInput" placeholder="What would you like to buy?" aria-label="Search for a product" required>
+            <button type="submit"><span>Search</span></button>
+        </form>
+        <nav class="nav-links home-nav-links" aria-label="Main navigation">
             <a href="pages/search.html">Products</a>
         </nav>
-
-        <a href="pages/search.html" class="nav-button">Explore Products</a>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <span class="eyebrow">SMARTER SHOPPING STARTS HERE</span>
-
-                <h1>Find the best price.<br><span>Every single time.</span></h1>
-
-                <p>
-                    Compare prices from different online stores in Türkiye.
-                    Find your favourite products without overpaying.
-                </p>
-
-                <form class="search-form" id="searchForm" action="pages/search.html">
-                    <span class="search-icon">⌕</span>
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Search for a product..."
-                        required
-                    >
-                    <button type="submit">Search</button>
-                </form>
-
-                <div class="hero-note">
-                    <span>✓</span> Compare prices
-                    <span>✓</span> Discover better deals
-                    <span>✓</span> Shop smarter
+    <main class="home-marketplace">
+        <section class="home-browse-section" aria-labelledby="homeBrowseTitle">
+            <div class="home-section-heading home-browse-heading">
+                <div>
+                    <span class="home-section-kicker">TODAY'S PICKS</span>
+                    <h1 id="homeBrowseTitle">Browse products</h1>
+                    <p>Discover products from across the catalogue and compare their latest recorded offers.</p>
                 </div>
+                <a href="pages/search.html" class="home-section-link">See all products <span>↗</span></a>
             </div>
-
-            <div class="hero-visual">
-                <div class="visual-card">
-                    <div class="visual-top">
-                        <span>PRICE COMPARISON</span>
-                        <span class="live-dot">● LIVE</span>
-                    </div>
-
-                    <div class="visual-product">
-                        <div class="product-icon">🎧</div>
-                        <div>
-                            <h3>Wireless Headphones</h3>
-                            <p>Compare available offers</p>
-                        </div>
-                    </div>
-
-                    <div class="offer">
-                        <span>Store A</span>
-                        <strong>₺3,499</strong>
-                    </div>
-
-                    <div class="offer best-offer">
-                        <span>Store B <small>BEST PRICE</small></span>
-                        <strong>₺2,899</strong>
-                    </div>
-
-                    <div class="offer">
-                        <span>Store C</span>
-                        <strong>₺3,199</strong>
-                    </div>
-
-                    <div class="saving">You could save ₺600</div>
-                </div>
+            <p id="homeMixedStatus" class="home-shelf-status" role="status" aria-live="polite">Finding products…</p>
+            <div id="homeMixedGrid" class="home-browse-grid" aria-live="polite">
+                <div class="home-browse-loading"></div><div class="home-browse-loading"></div>
+                <div class="home-browse-loading"></div><div class="home-browse-loading"></div>
+                <div class="home-browse-loading"></div>
             </div>
         </section>
 
-        <section class="bottom-banner">
-            <div>
-                <span class="eyebrow">MAKE BETTER DECISIONS</span>
-                <h2>Don't pay more than you have to.</h2>
-                <p>One search. Multiple stores. Better prices.</p>
+        <section class="home-category-section home-category-section-compact" aria-labelledby="homeCategoryTitle">
+            <div class="home-section-heading">
+                <div>
+                    <span class="home-section-kicker">FIND YOUR NEXT BUY</span>
+                    <h2 id="homeCategoryTitle">What are you shopping for?</h2>
+                </div>
+                <a href="pages/search.html" class="home-section-link">All categories <span>↗</span></a>
             </div>
-            <a href="pages/search.html">Start comparing →</a>
+            <div id="homeCategoryTiles" class="home-category-tiles" aria-live="polite">
+                <div class="home-category-loading"></div><div class="home-category-loading"></div>
+                <div class="home-category-loading"></div><div class="home-category-loading"></div>
+                <div class="home-category-loading"></div><div class="home-category-loading"></div>
+            </div>
         </section>
+
+        <section class="home-winter-section" id="homeWinterSection" aria-labelledby="homeWinterTitle" hidden>
+            <div class="home-winter-campaign">
+                <div class="home-winter-copy">
+                    <span class="home-winter-kicker">WINTER &amp; CHRISTMAS FINDS</span>
+                    <h2 id="homeWinterTitle">A little more magic for winter.</h2>
+                    <p>Jackets, boots, board games, festive lighting and thoughtful New Year finds — all from our catalogue.</p>
+                    <a href="pages/search.html" id="homeWinterLink" class="home-winter-link">Explore seasonal finds <span>↗</span></a>
+                </div>
+                <div class="home-winter-tree" aria-hidden="true">
+                    <svg viewBox="0 0 250 220" role="presentation">
+                        <path d="M126 17 112 39h10L91 69h17L75 105h20L59 145h132l-36-40h20l-33-36h17l-31-30h10Z" fill="#286748" stroke="#77a889" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M113 145h27v43h-27z" fill="#8c6544"/>
+                        <path d="M126 42c-13 18-26 29-37 36m37-36c14 18 26 29 38 36M106 76c-12 15-21 25-31 34m101-34c12 15 21 25 31 34M96 113c14 8 22 10 31 8m26-8c-10 8-18 10-26 8" fill="none" stroke="#b5d3bd" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+                        <path d="M126 3 131 14 143 15 134 23 137 35 126 28 115 35 118 23 109 15 121 14Z" fill="#f2d78e"/>
+                        <path d="M92 83c23 9 46 10 67 0M77 120c29 14 66 15 99 0M97 152c19 8 39 8 58 0" fill="none" stroke="#f1d18a" stroke-width="2" stroke-linecap="round"/>
+                        <g fill="#f9d883">
+                            <circle cx="111" cy="58" r="4"/><circle cx="148" cy="72" r="4"/><circle cx="93" cy="105" r="4"/>
+                            <circle cx="157" cy="112" r="4"/><circle cx="113" cy="132" r="4"/><circle cx="169" cy="145" r="4"/>
+                            <circle cx="130" cy="91" r="4"/><circle cx="78" cy="139" r="3"/>
+                        </g>
+                        <g fill="#e69b79">
+                            <circle cx="142" cy="53" r="4"/><circle cx="122" cy="102" r="4"/><circle cx="145" cy="132" r="4"/>
+                        </g>
+                        <g fill="#fff0bb" opacity=".9">
+                            <circle cx="111" cy="58" r="9" opacity=".28"/><circle cx="148" cy="72" r="9" opacity=".28"/>
+                            <circle cx="93" cy="105" r="9" opacity=".28"/><circle cx="157" cy="112" r="9" opacity=".28"/>
+                            <circle cx="113" cy="132" r="9" opacity=".28"/><circle cx="169" cy="145" r="9" opacity=".28"/>
+                        </g>
+                    </svg>
+                    <span class="home-winter-garland" aria-hidden="true"></span>
+                </div>
+            </div>
+            <p id="homeWinterStatus" class="home-winter-status" hidden></p>
+            <div class="home-winter-carousel" id="homeWinterCarousel" aria-label="Winter product carousel">
+                <button id="homeWinterPrev" class="home-winter-nav" type="button" aria-label="Previous winter products" title="Previous">‹</button>
+                <div class="home-winter-viewport" id="homeWinterViewport" tabindex="0" aria-roledescription="carousel">
+                    <div id="homeWinterGrid" class="home-winter-grid" aria-live="polite"></div>
+                </div>
+                <button id="homeWinterNext" class="home-winter-nav" type="button" aria-label="Next winter products" title="Next">›</button>
+            </div>
+        </section>
+
+
+
+
+        <section class="home-about-section" id="aboutPriceMatch" aria-labelledby="aboutPriceMatchTitle">
+            <div class="home-about-intro">
+                <span class="home-section-kicker">ABOUT FIYATTO</span>
+                <h2 id="aboutPriceMatchTitle">A clearer way to compare before you buy.</h2>
+                <p>Fiyatto brings products and recorded offers from different retailers into one place. Browse the catalogue, compare available sellers and continue to the store that works for you.</p>
+            </div>
+            <div class="home-about-points">
+                <article><span>01</span><h3>One place to explore</h3><p>Discover products across everyday categories without jumping between store websites.</p></article>
+                <article><span>02</span><h3>More context, side by side</h3><p>Compare retailer offers and see how the recorded prices differ.</p></article>
+                <article><span>03</span><h3>Your choice, your store</h3><p>Choose an offer and continue directly to the retailer when you're ready.</p></article>
+            </div>
+            <p class="home-about-disclaimer">Prices shown are the latest recorded observations available to Fiyatto. Retailer prices and availability may change.</p>
+        </section>
+
+        <section class="home-retailers-section" aria-labelledby="homeRetailersTitle">
+            <div class="home-retailers-heading">
+                <div>
+                    <span class="home-section-kicker">OUR SHOPPING NETWORK</span>
+                    <h2 id="homeRetailersTitle">Retailers on Fiyatto</h2>
+                    <p>Move through the stores in our catalogue and compare their offers.</p>
+                </div>
+                <div class="home-retailer-controls">
+                    <button type="button" id="homeRetailerPrev" aria-label="Scroll retailer logos left">‹</button>
+                    <button type="button" id="homeRetailerNext" aria-label="Scroll retailer logos right">›</button>
+                </div>
+            </div>
+            <p id="homeRetailerStatus" class="home-retailer-status" role="status" aria-live="polite">Loading retailer logos…</p>
+            <div id="homeRetailerViewport" class="home-retailer-viewport" tabindex="0" aria-label="Retailer logos">
+                <div id="homeRetailerRail" class="home-retailer-rail"></div>
+            </div>
+        </section>
+
     </main>
 
-    <footer>
-        <a href="index.html" class="logo">Price<span>Match</span></a>
-        <p>Compare smarter. Shop better.</p>
-        <p class="copyright">© 2026 PriceMatch. All rights reserved.</p>
+    <footer class="site-footer home-site-footer">
+        <div class="home-footer-main">
+            <div class="home-footer-brand">
+                <a href="index.html" class="logo">Fiyat<span>to</span><i class="logo-spark">✦</i></a>
+                <p>Compare with clarity. Choose with confidence.</p>
+                <a class="home-footer-primary-link" href="pages/search.html">Browse all products ↗</a>
+            </div>
+            <div class="home-footer-column">
+                <h3>Explore</h3>
+                <a href="pages/search.html">All products</a>
+                <a href="#homeWinterSection">Winter collection</a>
+                <a href="#homeRetailersTitle">Our retailers</a>
+                <a href="#aboutPriceMatch">About Fiyatto</a>
+            </div>
+            <div class="home-footer-column">
+                <h3>Popular categories</h3>
+                <nav id="homeFooterCategories" class="home-footer-dynamic-links" aria-label="Popular categories"></nav>
+            </div>
+            <div class="home-footer-column">
+                <h3>Shop by retailer</h3>
+                <nav id="homeFooterRetailers" class="home-footer-dynamic-links" aria-label="Retailers"></nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Fiyatto. All rights reserved.</span>
+            <span>Prices are latest recorded observations, not live quotes.</span>
+            <button id="cookieSettingsLink" class="cookie-settings-link" type="button">Cookie settings</button>
+        </div>
     </footer>
 
-    <script src="js/category-dropdown.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/deployment-config.js?v=auth2"></script>
+    <script src="js/api.js?v=google1"></script>
+    <script src="js/i18n.js?v=marketplace14"></script>
+    <script src="js/cookie-consent.js?v=consent3"></script>
+    <script src="js/auth-ui.js?v=google1"></script>
+    <script src="js/category-dropdown.js?v=categories-premium1"></script>
+    <script src="js/components.js?v=marketplace2"></script>
+    <script src="js/app.js?v=retailer1"></script>
+    <script src="js/home.js?v=marketplace11"></script>
 </body>
 </html>
