@@ -45,7 +45,11 @@ function updateResultsCount() {
 
 function displayProducts() {
     productGrid.replaceChildren();
-    currentProducts.forEach(product => productGrid.appendChild(createProductCard(product)));
+    currentProducts.forEach(product => {
+        const card = createProductCard(product);
+        productGrid.appendChild(card);
+        window.pmAttachSavingsBadge?.(card.querySelector(".product-card-media"), product);
+    });
     emptyState.hidden = currentProducts.length > 0;
     updateResultsCount();
 }

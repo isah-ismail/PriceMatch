@@ -40,7 +40,6 @@
     let winterAutoplayTimer = null;
     let winterSwipeStartX = null;
     let retailers = [];
-    const savingsCache = new Map();
     const HOME_CACHE_KEY = "pricematch-home-cache-v3";
     const HOME_CACHE_MAX_AGE = 30 * 60 * 1000;
     const savingsTargets = new WeakMap();
@@ -302,73 +301,11 @@
         });
     }
 
-    function calculateSavings(offers) {
-        const byRetailer = new Map();
-
-        offers.forEach(offer => {
-            const amount = Number(offer.price);
-            if (!Number.isFinite(amount) || amount <= 0 || offer.in_stock === false) return;
-
-            const currency = /^[A-Z]{3}$/.test(offer.currency || "") ? offer.currency : "TRY";
-            const retailerName = String(offer.retailer?.name || "Retailer").trim();
-            const retailerKey = String(offer.retailer?.retailer_id || retailerName.toLowerCase());
-            const key = currency + ":" + retailerKey;
-            const current = byRetailer.get(key);
-
-            if (!current || amount < current.amount) {
-                byRetailer.set(key, { amount, currency, retailerName });
-            }
-        });
-
-        const comparable = Array.from(byRetailer.values()).sort((a, b) => a.amount - b.amount);
-        if (comparable.length < 2 || comparable[1].currency !== comparable[0].currency) return null;
-
-        const cheapest = comparable[0];
-        const nextCheapest = comparable[1];
-        const saved = nextCheapest.amount - cheapest.amount;
-        if (!(saved > 0)) return null;
-
-        return {
-            amount:saved,
-            percentage:(saved / nextCheapest.amount) * 100,
-            currency:cheapest.currency,
-            nextRetailer:nextCheapest.retailerName
-        };
-    }
-
-    function getSavings(product) {
-        const id = String(product.product_id);
-        if (!savingsCache.has(id)) {
-            const request = Number(product.retailer_count) < 2
-                ? Promise.resolve(null)
-                : PriceMatchAPI.offers(product.product_id)
-                    .then(calculateSavings)
-                    .catch(() => null);
-            savingsCache.set(id, request);
-        }
-        return savingsCache.get(id);
-    }
-
     function loadSavingsBadge(media, product) {
-        getSavings(product).then(saving => {
-            if (!saving || !media.isConnected || media.querySelector(".home-savings-badge")) return;
-
-            const badge = document.createElement("span");
-            badge.className = "home-savings-badge";
-            const value = window.pmFormatPrice?.(saving.amount, saving.currency) ||
-                saving.amount.toFixed(2) + " " + saving.currency;
-            badge.textContent = (window.pmT?.("SAVE") || "SAVE") + " " +
-                value + " · " + saving.percentage.toFixed(1) + "%";
-            badge.title = (window.pmT?.("Compared with the next-lowest retailer using latest recorded prices.") ||
-                "Compared with the next-lowest retailer using latest recorded prices.") +
-                " " + saving.nextRetailer;
-            badge.setAttribute("aria-label", badge.title + ": " + badge.textContent);
-            media.appendChild(badge);
-        });
+        window.pmLoadSavingsBadge?.(media, product);
     }
 
     function attachSavingsBadge(card, product) {
-        if (Number(product.retailer_count) < 2) return;
         const media = card.querySelector(".product-card-media");
         if (!media) return;
 
