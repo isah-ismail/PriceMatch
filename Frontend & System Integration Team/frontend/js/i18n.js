@@ -329,6 +329,7 @@
         "Cookie policy": ["Çerez politikası","سياسة ملفات تعريف الارتباط"],
         "Settings": ["Ayarlar","الإعدادات"],
         "Reject optional": ["İsteğe bağlı olanları reddet","رفض الاختياري"],
+        "Reject (optional)": ["Reddet (isteğe bağlı)","رفض (اختياري)"],
         "Accept all": ["Tümünü kabul et","قبول الكل"],
         "Essential storage": ["Gerekli depolama","التخزين الأساسي"],
         "Always active": ["Her zaman etkin","نشط دائمًا"],
@@ -343,6 +344,12 @@
         "Change your choice": ["Tercihinizi değiştirin","غيّر اختيارك"],
         "Use the Cookie settings button below to reopen your preferences at any time.": ["Tercihlerinizi istediğiniz zaman yeniden açmak için aşağıdaki Çerez ayarları düğmesini kullanın.","استخدم زر إعدادات ملفات تعريف الارتباط أدناه لإعادة فتح تفضيلاتك في أي وقت."],
         "Back to Fiyatto": ["Fiyatto'e dön","العودة إلى Fiyatto"],
+        "OR": ["VEYA","أو"],
+        "Continue with Google": ["Google ile devam et","المتابعة باستخدام Google"],
+        "Loading Google sign-in…": ["Google ile giriş yükleniyor…","جارٍ تحميل تسجيل الدخول عبر Google…"],
+        "Google sign-in could not be completed. Please try again.": ["Google ile giriş tamamlanamadı. Lütfen tekrar deneyin.","تعذر إكمال تسجيل الدخول عبر Google. يرجى المحاولة مرة أخرى."],
+        "Google sign-in is not enabled for this deployment yet.": ["Google ile giriş bu dağıtımda henüz etkin değil.","تسجيل الدخول عبر Google غير مفعل في هذا النشر بعد."],
+        "Google sign-in is temporarily unavailable. Please try again.": ["Google ile giriş şu anda kullanılamıyor. Lütfen tekrar deneyin.","تسجيل الدخول عبر Google غير متاح مؤقتًا. يرجى المحاولة مرة أخرى."]
     };
     const langs = { tr: 0, en: -1, ar: 1 };
     const supported = Object.keys(langs);
