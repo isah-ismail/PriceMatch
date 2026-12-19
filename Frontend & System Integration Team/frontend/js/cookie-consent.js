@@ -31,7 +31,7 @@
         return node;
     }
 
-    function openBanner(showSettings = false) {
+    function openBanner(showSettings = false, initialAnalytics = null) {
         closeBanner();
         banner = make("section", "cookie-consent-banner");
         banner.setAttribute("role", "dialog");
@@ -47,7 +47,7 @@
         const buttons = make("div", "cookie-consent-actions");
         const settingsButton = make("button", "cookie-button cookie-button-quiet", t("Settings"));
         settingsButton.type = "button";
-        const rejectButton = make("button", "cookie-button cookie-button-outline", t("Reject optional"));
+        const rejectButton = make("button", "cookie-button cookie-button-outline", t("Reject (optional)"));
         rejectButton.type = "button";
         const acceptButton = make("button", "cookie-button cookie-button-primary", t("Accept all"));
         acceptButton.type = "button";
@@ -77,7 +77,7 @@
         analyticsCopy.append(make("strong", "", t("Optional analytics")), make("small", "", t("Allow optional analytics")));
         const analytics = make("input");
         analytics.type = "checkbox";
-        analytics.checked = readConsent()?.analytics === true;
+        analytics.checked = initialAnalytics === null ? readConsent()?.analytics === true : Boolean(initialAnalytics);
         analytics.setAttribute("aria-label", t("Optional analytics"));
         analyticsRow.append(analyticsCopy, analytics);
 
@@ -105,5 +105,19 @@
             footer.appendChild(button);
         }
         document.getElementById("cookieSettingsLink")?.addEventListener("click", () => openBanner(true));
+    });
+
+    document.addEventListener("pm:language-change", () => {
+        const footerLink = document.querySelector(".cookie-settings-link");
+        if (footerLink) {
+            footerLink.textContent = t("Cookie settings");
+            footerLink.setAttribute("aria-label", t("Cookie settings"));
+        }
+        if (!banner) return;
+        const panel = banner.querySelector(".cookie-preferences");
+        const showSettings = Boolean(panel && !panel.hidden);
+        const analytics = banner.querySelector('.cookie-preferences input[type="checkbox"]:not(:disabled)')?.checked
+            ?? (readConsent()?.analytics === true);
+        openBanner(showSettings, analytics);
     });
 })();
