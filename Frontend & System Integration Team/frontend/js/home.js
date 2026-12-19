@@ -550,7 +550,7 @@
                     : (window.pmT?.("No products are currently listed.") || "No products are currently listed.");
                 if (!firstBrowsePaintLogged && browseProducts.length) {
                     firstBrowsePaintLogged = true;
-                    console.info("[PriceMatch] First browse row rendered in " +
+                    console.info("[Fiyatto] First browse row rendered in " +
                         Math.round(performance.now() - homeLoadStartedAt) + "ms" +
                         (hadFreshCache ? " after cached first paint" : ""));
                 }
@@ -578,7 +578,7 @@
         await Promise.allSettled(browseRequests);
         publishBrowseResults(true);
         saveHomeCache();
-        console.info("[PriceMatch] Browse products ready in " + Math.round(performance.now() - homeLoadStartedAt) + "ms" + (hadFreshCache ? " (cached first paint)" : ""));
+        console.info("[Fiyatto] Browse products ready in " + Math.round(performance.now() - homeLoadStartedAt) + "ms" + (hadFreshCache ? " (cached first paint)" : ""));
 
         // Seasonal searches start only after the browse shelf appears, then publish as each returns.
         const winterResultsByKey = new Map();
@@ -611,7 +611,7 @@
                 completedWinterRequests += 1;
                 publishWinterResults();
                 if (completedWinterRequests === winterSlots.length) {
-                    console.info("[PriceMatch] Winter collection ready in " +
+                    console.info("[Fiyatto] Winter collection ready in " +
                         Math.round(performance.now() - homeLoadStartedAt) + "ms");
                 }
                 return products;
