@@ -100,7 +100,13 @@
                 </div>
             </div>
             <p id="homeWinterStatus" class="home-winter-status" hidden></p>
-            <div id="homeWinterGrid" class="home-winter-grid" aria-live="polite"></div>
+            <div class="home-winter-carousel" id="homeWinterCarousel" aria-label="Winter product carousel">
+                <button id="homeWinterPrev" class="home-winter-nav" type="button" aria-label="Previous winter products" title="Previous">‹</button>
+                <div class="home-winter-viewport" id="homeWinterViewport" tabindex="0" aria-roledescription="carousel">
+                    <div id="homeWinterGrid" class="home-winter-grid" aria-live="polite"></div>
+                </div>
+                <button id="homeWinterNext" class="home-winter-nav" type="button" aria-label="Next winter products" title="Next">›</button>
+            </div>
         </section>
 
 
