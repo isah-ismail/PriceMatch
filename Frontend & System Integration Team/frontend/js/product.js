@@ -8,9 +8,14 @@ const offerSort = document.getElementById("offerSort");
 const noOffersState = document.getElementById("noOffersState");
 const similarProductsSection = document.getElementById("similarProductsSection");
 const similarProductsGrid = document.getElementById("similarProductsGrid");
+const similarProductsViewport = document.getElementById("similarProductsViewport");
+const similarProductsPrev = document.getElementById("similarProductsPrev");
+const similarProductsNext = document.getElementById("similarProductsNext");
 let loadedProduct = null;
 let similarProducts = [];
 let similarProductsGeneration = 0;
+let similarCarouselIndex = 0;
+let similarSwipeStartX = null;
 
 function getValidPrice(value) {
     if (value === null || value === undefined) return null;
@@ -110,14 +115,76 @@ function renderSimilarProducts() {
     if (title) title.textContent = window.pmT?.("Similar products") || "Similar products";
     if (description) description.textContent = window.pmT?.("Compare similar products from the same brand and category.") ||
         "Compare similar products from the same brand and category.";
+    similarProductsPrev?.setAttribute("aria-label", window.pmT?.("Previous similar products") || "Previous similar products");
+    similarProductsNext?.setAttribute("aria-label", window.pmT?.("Next similar products") || "Next similar products");
 
     similarProductsGrid.replaceChildren();
+    similarCarouselIndex = 0;
     similarProductsSection.hidden = similarProducts.length === 0;
     similarProducts.forEach(product => {
         const card = createProductCard(product, "product.html");
         similarProductsGrid.appendChild(card);
         window.pmAttachSavingsBadge?.(card.querySelector(".product-card-media"), product);
     });
+    requestAnimationFrame(updateSimilarCarousel);
+}
+
+function similarVisibleCount() {
+    if (window.innerWidth <= 480) return 1;
+    if (window.innerWidth <= 900) return 2;
+    return 3;
+}
+
+function updateSimilarCarousel() {
+    if (!similarProductsGrid) return;
+    const cards = Array.from(similarProductsGrid.children);
+    const visible = similarVisibleCount();
+    const maxIndex = Math.max(0, cards.length - visible);
+    similarCarouselIndex = Math.max(0, Math.min(similarCarouselIndex, maxIndex));
+
+    cards.forEach(card => { card.dir = document.documentElement.dir || "ltr"; });
+    const firstCard = cards[0];
+    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 0;
+    const styles = getComputedStyle(similarProductsGrid);
+    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    const offset = similarCarouselIndex * (cardWidth + gap);
+    similarProductsGrid.style.transform = "translate3d(" +
+        (document.documentElement.dir === "rtl" ? offset : -offset) + "px,0,0)";
+
+    const hasOverflow = cards.length > visible;
+    if (similarProductsPrev) {
+        similarProductsPrev.hidden = !hasOverflow;
+        similarProductsPrev.disabled = !hasOverflow || similarCarouselIndex === 0;
+        similarProductsPrev.setAttribute("aria-disabled", String(similarProductsPrev.disabled));
+    }
+    if (similarProductsNext) {
+        similarProductsNext.hidden = !hasOverflow;
+        similarProductsNext.disabled = !hasOverflow || similarCarouselIndex >= maxIndex;
+        similarProductsNext.setAttribute("aria-disabled", String(similarProductsNext.disabled));
+    }
+}
+
+function moveSimilarCarousel(direction) {
+    const maxIndex = Math.max(0, similarProductsGrid.children.length - similarVisibleCount());
+    similarCarouselIndex = Math.max(0, Math.min(similarCarouselIndex + direction, maxIndex));
+    updateSimilarCarousel();
+}
+
+function connectSimilarCarousel() {
+    similarProductsPrev?.addEventListener("click", () => moveSimilarCarousel(-1));
+    similarProductsNext?.addEventListener("click", () => moveSimilarCarousel(1));
+    similarProductsViewport?.addEventListener("touchstart", event => {
+        similarSwipeStartX = event.changedTouches?.[0]?.clientX ?? null;
+    }, { passive:true });
+    similarProductsViewport?.addEventListener("touchend", event => {
+        const endX = event.changedTouches?.[0]?.clientX;
+        if (similarSwipeStartX !== null && Number.isFinite(endX)) {
+            const distance = endX - similarSwipeStartX;
+            if (Math.abs(distance) > 42) moveSimilarCarousel(distance > 0 ? -1 : 1);
+        }
+        similarSwipeStartX = null;
+    }, { passive:true });
+    window.addEventListener("resize", updateSimilarCarousel);
 }
 
 function isSimilarCategory(product, currentProduct) {
@@ -181,7 +248,8 @@ async function loadSimilarProducts(product) {
         const seen = new Set([currentId]);
         similarProducts = (result.products || []).filter(candidate => {
             const id = String(candidate.product_id);
-            if (!candidate.product_id || seen.has(id) || !isSimilarCategory(candidate, product) || !isSimilarBrand(candidate, product)) return false;
+            if (!candidate.product_id || seen.has(id) || !PriceMatchAPI.hasRecordedPrice(candidate) ||
+                !isSimilarCategory(candidate, product) || !isSimilarBrand(candidate, product)) return false;
             const candidateText = normalizeSimilarText((candidate.name || "") + " " + (candidate.model || ""));
             if (familyTokens.size && !Array.from(familyTokens).some(token => candidateText.split(/\s+/).includes(token))) return false;
             seen.add(id);
@@ -297,6 +365,10 @@ async function loadProduct() {
         window.pmFavoriteIds = new Set(favoriteProducts.map(item => String(item.product_id)));
         product.offers = offers;
         product.offer_count = offers.length;
+        if (!PriceMatchAPI.hasRecordedPrice(product)) {
+            showError(window.pmT?.("This product has no recorded price.") || "This product has no recorded price.");
+            return;
+        }
         loadedProduct = product;
         renderProduct(product);
         loadSimilarProducts(product);
@@ -309,6 +381,7 @@ offerSort?.addEventListener("change", () => {
     if (loadedProduct) displayOffers(loadedProduct);
 });
 retryButton?.addEventListener("click", loadProduct);
+connectSimilarCarousel();
 loadProduct();
 document.addEventListener("pm:auth-change", async event => {
     if (!loadedProduct) return;
@@ -328,4 +401,5 @@ document.addEventListener("pm:auth-change", async event => {
 
 document.addEventListener("pm:language-change", () => {
     if (loadedProduct) renderProduct(loadedProduct);
+    renderSimilarProducts();
 });

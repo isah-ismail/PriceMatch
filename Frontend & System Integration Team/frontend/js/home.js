@@ -10,9 +10,11 @@
     const retailerViewport = document.getElementById("homeRetailerViewport");
     const retailerRail = document.getElementById("homeRetailerRail");
     const retailerStatus = document.getElementById("homeRetailerStatus");
+    const popularProductGrid = document.getElementById("homePopularProductLists");
+    let popularProductGroups = [];
 
     if (!categoryGrid || !browseGrid || !browseStatus || !winterGrid ||
-        !winterStatus || !winterViewport || !winterPrev || !winterNext || !retailerViewport || !retailerRail || !retailerStatus) return;
+        !winterStatus || !winterViewport || !winterPrev || !winterNext || !retailerViewport || !retailerRail || !retailerStatus || !popularProductGrid) return;
 
     const categoryDefinitions = [
         { slug:"electronics", hint:"Phones, computers and more" },
@@ -153,10 +155,7 @@
             product.product_id !== null &&
             product.product_id !== undefined &&
             product.image_url &&
-            product.lowest_price !== null &&
-            product.lowest_price !== undefined &&
-            Number.isFinite(Number(product.lowest_price)) &&
-            Number(product.lowest_price) > 0;
+            PriceMatchAPI.hasRecordedPrice(product);
     }
 
     function uniqueProducts(products) {
@@ -256,13 +255,60 @@
         const nav = document.getElementById("homeFooterRetailers");
         if (!nav) return;
         nav.replaceChildren();
-        items.filter(item => item && (item.retailer_id !== undefined || item.id !== undefined))
-            .slice(0,8).forEach(retailer => {
+        const sorted = Array.from(items || [])
+            .filter(item => item && (item.retailer_id !== undefined || item.id !== undefined || item.key !== undefined))
+            .sort((a, b) => String(a.name || a.retailer_name || "").localeCompare(
+                String(b.name || b.retailer_name || ""),
+                document.documentElement.lang || "en",
+                { sensitivity:"base" }
+            ));
+        const seen = new Set();
+        sorted.forEach(retailer => {
+            const name = String(retailer.name || retailer.retailer_name || "").trim();
+            const id = retailer.retailer_id ?? retailer.id ?? retailer.key;
+            const identity = id === null || id === undefined || id === ""
+                ? "name:" + name.toLocaleLowerCase()
+                : "id:" + String(id);
+            if (!name || seen.has(identity)) return;
+            seen.add(identity);
+            const link = document.createElement("a");
+            link.href = retailerSearchUrl(retailer);
+            link.textContent = name;
+            nav.appendChild(link);
+        });
+    }
+
+    function renderPopularProductLists() {
+        const section = document.getElementById("homePopularSection");
+        if (!section || !popularProductGrid) return;
+        const title = document.getElementById("homePopularTitle");
+        const description = document.getElementById("homePopularDescription");
+        if (title) title.textContent = window.pmT?.("Popular products by category") || "Popular products by category";
+        if (description) description.textContent = window.pmT?.("Explore popular products from each category.") ||
+            "Explore popular products from each category.";
+
+        popularProductGrid.replaceChildren();
+        popularProductGroups.forEach(group => {
+            if (!group.products.length) return;
+            const article = document.createElement("article");
+            article.className = "home-popular-category";
+            const heading = document.createElement("h3");
+            heading.textContent = window.pmCategoryName?.(group.category) || group.category.name || "";
+            const list = document.createElement("ul");
+            group.products.forEach(product => {
+                const item = document.createElement("li");
                 const link = document.createElement("a");
-                link.href = retailerSearchUrl(retailer);
-                link.textContent = retailer.name || retailer.retailer_name || "Retailer";
-                nav.appendChild(link);
+                const url = new URL("pages/product.html", window.location.href);
+                url.searchParams.set("id", String(product.product_id));
+                link.href = url.href;
+                link.textContent = product.name || product.title || "Product";
+                item.appendChild(link);
+                list.appendChild(item);
             });
+            article.append(heading, list);
+            popularProductGrid.appendChild(article);
+        });
+        section.hidden = popularProductGrid.children.length === 0;
     }
 
     function renderCategories() {
@@ -573,6 +619,15 @@
                     .slice(0,3);
             }).slice(0,15);
 
+            popularProductGroups = selectedCategories.flatMap(category => {
+                const result = categoryResults.get(String(category.category_id));
+                const products = (result?.products || [])
+                    .filter(product => PriceMatchAPI.hasRecordedPrice(product))
+                    .slice(0,8);
+                return products.length ? [{ category, products }] : [];
+            });
+            renderPopularProductLists();
+
             // Preserve complete rows, but do not wait for the slowest category request.
             if (force || browseProducts.length >= getBrowseColumnCount()) {
                 renderBrowseProducts();
@@ -663,6 +718,7 @@
     document.addEventListener("pm:language-change", () => {
         renderCategories();
         renderBrowseProducts();
+        renderPopularProductLists();
         renderWinterProducts();
         updateWinterCarousel();
     });
