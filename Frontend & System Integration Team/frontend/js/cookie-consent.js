@@ -87,8 +87,8 @@
         panel.append(essentialRow, analyticsRow, save);
 
         const policy = make("a", "cookie-policy-link", t("Cookie policy"));
-        policy.href = "index.html#aboutPriceMatch";
-        if (window.location.pathname.includes("/pages/")) policy.href = "../index.html#aboutPriceMatch";
+        policy.href = "pages/cookies.html";
+        if (window.location.pathname.includes("/pages/")) policy.href = "cookies.html";
 
         banner.append(copy, policy, buttons, panel);
         document.body.appendChild(banner);
