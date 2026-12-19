@@ -22,10 +22,13 @@
 
     // One distinct product for each winter use-case; workwear is intentionally excluded.
     const winterSlots = [
-        { key:"footwear", categorySlug:"fashion", queries:["bot","çizme","ayakkabı"], terms:["bot","çizme","ayakkabı"] },
-        { key:"outerwear", categorySlug:"fashion", queries:["kaban","kazak","palto","mont"], terms:["kaban","kazak","palto","parka","hırka","ceket","mont"] },
-        { key:"accessory", categorySlug:"fashion", queries:["bere","atkı","eldiven","şal"], terms:["bere","atkı","atki","eldiven","şal","sal","termal","çorap"] },
-        { key:"home", categorySlug:"home-living", queries:["battaniye","ısıtıcı","yorgan","soba"], terms:["battaniye","ısıtıcı","isitici","yorgan","soba","termofor"] }
+        { key:"boots", queries:["bot","çizme","kışlık ayakkabı"], terms:["bot","çizme","ayakkabı"], limit:1 },
+        { key:"jackets", queries:["kaban","mont","ceket","kazak","palto"], terms:["kaban","mont","ceket","kazak","palto","parka","hırka"], limit:1 },
+        { key:"board-games", queries:["masa oyunu","kutu oyunu","board game","oyun"], terms:["masa oyunu","kutu oyunu","board game","arcade","langırt","langirt","bilardo","monopoly","scrabble","satranç","satranc","dama","puzzle"], limit:2 },
+        { key:"festive-lighting", queries:["yılbaşı ışığı","ışık zinciri","dekoratif ışık","led"], terms:["yılbaşı ışığı","yılbaşı","noel","ışık zinciri","dekoratif ışık","dekoratif led","led şerit","led ışık"], limit:2 },
+        { key:"christmas-new-year", queries:["yılbaşı","noel","advent","çam ağacı","yeni yıl"], terms:["yılbaşı","noel","advent","çam ağacı","yeni yıl","hediye sepeti","yılbaşı sepeti"], limit:2 },
+        { key:"winter-home", queries:["battaniye","ısıtıcı","yorgan","şömine"], terms:["battaniye","ısıtıcı","yorgan","şömine","termofor","soba"], limit:1 },
+        { key:"winter-gear", queries:["kış lastiği","kar zinciri"], terms:["kış lastiği","kar zinciri"], limit:1 }
     ];
 
     let categories = [];
@@ -33,7 +36,7 @@
     let winterProducts = [];
     let retailers = [];
     const savingsCache = new Map();
-    const HOME_CACHE_KEY = "pricematch-home-cache-v2";
+    const HOME_CACHE_KEY = "pricematch-home-cache-v3";
     const HOME_CACHE_MAX_AGE = 5 * 60 * 1000;
     const savingsTargets = new WeakMap();
     let savingsObserver = null;
@@ -193,27 +196,73 @@
         return browseProducts.slice(0, completeRows > 0 ? completeRows * columns : available);
     }
 
-    async function findWinterProduct(slot, category) {
+    async function findWinterProducts(slot) {
+        const found = [];
+        const seen = new Set();
         for (const query of slot.queries) {
             try {
                 const result = await PriceMatchAPI.search({
                     query,
-                    categoryId:category.category_id,
-                    limit:12,
+                    limit:18,
                     offset:0,
                     sort:"relevance"
                 });
-                const candidate = uniqueProducts(result.products || []).find(product => {
+                const matches = uniqueProducts(result.products || []).filter(product => {
                     if (!validProduct(product) || isWorkwearProduct(product)) return false;
                     const name = String(product.name || "").toLocaleLowerCase("tr-TR");
-                    return slot.terms.some(term => name.includes(term));
+                    const category = String(product.category?.name || "").toLocaleLowerCase("tr-TR");
+                    const searchable = name + " " + category;
+                    return slot.terms.some(term => searchable.includes(term.toLocaleLowerCase("tr-TR")));
                 });
-                if (candidate) return candidate;
+                for (const product of matches) {
+                    const id = String(product.product_id);
+                    const key = winterProductKey(product);
+                    if (!seen.has(id) && key && !found.some(item => winterProductKey(item) === key)) {
+                        seen.add(id);
+                        found.push(product);
+                    }
+                    if (found.length >= slot.limit) break;
+                }
             } catch {
-                // Try the next search term if this catalogue query has no result.
+                // A missing keyword match should not prevent the other seasonal searches.
             }
+            if (found.length >= slot.limit) break;
         }
-        return null;
+        return found;
+    }
+
+    function renderFooterCategories(items) {
+        const nav = document.getElementById("homeFooterCategories");
+        if (!nav) return;
+        nav.replaceChildren();
+        items.filter(item => item && item.parent_category_id == null).slice(0,8).forEach(category => {
+            const link = document.createElement("a");
+            link.href = categoryUrl(category);
+            link.textContent = window.pmCategoryName?.(category) || category.name;
+            nav.appendChild(link);
+        });
+    }
+
+    function retailerSearchUrl(retailer) {
+        const id = retailer.retailer_id ?? retailer.id ?? retailer.key;
+        if (id === null || id === undefined || String(id).trim() === "") return "pages/search.html";
+        const url = new URL("pages/search.html", window.location.href);
+        url.searchParams.set("retailer_id", String(id));
+        url.searchParams.set("retailer_name", String(retailer.name || retailer.retailer_name || "Retailer"));
+        return url.href;
+    }
+
+    function renderFooterRetailers(items) {
+        const nav = document.getElementById("homeFooterRetailers");
+        if (!nav) return;
+        nav.replaceChildren();
+        items.filter(item => item && (item.retailer_id !== undefined || item.id !== undefined))
+            .slice(0,8).forEach(retailer => {
+                const link = document.createElement("a");
+                link.href = retailerSearchUrl(retailer);
+                link.textContent = retailer.name || retailer.retailer_name || "Retailer";
+                nav.appendChild(link);
+            });
     }
 
     function renderCategories() {
@@ -222,6 +271,7 @@
             .filter(item => item && item.parent_category_id == null)
             .map(item => [String(item.slug || ""), item]));
 
+        renderFooterCategories(categories);
         categoryDefinitions.forEach(definition => {
             const category = roots.get(definition.slug);
             if (!category) return;
@@ -352,11 +402,7 @@
         winterStatus.textContent = "";
         winterGrid.replaceChildren();
         if (!hasProducts) return;
-
         renderProductCards(winterGrid, winterProducts, "home-winter-product");
-        const firstCategory = winterProducts[0].category;
-        const link = document.getElementById("homeWinterLink");
-        if (firstCategory?.category_id) link.href = categoryUrl(firstCategory);
     }
 
     function renderRetailers(items) {
@@ -364,9 +410,11 @@
         const logoRetailers = items.filter(item => item && (item.logo_url || item.logo));
         logoRetailers.forEach(retailer => {
             const name = String(retailer.name || retailer.retailer_name || "Retailer");
-            const item = document.createElement("div");
+            const item = document.createElement("a");
             item.className = "home-retailer-item";
-            item.title = name;
+            item.title = (window.pmT?.("Browse products from") || "Browse products from") + " " + name;
+            item.setAttribute("aria-label", item.title);
+            item.href = retailerSearchUrl(retailer);
 
             const url = retailer.logo_url || retailer.logo;
             try {
@@ -389,13 +437,14 @@
             retailerRail.appendChild(item);
         });
 
+        renderFooterRetailers(items);
         retailerStatus.hidden = logoRetailers.length > 0;
         retailerStatus.textContent = logoRetailers.length
             ? ""
-            : (window.pmT?.("Retailer logos are not available right now.") ||
-                "Retailer logos are not available right now.");
+            : (window.pmT?.("Retailer logos are not available right now.") || "Retailer logos are not available right now.");
         requestAnimationFrame(updateRetailerButtons);
     }
+
 
     function updateRetailerButtons() {
         const previous = document.getElementById("homeRetailerPrev");
@@ -501,18 +550,13 @@
             : (window.pmT?.("No products are currently listed.") || "No products are currently listed.");
         saveHomeCache();
 
-        const winterPromise = Promise.all(winterSlots.map(async slot => {
-            const category = roots.get(slot.categorySlug);
-            if (!category) return null;
-            const product = await findWinterProduct(slot, category);
-            return product ? { ...product, winterSlot:slot.key } : null;
-        }));
+        const winterPromise = Promise.all(winterSlots.map(slot => findWinterProducts(slot)));
 
         winterPromise.then(results => {
             const seenWinterIds = new Set(browseProducts.map(product => String(product.product_id)));
             const seenWinterNames = new Set();
             winterProducts = [];
-            results.forEach(product => {
+            results.flat().forEach(product => {
                 if (!product) return;
                 const id = String(product.product_id);
                 const nameKey = winterProductKey(product);
@@ -522,6 +566,7 @@
                 seenWinterNames.add(nameKey);
                 winterProducts.push(product);
             });
+            winterProducts = winterProducts.slice(0,10);
             renderWinterProducts();
             saveHomeCache();
         }).catch(() => {
