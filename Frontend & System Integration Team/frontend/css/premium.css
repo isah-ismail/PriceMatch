@@ -4126,3 +4126,10 @@ html.rtl .pm-google-fallback { direction:ltr; }
         stroke:currentColor;
     }
 }
+
+/* Mobile catalogue: let product cards follow the controls without a viewport-height spacer. */
+@media (max-width:620px) {
+    .catalog-page .catalog-results-section {
+        min-height:0;
+    }
+}
