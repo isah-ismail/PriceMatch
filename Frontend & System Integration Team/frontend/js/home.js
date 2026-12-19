@@ -46,8 +46,8 @@
                     savingsObserver.unobserve(entry.target);
                     const product = savingsTargets.get(entry.target);
                     if (product) loadSavingsBadge(entry.target, product);
-                }, { rootMargin:"180px 0px" });
-            });
+                });
+            }, { rootMargin:"180px 0px" });
         }
     } catch {
         savingsObserver = null;
@@ -555,6 +555,5 @@
     });
 
     connectRetailerRail();
-    restoreHomeCache();
     loadHome();
 })();
