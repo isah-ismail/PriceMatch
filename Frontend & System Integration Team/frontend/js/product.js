@@ -122,9 +122,21 @@ function renderSimilarProducts() {
 
 function isSimilarCategory(product, currentProduct) {
     const currentId = currentProduct.category?.category_id ?? currentProduct.category?.id;
+    const currentParentId = currentProduct.category?.parent_category_id;
     const candidateId = product.category?.category_id ?? product.category?.id;
+    const candidateParentId = product.category?.parent_category_id;
+
     if (currentId !== null && currentId !== undefined && candidateId !== null && candidateId !== undefined) {
-        return String(currentId) === String(candidateId);
+        if (String(currentId) === String(candidateId)) return true;
+        if (currentParentId !== null && currentParentId !== undefined &&
+            candidateParentId !== null && candidateParentId !== undefined &&
+            String(currentParentId) === String(candidateParentId)) return true;
+        if (currentId !== null && currentId !== undefined &&
+            candidateParentId !== null && candidateParentId !== undefined &&
+            String(currentId) === String(candidateParentId)) return true;
+        if (currentParentId !== null && currentParentId !== undefined &&
+            String(currentParentId) === String(candidateId)) return true;
+        return false;
     }
 
     const currentName = normalizeSimilarText(currentProduct.category?.name);
@@ -157,7 +169,7 @@ async function loadSimilarProducts(product) {
     try {
         const result = await PriceMatchAPI.search({
             query,
-            categoryId: product.category?.category_id ?? product.category?.id ?? "",
+            categoryId: product.category?.parent_category_id ?? product.category?.category_id ?? product.category?.id ?? "",
             limit: 100,
             offset: 0,
             sort: "relevance"
