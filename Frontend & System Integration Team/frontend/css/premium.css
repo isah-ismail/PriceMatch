@@ -4056,6 +4056,8 @@ html.rtl .pm-google-fallback { direction:ltr; }
         grid-template-columns:minmax(0,1fr);
         gap:10px;
         width:100%;
+        flex:0 1 auto;
+        min-height:0;
     }
     .catalog-page .catalog-quick-search {
         width:100%;
