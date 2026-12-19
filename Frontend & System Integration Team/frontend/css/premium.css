@@ -4162,3 +4162,16 @@ html.rtl .category-panel {
     right:0;
     left:auto;
 }
+
+html.rtl .language-switcher {
+    direction:ltr;
+    text-align:center;
+}
+@media (max-width:620px) {
+    html.rtl .navbar .language-switcher {
+        direction:ltr;
+        text-align:center;
+        padding-left:6px;
+        padding-right:20px;
+    }
+}
