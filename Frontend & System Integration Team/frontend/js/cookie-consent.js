@@ -19,9 +19,13 @@
     };
 
     let banner = null;
+    let backdrop = null;
     function closeBanner() {
         banner?.remove();
+        backdrop?.remove();
         banner = null;
+        backdrop = null;
+        document.body.classList.remove("cookie-consent-active");
     }
 
     function make(tag, className, text) {
@@ -33,9 +37,13 @@
 
     function openBanner(showSettings = false, initialAnalytics = null) {
         closeBanner();
+        backdrop = make("div", "cookie-consent-backdrop");
+        backdrop.setAttribute("aria-hidden", "true");
+        backdrop.tabIndex = -1;
+        document.body.classList.add("cookie-consent-active");
         banner = make("section", "cookie-consent-banner");
         banner.setAttribute("role", "dialog");
-        banner.setAttribute("aria-modal", "false");
+        banner.setAttribute("aria-modal", "true");
         banner.setAttribute("aria-label", t("Cookie settings"));
 
         const copy = make("div", "cookie-consent-copy");
@@ -91,7 +99,24 @@
         if (window.location.pathname.includes("/pages/")) policy.href = "cookies.html";
 
         banner.append(copy, policy, buttons, panel);
+        banner.addEventListener("keydown", event => {
+            if (event.key !== "Tab") return;
+            const focusable = Array.from(banner.querySelectorAll('button:not([disabled]), a[href], input:not([disabled])'))
+                .filter(element => !element.hidden && element.getClientRects().length > 0);
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+        document.body.appendChild(backdrop);
         document.body.appendChild(banner);
+        settingsButton.focus({ preventScroll:true });
         if (showSettings) banner.querySelector(".cookie-preferences")?.scrollIntoView({ block:"nearest" });
     }
 

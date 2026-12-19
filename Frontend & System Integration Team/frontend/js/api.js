@@ -213,6 +213,22 @@ const PriceMatchAPI = (() => {
         };
     }
 
+    function hasRecordedPrice(product) {
+        const usable = value => {
+            if (value === null || value === undefined || value === "") return false;
+            if (typeof value === "object") value = first(value, ["amount", "price", "value", "total"]);
+            const amount = Number(value);
+            return Number.isFinite(amount) && amount > 0;
+        };
+        const offerPrices = Array.isArray(product?.offers)
+            ? product.offers.map(offer => offer?.price ?? offer?.latest_price ?? offer?.current_price)
+            : [];
+        return [
+            product?.lowest_price, product?.min_price, product?.latest_price, product?.price,
+            ...offerPrices
+        ].some(usable);
+    }
+
     let categoriesPromise;
     let retailersPromise;
 
@@ -242,7 +258,7 @@ const PriceMatchAPI = (() => {
         const numericCategoryId = /^\d+$/.test(String(categoryId)) ? Number(categoryId) : undefined;
         const payload = await get("/products", { q: query, category_id: numericCategoryId, retailer_id: retailerId || undefined, page, page_size: pageSize, sort });
         return {
-            products: itemsFrom(payload).map(normalizeProduct),
+            products: itemsFrom(payload).map(normalizeProduct).filter(hasRecordedPrice),
             total: payload?.meta?.total_items ?? null,
             page: payload?.meta?.page ?? page,
             pageSize: payload?.meta?.page_size ?? pageSize,
@@ -361,7 +377,7 @@ const PriceMatchAPI = (() => {
         return itemsFrom(await request("/favorites", {
             params: { user_id: userId },
             authenticated: true
-        })).map(item => normalizeProduct(item.product || item));
+        })).map(item => normalizeProduct(item.product || item)).filter(hasRecordedPrice);
     }
 
     async function addFavorite(productId) {
@@ -423,7 +439,7 @@ const PriceMatchAPI = (() => {
     }
 
     return {
-        search, categories, retailers, inflationCatalog, financialServices, product, offers, normalizeProduct, normalizeOffer,
+        search, categories, retailers, inflationCatalog, financialServices, product, offers, normalizeProduct, normalizeOffer, hasRecordedPrice,
         authConfiguration, login, register, googleChallenge, googleLogin, currentUser, isAuthenticated, me, logout,
         favorites, addFavorite, removeFavorite, alerts, createAlert, updateAlert, deleteAlert
     };

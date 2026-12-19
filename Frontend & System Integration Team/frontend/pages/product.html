@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Comparison | Fiyatto</title>
-    <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/premium.css?v=related-products-1">
+    <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/premium.css?v=homepage-refresh-1">
 </head>
 <body class="product-page">
     <div class="announcement-bar">
@@ -56,11 +56,17 @@
                 <h2 id="similarProductsTitle">Similar products</h2>
                 <p id="similarProductsDescription">Compare similar products from the same brand and category.</p>
             </div>
-            <div class="product-grid similar-products-grid" id="similarProductsGrid"></div>
+            <div class="similar-products-carousel">
+                <button id="similarProductsPrev" class="similar-products-nav" type="button" aria-label="Previous similar products" title="Previous">‹</button>
+                <div class="similar-products-viewport" id="similarProductsViewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Similar products">
+                    <div class="product-grid similar-products-grid" id="similarProductsGrid" aria-live="polite"></div>
+                </div>
+                <button id="similarProductsNext" class="similar-products-nav" type="button" aria-label="Next similar products" title="Next">›</button>
+            </div>
         </section>
     </div>
 </main>
 <footer class="site-footer"><div class="footer-main"><a href="../index.html" class="logo">Fiyat<span>to</span><i class="logo-spark">✦</i></a><p>Compare with clarity. Choose with confidence.</p><a href="search.html">Explore products ↗</a></div><div class="footer-bottom"><span>© 2026 Fiyatto. All rights reserved.</span><span>Made for smarter shopping.</span></div></footer>
-<script src="../js/deployment-config.js?v=auth2"></script><script src="../js/api.js?v=google1"></script><script src="../js/i18n.js?v=related-products-1"></script>
-    <script src="../js/cookie-consent.js?v=consent3"></script><script src="../js/auth-ui.js?v=google1"></script><script src="../js/alerts-ui.js?v=auth1"></script><script src="../js/components.js?v=related-products-1"></script><script src="../js/category-dropdown.js?v=categories-mobile1"></script><script src="../js/product.js?v=related-products-1"></script>
+<script src="../js/deployment-config.js?v=auth2"></script><script src="../js/api.js?v=homepage-refresh-1"></script><script src="../js/i18n.js?v=homepage-refresh-1"></script>
+    <script src="../js/cookie-consent.js?v=homepage-refresh-1"></script><script src="../js/auth-ui.js?v=google1"></script><script src="../js/alerts-ui.js?v=auth1"></script><script src="../js/components.js?v=related-products-1"></script><script src="../js/category-dropdown.js?v=categories-mobile1"></script><script src="../js/product.js?v=homepage-refresh-1"></script>
 </body></html>
