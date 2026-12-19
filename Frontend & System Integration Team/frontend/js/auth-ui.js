@@ -60,7 +60,7 @@
         modal.innerHTML = `
             <section class="pm-auth-dialog" role="dialog" aria-modal="true" aria-labelledby="pmAuthTitle">
                 <button class="pm-modal-close" type="button" aria-label="Close dialog">×</button>
-                <span class="pm-modal-eyebrow">PRICEMATCH ACCOUNT</span>
+                <span class="pm-modal-eyebrow">${t("FIYATTO ACCOUNT")}</span>
                 <h2 id="pmAuthTitle"></h2>
                 <p class="pm-auth-note" role="status"></p>
                 <form id="pmAuthForm" novalidate>
@@ -106,7 +106,7 @@
     function updateModalText() {
         const status = configuration();
         const isRegister = mode === "register";
-        modal.querySelector("#pmAuthTitle").textContent = t(isRegister ? "Create your PriceMatch account" : "Welcome back");
+        modal.querySelector("#pmAuthTitle").textContent = t(isRegister ? "Create your Fiyatto account" : "Welcome back");
         modal.querySelector(".pm-auth-email-label").textContent = t("Email address");
         modal.querySelector(".pm-auth-password-label").textContent = t("Password");
         modal.querySelector(".pm-auth-optin-label").textContent = t("Email me about product updates");
