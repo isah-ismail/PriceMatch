@@ -3493,3 +3493,56 @@ html.rtl .home-navbar .language-switcher {
         stroke:#211b3b !important;
     }
 }
+
+
+/* Mobile footer directory alignment: retailer links span the full grid instead of leaving an empty column. */
+@media (max-width:480px) {
+    .home-footer-main {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        align-items:start;
+        justify-items:stretch;
+        column-gap:18px;
+        row-gap:25px;
+    }
+    .home-footer-main > .home-footer-brand {
+        grid-column:1/-1;
+        align-self:start;
+    }
+    .home-footer-main > .home-footer-column {
+        grid-column:auto;
+        align-self:start;
+        justify-self:stretch;
+        min-width:0;
+        width:100%;
+    }
+    .home-footer-main > .home-footer-column:nth-child(4) {
+        grid-column:1/-1;
+        margin-top:2px;
+    }
+    .home-footer-main > .home-footer-column:nth-child(4) .home-footer-dynamic-links {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        align-items:start;
+        justify-items:start;
+        gap:11px 18px;
+        width:100%;
+    }
+    .home-footer-main .home-footer-column h3,
+    .home-footer-main .home-footer-column a {
+        max-width:100%;
+        overflow-wrap:anywhere;
+        text-align:start;
+    }
+    .home-site-footer .footer-bottom {
+        width:100%;
+        max-width:100%;
+        align-items:flex-start;
+        text-align:start;
+    }
+}
+@media (max-width:360px) {
+    .home-footer-main { column-gap:12px; }
+    .home-footer-main > .home-footer-column:nth-child(4) .home-footer-dynamic-links {
+        column-gap:12px;
+    }
+}
