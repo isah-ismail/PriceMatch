@@ -252,6 +252,17 @@ const PriceMatchAPI = (() => {
         };
     }
 
+    async function inflationCatalog({ rawCategory = 12, categoryId } = {}) {
+        return get("/inflation/catalog", {
+            raw_category: rawCategory,
+            category_id: categoryId
+        });
+    }
+
+    async function financialServices({ qualityStatus = "clean" } = {}) {
+        return get("/financial/services", { quality_status: qualityStatus });
+    }
+
     async function product(id) {
         const payload = await get("/products/" + encodeURIComponent(id));
         return normalizeProduct(payload?.product || payload?.data || payload);
@@ -412,7 +423,7 @@ const PriceMatchAPI = (() => {
     }
 
     return {
-        search, categories, retailers, product, offers, normalizeProduct, normalizeOffer,
+        search, categories, retailers, inflationCatalog, financialServices, product, offers, normalizeProduct, normalizeOffer,
         authConfiguration, login, register, googleChallenge, googleLogin, currentUser, isAuthenticated, me, logout,
         favorites, addFavorite, removeFavorite, alerts, createAlert, updateAlert, deleteAlert
     };
