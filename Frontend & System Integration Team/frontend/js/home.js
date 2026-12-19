@@ -54,6 +54,7 @@
     }
 
     function saveHomeCache() {
+        if (!categories.length || !browseProducts.length) return;
         try {
             const payload = {
                 savedAt:Date.now(),
@@ -74,7 +75,9 @@
             if (!raw) return false;
             const cached = JSON.parse(raw);
             if (!cached || !Array.isArray(cached.categories) ||
+                !cached.categories.length ||
                 !Array.isArray(cached.browseProducts) ||
+                !cached.browseProducts.length ||
                 !Array.isArray(cached.winterProducts) ||
                 !Array.isArray(cached.retailers)) return false;
             if (!Number.isFinite(cached.savedAt) ||
@@ -478,14 +481,7 @@
             })
         );
 
-        // Start seasonal searches in the background; do not make the main catalogue wait for them.
-        const winterPromise = Promise.all(winterSlots.map(async slot => {
-            const category = roots.get(slot.categorySlug);
-            if (!category) return null;
-            const product = await findWinterProduct(slot, category);
-            return product ? { ...product, winterSlot:slot.key } : null;
-        }));
-
+        // Load the main browse products first. Seasonal requests start only after that render.
         const browseResults = await Promise.allSettled(browseRequests);
         const seenBrowse = new Set();
         browseProducts = [];
@@ -504,6 +500,13 @@
             ? ""
             : (window.pmT?.("No products are currently listed.") || "No products are currently listed.");
         saveHomeCache();
+
+        const winterPromise = Promise.all(winterSlots.map(async slot => {
+            const category = roots.get(slot.categorySlug);
+            if (!category) return null;
+            const product = await findWinterProduct(slot, category);
+            return product ? { ...product, winterSlot:slot.key } : null;
+        }));
 
         winterPromise.then(results => {
             const seenWinterIds = new Set(browseProducts.map(product => String(product.product_id)));
