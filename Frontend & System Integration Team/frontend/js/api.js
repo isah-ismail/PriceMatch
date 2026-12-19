@@ -79,7 +79,7 @@ const PriceMatchAPI = (() => {
     }
 
     function makeError(message, code, status, details) {
-        const error = new Error(message || "The PriceMatch service returned an error.");
+        const error = new Error(message || "The Fiyatto service returned an error.");
         error.code = code || "request_failed";
         error.status = status || 0;
         error.details = details ?? null;
@@ -119,7 +119,7 @@ const PriceMatchAPI = (() => {
                 ...(body !== undefined ? { body: JSON.stringify(body) } : {})
             });
         } catch {
-            throw makeError("PriceMatch could not reach the API. Check the API address and server connection.", "network_error");
+            throw makeError("Fiyatto could not reach the API. Check the API address and server connection.", "network_error");
         }
 
         if (response.status === 204) return null;
@@ -129,7 +129,7 @@ const PriceMatchAPI = (() => {
             const text = await response.text();
             payload = text ? JSON.parse(text) : null;
         } catch {
-            if (response.ok) throw makeError("The PriceMatch API returned an unreadable response.", "invalid_response", response.status);
+            if (response.ok) throw makeError("The Fiyatto API returned an unreadable response.", "invalid_response", response.status);
         }
 
         if (!response.ok) {
@@ -139,7 +139,7 @@ const PriceMatchAPI = (() => {
                 throw makeError(apiError.message || "Your session has expired. Please sign in again.", "auth_required", 401, apiError.details);
             }
             throw makeError(
-                apiError.message || "The PriceMatch API returned an error (HTTP " + response.status + ").",
+                apiError.message || "The Fiyatto API returned an error (HTTP " + response.status + ").",
                 apiError.code || "request_failed",
                 response.status,
                 apiError.details
