@@ -4133,3 +4133,19 @@ html.rtl .pm-google-fallback { direction:ltr; }
         min-height:0;
     }
 }
+
+/* Ensure the completed catalogue request leaves no hidden loader spacer on phones. */
+@media (max-width:620px) {
+    .catalog-page #loadingState[hidden] {
+        display:none !important;
+        min-height:0 !important;
+        height:0 !important;
+        margin:0 !important;
+        padding:0 !important;
+        border:0 !important;
+    }
+
+    .catalog-page #productGrid {
+        margin-block-start:0 !important;
+    }
+}
