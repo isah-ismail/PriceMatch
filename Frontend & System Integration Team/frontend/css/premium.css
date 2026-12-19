@@ -4151,3 +4151,27 @@ html.rtl .pm-google-fallback { direction:ltr; }
         margin-block-start:0 !important;
     }
 }
+
+
+/* Preserve the Fiyatto wordmark and keep the RTL category menu inside the viewport. */
+html.rtl .logo {
+    direction:ltr;
+    unicode-bidi:isolate;
+}
+html.rtl .category-panel {
+    right:0;
+    left:auto;
+}
+
+html.rtl .language-switcher {
+    direction:ltr;
+    text-align:center;
+}
+@media (max-width:620px) {
+    html.rtl .navbar .language-switcher {
+        direction:ltr;
+        text-align:center;
+        padding-left:6px;
+        padding-right:20px;
+    }
+}

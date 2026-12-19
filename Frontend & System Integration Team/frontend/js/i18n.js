@@ -289,7 +289,7 @@
         "Previous featured product": ["Önceki öne çıkan ürün","المنتج المميز السابق"],
         "Next featured product": ["Sonraki öne çıkan ürün","المنتج المميز التالي"],
         "TODAY'S PICKS": ["BUGÜNÜN SEÇKİSİ","اختيارات اليوم"],
-        "Discover products from across the catalogue and compare their latest recorded offers.": ["Katalogdaki ürünleri keşfedin ve en son kaydedilen tekliflerini karşılaştırın.","اكتشف المنتجات من الكتالوج وقارن أحدث عروضها المسجلة."],
+        "Don't pay more than you need to. Compare the latest recorded offers before you buy.": ["Gereğinden fazla ödemeyin. Satın almadan önce en son kaydedilen teklifleri karşılaştırın.","لا تدفع أكثر مما يلزم. قارن أحدث الأسعار المسجلة قبل الشراء."],
         "See all products": ["Tüm ürünleri gör","عرض جميع المنتجات"],
         "SAVE": ["TASARRUF","وفّر"],
         "Compared with the next-lowest retailer using latest recorded prices.": ["En son kaydedilen fiyatlara göre bir sonraki en düşük mağaza teklifiyle karşılaştırılır.","مقارنةً بالعرض التالي الأقل سعرًا وفق أحدث الأسعار المسجلة."],
