@@ -346,3 +346,140 @@ window.pmAttachSavingsBadge = function (media, product) {
         window.pmLoadSavingsBadge(media, product);
     }
 };
+
+function financialFirst(record, keys) {
+    for (const key of keys) {
+        const value = record?.[key];
+        if (value !== undefined && value !== null && value !== "") return value;
+    }
+    return null;
+}
+
+function financialText(value) {
+    if (value === null || value === undefined || value === "") return "";
+    if (typeof value === "object") {
+        return String(value.name || value.display_name || value.provider_name || value.service_name ||
+            value.label || value.title || value.description || value.value || "");
+    }
+    return String(value);
+}
+
+function normalizeFinancialRecord(record, source = "catalog") {
+    const amountValue = financialFirst(record, [
+        "recorded_price", "recorded_fee", "recorded_amount", "fee_amount", "service_fee", "annual_fee",
+        "premium", "observed_price", "observed_fee", "current_price", "current_fee", "latest_price", "latest_fee", "price_value", "fee_value", "price", "fee",
+        "amount_value", "amount", "observation_value", "value"
+    ]);
+    const price = amountValue && typeof amountValue === "object"
+        ? financialFirst(amountValue, ["amount", "fee", "price", "value", "total"])
+        : amountValue;
+    const currency = financialFirst(record, ["currency", "currency_code"]) ||
+        (amountValue && typeof amountValue === "object" ? financialFirst(amountValue, ["currency", "currency_code"]) : null) ||
+        "TRY";
+    const category = financialFirst(record, ["category", "service_category", "financial_category"]);
+    const categoryId = financialFirst(record, [
+        "category_id", "service_category_id", "financial_category_id", "categoryId"
+    ]) ?? (category && typeof category === "object"
+        ? financialFirst(category, ["category_id", "id"])
+        : null);
+    const categoryName = typeof category === "string"
+        ? category
+        : financialText(category) || financialText(financialFirst(record, ["category_name", "service_category_name"]));
+    return {
+        _financialRecord: true,
+        source,
+        raw: record,
+        recordId: financialFirst(record, ["record_id", "service_id", "catalog_id", "id"]),
+        provider: financialText(financialFirst(record, [
+            "provider", "provider_name", "institution", "institution_name",
+            "financial_institution", "bank", "bank_name", "insurer", "insurer_name",
+            "company", "company_name", "retailer", "retailer_name", "source_name"
+        ])),
+        serviceName: financialText(financialFirst(record, [
+            "service_name", "service_label", "fee_name", "service", "service_type", "fee_type", "fee_description", "name", "title",
+            "product_name", "item_name", "listing_name", "description"
+        ])),
+        price,
+        currency: String(currency),
+        variant: financialText(financialFirst(record, [
+            "variant", "variant_name", "service_variant", "fee_variant", "fee_type", "fee_period", "period", "plan",
+            "plan_name", "coverage", "coverage_type", "account_type", "card_type", "card_role",
+            "transaction_type", "payment_type", "details"
+        ])),
+        observationDate: financialText(financialFirst(record, [
+            "observation_date", "observed_at", "observed_on", "observation_timestamp", "recorded_at", "price_date",
+            "last_updated", "updated_at", "scraped_at", "date"
+        ])),
+        categoryId: categoryId === null || categoryId === undefined ? null : String(categoryId),
+        categoryName
+    };
+}
+
+function formatFinancialObservationDate(value) {
+    if (!value) return window.pmT?.("Not recorded") || "Not recorded";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    const language = document.documentElement.lang || "en";
+    const locale = language === "tr" ? "tr-TR" : language === "ar" ? "ar" : "en-GB";
+    return new Intl.DateTimeFormat(locale, { year: "numeric", month: "short", day: "numeric" }).format(date);
+}
+
+window.pmNormalizeFinancialRecord = normalizeFinancialRecord;
+
+window.pmCreateFinancialRecordCard = function (record) {
+    const item = record?._financialRecord ? record : normalizeFinancialRecord(record);
+    const card = document.createElement("article");
+    card.className = "financial-record-card";
+
+    const heading = document.createElement("div");
+    heading.className = "financial-record-heading";
+
+    const providerLabel = document.createElement("span");
+    providerLabel.className = "financial-record-label";
+    providerLabel.textContent = window.pmT?.("Provider") || "Provider";
+
+    const provider = document.createElement("strong");
+    provider.className = "financial-record-provider api-source-text";
+    provider.textContent = item.provider || (window.pmT?.("Provider not specified") || "Provider not specified");
+    heading.append(providerLabel, provider);
+
+    const service = document.createElement("h3");
+    service.className = "financial-record-service api-source-text";
+    service.textContent = item.serviceName || (window.pmT?.("Financial service") || "Financial service");
+
+    const fee = document.createElement("div");
+    fee.className = "financial-record-fee";
+    const feeLabel = document.createElement("span");
+    feeLabel.className = "financial-record-label";
+    feeLabel.textContent = window.pmT?.("RECORDED PRICE / FEE") || "RECORDED PRICE / FEE";
+    const feeValue = document.createElement("strong");
+    feeValue.className = "financial-record-price";
+    feeValue.textContent = formatPrice(item.price, item.currency);
+    fee.append(feeLabel, feeValue);
+
+    const metadata = document.createElement("div");
+    metadata.className = "financial-record-meta";
+
+    const variant = document.createElement("div");
+    variant.className = "financial-record-field";
+    const variantLabel = document.createElement("span");
+    variantLabel.className = "financial-record-label";
+    variantLabel.textContent = window.pmT?.("Variant") || "Variant";
+    const variantValue = document.createElement("strong");
+    variantValue.className = "api-source-text";
+    variantValue.textContent = item.variant || "—";
+    variant.append(variantLabel, variantValue);
+
+    const observed = document.createElement("div");
+    observed.className = "financial-record-field";
+    const observedLabel = document.createElement("span");
+    observedLabel.className = "financial-record-label";
+    observedLabel.textContent = window.pmT?.("OBSERVATION DATE") || "OBSERVATION DATE";
+    const observedValue = document.createElement("strong");
+    observedValue.textContent = formatFinancialObservationDate(item.observationDate);
+    observed.append(observedLabel, observedValue);
+
+    card.append(heading, service, fee, metadata);
+    metadata.append(variant, observed);
+    return card;
+};
