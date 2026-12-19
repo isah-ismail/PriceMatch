@@ -41,7 +41,7 @@
         const copy = make("div", "cookie-consent-copy");
         copy.append(
             make("h2", "", t("Your privacy, your choice")),
-            make("p", "", t("PriceMatch uses essential browser storage to remember your choices and keep the site working. Optional analytics are off unless you choose to allow them."))
+            make("p", "", t("Fiyatto uses essential browser storage to remember your choices and keep the site working. Optional analytics are off unless you choose to allow them."))
         );
 
         const buttons = make("div", "cookie-consent-actions");
