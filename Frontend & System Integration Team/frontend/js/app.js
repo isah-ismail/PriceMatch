@@ -98,16 +98,20 @@ async function loadProducts({ requestedPage = null } = {}) {
     const query = (params.get("q") || "").trim();
     const categoryId = (params.get("category_id") || "").trim();
     const categoryName = (params.get("category_name") || "").trim();
+    const retailerId = (params.get("retailer_id") || "").trim();
+    const retailerName = (params.get("retailer_name") || "").trim();
     const sort = selectedSort();
     const pageFromUrl = Number.parseInt(params.get("page") || "1", 10);
     const pageToLoad = Math.max(1, requestedPage || (Number.isFinite(pageFromUrl) ? pageFromUrl : 1));
 
-    activeSearch = { query, categoryId, sort };
+    activeSearch = { query, categoryId, retailerId, sort };
 
     if (searchInput) searchInput.value = query;
     if (resultsTitle) resultsTitle.textContent = query
         ? (window.pmT?.("Results for") || "Results for") + ' "' + query + '"'
-        : categoryName || (window.pmT?.("Products") || "Products");
+        : retailerName
+            ? (window.pmT?.("Products from") || "Products from") + " " + retailerName
+            : categoryName || (window.pmT?.("Products") || "Products");
 
     loadingState.hidden = false;
     errorState.hidden = true;
@@ -121,6 +125,7 @@ async function loadProducts({ requestedPage = null } = {}) {
             PriceMatchAPI.search({
                 query,
                 categoryId,
+                retailerId,
                 limit: PAGE_SIZE,
                 offset: (pageToLoad - 1) * PAGE_SIZE,
                 sort
@@ -221,9 +226,12 @@ document.addEventListener("pm:language-change", () => {
         const params = new URLSearchParams(window.location.search);
         const query = (params.get("q") || "").trim();
         const categoryName = (params.get("category_name") || "").trim();
+        const retailerName = (params.get("retailer_name") || "").trim();
         if (resultsTitle) resultsTitle.textContent = query
             ? (window.pmT?.("Results for") || "Results for") + ' "' + query + '"'
-            : categoryName || (window.pmT?.("Products") || "Products");
+            : retailerName
+                ? (window.pmT?.("Products from") || "Products from") + " " + retailerName
+                : categoryName || (window.pmT?.("Products") || "Products");
         displayProducts();
     }
     updatePaginationControls();
