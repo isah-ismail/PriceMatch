@@ -77,7 +77,7 @@
         analyticsCopy.append(make("strong", "", t("Optional analytics")), make("small", "", t("Allow optional analytics")));
         const analytics = make("input");
         analytics.type = "checkbox";
-        analytics.checked = false;
+        analytics.checked = readConsent()?.analytics === true;
         analytics.setAttribute("aria-label", t("Optional analytics"));
         analyticsRow.append(analyticsCopy, analytics);
 
