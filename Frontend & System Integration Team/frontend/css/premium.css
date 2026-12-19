@@ -4220,8 +4220,7 @@ html.rtl .language-switcher {
     grid-template-columns:minmax(0,1.25fr) minmax(155px,.75fr);
     grid-template-areas:
         "heading fee"
-        "service fee"
-        "meta meta";
+        "service fee";
     align-items:center;
     gap:10px 18px;
     min-width:0;
@@ -4237,8 +4236,6 @@ html.rtl .language-switcher {
 .financial-record-service { grid-area:service; margin:0; color:var(--pm-ink); font-size:17px; font-weight:850; line-height:1.35; overflow-wrap:anywhere; }
 .financial-record-fee { grid-area:fee; display:flex; flex-direction:column; align-items:flex-end; gap:5px; text-align:right; }
 .financial-record-price { color:var(--pm-violet); font-size:clamp(18px,2vw,24px); font-weight:950; line-height:1.1; overflow-wrap:anywhere; }
-.financial-record-meta { grid-area:meta; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; padding-top:12px; border-top:1px solid #efedf3; }
-.financial-record-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
 .financial-record-field strong { color:#514d62; font-size:11px; font-weight:700; line-height:1.45; overflow-wrap:anywhere; }
 
 @media(max-width:900px) {
@@ -4248,7 +4245,7 @@ html.rtl .language-switcher {
     .financial-catalog .product-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
     .financial-record-card {
         grid-template-columns:minmax(0,1fr) auto;
-        grid-template-areas:"heading fee" "service service" "meta meta";
+        grid-template-areas:"heading fee" "service service";
         gap:9px 10px;
         padding:14px;
         border-radius:13px;
@@ -4257,9 +4254,7 @@ html.rtl .language-switcher {
     .financial-record-service { font-size:14px; }
     .financial-record-fee { max-width:44vw; }
     .financial-record-price { font-size:18px; }
-    .financial-record-meta { gap:8px 12px; padding-top:10px; }
     .financial-record-label { font-size:7px; letter-spacing:.8px; }
-    .financial-record-field strong { font-size:10px; }
 }
 
 
@@ -4388,4 +4383,85 @@ body.cookie-consent-active { overflow:hidden; }
 }
 @media(prefers-reduced-motion:reduce) {
     .similar-products-grid { transition:none; }
+}
+
+
+/* Product images open in a full-size, keyboard-accessible preview. */
+.product-image-zoomable { cursor:zoom-in; }
+.product-image-zoomable img { transition:transform .2s ease; }
+.product-image-zoomable:hover img { transform:scale(1.025); }
+.product-image-zoomable:focus-visible {
+    outline:3px solid rgba(112,85,232,.75);
+    outline-offset:-4px;
+    border-radius:12px;
+}
+.product-image-zoomable::after {
+    position:absolute;
+    z-index:2;
+    top:10px;
+    left:10px;
+    display:grid;
+    place-items:center;
+    width:28px;
+    height:28px;
+    border:1px solid rgba(220,216,233,.9);
+    border-radius:50%;
+    background:rgba(255,255,255,.9);
+    color:var(--pm-ink);
+    content:"⤢";
+    font-size:17px;
+    line-height:1;
+    pointer-events:none;
+}
+.product-image-lightbox {
+    position:fixed;
+    max-width:96vw;
+    max-height:96vh;
+    margin:auto;
+    padding:clamp(12px,2.4vw,28px);
+    overflow:visible;
+    border:0;
+    border-radius:18px;
+    background:#fff;
+    color:var(--pm-ink);
+    box-shadow:0 28px 100px rgba(0,0,0,.35);
+}
+.product-image-lightbox::backdrop {
+    background:rgba(22,18,39,.84);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+}
+.product-image-lightbox img {
+    display:block;
+    width:min(86vw,1100px);
+    height:min(84vh,900px);
+    object-fit:contain;
+    border-radius:10px;
+}
+.product-image-lightbox-close {
+    position:absolute;
+    z-index:1;
+    top:8px;
+    right:8px;
+    display:grid;
+    place-items:center;
+    width:42px;
+    height:42px;
+    border:1px solid #e4e0ed;
+    border-radius:50%;
+    background:#fff;
+    color:var(--pm-ink);
+    box-shadow:0 5px 18px rgba(23,24,43,.14);
+    font-size:30px;
+    line-height:1;
+    cursor:pointer;
+}
+.product-image-lightbox-close:focus-visible {
+    outline:3px solid var(--pm-violet);
+    outline-offset:3px;
+}
+@media(max-width:620px) {
+    .product-image-lightbox { max-width:96vw; max-height:90dvh; padding:10px; border-radius:14px; }
+    .product-image-lightbox img { width:88vw; height:76dvh; }
+    .product-image-lightbox-close { top:5px; right:5px; width:38px; height:38px; }
 }
