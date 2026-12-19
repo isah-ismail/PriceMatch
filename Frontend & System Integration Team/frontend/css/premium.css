@@ -2842,3 +2842,295 @@ html.rtl .home-category-tile { direction:rtl; }
         justify-self:center;
     }
 }
+
+
+/* Final header alignment: one clean desktop row; deliberate stacking on narrow screens. */
+.home-navbar {
+    display:grid !important;
+    grid-template-columns:max-content minmax(220px,760px) max-content !important;
+    grid-template-areas:"brand search controls";
+    align-items:center;
+    justify-content:space-between;
+    gap:clamp(10px,1.35vw,22px);
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    padding-inline:clamp(20px,4.2vw,70px);
+}
+.home-navbar > .header-start {
+    grid-area:brand;
+    display:flex;
+    align-items:center;
+    gap:clamp(9px,1.1vw,17px);
+    min-width:0;
+    width:max-content;
+}
+.home-navbar .header-start > .logo {
+    display:inline-flex;
+    align-items:center;
+    flex:0 0 auto;
+    width:max-content;
+    max-width:none;
+    white-space:nowrap;
+    overflow:visible;
+    font-size:clamp(24px,2vw,29px);
+    line-height:1;
+}
+.home-navbar .category-menu {
+    flex:0 0 auto;
+    min-width:0;
+    width:auto;
+}
+.home-navbar .category-toggle {
+    white-space:nowrap;
+}
+.home-navbar > .home-header-search {
+    grid-area:search;
+    justify-self:stretch;
+    align-self:center;
+    width:100%;
+    max-width:760px;
+    min-width:0;
+    min-height:52px;
+    margin:0;
+}
+.home-navbar > .header-controls {
+    grid-area:controls;
+    display:flex;
+    align-items:center;
+    justify-self:end;
+    flex:0 0 auto;
+    flex-wrap:nowrap;
+    gap:8px;
+    min-width:max-content;
+    width:max-content;
+    margin:0;
+}
+.home-navbar .language-switcher,
+.home-navbar .account-menu,
+.home-navbar .account-toggle {
+    flex:0 0 auto;
+    white-space:nowrap;
+}
+.home-navbar .home-nav-links { display:none !important; }
+
+/* Mid-size laptops: keep the controls with the brand and give search its own aligned row. */
+@media (min-width:761px) and (max-width:1100px) {
+    .home-navbar {
+        grid-template-columns:minmax(0,1fr) max-content !important;
+        grid-template-areas:"brand controls" "search search";
+        gap:11px 16px;
+        padding:13px 4%;
+    }
+    .home-navbar > .header-start {
+        width:auto;
+        gap:12px;
+    }
+    .home-navbar > .home-header-search {
+        width:100%;
+        max-width:760px;
+        justify-self:center;
+    }
+    .home-navbar > .header-controls {
+        justify-self:end;
+    }
+}
+
+/* Phone: brand/category, full-width search, then a single tidy controls row. */
+@media (max-width:760px) {
+    .home-navbar {
+        display:grid !important;
+        grid-template-columns:minmax(0,1fr) !important;
+        grid-template-areas:"brand" "search" "controls";
+        align-items:center;
+        justify-content:stretch;
+        gap:10px;
+        padding:12px 5% 13px;
+    }
+    .home-navbar > .header-start {
+        display:flex;
+        grid-area:brand;
+        justify-content:space-between;
+        align-items:center;
+        width:100%;
+        min-width:0;
+        gap:10px;
+    }
+    .home-navbar .header-start > .logo {
+        flex:0 0 auto;
+        font-size:clamp(22px,6vw,25px);
+    }
+    .home-navbar .category-menu { flex:0 0 auto; }
+    .home-navbar .category-toggle {
+        min-height:40px;
+        padding-inline:13px;
+        font-size:11px;
+    }
+    .home-navbar > .home-header-search {
+        grid-area:search;
+        display:flex;
+        width:100%;
+        max-width:none;
+        min-width:0;
+        min-height:49px;
+        justify-self:stretch;
+        margin:0;
+    }
+    .home-navbar .home-header-search input {
+        min-width:0;
+        width:100%;
+        font-size:13px;
+    }
+    .home-navbar .home-header-search button {
+        flex:0 0 auto;
+        min-height:39px;
+        padding-inline:16px;
+        font-size:11px;
+    }
+    .home-navbar > .header-controls {
+        grid-area:controls;
+        display:flex;
+        justify-self:end;
+        align-items:center;
+        justify-content:flex-end;
+        width:max-content;
+        min-width:0;
+        max-width:100%;
+        gap:8px;
+    }
+    .home-navbar .language-switcher {
+        width:104px;
+        min-width:104px;
+        min-height:39px;
+        font-size:12px;
+    }
+    .home-navbar .account-menu { min-width:0; }
+    .home-navbar .account-toggle {
+        min-height:39px;
+        padding-inline:11px;
+        font-size:11px;
+    }
+}
+@media (max-width:390px) {
+    .home-navbar { gap:9px; padding-inline:4%; }
+    .home-navbar .header-start > .logo { font-size:21px; }
+    .home-navbar .category-toggle { min-height:37px; padding-inline:9px; font-size:10px; }
+    .home-navbar .language-switcher { width:94px; min-width:94px; min-height:37px; }
+    .home-navbar .account-toggle { min-height:37px; padding-inline:8px; font-size:10px; }
+    .home-navbar .home-header-search { min-height:45px; }
+    .home-navbar .home-header-search button { min-height:35px; padding-inline:11px; }
+}
+
+/* Footer: restore the full PriceMatch wordmark and align the directory columns. */
+.home-site-footer {
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:38px clamp(24px,5vw,82px) 18px;
+}
+.home-footer-main {
+    display:grid;
+    grid-template-columns:minmax(220px,1.2fr) repeat(3,minmax(0,1fr));
+    align-items:start;
+    gap:clamp(22px,3vw,48px);
+    width:100%;
+    max-width:1350px;
+    margin:0 auto;
+    padding-bottom:30px;
+}
+.home-footer-brand {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    min-width:0;
+}
+.home-site-footer .home-footer-brand > .logo {
+    display:inline-flex;
+    align-items:center;
+    flex:0 0 auto;
+    width:max-content;
+    max-width:none;
+    color:#fff !important;
+    white-space:nowrap;
+    overflow:visible;
+    font-size:29px;
+    line-height:1.15;
+}
+.home-site-footer .home-footer-brand > .logo span {
+    color:#9a82ff !important;
+}
+.home-footer-brand .logo-spark { color:#b9a9ff; }
+.home-footer-column {
+    min-width:0;
+    align-items:flex-start;
+    gap:11px;
+}
+.home-footer-column h3 {
+    min-height:18px;
+    margin-bottom:3px;
+    font-size:12px;
+}
+.home-footer-column > a,
+.home-footer-dynamic-links a {
+    font-size:11px;
+    line-height:1.55;
+}
+.home-footer-dynamic-links {
+    gap:10px;
+    width:100%;
+}
+.home-site-footer .footer-bottom {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:12px 24px;
+    width:100%;
+    max-width:1350px;
+    margin:0 auto;
+    padding-top:17px;
+    border-top:1px solid rgba(255,255,255,.17);
+    font-size:10px;
+    line-height:1.5;
+}
+.home-site-footer .footer-bottom > span { min-width:0; }
+.home-site-footer .footer-bottom > span:nth-child(2) { text-align:right; }
+.home-site-footer .footer-bottom .cookie-settings-link { justify-self:end; white-space:nowrap; }
+
+@media (max-width:1000px) {
+    .home-footer-main {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:25px 32px;
+    }
+    .home-footer-brand { grid-column:1/-1; }
+    .home-site-footer .footer-bottom {
+        grid-template-columns:1fr auto;
+    }
+    .home-site-footer .footer-bottom > span:nth-child(2) {
+        grid-column:1/-1;
+        grid-row:2;
+        text-align:left;
+    }
+    .home-site-footer .footer-bottom .cookie-settings-link {
+        grid-column:2;
+        grid-row:1;
+    }
+}
+@media (max-width:480px) {
+    .home-site-footer { padding:29px 5% 16px; }
+    .home-footer-main {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:22px 16px;
+    }
+    .home-footer-brand { grid-column:1/-1; }
+    .home-footer-column h3 { font-size:11px; }
+    .home-footer-column > a,
+    .home-footer-dynamic-links a { font-size:10px; }
+    .home-site-footer .footer-bottom {
+        display:flex;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:8px;
+    }
+    .home-site-footer .footer-bottom > span:nth-child(2) { text-align:left; }
+    .home-site-footer .footer-bottom .cookie-settings-link { align-self:flex-start; }
+}
