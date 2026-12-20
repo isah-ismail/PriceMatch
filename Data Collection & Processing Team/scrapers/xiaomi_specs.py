@@ -38,7 +38,32 @@ MODEL_WORDS = {"pro", "ultra", "max", "plus", "lite", "mini", "neo"}
 CATALOG_API = "https://go.buy.mi.com/tr/search/product-list"
 CATALOG_CACHE = common.CLEAN_DIR / "xiaomi_catalog.json"
 
+# Every colour word mi.com uses, with the words that can stand before it ("Ay Işığı Mavisi").
+COLOR_WORD = (r"(?:siyahı?|beyazı?|mavi(?:si)?|yeşili?|moru?|gri(?:si)?|gümüşü?|altın|pembe(?:si)?|turuncu(?:su)?"
+              r"|kırmızı(?:sı)?|sarısı|beji|bordo|taba|burgonya|mocha|rose gold|ten rengi|black|white|silver|gray|orange)")
+SHADE_WORD = (r"(?:gece|yarısı|obsidyen|kozmik|kum|[iİ]nci|buz|buzul|okyanus|deniz|sis|sisli|mint|nane|lavanta|galaksi|gök"
+              r"|turkuaz|saten|bulut|likit|derin|lotus|meşe|canlı|palmiye|orman|koyu|açık|seramik|nebula|titanyum|grafit"
+              r"|opal|keşif|ışıltılı|denim|kutup|ardıç|çelik|mat|gün|batımı|alacakaranlık|ay|ışığı|çam|kadife|gümüş|mavi"
+              r"|ceramic|graphite|titan|glacier|radiant)")
+COLOR_PHRASE_RE = re.compile(rf"(?<!\w)((?:{SHADE_WORD} )*{COLOR_WORD})(?!\w)", re.IGNORECASE)
+NAME_TYPOS = {"Robot Vaccum": "Robot Vacuum", "Power Bank22.5W": "Power Bank 22.5W", "Mese Yeşili": "Meşe Yeşili"}
+
 log = logging.getLogger("xiaomi_specs")
+
+
+def product_name(name):
+    """The name without mi.com's own typing mistakes."""
+    name = " ".join(name.split())
+    for wrong, right in NAME_TYPOS.items():
+        name = name.replace(wrong, right)
+    return name
+
+
+def name_color(name):
+    """The last colour in the name, shade included: 'Redmi 15C Ay Işığı Mavisi 8 GB + 256 GB' ->
+    'Ay Işığı Mavisi', 'Redmi Note 14 8 GB + 256 GB Okyanus Mavisi' -> 'Okyanus Mavisi'."""
+    found = COLOR_PHRASE_RE.findall(name.replace("(White and Color)", ""))
+    return found[-1] if found else ""
 
 
 def phone_color(name):
@@ -140,11 +165,11 @@ def collect_catalog():
 
 
 def to_spec(row, date, catalog=None):
-    name = " ".join(row["product_name"].split())
+    name = product_name(row["product_name"])
     cat_num = (row.get("category_number") or "8").strip()
     item = (row.get("sub_category_number") or "0").strip()
     specs = name_parser.parse_name(name, device=item != common.TUIK08_ACCESSORIES)
-    specs["color"] = phone_color(name) or specs["color"]
+    specs["color"] = name_color(name) or phone_color(name) or specs["color"]
 
     # Xiaomi writes the colour before the memory ("REDMI 17 5G Siyah 4 GB +128 GB"),
     # so the family runs into the colour; cut it there.

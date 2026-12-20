@@ -66,7 +66,8 @@ PAGE_DELAY = 1.0
 
 DAILY_RE = re.compile(r"^huawei_(\d{4}-\d{2}-\d{2})\.csv$")  # not huawei_repair_
 DOUBLE_BRAND_RE = re.compile(r"^HUAWEI\s+huawei\s+", re.IGNORECASE)  # "HUAWEI huawei watch gt4 kayis"
-PRODUCT_RE = re.compile(r'"marketingName":"([^"]+)"[^{}]*?"ecProductId":"(\d+)"')
+# The name may hold an escaped quote: "HUAWEI MatePad 11.5\\"S" (the inch sign)
+PRODUCT_RE = re.compile(r'"marketingName":"((?:[^"\\]|\\.)+)"[^{}]*?"ecProductId":"(\d+)"')
 LD_JSON_RE = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
 # "12 GB RAM + 512 GB ROM", "16 GB + 1 TB"
 MEMORY_RE = re.compile(r"(\d+)\s*GB(?:\s*RAM)?\s*\+\s*(\d+)\s*(GB|TB)", re.IGNORECASE)
@@ -75,7 +76,36 @@ SIZE_RE = re.compile(r"(\d+)\s*(GB|TB)\b", re.IGNORECASE)
 MODEL_LABEL_RE = re.compile(r"model", re.IGNORECASE)          # "Tek SIM modeli", "Çift SIM'li Model"
 MODEL_CODE_RE = re.compile(r"\b[A-Z]{2,5}-[A-Z]{1,3}\d{1,3}\b")  # "SCA-LX9", "HBN-LX9", "LMU-LX9"
 
+# Products that are no longer listed only have a name made from their link ("HUAWEI nova13 pro",
+# "HUAWEI matepad pro 13 2"). These are the words written the way Huawei writes them.
+LINK_WORDS = {
+    "nova": "nova", "matepad": "MatePad", "mateview": "MateView", "freebuds": "FreeBuds", "watch": "WATCH",
+    "gt": "GT", "se": "SE", "fit": "FIT", "wifi": "WiFi", "pu": "PU", "sc": "SC", "mp": "MP", "ws318n": "WS318n",
+    "ax3s": "AX3S", "cd23": "CD23", "cd54": "CD54", "d2": "D2", "easyfit": "EasyFit", "superpower": "SuperPower",
+    "papermatte": "PaperMatte", "kilif": "Kılıf", "kayis": "Kayış", "sarj": "Şarj", "akilli": "Akıllı",
+    "with": "with", "compatible": "Compatible", "100w": "100W", "66w": "66W", "46mm": "46mm", "1m": "1m",
+    "3rd": "3rd", "2nd": "2nd", "s": "S",
+}
+COLOR_TYPOS = {"Balck": "Black"}
+
 log = logging.getLogger("huawei_specs")
+
+
+def product_name(name, page_name=""):
+    """The name as Huawei writes it. 'HUAWEI MatePad 11.5\\' (cut at the inch sign by an older run)
+    takes the page's name; a name made from the link is spelled out: 'HUAWEI nova13 pro' ->
+    'HUAWEI nova 13 Pro', 'HUAWEI matepad pro 13 2' -> 'HUAWEI MatePad Pro 13.2'."""
+    name = DOUBLE_BRAND_RE.sub("HUAWEI ", norm(name or page_name))
+    if name.endswith("\\"):
+        name = norm(page_name) or name.rstrip("\\") + '"'
+    name = re.sub(r'\\(?=")', "", name)
+    words = re.sub(r"^HUAWEI\s+", "", name)
+    if words != words.lower():
+        return name                                                  # already a real name
+    words = re.sub(r"\b(11 5|12 2|13 2)\b", lambda m: m[0].replace(" ", "."), words)      # screen sizes
+    words = re.sub(r"\bm ?pen(cil)?\b", lambda m: "M-Pencil" if m[1] else "M-Pen", words)
+    words = re.sub(r"\b(nova|band|gt|fit|pura)(\d+)\b", r"\1 \2", words)
+    return "HUAWEI " + " ".join(LINK_WORDS.get(w, w if "-" in w else w[:1].upper() + w[1:]) for w in words.split())
 
 
 # ── 1. the inflation study's daily files ────────────────────────────────────
@@ -122,7 +152,7 @@ def listed_names(session):
             log.warning("[%s] listing page skipped: %s", category, e)
             continue
         for name, pid in PRODUCT_RE.findall(html.unescape(response.text)):
-            names.setdefault(pid, (name.strip(), category))
+            names.setdefault(pid, (name.replace('\\"', '"').strip(), category))
         time.sleep(PAGE_DELAY)
     return names
 
@@ -285,7 +315,7 @@ def to_spec(pid, entry, listed, page, daily, today):
         name, category = listed
     else:
         name, category = row.get("product_name", ""), row.get("Category", "")
-    name = DOUBLE_BRAND_RE.sub("HUAWEI ", norm(name or page.get("name")))
+    name = product_name(name, page.get("name") or "")
     item = row.get("sub_category_number") or ""
     device = item != common.TUIK08_ACCESSORIES
     parsed = name_parser.parse_name(name, device=device)
@@ -293,7 +323,7 @@ def to_spec(pid, entry, listed, page, daily, today):
     if device and family.upper() in ("", "HUAWEI"):
         family = re.sub(r"^HUAWEI\s+", "", name, flags=re.IGNORECASE)  # the name is the product line
 
-    colors = unique(norm(c.get("colorName")) for c in entry.get("colors") or [] if c.get("colorName"))
+    colors = unique(COLOR_TYPOS.get(norm(c.get("colorName")), norm(c.get("colorName"))) for c in entry.get("colors") or [] if c.get("colorName"))
     pairs, rams, storages = memory(specs) if device and category != "Router" else ([], [], [])
     models = model_numbers(specs)
     screen = common.screen_size_in(find(specs, labels=("Ekran Boyutu", "Boyut", "Ekran", "Ekran boyutu"),

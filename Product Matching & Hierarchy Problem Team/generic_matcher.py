@@ -1,24 +1,3 @@
-"""
-Generic product matcher: every shop, every category.
-
-Reads  ../Data Collection & Processing Team/data/<group>/clean/<shop>_specs.csv
-
-Steps, in this order. A listing matched in an earlier step is not compared again later.
-    1. Barcode     the same valid barcode in two shops            -> same
-                   (review instead when the two pack sizes disagree in the same unit)
-    2. Model code  tech: same manufacturer code (e.g. MYEA3TU/A)  -> same
-                   (review instead when the storage disagrees)
-    3. Name        same group + same brand + same pack size: names compared with RapidFuzz.
-                   A category conflict (size, shade number, variant word) means "different";
-                   outside food and cosmetics also a different version number (Flip 7 /
-                   Clip 5, Lite / Lite 2) or colour (siyah / grafit).
-                   Score >= 0.90: same. Score 0.80-0.90: the trained model decides
-                   (same above its threshold, else review); without a model: review.
-    Outlet, display (teşhir) and refurbished listings are never grouped with new ones.
-    4. Groups      "same" pairs are joined into groups. A group bigger than MAX_GROUP is
-                   suspicious and goes to review instead.
-                   
-"""
 
 import argparse
 import json
@@ -35,7 +14,7 @@ import train_model
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT.parent / "Data Collection & Processing Team" / "data"
 OUTPUT = ROOT / "data" / "results" / "generic"
-VERSION = "generic-v2"
+VERSION = "generic-v3"
 
 NAME_SAME = 90          # RapidFuzz token_sort_ratio (0-100) for a confirmed name match
 NAME_REVIEW = 80        # below this a pair is not a candidate at all
@@ -52,6 +31,9 @@ RULE_CATEGORY = {"tech": "phones", "cosmetics": "cosmetics", "health": "cosmetic
 # Groups where a different version number or colour means a different product.
 # Not food (flavours, pack counts) and not cosmetics ('krem', shade numbers have their own check).
 VERSION_COLOUR_GROUPS = {"tech", "construction", "homegoods", "hobby", "health", "pet"}
+
+SAME_WORDS_ONLY = {"alcohol"}      # skips step 3
+NOT_MATCHED = {"finance"}
 
 # Words in a (folded) name that mean the item is not sold new.
 NOT_NEW = re.compile(r"\b(outlet|teshir|yenilenmis|refurbished|ikinci el|2 el)\b")
@@ -84,7 +66,8 @@ SOURCE_IDS = {
 }
 
 COLUMNS = ["listing_id", "retailer", "name", "brand", "barcode", "model_code",
-           "amount", "base_unit", "storage_gb", "url"]
+           "amount", "base_unit", "storage_gb", "url", "retailer_product_id", "image_url",
+           "ram_gb", "color"]
 
 
 
@@ -153,7 +136,7 @@ def load_listings(only):
     frames, duplicates = [], 0
     for path in sorted(DATA.glob("*/clean/*_specs.csv")):
         group = path.parent.parent.name
-        if only and group not in only:
+        if group in NOT_MATCHED or (only and group not in only):
             continue
         shop = path.name.removesuffix("_specs.csv")
         specs = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
@@ -247,7 +230,8 @@ def best_pairs(names_a, names_b):
 def match_by_name(results, model):
     """Step 3: within one group, brand and pack size, compare names shop against shop."""
     listings = results.listings
-    candidates = listings[(listings["brand_key"] != "") & ~listings.index.isin(results.matched)]
+    candidates = listings[(listings["brand_key"] != "") & ~listings.index.isin(results.matched)
+                          & ~listings["group"].isin(SAME_WORDS_ONLY)]
     for (group, _, _, _), block in candidates.groupby(["group", "brand_key", "size_key", "condition"]):
         shops = list(block.groupby("shop"))
         if len(shops) < 2:
@@ -292,6 +276,283 @@ def decide(results, row_a, row_b, score, group, rule_category, ml_category, mode
 
 
 
+# ---- Step 4: second pass ----------------------------------------------------------------------
+
+PART_NUMBER = re.compile(r"\b([A-Z0-9]{4,6}TU/A)\b")          # Apple, sold in Turkey: MTP03TU/A
+NOT_A_PHONE = re.compile(r"kilif|koruyucu|\bcase\b|\bcam\b|kapak|kablo|sarj|uyumlu|tutucu|aksesuar|lens|adapt")
+IPHONE = re.compile(r"\biphone (\d{2}|air|se)\s?(e\b)?\s?(pro max|pro|plus|max|mini)?")
+# Apple's colour words that are not in COLOURS
+APPLE_COLOURS = {"lavanta", "adacayi", "ultramarin", "gece", "yildiz", "col", "dogal", "bulut", "gokyuzu",
+                 "sis", "derin", "uzay", "acik", "abis", "kozmik", "teal", "deniz"}
+COLOUR_FORMS = {"beyazi": "beyaz", "siyahi": "siyah", "naturel": "dogal", "natural": "dogal"}
+
+
+# Generic names are common here ('Siena Koltuk Takımı', 'Çekiç Sapı 100gr'), so the same words are only
+# trusted when the shops give the same brand or the brand is written in the name.
+BRAND_NEEDED = {"homegoods", "construction", "tech"}
+
+
+def iphone_key(folded):
+    """'apple iphone 15 128gb siyah' -> ('15', '', 128, {'siyah'}); None when a part is missing."""
+    found = IPHONE.search(folded)
+    if not found or NOT_A_PHONE.search(folded):
+        return None
+    sizes = [int(n) * (1024 if unit == "tb" else 1) for n, unit in re.findall(r"(\d+)\s?(gb|tb)\b", folded)]
+    storage = max((n for n in sizes if n >= 64), default=0)      # smaller numbers are the RAM
+    words = [COLOUR_FORMS.get(w, COLOURS.get(w, w)) for w in folded.split()]
+    known = APPLE_COLOURS | set(COLOURS.values())
+    colour = frozenset(w for w in words if w in known)
+    if not storage or not colour:
+        return None
+    return found[1] + (found[2] or ""), found[3] or "", storage, tuple(sorted(colour))
+
+
+# Xiaomi and Huawei: their own shops give no barcode and write the name in another order, so the
+# device is read from the name: model words, RAM, storage, colour.
+DEVICE_BRANDS = {"xiaomi", "redmi", "poco", "huawei"}
+BRAND_SHOPS = {"xiaomi", "huawei"}
+NOT_A_DEVICE = re.compile(
+    r"kilif|koruyucu|kordon|kayis|uyumlu|kapak|kapag|\bcam\b|\bcase\b|strap|batarya|lcd|yedek|filtre|filter|aparat"
+    r"|adaptor|\bicin\b|canta|paket|bundle|klavye|keyboard|kalem|cover|brush|mop pad|\blens\b|kumanda")
+MEMORY_PAIR = re.compile(r"(?<![\w.])(\d{1,2}) ?(?:gb|g)? ?(?:ram)? ?[/+ ] ?(\d{2,4}|1|2) ?(gb|tb|g)\b"
+                         r"|(?<![\w.])(4|6|8|12|16) ?g? (64|128|256|512)\b(?! ?mah)")
+SHADE_COLOURS = {**COLOURS, "siyahi": "siyah", "midnight": "siyah", "beyazi": "beyaz", "moru": "mor", "gumusu": "gumus",
+                 "pembesi": "pembe", "rose": "pembe", "turuncusu": "turuncu", "kirmizisi": "kirmizi",
+                 "mocha": "kahverengi", "titanyum": "titanyum", "beji": "bej"}
+SHADE_COLOURS.pop("grafit"), SHADE_COLOURS.pop("antrasit")
+SHADES = set("gece yarisi obsidyen kozmik kum inci buz buzul okyanus sis sisli mint nane lavanta galaksi gok turkuaz "
+             "saten bulut likit derin lotus mese canli palmiye orman koyu acik seramik ceramic nebula yildiz uzay "
+             "parlak opal kesif isiltili denim kutup ardic celik steel graphite grafit mat gun batimi gunbatimi "
+             "isiltisi kobalt ay isigi alacakaranlik deniz pearl ivory space deep light mystic titan rengi renk "
+             "mist palm sand sandy glacier glacial frost forest".split())
+DEVICE_NOISE = set("xiaomi huawei mi akilli telefon telefonu cep tablet android bluetooth tws anc kulak ici kulaklik "
+                   "kulakligi saat saati bileklik hoparlor tasinabilir turkiye garantili resmi distributor ram rom "
+                   "hafiza gb yeni new nesil eu gl inc inch emui harmonyos wifi wi fi cift sim dual dokunmatik ekran "
+                   "amoled true wireless stereo robot supurge hava temizleyici temizleme cihazi makinesi "
+                   "oyuncu monitor monitoru cocuk edition versiyonu twx ve ile kablosuz mah powerbank ghz "
+                   "4gnet".split())
+DEVICE_WORDS = {"aktif": "active", "kamera": "camera", "kamerasi": "camera", "xaomi": "xiaomi"}
+
+
+def device_key(name, ram="", storage="", colour=""):
+    """(model words, RAM, storage, colours); None for accessories and parts. The columns fill in
+    what the name does not say. These two give the same key:
+    'REDMI 17 Siyah 4 GB +256 GB', 'Xiaomi Redmi 17 4/256GB Akıllı Telefon Siyah'"""
+    name = re.sub(r"(?i)\bpro\+", "pro plus ", name)
+    # screen sizes are left out, except 9.7: the Redmi Pad 2 comes in 11 and 9.7 inches
+    name = re.sub(r"(?i)\b9[.,]7\b", " size97 ", name)
+    name = re.sub(r"(?i)\d+(?:[.,]\d+)?\s*(?:\"|''|”|inç|inc\b|inch|ghz)", " ", name)
+    text = fold(name)
+    if NOT_A_DEVICE.search(text):
+        return None
+    text = text.replace("ceramic edition", "ceramicedition")     # its own model, not a colour
+    text = re.sub(r"\b([45]) ?g\b(?! ?\d{3}\b)", r"\1gnet", text)
+
+    def gb(number, unit):
+        return int(number) * (1024 if unit == "tb" else 1)
+
+    ram, storage = (int(float(v)) if v else None for v in (ram, storage))
+    pair = MEMORY_PAIR.search(text)
+    if pair:
+        first, second = (int(pair[1]), gb(pair[2], pair[3])) if pair[1] else (int(pair[4]), int(pair[5]))
+        pair = pair if first < second and second >= 32 else None
+    if pair:
+        ram, storage = first, second
+        text = text[:pair.start()] + " " + text[pair.end():]
+    else:
+        for number, unit in re.findall(r"\b(\d+) ?(gb|tb)\b", text):
+            if gb(number, unit) >= 32:
+                storage = gb(number, unit)
+            else:
+                ram = gb(number, unit)
+        text = re.sub(r"\b\d+ ?(?:gb|tb)\b", " ", text)
+    words = []
+    for word in re.sub(r"(\d+) ?mm\b", r" \1mm ", text).split():
+        word = DEVICE_WORDS.get(word, word)
+        words += [word] if re.fullmatch(r"\d+mm|size97|[45]gnet", word) else version_tokens(word)
+    if not any(w in SHADE_COLOURS for w in words):
+        words += fold(colour).split()
+    colours = {SHADE_COLOURS[w] for w in words if w in SHADE_COLOURS}
+    if len(colours) > 1:
+        colours.discard("titanyum")                      # Titanyum Gümüş
+    if colours == {"gri", "gumus"}:
+        colours = {"gri"}                                # Gümüş Gri
+    model = tuple(sorted({w for w in words if w not in SHADE_COLOURS and w not in SHADES and w not in DEVICE_NOISE}))
+    return (model, ram, storage, tuple(sorted(colours))) if model else None
+
+
+def device_keys(column):
+    """device_key for every Xiaomi / Huawei listing (None for the rest). A phone or tablet needs a colour.
+    A missing RAM is filled in when the same model, storage and colour comes with one RAM size only."""
+    keys = [device_key(n, r, s, c) if b in DEVICE_BRANDS and g == "tech" else None
+            for n, r, s, c, b, g in zip(column["name"], column["ram_gb"], column["storage_gb"], column["color"],
+                                        column["brand_key"], column["group"])]
+    # The maker is part of the key: Huawei and Xiaomi both sell a "Watch 5"
+    keys = [None if not k or (k[2] and not k[3]) else (("huawei" if b == "huawei" else "xiaomi", *k[0]), *k[1:])
+            for k, b in zip(keys, column["brand_key"])]
+    rams = defaultdict(set)
+    for k in keys:
+        if k and k[1]:
+            rams[k[0], k[2], k[3]].add(k[1])
+    return [(k[0], next(iter(rams[k[0], k[2], k[3]])), *k[2:]) if k and not k[1] and len(rams[k[0], k[2], k[3]]) == 1
+            else k for k in keys]
+
+
+def words_key(folded):
+    """The words of a name in alphabetical order, with sizes written one way:
+    'Nestle G.25 Gr. Nesquik Bar' and 'Nestle Nesquik Bar 25 G 1 Adet' give the same key."""
+    name = " ".join(re.sub(r"(?<!\d)\.|\.(?!\d)", " ", folded).split())
+    name = re.sub(r"\b(\d+) ?(?:adet|li|lu)? ?x ?(?=\d)", r"\1x ", name)       # 3 adet x 25 g -> 3x 25 g
+    name = re.sub(r"\b1 ?adet\b", "", name)
+    for unit, forms in (("g", "gr|gram|g"), ("l", "lt|litre|l"), ("ml", "ml"), ("kg", "kg|kilo")):
+        name = re.sub(rf"(\d) ?(?:{forms})\b", rf"\1{unit}", name)
+    words = set(name.split()) - {"g"}
+    if {"cereal", "gevrek"} <= words:
+        words.discard("cereal")
+    return " ".join(sorted(words))
+
+
+def second_pass(results):
+    listings = results.listings
+    rows = range(len(listings))
+    column = {c: listings[c].tolist() for c in ("group", "source_id", "condition", "barcode_key", "brand_key",
+                                                "code_key", "size_key", "name", "ram_gb", "storage_gb", "color")}
+    folded = [fold(n) for n in column["name"]]
+    parent = list(rows)
+
+    def root(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for pair in results.pairs:
+        if pair["decision"] == "same":
+            parent[root(pair["row_a"])] = root(pair["row_b"])
+    size = Counter(root(i) for i in rows)
+    blocked = {r for r, n in size.items() if n > MAX_GROUP}
+
+    in_name = [(PART_NUMBER.search(n.upper()) or [""])[0] for n in column["name"]]
+    facts = defaultdict(lambda: (set(), set(), set()))                # root: (part numbers, barcodes, shops)
+    for i in rows:
+        numbers, barcodes, shops = facts[root(i)]
+        numbers.add(in_name[i]); barcodes.add(column["barcode_key"][i]); shops.add(column["source_id"][i])
+    for sets in facts.values():
+        sets[0].discard(""); sets[1].discard("")
+
+    def part_number(i):
+        """The number in the name wins; the model_code column only when the group does not contradict it."""
+        if in_name[i]:
+            return in_name[i]
+        code = column["code_key"][i]
+        return code if code.endswith("TU/A") and not facts[root(i)][0] - {code} else ""
+
+    numbers_of = [part_number(i) for i in rows]
+    for i in rows:
+        if numbers_of[i]:
+            facts[root(i)][0].add(numbers_of[i])
+
+    def join(i, j, method, reason):
+        a, b = root(i), root(j)
+        if a == b:
+            return
+        if a in blocked or b in blocked or size[a] + size[b] > MAX_GROUP:
+            results.counts["second_pass_too_big"] += 1
+            return
+        if len(facts[a][0] | facts[b][0]) > 1:
+            results.counts["second_pass_part_numbers_differ"] += 1
+            return
+        parent[a] = b
+        size[b] += size[a]
+        for mine, other in zip(facts[b], facts[a]):
+            mine |= other
+        results.add(i, j, method, "same", reason)
+
+    def blocks(keys):
+        found = defaultdict(list)
+        for i in rows:
+            if keys[i]:
+                found[keys[i], column["condition"][i]].append(i)
+        return [(key, members) for (key, _), members in found.items() if len(members) > 1]
+
+    for number, members in blocks(numbers_of):
+        for i in members[1:]:
+            join(i, members[0], "part_number", f"same Apple part number {number}")
+
+    for key, members in blocks([iphone_key(n) for n in folded]):
+        for i in members[1:]:
+            join(i, members[0], "phone_spec", f"same iPhone model, storage and colour {key}")
+
+    for key, members in blocks(device_keys(column)):
+        barcodes = {root(i) for i in members if facts[root(i)][1]}
+        own = defaultdict(set)                 # two shades in the brand's own shop: which one is meant is unknown
+        for i in members:
+            if column["source_id"][i] in BRAND_SHOPS:
+                own[column["source_id"][i]].add(folded[i])
+        if len(barcodes) > 1 or any(len(names) > 1 for names in own.values()):
+            results.counts["device_several_barcodes_or_shades"] += 1
+            continue
+        anchor = next((i for i in members if root(i) in barcodes), members[0])
+        for i in members:
+            join(i, anchor, "device_spec", f"same model, memory and colour {key}")
+
+    # Not hobby: two editions of a book have the same title.
+    keys = [words_key(n) if g != "hobby" else "" for n, g in zip(folded, column["group"])]
+    # Two words are enough for alcohol and tobacco only ("Marlboro Edge", "Lark"); kept apart from other groups.
+    keys = [f"{g}: {k}" if g in SAME_WORDS_ONLY else k if k.count(" ") >= 2 else ""
+            for k, g in zip(keys, column["group"])]
+    for key, members in blocks(keys):
+        with_barcode = {root(i) for i in members if facts[root(i)][1]}
+        codes = {column["code_key"][i] for i in members} - {""}
+        sizes = {column["size_key"][i] for i in members} - {""}
+        same_unit = len({s.split()[-1] for s in sizes}) < len(sizes)
+        brands = {column["brand_key"][i] for i in members}
+        if len(with_barcode) > 1:
+            results.counts["same_words_several_barcodes"] += 1
+            continue
+        if len(codes) > 1 or (same_unit and not re.search(r"\d(?:g|kg|ml|l)\b", key)):
+            results.counts["same_words_code_or_size_differs"] += 1
+            continue
+        if any(column["group"][i] in BRAND_NEEDED for i in members) and (len(brands) > 1 or "" in brands):
+            name = folded[members[0]].replace(" ", "")
+            if not any(len(b) >= 3 and b in name for b in brands):
+                results.counts["same_words_brand_unknown"] += 1
+                continue
+        anchor = next((i for i in members if root(i) in with_barcode), members[0])
+        for i in members:
+            if root(i) != root(anchor) and facts[root(i)][2] & facts[root(anchor)][2]:
+                results.counts["same_words_same_shop"] += 1
+                continue
+            join(i, anchor, "same_words", "exactly the same name words")
+
+
+# ---- Step 5: groups ---------------------------------------------------------------------------
+
+def tidy_phone_name(name):
+    """'APPLE iPhone 15 6 GB 256 GB Akıllı Telefon Mavi MTP93TU/A' -> 'Apple iPhone 15 256 GB Mavi'"""
+    name = re.sub(r"\([^)]*garanti[^)]*\)|\b[A-Z0-9]{4,6}TU/A\b|Ak[ıi]ll[ıi] (?:Cep )?Telefonu?|Cep Telefonu?"
+                  r"|\b\d{1,2} GB RAM\b", "", name, flags=re.I)
+    name = re.sub(r"\b(?:4|6|8|12) GB (?=\d+ ?[GT]B)", "", name)
+    name = re.sub(r"(\d) ?(GB|TB)\b", lambda m: f"{m[1]} {m[2].upper()}", name, flags=re.I)
+    return " ".join(re.sub(r"^(?:apple )?iphone", "Apple iPhone", name.strip(), flags=re.I).split()).strip(" -")
+
+
+def display(rows):
+    """One name and picture for a group: the listing whose name is most like all the others."""
+    names = rows["name"].tolist()
+    images = rows["image_url"].tolist()
+
+    def score(name):
+        points = sum(fuzz.token_set_ratio(name, other) for other in names)
+        return points - 25 * name.isupper() - 15 * bool(re.search(r"[()|]", name)) - max(0, len(name) - 90)
+
+    order = sorted(range(len(names)), key=lambda k: -score(names[k]))
+    best = names[order[0]]
+    if any(iphone_key(fold(n)) for n in names):
+        best = tidy_phone_name(best)
+    return best, next((images[k] for k in order if images[k].startswith("http")), "")
+
+
 def build_groups(results):
     """Join "same" pairs into groups (union-find); oversized groups go to review."""
     parent = {}
@@ -310,7 +571,8 @@ def build_groups(results):
     for row in parent:
         members[root(row)].append(row)
 
-    order = {"barcode": 0, "model_code": 1, "name": 2}
+    order = {"barcode": 0, "model_code": 1, "name": 2, "part_number": 3, "phone_spec": 4, "device_spec": 5,
+             "same_words": 6}
     first_method = {}
     for pair in same:
         r = root(pair["row_a"])
@@ -337,7 +599,9 @@ def build_groups(results):
             identity = f"name:{first['group']}|{first['brand_key']}|{first['size_key']}|{first['listing_id']}"
         if first["condition"] != "new":
             identity += f"|{first['condition']}"
-        shops = listings.loc[member_rows, "shop"].nunique()
+        members_table = listings.loc[member_rows]
+        shops = members_table["shop"].nunique()
+        product_name, product_image = display(members_table)
         for row in member_rows:
             item = listings.loc[row]
             rows.append({
@@ -347,6 +611,9 @@ def build_groups(results):
                 "retailer": item["retailer"], "condition": item["condition"],
                 "name": item["name"], "brand": item["brand"],
                 "barcode": item["barcode_key"], "url": item["url"],
+                # the live database has no 7-digit category code in front of the shop's own id
+                "retailer_product_id": re.sub(r"^\d{7}-", "", item["retailer_product_id"]),
+                "product_name": product_name, "product_image": product_image,
             })
     return pd.DataFrame(rows)
 
@@ -373,6 +640,9 @@ def main():
     match_by_name(results, model)
     print("Step 3 name:", results.counts["name_same"], "same,", results.counts["name_review"], "review,",
           results.counts["name_conflict_different"], "rejected by a conflict")
+    second_pass(results)
+    print("Step 4 second pass:", results.counts["part_number_same"], "part number,",
+          results.counts["phone_spec_same"], "iPhone,", results.counts["device_spec_same"], "Xiaomi/Huawei,", results.counts["same_words_same"], "same words")
     groups = build_groups(results)
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
