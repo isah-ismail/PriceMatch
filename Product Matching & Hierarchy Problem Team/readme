@@ -23,7 +23,8 @@ generic_matcher.py - the matcher
 --------------------------------
 
 One matcher for every shop and every category (grocery, cosmetics, tech, construction,
-homegoods, hobby, health, pet).
+homegoods, hobby, health, pet, alcohol and tobacco). Bank cards and insurance are cleaned
+by the data team but not matched: each belongs to one provider.
 
     python generic_matcher.py                    all categories
     python generic_matcher.py --only grocery     one category (quicker to test)
@@ -48,8 +49,18 @@ an earlier step is not compared again.
                  - name score 0.90 or more: same
                  - name score 0.80 to 0.90: the ML model decides; below its
                    threshold the pair goes to review
-4. Groups      same pairs are joined into product groups. A group of more than 15
+4. Second pass joins what steps 1-3 left apart, because a matched listing is not compared
+               again. Two listings are the same when they have:
+                 - the same Apple part number (MTP03TU/A)
+                 - the same iPhone model, storage and colour
+                 - the same Xiaomi or Huawei model, RAM, storage and colour
+                 - exactly the same words in the name, in any order
+               It never joins two different part numbers or, by name, two different barcodes.
+5. Groups      same pairs are joined into product groups. A group of more than 15
                listings is not trusted and goes to review.
+
+Alcohol and tobacco skip step 3, because one different word is another product there
+(Glenfiddich 12 / 15). Only exactly the same words match.
 
 Outlet, display (teşhir) and refurbished listings are never grouped with new ones.
 
@@ -61,7 +72,8 @@ Outputs (data/results/generic/)
     matching_predictions.csv   every pair that ended same or review: method, score,
                                ML probability and the reason
     canonical_groups.csv       one row per listing in a product group: group_id,
-                               identity_key, condition, shop, listing
+                               identity_key, condition, shop, listing, and one
+                               product_name and product_image for the whole group
     matching_run.json          settings and counts of the run
 
 Every listing is written as source_id + listing_key, which is how the PriceMatch
@@ -75,6 +87,11 @@ from barcodes or model codes.
 Run with the outlet, version and colour rules (generic-v2, 13 December 2026): 36,066
 products covering 92,597 listings. 1,263 name pairs were rejected by a conflict (360 of
 them by a version number, 31 by a colour), against 868 before.
+
+Run with the second pass, alcohol and tobacco (generic-v3, 20 December 2026): 724,870
+listings from 97 shops and price lists; 46,490 products covering 125,525 listings, across
+2 to 13 shops. Of the same pairs, 74% came from barcodes or model codes and 12% from the
+second pass. Example: an iPhone 15 search went from 21 products to 6.
 
 train_model.py - the machine-learning model
 -------------------------------------------
@@ -94,6 +111,14 @@ ml_split.csv and ml_run.json.
 
 matching_rules.py and category_matching_rules.py
     Name cleaning, package sizes and the phone rules. train_model.py uses both.
+
+compare_algorithms.py and compare_category_algorithms.py
+    Compare the rule-based methods on the hand-labelled pairs (phones, and the other
+    categories). Phone results: data/results/algorithm_*.csv.
+
+data/results/product_matches.csv
+    Output of the first iPhone-only matcher, which generic_matcher.py replaced. Kept only
+    because the integration smoke test reads it.
 
 Hand-labelled pairs (data/manual)
 ---------------------------------

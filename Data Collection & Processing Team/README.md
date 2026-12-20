@@ -21,6 +21,9 @@ Health product stores (lenses, medicines, medical aids, glasses): **LensMarket**
 **Lensci**, **Selçuk Ecza**, **Medikalcim**, **Baymedikal**, **Poylin** and **Gözüm Optik** (in `data/health/`).
 Pet product stores: **Petlebi**, **Petzzshop**, **Petchef** and **TemizMama** (in `data/pet/`). Petlebi and Petzzshop sell the
 same brands, so their products are matched by `barcode`.
+Alcohol and tobacco price lists: 15 newspapers, price trackers and shop lists, e.g. **BirGün**, **TekelList**,
+**KarekodMigros** (in `data/alcohol/`). Bank card fees and insurance premiums: **Akbank**, **DenizBank**,
+**Garanti BBVA**, **DASK**, **Enuygun Sigorta**, **TamamlayiciSaglik** and **Türkiye Finans** (in `data/finance/`).
 
 ## How the data flows
 
@@ -91,6 +94,8 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   homegoods_specs.py home goods: no requests; the 14 ev eşyası stores, same way as cosmetics
   hobby_specs.py     hobby: no requests; the 8 book, stationery, toy and sports stores, same way
   health_specs.py    health: no requests; the 9 lens, pharmacy, medical aid and optician stores, same way
+  alcohol_specs.py   alcohol and tobacco: no requests; 15 price lists from the study's daily files, specs and prices
+  finance_specs.py   bank card fees and insurance: no requests; the study's daily files, specs and prices
   pet.py             pet: shared code (brand, animal, size, spec file) of the four pet store scrapers
   petlebi_specs.py, petzzshop_specs.py, petchef_specs.py, temizmama_specs.py   pet: no requests; the study's daily files
   pet_barcodes.py, petzzshop_barcodes.py   pet: barcode and image from the product pages of Petlebi and Petzzshop (requests)

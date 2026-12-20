@@ -1,5 +1,5 @@
 {
-  "algorithm_version": "generic-v2",
+  "algorithm_version": "generic-v3",
   "settings": {
     "name_same": 0.9,
     "name_review": 0.8,
@@ -8,6 +8,7 @@
     "model": "ml-week5-v3"
   },
   "groups_matched": [
+    "alcohol",
     "construction",
     "cosmetics",
     "grocery",
@@ -17,7 +18,7 @@
     "pet",
     "tech"
   ],
-  "listings": 721007,
+  "listings": 724870,
   "duplicate_listings_skipped": 0,
   "counts": {
     "barcode_same": 56935,
@@ -26,27 +27,37 @@
     "model_code_same": 1635,
     "model_code_placeholder_skipped": 66,
     "model_code_review": 54,
-    "name_conflict_different": 1465,
+    "name_conflict_different": 1466,
     "name_other_numbers_conflict": 666,
     "name_review": 2845,
-    "name_version_conflict": 436,
+    "name_version_conflict": 437,
     "name_colour_conflict": 51,
     "name_same": 11165,
     "name_size_conflict": 47,
     "name_variant_words_conflict": 129,
-    "name_model_code_conflict": 136
+    "name_model_code_conflict": 136,
+    "part_number_same": 299,
+    "phone_spec_same": 94,
+    "device_spec_same": 162,
+    "device_several_barcodes_or_shades": 10,
+    "same_words_same": 8745,
+    "same_words_same_shop": 3479,
+    "same_words_brand_unknown": 2210,
+    "same_words_several_barcodes": 2643,
+    "same_words_code_or_size_differs": 271
   },
-  "product_groups": 45429,
-  "listings_in_groups": 115164,
+  "product_groups": 46490,
+  "listings_in_groups": 125525,
   "groups_per_category": {
-    "construction": 2988,
-    "cosmetics": 19054,
-    "grocery": 14673,
-    "health": 133,
+    "alcohol": 786,
+    "construction": 3162,
+    "cosmetics": 19289,
+    "grocery": 15137,
+    "health": 138,
     "hobby": 927,
-    "homegoods": 745,
-    "pet": 1427,
-    "tech": 9502
+    "homegoods": 887,
+    "pet": 1454,
+    "tech": 9683
   },
   "source_id_mapping": {
     "afeks": "afeksyapimarket",

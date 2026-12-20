@@ -602,7 +602,7 @@ def main():
         "--threshold",
         type=float,
         default=THRESHOLD,
-        help="Name-similarity threshold, the same setting match_products.py uses (default %(default)s)",
+        help="Name-similarity threshold (default %(default)s)",
     )
     args = parser.parse_args()
     if not 0 < args.threshold <= 1:
