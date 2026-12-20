@@ -10,7 +10,8 @@ class Settings(BaseSettings):
 
     app_name: str = "PriceMatch API"
     api_prefix: str = "/api/v1"
-    database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5432/pricematch_db"
+    database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5432/enf"
+    db_schema: str | None = "pricematch"
     cors_origins: str = "*"
     default_page_size: int = 20
     max_page_size: int = 100
