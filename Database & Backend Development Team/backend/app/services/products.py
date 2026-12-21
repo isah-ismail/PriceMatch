@@ -10,6 +10,7 @@ recorded price) comes from ``mv_combined_latest_prices`` and history from
 
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -157,8 +158,9 @@ def _catalog_filters(cat, *, q, category_id, brand, min_price, max_price, in_sto
     where = []
     if q:
         for token in q.strip().split():
-            pattern = f"%{token}%"
-            where.append(or_(cat.c.name.ilike(pattern), cat.c.brand.ilike(pattern), cat.c.model.ilike(pattern)))
+            escaped = token.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            pattern = f"%{escaped}%"
+            where.append(or_(cat.c.name.ilike(pattern, escape="\\"), cat.c.brand.ilike(pattern, escape="\\"), cat.c.model.ilike(pattern, escape="\\")))
     if category_id is not None:
         where.append(cat.c.category_id.in_(category_subtree(category_id)))
     if brand is not None:
@@ -174,7 +176,20 @@ def _catalog_filters(cat, *, q, category_id, brand, min_price, max_price, in_sto
     return where
 
 
-def _catalog_order(cat, sort: SortOption) -> list:
+def _catalog_prefix_filters(cat, q):
+    """Match the beginning of words, not arbitrary interior substrings."""
+    filters = []
+    for token in (q or "").strip().split():
+        pattern = r"(?i)(?<!\w)" + re.escape(token)
+        filters.append(or_(
+            cat.c.name.regexp_match(pattern),
+            cat.c.brand.regexp_match(pattern),
+            cat.c.model.regexp_match(pattern),
+        ))
+    return filters
+
+
+def _catalog_order(cat, sort: SortOption, q=None) -> list:
     price = cat.c.latest_price
     if sort == SortOption.relevance:
         # Heuristic until pg_trgm ranking: sold by more stores first, then shorter names, then price.
@@ -188,6 +203,27 @@ def _catalog_order(cat, sort: SortOption) -> list:
         order = [cat.c.name.desc()]
     else:
         order = [cat.c.name]
+    if sort == SortOption.relevance and q and q.strip():
+        relevance = [
+            case(
+                (func.lower(func.trim(cat.c.brand)) == q.strip().lower(), 0),
+                else_=1,
+            )
+        ]
+
+        for token in q.strip().split():
+            pattern = r"(?i)(?<!\w)" + re.escape(token) + r"(?!\w)"
+            relevance.append(case(
+                (or_(
+                    cat.c.name.regexp_match(pattern),
+                    cat.c.brand.regexp_match(pattern),
+                    cat.c.model.regexp_match(pattern),
+                ), 0),
+                else_=1,
+            ))
+
+        order = relevance + order
+
     return [*order, cat.c.product_id]
 
 
@@ -214,12 +250,24 @@ def search_products(
     where = _catalog_filters(
         cat, q=q, category_id=category_id, brand=brand, min_price=min_price, max_price=max_price, in_stock=in_stock
     )
+    # Prefer word-prefix matches. Use substring matches only
+    # when the more relevant search returns no products.
+    prefix_filters = _catalog_prefix_filters(cat, q)
+
+    if prefix_filters:
+        prefix_where = [*where, *prefix_filters]
+        found = db.scalar(
+            select(1).select_from(cat).where(*prefix_where).limit(1)
+        )
+        if found:
+            where = prefix_where
+
     page_stmt = (
         select(cat, Category.name.label("category_name"), Category.parent_id.label("category_parent_id"))
         .select_from(cat)
         .outerjoin(Category, Category.id == cat.c.category_id)
         .where(*where)
-        .order_by(*_catalog_order(cat, sort))
+        .order_by(*_catalog_order(cat, sort, q))
         .offset((page - 1) * page_size)
         .limit(page_size)
     )
