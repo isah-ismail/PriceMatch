@@ -4539,3 +4539,11 @@ html.rtl .product-share-status { right: auto; left: 14px; }
     .product-share-status { right: 10px; bottom: 10px; font-size: 11px; }
     html.rtl .product-share-status { right: auto; left: 10px; }
 }
+
+/* Keep share feedback clear of the image zoom control. */
+.product-share-status { right: 50%; bottom: 12px; transform: translateX(50%); text-align: center; }
+html.rtl .product-share-status { right: 50%; left: auto; }
+@media (max-width: 620px) {
+    .product-share-status { right: 50%; bottom: 10px; }
+    html.rtl .product-share-status { right: 50%; left: auto; }
+}
