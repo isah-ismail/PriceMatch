@@ -265,6 +265,33 @@ async function loadSimilarProducts(product) {
     }
 }
 
+function updateReviewGate() {
+    const button = document.getElementById("reviewWriteButton");
+    if (!button) return;
+    const signedIn = PriceMatchAPI.isAuthenticated();
+    const label = signedIn ? "Write a review" : "Sign in to write a review";
+    button.textContent = window.pmT?.(label) || label;
+    button.setAttribute("aria-label", window.pmT?.(label) || label);
+}
+
+function connectReviewGate() {
+    const button = document.getElementById("reviewWriteButton");
+    const note = document.getElementById("reviewSubmissionNote");
+    if (!button || button.dataset.bound === "true") return;
+    button.dataset.bound = "true";
+    button.addEventListener("click", () => {
+        if (!PriceMatchAPI.isAuthenticated()) {
+            document.dispatchEvent(new CustomEvent("pm:auth-required", { detail: { reason: "review" } }));
+            return;
+        }
+        if (note) {
+            note.textContent = window.pmT?.("Review posting isn't available yet.") || "Review posting isn't available yet.";
+            note.hidden = false;
+        }
+    });
+    updateReviewGate();
+}
+
 function renderProduct(product) {
     const productImage = document.getElementById("productImage");
     populateProductImage(productImage, product.image_url, product.category?.name, product.name);
@@ -444,4 +471,7 @@ document.addEventListener("pm:auth-change", async event => {
 document.addEventListener("pm:language-change", () => {
     if (loadedProduct) renderProduct(loadedProduct);
     renderSimilarProducts();
+    updateReviewGate();
 });
+document.addEventListener("pm:auth-change", updateReviewGate);
+connectReviewGate();
