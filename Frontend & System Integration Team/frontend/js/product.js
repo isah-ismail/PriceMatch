@@ -330,6 +330,48 @@ function renderProduct(product) {
     favoriteButton.setAttribute("aria-pressed", String(isFavorite));
     favoriteButton.textContent = isFavorite ? "♥" : "♡";
 
+    const shareButton = document.getElementById("productShare");
+    const shareStatus = document.getElementById("productShareStatus");
+    if (shareButton) {
+        const shareLabel = window.pmT?.("Share product") || "Share product";
+        shareButton.setAttribute("aria-label", shareLabel);
+        shareButton.title = shareLabel;
+    }
+    if (shareButton && shareButton.dataset.bound !== "true") {
+        shareButton.dataset.bound = "true";
+        shareButton.addEventListener("click", async () => {
+            const url = window.location.href;
+            const title = loadedProduct?.name || document.getElementById("productName")?.textContent || "Fiyatto";
+            if (shareStatus) shareStatus.hidden = true;
+            try {
+                if (navigator.share) {
+                    await navigator.share({ title, url });
+                    return;
+                }
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(url);
+                    if (shareStatus) {
+                        shareStatus.textContent = window.pmT?.("Product link copied.") || "Product link copied.";
+                        shareStatus.hidden = false;
+                    }
+                    return;
+                }
+                window.prompt(window.pmT?.("Copy this product link") || "Copy this product link", url);
+            } catch (error) {
+                if (error.name === "AbortError") return;
+                try {
+                    await navigator.clipboard.writeText(url);
+                    if (shareStatus) {
+                        shareStatus.textContent = window.pmT?.("Product link copied.") || "Product link copied.";
+                        shareStatus.hidden = false;
+                    }
+                } catch {
+                    window.prompt(window.pmT?.("Copy this product link") || "Copy this product link", url);
+                }
+            }
+        });
+    }
+
     const alertButton = document.getElementById("priceAlertButton");
     if (alertButton && alertButton.dataset.bound !== "true") {
         alertButton.dataset.bound = "true";
