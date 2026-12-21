@@ -123,10 +123,6 @@ function createProductCard(product, productPath = "product.html") {
     image.className = "product-image";
     populateProductImage(image, product.image_url, product.category?.name, product.name);
 
-    const imageLabel = document.createElement("span");
-    imageLabel.className = "product-media-label";
-    imageLabel.textContent = window.pmT?.("PRODUCT") || "PRODUCT";
-
     const favorite = document.createElement("button");
     favorite.className = "favorite-toggle";
     favorite.type = "button";
@@ -172,7 +168,7 @@ function createProductCard(product, productPath = "product.html") {
         }
     });
 
-    media.append(image, imageLabel, favorite);
+    media.append(image, favorite);
 
     const details = document.createElement("div");
     details.className = "product-details";
@@ -226,11 +222,7 @@ function createProductCard(product, productPath = "product.html") {
     link.href = productPath + "?id=" + encodeURIComponent(product.product_id);
     const linkText = document.createElement("span");
     linkText.textContent = window.pmT?.("Compare sellers →") || "Compare sellers →";
-    const linkArrow = document.createElement("span");
-    linkArrow.className = "compare-button-arrow";
-    linkArrow.setAttribute("aria-hidden", "true");
-    linkArrow.textContent = "↗";
-    link.append(linkText, linkArrow);
+    link.append(linkText);
 
     details.append(category, name, brand);
     if (attributes.childElementCount) details.appendChild(attributes);
