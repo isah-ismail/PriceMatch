@@ -2,6 +2,7 @@
     const categoryGrid = document.getElementById("homeCategoryTiles");
     const browseGrid = document.getElementById("homeMixedGrid");
     const browseStatus = document.getElementById("homeMixedStatus");
+    const winterSection = document.getElementById("homeWinterSection");
     const winterGrid = document.getElementById("homeWinterGrid");
     const winterStatus = document.getElementById("homeWinterStatus");
     const winterViewport = document.getElementById("homeWinterViewport");
@@ -12,9 +13,10 @@
     const retailerStatus = document.getElementById("homeRetailerStatus");
     const popularProductGrid = document.getElementById("homePopularProductLists");
     let popularProductGroups = [];
+    let winterLoaded = false;
 
     if (!categoryGrid || !browseGrid || !browseStatus || !winterGrid ||
-        !winterStatus || !winterViewport || !winterPrev || !winterNext || !retailerViewport || !retailerRail || !retailerStatus || !popularProductGrid) return;
+        !winterSection || !winterStatus || !winterViewport || !winterPrev || !winterNext || !retailerViewport || !retailerRail || !retailerStatus || !popularProductGrid) return;
 
     const categoryDefinitions = [
         { slug:"electronics", hint:"Phones, computers and more" },
@@ -42,16 +44,19 @@
     let winterAutoplayTimer = null;
     let winterSwipeStartX = null;
     let retailers = [];
-    const HOME_CACHE_KEY = "pricematch-home-cache-v4";
+    const HOME_CACHE_KEY = "pricematch-home-cache-v5";
     const HOME_CACHE_MAX_AGE = 30 * 60 * 1000;
+    let browseSavedAt = 0;
     function saveHomeCache() {
-        if (!categories.length || !browseProducts.length) return;
+        if (!browseSavedAt || !categories.length || !browseProducts.length) return;
         try {
             const payload = {
-                savedAt:Date.now(),
+                savedAt: browseSavedAt,
                 categories,
                 browseProducts,
+                popularProductGroups,
                 winterProducts,
+                winterLoaded,
                 retailers
             };
             localStorage.setItem(HOME_CACHE_KEY, JSON.stringify(payload));
@@ -69,20 +74,24 @@
                 !cached.categories.length ||
                 !Array.isArray(cached.browseProducts) ||
                 !cached.browseProducts.length ||
+                !Array.isArray(cached.popularProductGroups) ||
                 !Array.isArray(cached.winterProducts) ||
                 !Array.isArray(cached.retailers)) return false;
             if (!Number.isFinite(cached.savedAt) ||
                 Date.now() - cached.savedAt > HOME_CACHE_MAX_AGE ||
                 Date.now() < cached.savedAt) return false;
 
+            browseSavedAt = cached.savedAt;
             categories = cached.categories;
             browseProducts = cached.browseProducts;
+            popularProductGroups = cached.popularProductGroups;
             winterProducts = cached.winterProducts;
+            winterLoaded = cached.winterLoaded === true;
             retailers = cached.retailers;
-            window.pmFavoriteIds = window.pmFavoriteIds || new Set();
 
             renderCategories();
             renderBrowseProducts();
+            renderPopularProductLists();
             browseStatus.hidden = browseProducts.length > 0;
             browseStatus.textContent = browseProducts.length ? "" :
                 (window.pmT?.("Finding products…") || "Finding products…");
@@ -278,11 +287,10 @@
     }
 
     function renderWinterProducts() {
-        const section = document.getElementById("homeWinterSection");
         const hasProducts = winterProducts.length > 0;
-        if (section) section.hidden = !hasProducts;
-        winterStatus.hidden = true;
-        winterStatus.textContent = "";
+        winterSection.hidden = winterLoaded && !hasProducts;
+        winterStatus.hidden = hasProducts || winterLoaded;
+        winterStatus.textContent = winterStatus.hidden ? "" : pmT("Finding winter picks…");
         winterGrid.replaceChildren();
         winterCarouselIndex = 0;
         if (!hasProducts) {
@@ -426,10 +434,14 @@
     function connectRetailerRail() {
         const canScroll = pmCanAnimate(retailerViewport);
         let last = 0, fraction = 0;
+        let visible = !("IntersectionObserver" in window);
+        if (!visible) {
+            new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(retailerViewport);
+        }
         function tick(now) {
             const elapsed = Math.min(50, now - last);
             last = now;
-            if (canScroll() &&
+            if (visible && canScroll() &&
                 retailerViewport.scrollWidth > retailerViewport.clientWidth) {
                 fraction += elapsed * 0.03;
                 const step = Math.floor(fraction);
@@ -448,21 +460,18 @@
     }
 
     async function loadHome() {
-        const homeLoadStartedAt = performance.now();
         const hadFreshCache = restoreHomeCache();
-        const cachedCategories = hadFreshCache && categories.length ? categories.slice() : null;
 
         if (!hadFreshCache) {
             browseStatus.hidden = false;
             browseStatus.textContent = window.pmT?.("Finding products…") || "Finding products…";
-            winterStatus.hidden = true;
+            renderWinterProducts();
             retailerStatus.hidden = false;
             retailerStatus.textContent = window.pmT?.("Loading retailer logos…") || "Loading retailer logos…";
         }
 
-        window.pmFavoriteIds = window.pmFavoriteIds || new Set();
 
-        // Revalidate categories in the background when a recent homepage snapshot exists.
+        // Load navigation data while the homepage renders any cached shelves.
         const categoriesPromise = window.pmCategories
             .then(value => {
                 categories = value;
@@ -488,18 +497,12 @@
             }
         });
 
-        if (PriceMatchAPI.isAuthenticated?.()) {
-            PriceMatchAPI.favorites().then(items => {
-                window.pmFavoriteIds = new Set(items.map(product => String(product.product_id)));
-                renderBrowseProducts();
-                renderWinterProducts();
-            }).catch(() => {
-                window.pmFavoriteIds = new Set();
-            });
+        if (hadFreshCache) {
+            if (!winterLoaded) loadWinterWhenVisible();
+            return;
         }
 
-        // Use cached category IDs immediately on repeat visits; otherwise wait for categories once.
-        const browseCategories = cachedCategories || await categoriesPromise;
+        const browseCategories = await categoriesPromise;
         const roots = new Map(browseCategories
             .filter(category => category && category.parent_category_id == null)
             .map(category => [String(category.slug || ""), category]));
@@ -510,7 +513,6 @@
         const categoryResults = new Map();
         let completedBrowseRequests = 0;
 
-        let firstBrowsePaintLogged = false;
         function publishBrowseResults(force = false) {
             const seenProducts = new Set();
             browseProducts = selectedCategories.flatMap(category => {
@@ -539,41 +541,44 @@
                 browseStatus.textContent = browseProducts.length
                     ? ""
                     : (window.pmT?.("No products are currently listed.") || "No products are currently listed.");
-                if (!firstBrowsePaintLogged && browseProducts.length) {
-                    firstBrowsePaintLogged = true;
-                    console.info("[Fiyatto] First browse row rendered in " +
-                        Math.round(performance.now() - homeLoadStartedAt) + "ms" +
-                        (hadFreshCache ? " after cached first paint" : ""));
-                }
             }
         }
 
-        const browseRequests = selectedCategories.map(category =>
-            PriceMatchAPI.search({
-                categoryId:category.category_id,
-                limit:10,
-                offset:0,
-                sort:"relevance"
-            }).then(result => {
-                categoryResults.set(String(category.category_id), result);
-                completedBrowseRequests += 1;
-                publishBrowseResults(completedBrowseRequests === selectedCategories.length);
-                return result;
-            }).catch(error => {
-                completedBrowseRequests += 1;
-                publishBrowseResults(completedBrowseRequests === selectedCategories.length);
-                throw error;
-            })
-        );
+        for (let start = 0; start < selectedCategories.length; start += 3) {
+            const batch = selectedCategories.slice(start, start + 3);
+            await Promise.allSettled(batch.map(async category => {
+                try {
+                    const result = await PriceMatchAPI.search({ categoryId: category.category_id, limit: 10 });
+                    categoryResults.set(String(category.category_id), result);
+                } finally {
+                    completedBrowseRequests++;
+                    publishBrowseResults(completedBrowseRequests === selectedCategories.length);
+                }
+            }));
+        }
+        if (!selectedCategories.length) publishBrowseResults(true);
+        if (categoryResults.size === selectedCategories.length) {
+            browseSavedAt = Date.now();
+            saveHomeCache();
+        }
+        loadWinterWhenVisible();
+    }
 
-        await Promise.allSettled(browseRequests);
-        publishBrowseResults(true);
-        saveHomeCache();
-        console.info("[Fiyatto] Browse products ready in " + Math.round(performance.now() - homeLoadStartedAt) + "ms" + (hadFreshCache ? " (cached first paint)" : ""));
+    function loadWinterWhenVisible() {
+        if (!("IntersectionObserver" in window)) {
+            loadWinterProducts();
+            return;
+        }
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            loadWinterProducts();
+        }, { rootMargin: "400px 0px" });
+        observer.observe(winterSection);
+    }
 
-        // Seasonal searches start only after the browse shelf appears, then publish as each returns.
+    async function loadWinterProducts() {
         const winterResultsByKey = new Map();
-        let completedWinterRequests = 0;
 
         function publishWinterResults() {
             const seenWinterIds = new Set(browseProducts.map(product => String(product.product_id)));
@@ -593,30 +598,18 @@
             });
             winterProducts = winterProducts.slice(0,10);
             renderWinterProducts();
-            if (winterProducts.length) saveHomeCache();
         }
 
-        const winterRequests = winterSlots.map(slot =>
-            findWinterProducts(slot).then(products => {
-                winterResultsByKey.set(slot.key, products);
-                completedWinterRequests += 1;
-                publishWinterResults();
-                if (completedWinterRequests === winterSlots.length) {
-                    console.info("[Fiyatto] Winter collection ready in " +
-                        Math.round(performance.now() - homeLoadStartedAt) + "ms");
-                }
-                return products;
-            }).catch(() => {
-                winterResultsByKey.set(slot.key, []);
-                completedWinterRequests += 1;
-                if (completedWinterRequests === winterSlots.length) publishWinterResults();
-                return [];
-            })
-        );
-        Promise.allSettled(winterRequests).then(() => {
+        for (let start = 0; start < winterSlots.length; start += 2) {
+            const batch = winterSlots.slice(start, start + 2);
+            await Promise.all(batch.map(async slot => {
+                winterResultsByKey.set(slot.key, await findWinterProducts(slot));
+            }));
             publishWinterResults();
-            saveHomeCache();
-        });
+        }
+        winterLoaded = true;
+        renderWinterProducts();
+        saveHomeCache();
     }
 
     document.addEventListener("pm:language-change", () => {
@@ -625,17 +618,6 @@
         renderPopularProductLists();
         renderWinterProducts();
         updateWinterCarousel();
-    });
-
-    document.addEventListener("pm:auth-change", async () => {
-        try {
-            const favorites = await PriceMatchAPI.favorites();
-            window.pmFavoriteIds = new Set(favorites.map(product => String(product.product_id)));
-        } catch {
-            window.pmFavoriteIds = new Set();
-        }
-        renderBrowseProducts();
-        renderWinterProducts();
     });
 
     let currentBrowseColumns = getBrowseColumnCount();

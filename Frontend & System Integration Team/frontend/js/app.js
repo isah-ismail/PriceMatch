@@ -26,7 +26,7 @@ let currentPage = 1;
 let currentTotalPages = 1;
 let activeSearch = null;
 let searchGeneration = 0;
-window.pmFavoriteIds = new Set();
+let searchController;
 
 function selectedSort() {
     const requestedSort = new URLSearchParams(window.location.search).get("sort");
@@ -269,6 +269,9 @@ async function goToPage(page, { updateHistory = true, scrollToResults = true } =
 
 async function loadProducts({ requestedPage = null } = {}) {
     const generation = ++searchGeneration;
+    searchController?.abort();
+    const controller = new AbortController();
+    searchController = controller;
     const params = new URLSearchParams(window.location.search);
     const query = (params.get("q") || "").trim();
     const categoryId = (params.get("category_id") || "").trim();
@@ -318,36 +321,36 @@ async function loadProducts({ requestedPage = null } = {}) {
             return;
         }
 
-        const [result, favoriteProducts] = await Promise.all([
-            PriceMatchAPI.search({
-                query,
-                categoryId,
-                retailerId,
-                brandId: params.get("brand_id"),
-                minPrice: params.get("min_price"),
-                maxPrice: params.get("max_price"),
-                limit: PAGE_SIZE,
-                offset: (pageToLoad - 1) * PAGE_SIZE,
-                sort: sort === "savings" ? "relevance" : sort
-            }),
-            PriceMatchAPI.favorites().catch(() => [])
-        ]);
+        const result = await PriceMatchAPI.search({
+            query,
+            categoryId,
+            retailerId,
+            brandId: params.get("brand_id"),
+            minPrice: params.get("min_price"),
+            maxPrice: params.get("max_price"),
+            limit: PAGE_SIZE,
+            offset: (pageToLoad - 1) * PAGE_SIZE,
+            sort: sort === "savings" ? "relevance" : sort,
+            signal: controller.signal,
+            reuseRecent: true
+        });
 
         if (generation !== searchGeneration) return;
 
+        const products = result.products.slice();
         if (sort === "savings") {
             const savings = new Map();
-            for (let i = 0; i < result.products.length; i += 4) {
+            for (let i = 0; i < products.length; i += 4) {
                 if (generation !== searchGeneration) return;
-                await Promise.all(result.products.slice(i,i+4).map(async item => {
+                await Promise.all(products.slice(i, i + 4).map(async item => {
                     const value = await pmGetSavings(item);
                     savings.set(item, value?.currency === "TRY" ? value.amount : 0);
                 }));
             }
             if (generation !== searchGeneration) return;
-            result.products.sort((a,b) => savings.get(b) - savings.get(a));
+            products.sort((a,b) => savings.get(b) - savings.get(a));
         }
-        currentProducts = result.products;
+        currentProducts = products;
         currentTotal = result.total;
         currentPage = result.page || pageToLoad;
         currentTotalPages = result.totalPages ??
@@ -360,7 +363,6 @@ async function loadProducts({ requestedPage = null } = {}) {
             return;
         }
 
-        window.pmFavoriteIds = new Set(favoriteProducts.map(product => String(product.product_id)));
         loadingState.hidden = true;
         displayProducts();
         updatePaginationControls();
@@ -384,10 +386,24 @@ emptyState.insertAdjacentHTML("afterbegin", pmIcon("search"));
 let categoryData = [], brandRequest;
 pmCategories.then(items => { categoryData = items; renderToolbar(); });
 
-function navigate(params) {
-    params.delete("page");
-    location.assign("search.html" + (params.size ? "?" + params : ""));
+function navigate(params, { keepPage = false } = {}) {
+    if (!keepPage) params.delete("page");
+    const url = new URL(location.href);
+    url.search = params.toString();
+    if (url.href !== location.href) history.pushState({}, "", url);
+    if (sheet.open) sheet.close();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    loadProducts();
 }
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+    event.preventDefault();
+    searchInput.disabled = false;
+    const params = new URLSearchParams();
+    const query = searchInput.value.trim();
+    if (query) params.set("q", query);
+    navigate(params);
+});
 
 function renderToolbar() {
     const params = new URLSearchParams(location.search);
@@ -415,7 +431,7 @@ function renderToolbar() {
     if (params.has("min_price") || params.has("max_price")) chip((params.get("min_price") || "0") + " – " + (params.get("max_price") || "∞") + " TRY", ["min_price","max_price"]);
     filterButton.innerHTML = pmIcon("filter") + pmT("Filter") + (chips.childElementCount ? "<b>" + chips.childElementCount + "</b>" : "");
     sortButton.innerHTML = pmIcon("sort") + pmT("Sort");
-    if (selectedSort() !== "relevance") sortButton.classList.add("active");
+    sortButton.classList.toggle("active", selectedSort() !== "relevance");
 }
 
 function openSheet(title) {
@@ -444,8 +460,7 @@ sortButton.onclick = () => {
         event.preventDefault();
         const params = new URLSearchParams(location.search);
         params.set("sort", form.elements.sort.value);
-        if (form.elements.sort.value === "savings") location.search = params.toString();
-        else navigate(params);
+        navigate(params, { keepPage: form.elements.sort.value === "savings" });
     };
 };
 
@@ -605,17 +620,6 @@ pageJumpForm?.addEventListener("submit", async event => {
 window.addEventListener("popstate", () => loadProducts());
 
 if (productGrid) loadProducts();
-
-document.addEventListener("pm:auth-change", async () => {
-    if (!productGrid || currentFinancialRecords !== null) return;
-    try {
-        const favorites = await PriceMatchAPI.favorites();
-        window.pmFavoriteIds = new Set(favorites.map(product => String(product.product_id)));
-    } catch {
-        window.pmFavoriteIds = new Set();
-    }
-    if (currentProducts.length) displayProducts();
-});
 
 document.addEventListener("pm:language-change", () => {
     renderToolbar();

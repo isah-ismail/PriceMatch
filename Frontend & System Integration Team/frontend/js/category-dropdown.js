@@ -161,6 +161,7 @@
         }
         branch(null, tree, 0);
     }
+    drawTree();
     window.pmCategories = PriceMatchAPI.categories().then(items => items.length ? items : fallbackCategories).catch(() => fallbackCategories);
     window.pmCategories.then(items => { categories = items; drawTree(); });
     // Prefer the featured stores in the design when present in this catalogue.
@@ -224,7 +225,16 @@
         }
     }
     el("retryRetailers")?.addEventListener("click", loadStores);
-    loadStores();
+    if (el("retailerDirectory") || el("homeRetailerViewport") || !("IntersectionObserver" in window)) {
+        loadStores();
+    } else {
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            loadStores();
+        }, { rootMargin: "300px 0px" });
+        observer.observe(el("footerStores"));
+    }
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     // Only track real mouse hover. Touch browsers may retain :hover after a tap.

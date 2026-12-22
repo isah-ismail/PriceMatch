@@ -28,6 +28,59 @@ document.addEventListener("pm:language-change", () => {
     document.querySelectorAll("[data-favorite-name]").forEach(labelFavorite);
 });
 
+let favoriteIds = new Set();
+let favoriteSession = 0;
+let favoritesLoading = false;
+const pendingFavorites = new Set();
+
+function syncFavoriteControls() {
+    document.querySelectorAll("button[data-favorite]").forEach(syncFavoriteControl);
+}
+
+function syncFavoriteControl(button) {
+    const key = button.dataset.favorite;
+    button.setAttribute("aria-pressed", String(favoriteIds.has(key)));
+    button.disabled = favoritesLoading || pendingFavorites.has(key);
+    labelFavorite(button);
+}
+
+function setFavoriteProducts(products) {
+    favoriteIds = new Set(products.map(product => String(product.product_id)));
+    syncFavoriteControls();
+}
+
+async function refreshFavoriteControls() {
+    const session = ++favoriteSession;
+    const signedIn = PriceMatchAPI.isAuthenticated();
+    pendingFavorites.clear();
+    favoritesLoading = signedIn;
+    setFavoriteProducts([]);
+    if (!signedIn) return;
+
+    try {
+        const products = await PriceMatchAPI.favorites();
+        if (session === favoriteSession) setFavoriteProducts(products);
+    } catch {
+        // Keep the save controls available if the favorites list could not be loaded.
+    } finally {
+        if (session === favoriteSession) {
+            favoritesLoading = false;
+            syncFavoriteControls();
+        }
+    }
+}
+
+if (document.body.dataset.favoritesPage !== "true") {
+    document.addEventListener("pm:auth-change", refreshFavoriteControls);
+    refreshFavoriteControls();
+} else {
+    document.addEventListener("pm:auth-change", () => {
+        favoriteSession++;
+        pendingFavorites.clear();
+        setFavoriteProducts([]);
+    });
+}
+
 function favoriteControl(product) {
     const key = String(product.product_id);
     const button = document.createElement("button");
@@ -36,37 +89,46 @@ function favoriteControl(product) {
     button.dataset.favorite = key;
     button.dataset.favoriteName = product.name;
     button.innerHTML = pmIcon("heart");
-    function sync(node) {
-        const saved = window.pmFavoriteIds?.has(key) || false;
-        node.setAttribute("aria-pressed", String(saved));
-        labelFavorite(node);
-    }
-    sync(button);
+    syncFavoriteControl(button);
+
     button.onclick = async () => {
-        const controls = [...document.querySelectorAll("[data-favorite]")].filter(el => el.dataset.favorite === key);
-        controls.forEach(el => el.disabled = true);
+        if (favoritesLoading || pendingFavorites.has(key)) return;
+        const session = favoriteSession;
+        const removing = favoriteIds.has(key);
+        pendingFavorites.add(key);
+        syncFavoriteControls();
         try {
-            const removing = button.getAttribute("aria-pressed") === "true";
             if (removing) await PriceMatchAPI.removeFavorite(product.product_id);
             else await PriceMatchAPI.addFavorite(product.product_id);
-            window.pmFavoriteIds ||= new Set();
-            window.pmFavoriteIds[removing ? "delete" : "add"](key);
-            controls.forEach(sync);
+            if (session !== favoriteSession) return;
+
+            if (removing) favoriteIds.delete(key);
+            else favoriteIds.add(key);
             if (!removing && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                button.querySelector("svg").animate?.(
+                button.querySelector("svg")?.animate?.(
                     [{ transform:"scale(1)" }, { transform:"scale(1.15)" }, { transform:"scale(1)" }],
                     { duration:200, easing:"ease-out" }
                 );
             }
             if (document.body.dataset.favoritesPage === "true" && removing) {
-                button.closest("article")?.remove();
-                if (!document.querySelector("#productGrid").children.length) document.getElementById("emptyState").hidden = false;
+                const grid = document.getElementById("productGrid");
+                grid.querySelectorAll("button[data-favorite]").forEach(control => {
+                    if (control.dataset.favorite === key) control.closest("article")?.remove();
+                });
+                if (!grid.children.length) document.getElementById("emptyState").hidden = false;
             }
         } catch (error) {
-            if (["auth_required","auth_unavailable"].includes(error.code)) {
+            if (error.code === "auth_required" || error.code === "auth_unavailable") {
                 document.dispatchEvent(new CustomEvent("pm:auth-required"));
-            } else window.alert(pmT("Favorite could not be updated. Please try again."));
-        } finally { controls.forEach(el => el.disabled = false); }
+            } else if (session === favoriteSession) {
+                window.alert(pmT("Favorite could not be updated. Please try again."));
+            }
+        } finally {
+            if (session === favoriteSession) {
+                pendingFavorites.delete(key);
+                syncFavoriteControls();
+            }
+        }
     };
     return button;
 }
@@ -188,6 +250,20 @@ function createOfferCard(offer) {
 const pmSavingsCache = new Map();
 const pmSavingsTargets = new WeakMap();
 let pmSavingsObserver = null;
+const pendingSavingsBadges = [];
+let activeSavingsBadges = 0;
+
+function loadQueuedSavingsBadges() {
+    while (activeSavingsBadges < 2 && pendingSavingsBadges.length) {
+        const { media, product } = pendingSavingsBadges.shift();
+        if (!media.isConnected) continue;
+        activeSavingsBadges++;
+        window.pmLoadSavingsBadge(media, product).finally(() => {
+            activeSavingsBadges--;
+            loadQueuedSavingsBadges();
+        });
+    }
+}
 
 window.pmCalculateSavings = function (offers) {
     const byRetailer = new Map();
@@ -238,8 +314,7 @@ window.pmGetSavings = function (product) {
 };
 
 window.pmLoadSavingsBadge = function (media, product) {
-    if (!media || !product) return;
-    window.pmGetSavings(product).then(saving => {
+    return window.pmGetSavings(product).then(saving => {
         const slot = media.closest(".shop-card")?.querySelector(".shop-saving");
         if (!slot || !saving || saving.currency !== product.currency) return;
         const label = document.createElement("span"), amount = document.createElement("strong");
@@ -262,8 +337,9 @@ try {
                 if (!entry.isIntersecting) return;
                 pmSavingsObserver.unobserve(entry.target);
                 const product = pmSavingsTargets.get(entry.target);
-                if (product) window.pmLoadSavingsBadge(entry.target, product);
+                if (product) pendingSavingsBadges.push({ media: entry.target, product });
             });
+            loadQueuedSavingsBadges();
         }, { rootMargin: "40px 0px" });
     }
 } catch {
@@ -278,7 +354,8 @@ window.pmAttachSavingsBadge = function (media, product) {
         pmSavingsTargets.set(media, product);
         pmSavingsObserver.observe(media);
     } else {
-        window.pmLoadSavingsBadge(media, product);
+        pendingSavingsBadges.push({ media, product });
+        queueMicrotask(loadQueuedSavingsBadges);
     }
 };
 
