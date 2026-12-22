@@ -14,7 +14,7 @@ import re
 from datetime import date, timedelta
 from decimal import Decimal
 
-from sqlalchemy import Select, case, func, or_, select
+from sqlalchemy import Select, and_, case, func, or_, select, true
 from sqlalchemy.orm import Session
 
 from ..models import Category
@@ -227,6 +227,50 @@ def _catalog_order(cat, sort: SortOption, q=None) -> list:
     return [*order, cat.c.product_id]
 
 
+def _text_search_page(db, cat, where, prefix_filters, *, q, sort, page, page_size):
+    """Share the catalog match scan between pagination and the exact result count."""
+    matches = (
+        select(cat, case((and_(*prefix_filters), True), else_=False).label("prefix_match"))
+        .where(*where)
+        .cte("catalog_matches")
+    )
+    counts = (
+        select(
+            func.count().label("all_matches"),
+            func.count().filter(matches.c.prefix_match).label("prefix_matches"),
+        )
+        .select_from(matches)
+        .cte("catalog_match_counts")
+    )
+    page_rows = (
+        select(matches)
+        .join(counts, true())
+        .where(or_(counts.c.prefix_matches == 0, matches.c.prefix_match))
+        .order_by(*_catalog_order(matches, sort, q))
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+        .subquery("catalog_page")
+    )
+    total = case(
+        (counts.c.prefix_matches > 0, counts.c.prefix_matches),
+        else_=counts.c.all_matches,
+    )
+    # Keep the count even when the requested page has no rows.
+    stmt = (
+        select(
+            page_rows,
+            Category.name.label("category_name"),
+            Category.parent_id.label("category_parent_id"),
+            total.label("total_items"),
+        )
+        .select_from(counts.outerjoin(page_rows, true()))
+        .outerjoin(Category, Category.id == page_rows.c.category_id)
+        .order_by(*_catalog_order(page_rows, sort, q))
+    )
+    rows = db.execute(stmt).all()
+    return [row for row in rows if row.product_id is not None], rows[0].total_items
+
+
 def search_products(
     db: Session,
     *,
@@ -250,29 +294,24 @@ def search_products(
     where = _catalog_filters(
         cat, q=q, category_id=category_id, brand=brand, min_price=min_price, max_price=max_price, in_stock=in_stock
     )
-    # Prefer word-prefix matches. Use substring matches only
-    # when the more relevant search returns no products.
     prefix_filters = _catalog_prefix_filters(cat, q)
-
     if prefix_filters:
-        prefix_where = [*where, *prefix_filters]
-        found = db.scalar(
-            select(1).select_from(cat).where(*prefix_where).limit(1)
+        rows, total = _text_search_page(
+            db, cat, where, prefix_filters, q=q, sort=sort, page=page, page_size=page_size,
         )
-        if found:
-            where = prefix_where
+    else:
+        page_stmt = (
+            select(cat, Category.name.label("category_name"), Category.parent_id.label("category_parent_id"))
+            .select_from(cat)
+            .outerjoin(Category, Category.id == cat.c.category_id)
+            .where(*where)
+            .order_by(*_catalog_order(cat, sort))
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
+        rows = db.execute(page_stmt).all()
+        total = db.scalar(select(func.count()).select_from(cat).where(*where)) or 0
 
-    page_stmt = (
-        select(cat, Category.name.label("category_name"), Category.parent_id.label("category_parent_id"))
-        .select_from(cat)
-        .outerjoin(Category, Category.id == cat.c.category_id)
-        .where(*where)
-        .order_by(*_catalog_order(cat, sort, q))
-        .offset((page - 1) * page_size)
-        .limit(page_size)
-    )
-    rows = db.execute(page_stmt).all()
-    total = db.scalar(select(func.count()).select_from(cat).where(*where)) or 0
     variants = {}
     if rows:
         ids = [r.product_id for r in rows]
