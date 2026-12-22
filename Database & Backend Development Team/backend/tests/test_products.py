@@ -30,6 +30,27 @@ def test_search_text_matches_every_word_and_model(client):
     assert names(client.get(f"{API}/products?q=nothing-here")) == []
 
 
+def test_text_search_keeps_counts_and_match_tier_across_pages(client):
+    page_one = client.get(f"{API}/products", params={"q": "iphone", "page_size": 1}).json()
+    page_two = client.get(f"{API}/products", params={"q": "iphone", "page_size": 1, "page": 2}).json()
+    overflow = client.get(f"{API}/products", params={"q": "iphone", "page_size": 1, "page": 3}).json()
+    assert page_one["meta"]["total_items"] == page_two["meta"]["total_items"] == 2
+    assert page_one["items"][0]["product_id"] != page_two["items"][0]["product_id"]
+    assert overflow["items"] == []
+    assert overflow["meta"]["total_items"] == 2
+    assert overflow["meta"]["has_prev"] is True
+
+    fallback = client.get(f"{API}/products", params={"q": "phone", "sort": "name_asc"}).json()
+    assert [item["product_id"] for item in fallback["items"]] == [
+        item["product_id"] for item in client.get(f"{API}/products", params={"q": "iphone", "sort": "name_asc"}).json()["items"]
+    ]
+    assert fallback["meta"]["total_items"] == 2
+
+    empty = client.get(f"{API}/products", params={"q": "no-catalog-match"}).json()
+    assert empty["items"] == []
+    assert empty["meta"]["total_items"] == 0
+
+
 def test_search_lowest_price_ignores_out_of_stock(client, ids):
     r = client.get(f"{API}/products?q=iphone 17 pro 256")
     item = r.json()["items"][0]
