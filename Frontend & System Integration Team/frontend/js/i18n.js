@@ -1,5 +1,12 @@
 (() => {
     const strings = {
+        "View all categories": ["Tüm kategorileri gör", "عرض كل الفئات"],
+        "View all retailers": ["Tüm mağazaları gör", "عرض كل المتاجر"],
+        "All retailers": ["Tüm mağazalar", "كل المتاجر"],
+        "All retailers | Fiyatto": ["Tüm mağazalar | Fiyatto", "كل المتاجر | Fiyatto"],
+        "Loading retailers…": ["Mağazalar yükleniyor…", "جارٍ تحميل المتاجر…"],
+        "Retailers are currently unavailable.": ["Mağazalar şu anda gösterilemiyor.", "المتاجر غير متاحة حاليًا."],
+        "Remove from favorites": ["Favorilerden kaldır", "إزالة من المفضلة"],
         "Continue exploring ↗": ["Keşfetmeye devam et ↗","تابع الاستكشاف ↗"],
         "← Back to Fiyatto": ["← Fiyatto’ya dön","العودة إلى Fiyatto →"],
         "Your cookie-consent choice is saved in local browser storage so the consent banner does not need to appear on every visit. The homepage catalogue snapshot expires after 30 minutes.": ["Tercihiniz tarayıcıda saklanır, böylece her ziyarette yeniden sorulmaz. Ana sayfadaki katalog önbelleği 30 dakika sonra silinir.","يحفظ متصفحك اختيارك كي لا يتكرر طلب الموافقة في كل زيارة. تنتهي صلاحية نسخة كتالوج الصفحة الرئيسية بعد 30 دقيقة."],
@@ -121,7 +128,7 @@
         "Explore products, compare retailers, and discover the offer that feels right.": ["Ürünleri keşfedin, mağazaları karşılaştırın ve size en uygun teklifi bulun.", "استكشف المنتجات، وقارن المتاجر، واكتشف العرض الأنسب لك."],
         "YOUR RESULTS": ["SONUÇLARINIZ", "نتائجك"],
         "THE SMARTER WAY TO SHOP": ["DAHA AKILLI ALIŞVERİŞ", "الطريقة الأذكى للتسوق"],
-        "Compare stores. Choose with confidence.": ["Mağazaları karşılaştırın. Güvenle seçim yapın.", "قارن المتاجر. واختر بثقة."],
+        "Compare stores. Choose with confidence.": ["Mağazaları karşılaştır, güvenle seç.", "قارن المتاجر. واختر بثقة."],
         "Good choices.": ["İyi seçimler.", "اختيارات موفقة."],
         "Better prices.": ["Daha iyi fiyatlar.", "أسعار أفضل."],
         "Find the products you love, compare offers from different stores, and choose with confidence.": ["Sevdiğiniz ürünleri bulun, farklı mağazaların tekliflerini karşılaştırın ve güvenle seçim yapın.", "اعثر على المنتجات التي تحبها، وقارن عروض المتاجر المختلفة، واختر بثقة."],

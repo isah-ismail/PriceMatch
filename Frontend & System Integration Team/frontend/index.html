@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/assets/fiyatto-favicon-96.png">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/app-icon.svg" sizes="32x32" type="image/svg+xml">
-    <link rel="stylesheet" href="css/store.css?v=ux2">
+    <link rel="stylesheet" href="css/store.css?v=ux3">
 </head>
 <body class="home-page">
 <main class="home-marketplace">
@@ -40,13 +40,13 @@
 
                     <h2 id="homeCategoryTitle">What are you shopping for?</h2>
                 </div>
-                <a href="pages/search.html" class="home-section-link">All categories <span>↗</span></a>
             </div>
             <div id="homeCategoryTiles" class="home-category-tiles" aria-live="polite">
                 <div class="home-category-loading"></div><div class="home-category-loading"></div>
                 <div class="home-category-loading"></div><div class="home-category-loading"></div>
                 <div class="home-category-loading"></div><div class="home-category-loading"></div>
             </div>
+            <button type="button" class="all-products" id="allCategories" aria-haspopup="dialog" aria-controls="drawer">View all categories</button>
         </section>
 
         <section class="home-winter-section" id="homeWinterSection" aria-labelledby="homeWinterTitle" hidden>
@@ -111,7 +111,6 @@
         <section class="home-retailers-section" aria-labelledby="homeRetailersTitle">
             <h2 id="homeRetailersTitle">Compare across stores</h2>
             <p>Discover offers from retailers in our catalog.</p>
-            <button id="railToggle" class="round"></button>
             <p id="homeRetailerStatus" class="home-retailer-status" role="status" aria-live="polite">Loading retailer logos…</p>
             <div id="homeRetailerViewport" class="home-retailer-viewport" tabindex="0" aria-label="Retailer logos">
                 <div id="homeRetailerRail" class="home-retailer-rail"></div>
@@ -125,14 +124,14 @@
     </main>
 <script src="js/deployment-config.js?v=ux1"></script>
     <script src="js/api.js?v=ux1"></script>
-    <script src="js/i18n.js?v=ux1"></script>
-    <script src="js/category-dropdown.js?v=ux1"></script>
+    <script src="js/i18n.js?v=ux3"></script>
+    <script src="js/category-dropdown.js?v=ux3"></script>
 <script src="js/notifications.js?v=ux1"></script>
 <script src="js/cookie-consent.js?v=ux1"></script>
     <script src="js/auth-ui.js?v=ux2"></script>
 
-    <script src="js/components.js?v=ux1"></script>
+    <script src="js/components.js?v=ux3"></script>
 
-    <script src="js/home.js?v=ux1"></script>
+    <script src="js/home.js?v=ux3"></script>
 </body>
 </html>

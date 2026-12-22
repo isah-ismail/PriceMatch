@@ -233,7 +233,6 @@
             .filter(item => item && item.parent_category_id == null)
             .map(item => [String(item.slug || ""), item]));
 
-
         categoryDefinitions.forEach(definition => {
             const category = roots.get(definition.slug);
             if (!category) return;
@@ -256,7 +255,7 @@
 
             const arrow = document.createElement("span");
             arrow.className = "home-category-arrow";
-            arrow.textContent = "↗";
+            arrow.innerHTML = pmIcon("next");
             arrow.setAttribute("aria-hidden", "true");
             link.append(symbol, copy, arrow);
             categoryGrid.appendChild(link);
@@ -335,9 +334,11 @@
         winterAutoplayTimer = null;
     }
 
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    reducedMotion.addEventListener("change", startWinterAutoplay);
     function startWinterAutoplay() {
         stopWinterAutoplay();
-        if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+        if (reducedMotion.matches) return;
         if (document.hidden || winterProducts.length <= winterVisibleCount()) return;
         winterAutoplayTimer = window.setInterval(() => {
             if (winterViewport.matches(":focus-within,:hover")) return;
@@ -420,30 +421,15 @@
         retailerStatus.textContent = logoRetailers.length
             ? ""
             : (window.pmT?.("Retailer logos are not available right now.") || "Retailer logos are not available right now.");
-        document.getElementById("railToggle").hidden = !logoRetailers.length;
     }
 
     function connectRetailerRail() {
-        const toggle = document.getElementById("railToggle");
-        const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-        let paused = reduced.matches, interacting = false, last = 0, fraction = 0;
-        function refresh() {
-            toggle.innerHTML = pmIcon(paused ? "play" : "pause");
-            toggle.setAttribute("aria-label", pmT(paused ? "Play" : "Pause"));
-        }
-        toggle.onclick = () => { paused = !paused; refresh(); };
-        reduced.onchange = () => { paused = reduced.matches; refresh(); };
-        document.addEventListener("pm:language-change", refresh);
-        retailerViewport.onpointerdown = () => { interacting = true; };
-        retailerViewport.onpointercancel = retailerViewport.onpointerup = retailerViewport.onwheel = () => {
-            interacting = false;
-            paused = true;
-            refresh();
-        };
+        const canScroll = pmCanAnimate(retailerViewport);
+        let last = 0, fraction = 0;
         function tick(now) {
             const elapsed = Math.min(50, now - last);
             last = now;
-            if (!paused && !interacting && !retailerViewport.matches(":hover,:focus-within") &&
+            if (canScroll() &&
                 retailerViewport.scrollWidth > retailerViewport.clientWidth) {
                 fraction += elapsed * 0.03;
                 const step = Math.floor(fraction);
@@ -458,7 +444,6 @@
             }
             requestAnimationFrame(tick);
         }
-        refresh();
         requestAnimationFrame(tick);
     }
 

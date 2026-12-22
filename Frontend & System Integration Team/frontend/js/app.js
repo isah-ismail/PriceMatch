@@ -263,7 +263,7 @@ async function goToPage(page, { updateHistory = true, scrollToResults = true } =
     await loadProducts({ requestedPage: target });
 
     if (scrollToResults && resultsHeading) {
-        resultsHeading.scrollIntoView({ behavior: "smooth", block: "start" });
+        resultsHeading.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
     }
 }
 
