@@ -1,5 +1,78 @@
 (() => {
     const strings = {
+        "Continue exploring ↗": ["Keşfetmeye devam et ↗","تابع الاستكشاف ↗"],
+        "← Back to Fiyatto": ["← Fiyatto’ya dön","العودة إلى Fiyatto →"],
+        "Your cookie-consent choice is saved in local browser storage so the consent banner does not need to appear on every visit. The homepage catalogue snapshot expires after 30 minutes.": ["Tercihiniz tarayıcıda saklanır, böylece her ziyarette yeniden sorulmaz. Ana sayfadaki katalog önbelleği 30 dakika sonra silinir.","يحفظ متصفحك اختيارك كي لا يتكرر طلب الموافقة في كل زيارة. تنتهي صلاحية نسخة كتالوج الصفحة الرئيسية بعد 30 دقيقة."],
+        "Use the Cookie settings button below to reopen your preferences at any time. Essential storage is required for the site to remember your choice. Optional analytics remain off unless you enable them.": ["Tercihlerinizi değiştirmek için aşağıdaki Çerez ayarları düğmesini kullanın. Seçiminizi hatırlamak için gerekli depolama kullanılır. İsteğe bağlı analizler siz izin verene kadar kapalıdır.","يمكنك تعديل تفضيلاتك عبر زر إعدادات ملفات تعريف الارتباط أدناه. يلزم التخزين الأساسي لتذكر خيارك. تبقى التحليلات الاختيارية معطّلة حتى تفعّلها."],
+        "Search options": ["Seçeneklerde ara","البحث في الخيارات"],
+        "Options unavailable": ["Seçenekler kullanılamıyor","الخيارات غير متاحة"],
+        "No photo available": ["Fotoğraf yok","لا توجد صورة"],
+        "Lowest recorded price": ["Kaydedilen en düşük fiyat","أقل سعر مسجل"],
+        "{offers} offers from {sellers} sellers": ["{sellers} satıcıdan {offers} teklif","{offers} عرضًا من {sellers} بائعين"],
+        "Compare sellers": ["Satıcıları karşılaştır","قارن البائعين"],
+        "Potential savings": ["Olası tasarruf","التوفير المحتمل"],
+        "Check the spelling or remove a filter.": ["Yazımı kontrol edin veya bir filtreyi kaldırın.","تحقق من الإملاء أو أزل أحد الفلاتر."],
+        "Your search is saved. Please try again in a moment.": ["Aramanız kaydedildi. Biraz sonra tekrar deneyin.","تم حفظ بحثك. حاول مرة أخرى بعد قليل."],
+        "Remove filter": ["Filtreyi kaldır","إزالة الفلتر"],
+        "Filter": ["Filtrele","تصفية"],
+        "Filters": ["Filtreler","الفلاتر"],
+        "Sort": ["Sırala","ترتيب"],
+        "Show products": ["Ürünleri göster","عرض المنتجات"],
+        "All": ["Tümü","الكل"],
+        "Price range (TRY)": ["Fiyat aralığı (TL)","نطاق السعر (ليرة تركية)"],
+        "Min": ["En az","الأدنى"],
+        "Max": ["En çok","الأقصى"],
+        "Clear all": ["Tümünü temizle","مسح الكل"],
+        "Apply filters": ["Filtreleri uygula","تطبيق الفلاتر"],
+        "Maximum must be at least the minimum.": ["En yüksek fiyat en düşük fiyattan az olamaz.","يجب ألا يقل الحد الأقصى عن الحد الأدنى."],
+        "Highest savings (this page)": ["En yüksek tasarruf (bu sayfa)","أعلى توفير (هذه الصفحة)"],
+        "View all products": ["Tüm ürünleri gör","عرض كل المنتجات"],
+        "Photo": ["Fotoğraf","صورة"],
+        "Previous photo": ["Önceki fotoğraf","الصورة السابقة"],
+        "Next photo": ["Sonraki fotoğraf","الصورة التالية"],
+        "Notifications": ["Bildirimler","الإشعارات"],
+        "Price drops": ["Fiyat düşüşleri","انخفاضات الأسعار"],
+        "Updates": ["Güncellemeler","التحديثات"],
+        "Mark all as read": ["Tümünü okundu olarak işaretle","تعليم الكل كمقروء"],
+        "No notifications yet": ["Henüz bildirim yok","لا توجد إشعارات بعد"],
+        "Target price reached": ["Hedef fiyata ulaşıldı","تم الوصول إلى السعر المستهدف"],
+        "Winter collection": ["Kış koleksiyonu","مجموعة الشتاء"],
+        "Our retailers": ["Mağazalarımız","متاجرنا"],
+        "About Fiyatto": ["Fiyatto hakkında","حول Fiyatto"],
+        "Welcome!": ["Hoş geldiniz!","أهلًا بك!"],
+        "View my account": ["Hesabımı görüntüle","عرض حسابي"],
+        "My account": ["Hesabım","حسابي"],
+        "Compare across stores": ["Mağazaları karşılaştırın","قارن بين المتاجر"],
+        "Discover offers from retailers in our catalog.": ["Kataloğumuzdaki mağazaların tekliflerini keşfedin.","اكتشف عروض المتاجر في دليلنا."],
+        "Products can’t load": ["Ürünler yüklenemedi","تعذر تحميل المنتجات"],
+        "Product overview": ["Ürüne genel bakış","نظرة عامة على المنتج"],
+        "Retailers": ["Mağazalar","المتاجر"],
+        "Offers": ["Teklifler","العروض"],
+        "Retailer": ["Mağaza","المتجر"],
+        "Brand": ["Marka","العلامة التجارية"],
+        "Your saved products are linked to your Fiyatto account.": ["Kaydettiğiniz ürünler Fiyatto hesabınıza bağlıdır.","ترتبط منتجاتك المحفوظة بحسابك على Fiyatto."],
+        "We keep the choices simple and explain what the site stores in your browser.": ["Seçimleri basit tutuyor ve tarayıcınızda nelerin saklandığını açıklıyoruz.","نبسّط الخيارات ونوضح ما يخزنه الموقع في متصفحك."],
+        "Your price alerts are saved to your Fiyatto account.": ["Fiyat alarmlarınız Fiyatto hesabınıza kaydedilir.","تُحفظ تنبيهات الأسعار في حسابك على Fiyatto."],
+        "Open a product and set a target price to start watching it.": ["Takibe başlamak için bir ürün açıp hedef fiyat belirleyin.","افتح منتجًا وحدد سعرًا مستهدفًا لمتابعته."],
+        "Show password": ["Şifreyi göster","إظهار كلمة المرور"],
+        "Hide password": ["Şifreyi gizle","إخفاء كلمة المرور"],
+        "Forgot password?": ["Şifrenizi mi unuttunuz?","نسيت كلمة المرور؟"],
+        "Password reset is currently unavailable.": ["Şifre sıfırlama şu anda kullanılamıyor.","إعادة تعيين كلمة المرور غير متاحة حاليًا."],
+        "Edit": ["Düzenle","تعديل"],
+        "Cancel": ["İptal","إلغاء"],
+        "Save changes": ["Değişiklikleri kaydet","حفظ التغييرات"],
+        "Could not confirm the new target. Check your alerts.": ["Yeni hedef doğrulanamadı. Alarmlarınızı kontrol edin.","تعذر تأكيد السعر الجديد. تحقق من تنبيهاتك."],
+        "Menu": ["Menü","القائمة"],
+        "Pause": ["Duraklat","إيقاف مؤقت"],
+        "Play": ["Oynat","تشغيل"],
+        "Search for products, brands or stores": ["Ürün, marka veya mağaza ara","ابحث عن منتجات أو علامات تجارية أو متاجر"],
+        "Smarter shopping starts here.": ["Akıllı alışveriş burada başlar.","التسوق الذكي يبدأ هنا."],
+        "Sign in to Fiyatto": ["Fiyatto’ya giriş yapın","سجّل الدخول إلى Fiyatto"],
+        "Create an account": ["Hesap oluştur","إنشاء حساب"],
+        "Sign-in is currently unavailable.": ["Şu anda giriş yapılamıyor.","تسجيل الدخول غير متاح حاليًا."],
+        "Registration is currently unavailable.": ["Şu anda kayıt yapılamıyor.","إنشاء الحساب غير متاح حاليًا."],
+        "+ Add an alert": ["+ Alarm ekle","+ إضافة تنبيه"],
+        "Prices are latest recorded observations, not live quotes.": ["Fiyatlar anlık değildir, son kayıtlara dayanır.","تعكس الأسعار آخر البيانات المسجلة وقد تختلف عن السعر الحالي."],
         "Email verification and password recovery are not available yet.": ["E-posta doğrulama ve şifre kurtarma henüz mevcut değil.", "التحقق من البريد الإلكتروني واستعادة كلمة المرور غير متاحين بعد."],
         "Please enter your email address and password.": ["Lütfen e-posta adresinizi ve şifrenizi girin.", "يرجى إدخال بريدك الإلكتروني وكلمة المرور."],
         "Authentication could not be completed. Please try again.": ["Kimlik doğrulama tamamlanamadı. Lütfen tekrar deneyin.", "تعذرت المصادقة. يرجى المحاولة مرة أخرى."],
@@ -14,6 +87,14 @@
         "Delete this price alert?": ["Bu fiyat alarmı silinsin mi?", "هل تريد حذف تنبيه السعر هذا؟"],
         "View product": ["Ürünü görüntüle", "عرض المنتج"],
         "Product": ["Ürün", "المنتج"],
+        "PRODUCT REVIEWS": ["ÜRÜN DEĞERLENDİRMELERİ", "مراجعات المنتج"],
+        "Customer reviews": ["Müşteri yorumları", "آراء العملاء"],
+        "What shoppers think about this product.": ["Alışveriş yapanların bu ürün hakkındaki düşünceleri.", "آراء المتسوقين حول هذا المنتج."],
+        "No reviews yet": ["Henüz yorum yok", "لا توجد مراجعات بعد"],
+        "Be the first to review this product.": ["Bu ürünü ilk değerlendiren siz olun.", "كن أول من يقيّم هذا المنتج."],
+        "Sign in to write a review": ["Yorum yazmak için giriş yapın", "سجّل الدخول لكتابة مراجعة"],
+        "Write a review": ["Yorum yaz", "اكتب مراجعة"],
+        "Review posting isn't available yet.": ["Yorum gönderimi henüz kullanılamıyor.", "إرسال المراجعات غير متاح بعد."],
         "Share product": ["Ürünü paylaş", "مشاركة المنتج"],
         "Product link copied.": ["Ürün bağlantısı kopyalandı.", "تم نسخ رابط المنتج."],
         "Copy this product link": ["Bu ürün bağlantısını kopyalayın", "انسخ رابط المنتج هذا"],
@@ -438,35 +519,5 @@
         const n = Number(price);
         return Number.isFinite(n) ? new Intl.NumberFormat(current() === "ar" ? "ar" : current() === "en" ? "en-GB" : "tr-TR", { style: "currency", currency: /^[A-Z]{3}$/.test(currency) ? currency : "TRY", maximumFractionDigits: 2 }).format(n) : String(price);
     };
-    function addControls() {
-        const navbar = document.querySelector(".navbar");
-        if (!navbar) return;
-        let controls = navbar.querySelector(".header-controls");
-        if (!controls) {
-            controls = document.createElement("div"); controls.className = "header-controls";
-            const language = document.createElement("select"); language.className = "language-switcher"; language.setAttribute("aria-label", "Language"); language.title = "Language";
-            [["tr", "TR"], ["en", "EN"], ["ar", "AR"]].forEach(([value, label]) => { const option = document.createElement("option"); option.value = value; option.textContent = label; language.appendChild(option); });
-            language.addEventListener("change", () => window.pmSetLanguage(language.value));
-            const account = document.createElement("div"); account.className = "account-menu";
-            const favoritesHref = location.pathname.includes("/pages/") ? "favorites.html" : "pages/favorites.html";
-            const alertsHref = location.pathname.includes("/pages/") ? "alerts.html" : "pages/alerts.html";
-            account.innerHTML = '<button class="account-toggle" type="button" aria-label="Account menu" title="Account menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.7-4.2 3.2-6.3 7.5-6.3s6.8 2.1 7.5 6.3"></path></svg></button><div class="account-panel" hidden><p class="account-user-label" data-account-user hidden></p><button type="button" data-auth-action="login"><span data-pm-key="Sign in"></span><small data-auth-status="login"></small></button><button type="button" data-auth-action="register"><span data-pm-key="Register"></span><small data-auth-status="register"></small></button><a href="' + favoritesHref + '"><span data-pm-key="Favorites"></span></a><a href="' + alertsHref + '"><span data-pm-key="Price alerts"></span></a><button type="button" data-auth-action="logout" hidden><span data-pm-key="Log out"></span></button></div>';
-            controls.append(language, account); navbar.appendChild(controls);
-            const toggle = account.querySelector(".account-toggle"), panel = account.querySelector(".account-panel");
-            const close = () => { panel.hidden = true; toggle.setAttribute("aria-expanded", "false"); };
-            toggle.addEventListener("click", () => { panel.hidden = !panel.hidden; toggle.setAttribute("aria-expanded", String(!panel.hidden)); if (!panel.hidden) panel.querySelector("a,button")?.focus(); });
-            account.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { close(); toggle.focus(); } });
-            document.addEventListener("pointerdown", e => { if (!account.contains(e.target)) close(); });
-        }
-        controls.querySelectorAll("[data-pm-key]").forEach(el => el.textContent = window.pmT(el.dataset.pmKey));
-        controls.querySelectorAll("small[data-pm-key]").forEach(el => el.textContent = window.pmT(el.dataset.pmKey));
-        const accountToggle = controls.querySelector(".account-toggle");
-        if (accountToggle) {
-            const accountLabel = window.pmT("Account menu");
-            accountToggle.setAttribute("aria-label", accountLabel);
-            accountToggle.title = accountLabel;
-        }
-    }
-    document.addEventListener("DOMContentLoaded", () => { addControls(); translateDocument(); });
-    document.addEventListener("pm:language-change", () => addControls());
+    document.addEventListener("DOMContentLoaded", translateDocument);
 })();

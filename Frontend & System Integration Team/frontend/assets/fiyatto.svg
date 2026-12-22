@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 249 78" role="img" aria-label="Fiyatto">
+<g fill="#201A39">
+<path d="M1 6h35v12H15v10h19v12H15v22H1zM39 20h14v42H39z"/>
+<circle cx="46" cy="9" r="8"/>
+<path d="M53 20h15l8 26 8-26h15L83 62Q78 80 58 77V65Q72 68 68 58Z"/>
+<path fill-rule="evenodd" d="M99 27C104 15 135 13 136 36V62h-13v-5C111 69 94 62 95 48Q96 34 121 36Q120 26 106 32Q98 34 99 27ZM121 44Q108 43 108 49Q108 54 115 52Q121 50 121 44Z"/>
+<path id="tee" d="M145 6h14v14h8v11h-8v13q0 9 13 6v12q-27 4-27-16V31h-7V20h7z"/>
+<use href="#tee" x="31"/>
+</g>
+<path fill="#6946CB" fill-rule="evenodd" d="M227 19h19q3 0 3 3v19a22 22 0 1 1-22-22M230 29a8 8 0 1 0 0 16 8 8 0 1 0 0-16"/>
+</svg>

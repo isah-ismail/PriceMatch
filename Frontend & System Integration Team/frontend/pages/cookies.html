@@ -4,29 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cookie & Browser Storage | Fiyatto</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/premium.css?v=product-polish-2">
+
+
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/app-icon.svg" sizes="32x32" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/store.css?v=ux1">
 </head>
 <body class="catalog-page">
-    <header class="navbar">
-        <div class="header-start">
-            <a href="../index.html" class="logo" aria-label="Fiyatto home">Fiyat<span>to</span><i class="logo-spark" aria-hidden="true">✦</i></a>
-        </div>
-        <nav class="nav-links" aria-label="Main navigation">
-            <a href="../index.html">Home</a>
-            <a href="search.html">Products</a>
-        </nav>
-    </header>
-    <main class="cookie-policy-page">
+<main class="cookie-policy-page">
         <a class="cookie-policy-back" href="../index.html">← Back to Fiyatto</a>
-        <span class="home-section-kicker">YOUR PRIVACY</span>
+
         <h1>Cookie &amp; browser storage choices</h1>
         <p class="cookie-policy-lead">We keep the choices simple and explain what the site stores in your browser.</p>
 
         <section>
             <h2>Essential browser storage</h2>
             <p>Fiyatto uses essential browser storage for site preferences and a short-lived product cache. These functions help the site remember your choices and load catalogue pages more smoothly.</p>
-            <p>Your cookie-consent choice is saved in local browser storage so the consent banner does not need to appear on every visit. The homepage catalogue snapshot is temporary and expires after five minutes.</p>
+            <p>Your cookie-consent choice is saved in local browser storage so the consent banner does not need to appear on every visit. The homepage catalogue snapshot expires after 30 minutes.</p>
         </section>
 
         <section>
@@ -36,21 +30,16 @@
 
         <section>
             <h2>Change your choice</h2>
-            <p>Use the Cookie settings button below to reopen your preferences at any time. Essential storage is required for the site to remember your choice; optional analytics remain off unless you enable them.</p>
-            <button id="cookieSettingsLink" class="cookie-button cookie-button-primary" type="button">Cookie settings</button>
+            <p>Use the Cookie settings button below to reopen your preferences at any time. Essential storage is required for the site to remember your choice. Optional analytics remain off unless you enable them.</p>
+            <button id="policySettings" class="cookie-button cookie-button-primary" type="button">Cookie settings</button>
         </section>
     </main>
-    <footer class="site-footer">
-        <div class="footer-main">
-            <a href="../index.html" class="logo">Fiyat<span>to</span><i class="logo-spark">✦</i></a>
-            <p>Compare with clarity. Choose with confidence.</p>
-            <a href="search.html">Browse products ↗</a>
-        </div>
-        <div class="footer-bottom"><span>© 2026 Fiyatto. All rights reserved.</span></div>
-    </footer>
-    <script src="../js/deployment-config.js?v=auth2"></script>
-    <script src="../js/api.js?v=homepage-refresh-1"></script>
-    <script src="../js/i18n.js?v=product-polish-2"></script>
-    <script src="../js/cookie-consent.js?v=homepage-refresh-1"></script>
+<script src="../js/deployment-config.js?v=ux1"></script>
+    <script src="../js/api.js?v=ux1"></script>
+    <script src="../js/i18n.js?v=ux1"></script>
+    <script src="../js/category-dropdown.js?v=ux1"></script>
+<script src="../js/notifications.js?v=ux1"></script>
+<script src="../js/cookie-consent.js?v=ux1"></script>
+<script src="../js/auth-ui.js?v=ux1"></script>
 </body>
 </html>

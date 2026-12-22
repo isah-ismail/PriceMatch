@@ -136,7 +136,11 @@ const PriceMatchAPI = (() => {
         if (!response.ok) {
             const apiError = payload?.error || {};
             if (authenticated && response.status === 401) {
-                clearSession();
+                const expired = readSession();
+                if (expired && headers.Authorization === "Bearer " + expired.access_token) {
+                    clearSession();
+                    document.dispatchEvent(new CustomEvent("pm:auth-change", {detail:{user:null}}));
+                }
                 throw makeError(apiError.message || "Your session has expired. Please sign in again.", "auth_required", 401, apiError.details);
             }
             throw makeError(
@@ -252,11 +256,11 @@ const PriceMatchAPI = (() => {
         return retailersPromise;
     }
 
-    async function search({ query = "", categoryId = "", retailerId = "", limit = 24, offset = 0, sort = "relevance" } = {}) {
+    async function search({ query = "", categoryId = "", retailerId = "", brandId, minPrice, maxPrice, limit = 24, offset = 0, sort = "relevance" } = {}) {
         const pageSize = Math.min(100, Math.max(1, Number(limit) || 24));
         const page = Math.floor((Math.max(0, Number(offset) || 0) / pageSize)) + 1;
         const numericCategoryId = /^\d+$/.test(String(categoryId)) ? Number(categoryId) : undefined;
-        const payload = await get("/products", { q: query, category_id: numericCategoryId, retailer_id: retailerId || undefined, page, page_size: pageSize, sort });
+        const payload = await get("/products", { q: query, category_id: numericCategoryId, retailer_id: retailerId || undefined, brand_id: brandId || undefined, min_price: minPrice || undefined, max_price: maxPrice || undefined, page, page_size: pageSize, sort });
         return {
             products: itemsFrom(payload).map(normalizeProduct).filter(hasRecordedPrice),
             total: payload?.meta?.total_items ?? null,
@@ -419,13 +423,13 @@ const PriceMatchAPI = (() => {
         return request("/alerts", { method: "POST", authenticated: true, body });
     }
 
-    async function updateAlert(alertId, isActive) {
+    async function updateAlert(alertId, isActive, targetPrice) {
         const userId = currentUserId();
         return request("/alerts/" + encodeURIComponent(alertId), {
             method: "PATCH",
             authenticated: true,
             params: { user_id: userId },
-            body: { is_active: Boolean(isActive) }
+            body: { is_active: Boolean(isActive), target_price: targetPrice }
         });
     }
 
@@ -439,7 +443,7 @@ const PriceMatchAPI = (() => {
     }
 
     return {
-        search, categories, retailers, inflationCatalog, financialServices, product, offers, normalizeProduct, normalizeOffer, hasRecordedPrice,
+        search, categories, retailers, brands: () => get("/brands").then(itemsFrom), inflationCatalog, financialServices, product, offers, normalizeProduct, normalizeOffer, hasRecordedPrice,
         authConfiguration, login, register, googleChallenge, googleLogin, currentUser, isAuthenticated, me, logout,
         favorites, addFavorite, removeFavorite, alerts, createAlert, updateAlert, deleteAlert
     };

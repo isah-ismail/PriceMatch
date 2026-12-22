@@ -27,11 +27,8 @@ async function loadFavorites() {
         favoriteEmpty.hidden = products.length > 0;
         products.forEach(product => {
             const card = createProductCard(product);
-            const button = card.querySelector(".favorite-toggle");
-            button.setAttribute("aria-pressed", "true");
-            button.setAttribute("aria-label", window.pmT("Remove favorite"));
-            button.textContent = "♥";
             favoriteGrid.appendChild(card);
+            pmAttachSavingsBadge(card.querySelector(".shop-photo"), product);
         });
     } catch (error) {
         favoriteLoading.hidden = true;

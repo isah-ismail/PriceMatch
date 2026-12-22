@@ -3,56 +3,54 @@
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Comparison | Fiyatto</title>
-    <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/premium.css?v=product-polish-2">
+
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/app-icon.svg" sizes="32x32" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/store.css?v=ux1">
 </head>
 <body class="product-page">
-    <div class="announcement-bar">
-        <span class="announcement-mark" aria-label="Fiyatto">Fiyatto</span><span>SMARTER SHOPPING STARTS HERE</span><span class="announcement-separator">—</span><span>Compare stores. Choose with confidence.</span>
-    </div>
-    <header class="navbar">
-        <div class="header-start">
-            <a href="../index.html" class="logo" aria-label="Fiyatto home">Fiyat<span>to</span><i class="logo-spark" aria-hidden="true">✦</i></a>
-            <div class="category-menu">
-                <button class="category-toggle" id="categoryToggle" type="button" aria-expanded="false" aria-controls="categoryPanel"><span>Categories</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
-                <div class="category-panel" id="categoryPanel" hidden>
-                    <div class="category-panel-heading"><span class="eyebrow">SHOP BY CATEGORY</span><span>Browse all departments</span></div>
-                    <div class="category-options"></div>
-                </div>
-            </div>
-        </div>
-        <nav class="nav-links" aria-label="Main navigation">
-            <a href="../index.html" class="">Home</a>
-            <a href="../pages/search.html" class="active">Products</a>
-        </nav>
-        <a href="../pages/search.html" class="nav-button">Back to Products</a>
-    </header>
 <main class="comparison-page">
     <div class="breadcrumb breadcrumb-premium"><a href="../index.html">Home</a><span>/</span><a href="search.html">Products</a><span>/</span><span>Product comparison</span></div>
     <section id="loadingState" class="page-state premium-state" role="status"><span class="state-spinner"></span><p>Loading product information…</p></section>
     <section id="errorState" class="page-state premium-state" role="alert" hidden><span class="state-icon">!</span><h2>Product information unavailable</h2><p id="errorMessage">We couldn't load this product.</p><a href="search.html" class="primary-link">Browse products</a><button id="retryButton" class="primary-link" type="button">Try again</button></section>
     <div id="productContent" hidden>
         <section class="comparison-product comparison-product-premium">
-            <div class="comparison-visual"><span class="comparison-image-label">PRODUCT OVERVIEW</span><button id="productShare" class="product-share-button" type="button" aria-label="Share product" title="Share product"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-3M12 15V2m-5 5 5-5 5 5"></path></svg></button><div class="comparison-product-image" id="productImage"></div><span class="comparison-visual-caption">A closer look at your choice.</span><span id="productShareStatus" class="product-share-status" role="status" aria-live="polite" hidden></span></div>
+            <div class="comparison-visual"><div class="overview-title"><h2>Product overview</h2><button id="productShare" class="product-share-button" type="button" aria-label="Share product" title="Share product"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 12H6.5A2.5 2.5 0 0 0 4 14.5v7A2.5 2.5 0 0 0 6.5 24h15a2.5 2.5 0 0 0 2.5-2.5v-7a2.5 2.5 0 0 0-2.5-2.5H19M14 17V4m-5 5 5-5 5 5"></path></svg></button><div id="detailSave"></div></div><div class="comparison-product-image" id="productImage"></div><span id="productShareStatus" class="product-share-status" role="status" aria-live="polite" hidden></span></div>
             <div class="comparison-product-info">
                 <span class="eyebrow product-category-eyebrow" id="productCategory"></span><h1 id="productName"></h1><p id="productBrand"></p><div class="product-attributes" id="productAttributes"></div>
                 <div class="product-summary-grid">
-                    <div class="product-summary-item product-summary-price"><span>LOWEST RECORDED</span><strong id="productBestPrice">—</strong></div>
-                    <div class="product-summary-item"><span>RETAILERS</span><strong id="productRetailerCount">—</strong></div>
-                    <div class="product-summary-item"><span>OFFERS</span><strong id="productOfferCount">—</strong></div>
+                    <div class="product-summary-item product-summary-price"><span>Lowest recorded price</span><strong id="productBestPrice">—</strong></div>
+                    <div class="product-summary-item"><span>Retailers</span><strong id="productRetailerCount">—</strong></div>
+                    <div class="product-summary-item"><span>Offers</span><strong id="productOfferCount">—</strong></div>
                 </div>
                 <p class="comparison-trust-note"><span>✓</span> Compare recorded offers from retailers.</p>
-                <button id="priceAlertButton" class="price-alert-button" type="button"><span aria-hidden="true">⌁</span> Set price alert <span aria-hidden="true">↗</span></button>
+                <button id="priceAlertButton" class="price-alert-button" type="button">Set price alert</button>
             </div>
         </section>
         <section class="offers-section offers-section-premium">
-            <div class="offers-heading offers-heading-premium"><div><span class="section-index">COMPARE YOUR OPTIONS</span><h2>Retailer offers</h2><p id="offerCount"></p></div><div class="offers-sort-wrap"><label for="offerSort">Sort by</label><select id="offerSort" class="sort-select" aria-label="Sort retailer offers"><option value="low">Lowest price first</option><option value="high">Highest price first</option></select></div></div>
+            <div class="offers-heading offers-heading-premium"><div><h2>Retailer offers</h2><p id="offerCount"></p></div><div class="offers-sort-wrap"><label for="offerSort">Sort by</label><select id="offerSort" class="sort-select" aria-label="Sort retailer offers"><option value="low">Lowest price first</option><option value="high">Highest price first</option></select></div></div>
             <div class="offer-list" id="offerList"></div>
             <div id="noOffersState" class="empty-state premium-empty" hidden><span class="empty-symbol">◇</span><h3>No offers available</h3><p>There are currently no retailer offers for this product.</p></div>
+        </section>
+        <section class="product-reviews-section" aria-labelledby="productReviewsTitle">
+            <div class="product-reviews-heading">
+
+                <h2 id="productReviewsTitle">Customer reviews</h2>
+                <p>What shoppers think about this product.</p>
+            </div>
+            <div class="product-reviews-empty">
+                <span class="product-reviews-star" aria-hidden="true">☆</span>
+                <div class="product-reviews-empty-copy">
+                    <h3>No reviews yet</h3>
+                    <p>Be the first to review this product.</p>
+                </div>
+                <button id="reviewWriteButton" class="review-write-button" type="button">Sign in to write a review</button>
+            </div>
+            <p id="reviewSubmissionNote" class="review-submission-note" role="status" aria-live="polite" hidden></p>
         </section>
         <p class="demo-notice demo-notice-premium"><span>ⓘ</span> Prices show the latest recorded observations. Check the retailer for current availability.</p>
         <section class="similar-products-section" id="similarProductsSection" aria-labelledby="similarProductsTitle" hidden>
             <div class="similar-products-heading">
-                <span class="section-index" id="similarProductsEyebrow">DISCOVER SIMILAR PRODUCTS</span>
                 <h2 id="similarProductsTitle">Similar products</h2>
                 <p id="similarProductsDescription">Compare similar products from the same brand and category.</p>
             </div>
@@ -66,7 +64,8 @@
         </section>
     </div>
 </main>
-<footer class="site-footer"><div class="footer-main"><a href="../index.html" class="logo">Fiyat<span>to</span><i class="logo-spark">✦</i></a><p>Compare with clarity. Choose with confidence.</p><a href="search.html">Explore products ↗</a></div><div class="footer-bottom"><span>© 2026 Fiyatto. All rights reserved.</span><span>Made for smarter shopping.</span></div></footer>
-<script src="../js/deployment-config.js?v=auth2"></script><script src="../js/api.js?v=homepage-refresh-1"></script><script src="../js/i18n.js?v=product-polish-2"></script>
-    <script src="../js/cookie-consent.js?v=homepage-refresh-1"></script><script src="../js/auth-ui.js?v=google1"></script><script src="../js/alerts-ui.js?v=auth1"></script><script src="../js/components.js?v=product-polish-2"></script><script src="../js/category-dropdown.js?v=categories-mobile1"></script><script src="../js/product.js?v=product-polish-2"></script>
+<script src="../js/deployment-config.js?v=ux1"></script><script src="../js/api.js?v=ux1"></script><script src="../js/i18n.js?v=ux1"></script>
+    <script src="../js/category-dropdown.js?v=ux1"></script>
+<script src="../js/notifications.js?v=ux1"></script>
+<script src="../js/cookie-consent.js?v=ux1"></script><script src="../js/auth-ui.js?v=ux1"></script><script src="../js/alerts-ui.js?v=ux1"></script><script src="../js/components.js?v=ux1"></script><script src="../js/product.js?v=ux1"></script>
 </body></html>

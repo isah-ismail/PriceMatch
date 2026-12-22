@@ -3,33 +3,16 @@
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Favorites | Fiyatto</title>
-    <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/premium.css?v=product-polish-2">
+
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/app-icon.svg" sizes="32x32" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/store.css?v=ux1">
 </head>
 <body data-favorites-page="true" class="favorites-page">
-    <div class="announcement-bar">
-        <span class="announcement-mark" aria-label="Fiyatto">Fiyatto</span><span>SMARTER SHOPPING STARTS HERE</span><span class="announcement-separator">—</span><span>Compare stores. Choose with confidence.</span>
-    </div>
-    <header class="navbar">
-        <div class="header-start">
-            <a href="../index.html" class="logo" aria-label="Fiyatto home">Fiyat<span>to</span><i class="logo-spark" aria-hidden="true">✦</i></a>
-            <div class="category-menu">
-                <button class="category-toggle" id="categoryToggle" type="button" aria-expanded="false" aria-controls="categoryPanel"><span>Categories</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
-                <div class="category-panel" id="categoryPanel" hidden>
-                    <div class="category-panel-heading"><span class="eyebrow">SHOP BY CATEGORY</span><span>Browse all departments</span></div>
-                    <div class="category-options"></div>
-                </div>
-            </div>
-        </div>
-        <nav class="nav-links" aria-label="Main navigation">
-            <a href="../index.html" class="">Home</a>
-            <a href="../pages/search.html" class="active">Products</a>
-        </nav>
-        <a href="../pages/search.html" class="nav-button">Back to Products</a>
-    </header>
 <main class="search-page favorites-main">
-    <section class="catalog-hero favorites-hero"><div class="catalog-hero-inner"><div><span class="hero-kicker"><span class="kicker-line"></span> YOUR PERSONAL COLLECTION</span><h1>Things you<br><em>love.</em></h1><p>Your saved products, gathered in one place.</p></div><div class="favorites-hero-mark" aria-hidden="true">♡</div></div></section>
+
     <section class="results-section favorites-results">
-        <div class="results-heading results-heading-premium"><div><span class="section-index">SAVED FOR LATER</span><h2>My favorites</h2><p>Your favorite products, saved in this browser.</p></div><a href="search.html" class="text-link">Continue exploring ↗</a></div>
+        <div class="results-heading results-heading-premium"><div><h1>My favorites</h1><p>Your saved products are linked to your Fiyatto account.</p></div><a href="search.html" class="text-link">Continue exploring ↗</a></div>
         <div id="favoritesAuthState" class="premium-state favorites-auth-state" hidden>
             <span class="empty-symbol">♡</span>
             <h2>Sign in to see your favorites</h2>
@@ -42,7 +25,8 @@
         <div id="emptyState" class="empty-state premium-empty" hidden><span class="empty-symbol">♡</span><h3>No favorites yet</h3><p>Save products with the heart button and they will appear here.</p><a class="primary-link" href="search.html">Back to shopping</a></div>
     </section>
 </main>
-<footer class="site-footer"><div class="footer-main"><a href="../index.html" class="logo">Fiyat<span>to</span><i class="logo-spark">✦</i></a><p>Compare with clarity. Choose with confidence.</p><a href="search.html">Explore products ↗</a></div><div class="footer-bottom"><span>© 2026 Fiyatto. All rights reserved.</span><span>Made for smarter shopping.</span></div></footer>
-<script src="../js/deployment-config.js?v=auth2"></script><script src="../js/api.js?v=homepage-refresh-1"></script><script src="../js/i18n.js?v=product-polish-2"></script>
-    <script src="../js/cookie-consent.js?v=homepage-refresh-1"></script><script src="../js/auth-ui.js?v=google1"></script><script src="../js/components.js?v=product-polish-2"></script><script src="../js/category-dropdown.js?v=categories-mobile1"></script><script src="../js/favorites.js?v=auth1"></script>
+<script src="../js/deployment-config.js?v=ux1"></script><script src="../js/api.js?v=ux1"></script><script src="../js/i18n.js?v=ux1"></script>
+    <script src="../js/category-dropdown.js?v=ux1"></script>
+<script src="../js/notifications.js?v=ux1"></script>
+<script src="../js/cookie-consent.js?v=ux1"></script><script src="../js/auth-ui.js?v=ux1"></script><script src="../js/components.js?v=ux1"></script><script src="../js/favorites.js?v=ux1"></script>
 </body></html>

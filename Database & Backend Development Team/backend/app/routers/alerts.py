@@ -1,7 +1,8 @@
+from decimal import Decimal
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from ..database import get_db
@@ -16,8 +17,9 @@ USER_KEY = Query(min_length=1, max_length=64, description="Anonymous id kept by 
 NOT_FOUND = {404: {"model": ErrorResponse}}
 
 
-class ActiveIn(BaseModel):
+class AlertUpdate(BaseModel):
     is_active: bool
+    target_price: Decimal | None = Field(default=None, gt=0)
 
 
 def _load_alert(db: Session, user_key: str, alert_id: int):
@@ -47,14 +49,15 @@ def create_alert(body: PriceAlertIn, db: Session = Depends(get_db)) -> PriceAler
     return PriceAlertOut.model_validate(svc.create_alert(db, body.user_key, body.product_id, body.target_price))
 
 
-@router.patch("/{alert_id}", response_model=PriceAlertOut, responses=NOT_FOUND, summary="Pause or resume an alert")
+@router.patch("/{alert_id}", response_model=PriceAlertOut, responses=NOT_FOUND, summary="Update alert activity or target price")
 def set_active(
     alert_id: Annotated[int, Path(ge=1)],
-    body: ActiveIn,
+    body: AlertUpdate,
     user_key: Annotated[str, USER_KEY],
     db: Session = Depends(get_db),
 ) -> PriceAlertOut:
-    return PriceAlertOut.model_validate(svc.set_active(db, _load_alert(db, user_key, alert_id), body.is_active))
+    alert = _load_alert(db, user_key, alert_id)
+    return PriceAlertOut.model_validate(svc.update_alert(db, alert, body.is_active, body.target_price))
 
 
 @router.delete("/{alert_id}", status_code=status.HTTP_204_NO_CONTENT, responses=NOT_FOUND, summary="Delete an alert")

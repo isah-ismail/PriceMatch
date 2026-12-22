@@ -4509,7 +4509,7 @@ html.rtl body { font-family: var(--pm-font); }
     box-shadow: 0 5px 18px rgba(23,24,43,.12);
     cursor: pointer;
 }
-.product-share-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.product-share-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .product-share-button:hover { color: var(--pm-violet); background: #f8f6ff; }
 .product-share-button:focus-visible { outline: 3px solid rgba(112,85,232,.6); outline-offset: 3px; }
 .product-share-status {
@@ -4534,7 +4534,8 @@ html.rtl .product-share-status { right: auto; left: 14px; }
     .product-card .product-image { min-height: 190px; height: 190px; }
     .product-card .product-image { padding: 5px; }
     .product-image-zoomable::after { right: 7px; bottom: 7px; width: 31px; height: 31px; font-size: 18px; }
-    .product-share-button { top: 10px; right: 10px; width: 38px; height: 38px; }
+     .product-share-button { top: 10px; right: 10px; width: 40px; height: 40px; }
+    .product-share-button svg { width: 22px; height: 22px; }
     html.rtl .product-share-button { right: auto; left: 10px; }
     .product-share-status { right: 10px; bottom: 10px; font-size: 11px; }
     html.rtl .product-share-status { right: auto; left: 10px; }
@@ -4546,4 +4547,66 @@ html.rtl .product-share-status { right: 50%; left: auto; }
 @media (max-width: 620px) {
     .product-share-status { right: 50%; bottom: 10px; }
     html.rtl .product-share-status { right: 50%; left: auto; }
+}
+
+/* Product review section and sign-in gate. */
+.product-reviews-section {
+    margin: 32px 0 24px;
+    padding: clamp(22px,3vw,34px);
+    border: 1px solid var(--pm-line);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 32px rgba(27,22,48,.04);
+}
+.product-reviews-heading { margin-bottom: 20px; }
+.product-reviews-heading h2 { margin: 7px 0 5px; color: var(--pm-ink); font-size: clamp(22px,2.4vw,30px); line-height: 1.2; }
+.product-reviews-heading p { color: var(--pm-muted); font-size: 14px; line-height: 1.55; }
+.product-reviews-empty {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--pm-line);
+    border-radius: 14px;
+    background: #fbfaff;
+}
+.product-reviews-star {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: #f0edff;
+    color: var(--pm-violet);
+    font-size: 25px;
+}
+.product-reviews-empty-copy { flex: 1; min-width: 0; }
+.product-reviews-empty-copy h3 { margin: 0 0 3px; color: var(--pm-ink); font-size: 15px; }
+.product-reviews-empty-copy p { margin: 0; color: var(--pm-muted); font-size: 13px; line-height: 1.45; }
+.review-write-button {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--pm-ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+}
+.review-write-button:hover { background: var(--pm-violet); }
+.review-write-button:focus-visible { outline: 3px solid rgba(112,85,232,.6); outline-offset: 3px; }
+.review-submission-note { margin: 12px 0 0; color: var(--pm-muted); font-size: 13px; }
+.review-submission-note[hidden] { display: none !important; }
+html.rtl .product-reviews-empty { direction: rtl; }
+@media (max-width: 620px) {
+    .product-reviews-section { margin: 24px 0 18px; padding: 18px 14px; border-radius: 15px; }
+    .product-reviews-heading h2 { font-size: 23px; }
+    .product-reviews-heading p { font-size: 12px; }
+    .product-reviews-empty { align-items: flex-start; flex-wrap: wrap; padding: 14px; gap: 10px; }
+    .product-reviews-star { flex-basis: 36px; width: 36px; height: 36px; font-size: 22px; }
+    .product-reviews-empty-copy { flex: 1 1 calc(100% - 48px); padding-top: 3px; }
+    .review-write-button { width: 100%; min-height: 42px; }
 }

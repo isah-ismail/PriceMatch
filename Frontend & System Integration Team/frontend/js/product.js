@@ -124,7 +124,7 @@ function renderSimilarProducts() {
     similarProducts.forEach(product => {
         const card = createProductCard(product, "product.html");
         similarProductsGrid.appendChild(card);
-        window.pmAttachSavingsBadge?.(card.querySelector(".product-card-media"), product);
+        window.pmAttachSavingsBadge?.(card.querySelector(".shop-photo"), product);
     });
     requestAnimationFrame(updateSimilarCarousel);
 }
@@ -142,7 +142,10 @@ function updateSimilarCarousel() {
     const maxIndex = Math.max(0, cards.length - visible);
     similarCarouselIndex = Math.max(0, Math.min(similarCarouselIndex, maxIndex));
 
-    cards.forEach(card => { card.dir = document.documentElement.dir || "ltr"; });
+    cards.forEach((card,i) => {
+        card.dir = document.documentElement.dir || "ltr";
+        card.inert = i < similarCarouselIndex || i >= similarCarouselIndex + visible;
+    });
     const firstCard = cards[0];
     const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 0;
     const styles = getComputedStyle(similarProductsGrid);
@@ -265,13 +268,114 @@ async function loadSimilarProducts(product) {
     }
 }
 
+function updateReviewGate() {
+    const button = document.getElementById("reviewWriteButton");
+    if (!button) return;
+    const signedIn = PriceMatchAPI.isAuthenticated();
+    const label = signedIn ? "Write a review" : "Sign in to write a review";
+    button.textContent = window.pmT?.(label) || label;
+    button.setAttribute("aria-label", window.pmT?.(label) || label);
+}
+
+function connectReviewGate() {
+    const button = document.getElementById("reviewWriteButton");
+    const note = document.getElementById("reviewSubmissionNote");
+    if (!button || button.dataset.bound === "true") return;
+    button.dataset.bound = "true";
+    button.addEventListener("click", () => {
+        if (!PriceMatchAPI.isAuthenticated()) {
+            document.dispatchEvent(new CustomEvent("pm:auth-required", { detail: { reason: "review" } }));
+            return;
+        }
+        if (note) {
+            note.textContent = window.pmT?.("Review posting isn't available yet.") || "Review posting isn't available yet.";
+            note.hidden = false;
+        }
+    });
+    updateReviewGate();
+}
+
+function renderGallery(root, product) {
+    const photos = productPhotos(product);
+    const rtl = document.documentElement.dir === "rtl";
+    let index = 0, start;
+    function build() {
+        root.replaceChildren();
+        if (!photos.length) {
+            const blank = document.createElement("div");
+            blank.className = "gallery-stage blank-photo";
+            blank.textContent = pmT("No photo available");
+            root.append(blank);
+            return;
+        }
+        root.innerHTML = '<div class="gallery-stage"><img></div>';
+        const stage = root.firstElementChild;
+        const image = stage.firstElementChild;
+        image.alt = product.name;
+        image.onerror = () => {
+            photos.splice(index, 1);
+            index = Math.max(0, Math.min(index, photos.length - 1));
+            build();
+        };
+        image.src = photos[index];
+        if (photos.length === 1) return;
+        const thumbs = document.createElement("div");
+        thumbs.className = "photo-strip";
+        const status = document.createElement("span");
+        status.className = "visually-hidden";
+        status.setAttribute("role", "status");
+        root.append(thumbs, status);
+        function show(i) {
+            index = (i + photos.length) % photos.length;
+            image.src = photos[index];
+            status.textContent = pmT("Photo") + " " + (index + 1) + " / " + photos.length;
+            [...thumbs.children].forEach((el,n) => el.setAttribute("aria-pressed", String(n === index)));
+            const active = thumbs.children[index];
+            thumbs.scrollLeft = active.offsetLeft - (thumbs.clientWidth - active.offsetWidth) / 2;
+        }
+        photos.forEach((src, n) => {
+            const button = document.createElement("button");
+            button.setAttribute("aria-label", pmT("Photo") + " " + (n + 1));
+            const img = new Image();
+            img.alt = "";
+            img.src = src;
+            button.append(img);
+            button.onclick = () => show(n);
+            thumbs.append(button);
+        });
+        for (const step of [-1, 1]) {
+            const arrow = document.createElement("button");
+            arrow.setAttribute("aria-label", pmT(step < 0 ? "Previous photo" : "Next photo"));
+            arrow.innerHTML = pmIcon(step < 0 ? "prev" : "next");
+            arrow.onclick = () => show(index + step);
+            stage.append(arrow);
+        }
+        stage.ontouchstart = e => start = e.touches[0];
+        stage.ontouchend = e => {
+            if (!start) return;
+            const touch = e.changedTouches[0], dx = start.clientX - touch.clientX;
+            if (Math.abs(dx) > Math.max(40, Math.abs(start.clientY - touch.clientY))) show(index + Math.sign(dx) * (rtl ? -1 : 1));
+        };
+        root.onkeydown = e => {
+            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                e.preventDefault();
+                show(index + ((e.key === "ArrowRight") !== rtl ? 1 : -1));
+                if (thumbs.contains(e.target)) thumbs.children[index].focus();
+            }
+        };
+        show(index);
+    }
+    root.onkeydown = null;
+    build();
+}
+
 function renderProduct(product) {
     const productImage = document.getElementById("productImage");
-    populateProductImage(productImage, product.image_url, product.category?.name, product.name);
+    renderGallery(productImage, product);
 
     const categoryLabel = document.getElementById("productCategory");
     categoryLabel.classList.add("api-source-text");
-    categoryLabel.textContent = product.category?.name || (window.pmT?.("Product") || "Product");
+    categoryLabel.textContent = pmCategoryName(product.category) || (window.pmT?.("Product") || "Product");
 
     const productName = document.getElementById("productName");
     productName.classList.add("api-source-text");
@@ -283,7 +387,7 @@ function renderProduct(product) {
 
     const attributes = document.getElementById("productAttributes");
     attributes.replaceChildren();
-    [["Category", product.category?.name], ["Model", product.model], ["Variant", product.variant]]
+    [["Model", product.model], ["Variant", product.variant]]
         .filter(([, value]) => value)
         .forEach(([label, value]) => {
             const attribute = document.createElement("span");
@@ -295,41 +399,7 @@ function renderProduct(product) {
     displayOffers(product);
     renderSimilarProducts();
 
-    let favoriteButton = document.getElementById("productFavorite");
-    if (!favoriteButton) {
-        favoriteButton = document.createElement("button");
-        favoriteButton.id = "productFavorite";
-        favoriteButton.className = "favorite-toggle product-favorite";
-        favoriteButton.type = "button";
-        favoriteButton.textContent = "♡";
-        favoriteButton.addEventListener("click", async () => {
-            favoriteButton.disabled = true;
-            try {
-                const removing = favoriteButton.getAttribute("aria-pressed") === "true";
-                if (removing) await PriceMatchAPI.removeFavorite(product.product_id);
-                else await PriceMatchAPI.addFavorite(product.product_id);
-                window.pmFavoriteIds?.[removing ? "delete" : "add"](String(product.product_id));
-                favoriteButton.setAttribute("aria-pressed", String(!removing));
-                favoriteButton.textContent = removing ? "♡" : "♥";
-                favoriteButton.setAttribute("aria-label", window.pmT(removing ? "Add to favorites" : "Remove favorite"));
-            } catch (error) {
-                if (error.code === "auth_required" || error.code === "auth_unavailable") {
-                    document.dispatchEvent(new CustomEvent("pm:auth-required", { detail: { reason: error.code } }));
-                } else {
-                    window.alert(window.pmT(error.message) || window.pmT("Favorite could not be updated. Please try again."));
-                }
-            } finally {
-                favoriteButton.disabled = false;
-            }
-        });
-        document.querySelector(".comparison-product-info")?.appendChild(favoriteButton);
-    }
-
-    const isFavorite = window.pmFavoriteIds?.has(String(product.product_id)) || false;
-    favoriteButton.setAttribute("aria-label", window.pmT(isFavorite ? "Remove favorite" : "Add to favorites"));
-    favoriteButton.setAttribute("aria-pressed", String(isFavorite));
-    favoriteButton.textContent = isFavorite ? "♥" : "♡";
-
+    document.getElementById("detailSave").replaceChildren(favoriteControl(product));
     const shareButton = document.getElementById("productShare");
     const shareStatus = document.getElementById("productShareStatus");
     if (shareButton) {
@@ -444,4 +514,7 @@ document.addEventListener("pm:auth-change", async event => {
 document.addEventListener("pm:language-change", () => {
     if (loadedProduct) renderProduct(loadedProduct);
     renderSimilarProducts();
+    updateReviewGate();
 });
+document.addEventListener("pm:auth-change", updateReviewGate);
+connectReviewGate();

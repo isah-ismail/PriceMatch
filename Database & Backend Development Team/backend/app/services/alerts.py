@@ -50,8 +50,10 @@ def create_alert(db: Session, user_key: str, product_id: int, target_price: Deci
     return _serialize(db, [alert])[0]
 
 
-def set_active(db: Session, alert: PriceAlert, is_active: bool) -> dict:
+def update_alert(db: Session, alert: PriceAlert, is_active: bool, target_price: Decimal | None = None) -> dict:
     alert.is_active = is_active
+    if target_price is not None:
+        alert.target_price = target_price
     db.commit()
     db.refresh(alert)
     return _serialize(db, [alert])[0]

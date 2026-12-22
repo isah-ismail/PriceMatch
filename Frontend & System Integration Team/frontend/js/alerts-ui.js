@@ -1,17 +1,22 @@
 (() => {
     let modal;
-    let currentProduct = null;
+    let currentProduct = null, pendingProduct = null;
+    document.addEventListener("pm:auth-close", () => {
+        const resume = pendingProduct;
+        pendingProduct = null;
+        if (resume && PriceMatchAPI.isAuthenticated()) queueMicrotask(() => openAlert(resume));
+    });
     const t = value => window.pmT?.(value) || value;
 
     function buildModal() {
         if (modal) return;
-        modal = document.createElement("div");
+        modal = document.createElement("dialog");
+        modal.addEventListener("cancel", event => { event.preventDefault(); closeModal(); });
         modal.className = "pm-modal-backdrop";
         modal.hidden = true;
         modal.innerHTML = `
             <section class="pm-auth-dialog pm-alert-dialog" role="dialog" aria-modal="true" aria-labelledby="pmAlertTitle">
                 <button class="pm-modal-close" type="button" aria-label="Close dialog">×</button>
-                <span class="pm-modal-eyebrow">PRICEMATCH PRICE WATCH</span>
                 <h2 id="pmAlertTitle"></h2>
                 <p class="pm-alert-product-name"></p>
                 <p class="pm-alert-note"></p>
@@ -42,11 +47,14 @@
     function openAlert(product) {
         if (!product) return;
         if (!PriceMatchAPI.isAuthenticated()) {
+            pendingProduct = product;
             document.dispatchEvent(new CustomEvent("pm:auth-required"));
             return;
         }
         buildModal();
         currentProduct = product;
+        modal.hidden = false;
+        if (!modal.open) modal.showModal();
         updateModalText();
         const select = modal.querySelector('select[name="listing_id"]');
         select.replaceChildren();
@@ -65,13 +73,13 @@
         });
         modal.querySelector('input[name="target_price"]').value = "";
         modal.querySelector(".pm-alert-error").hidden = true;
-        modal.hidden = false;
         document.body.classList.add("pm-modal-open");
         modal.querySelector('input[name="target_price"]').focus();
     }
 
     function closeModal() {
         if (!modal || modal.hidden) return;
+        modal.close();
         modal.hidden = true;
         document.body.classList.remove("pm-modal-open");
         currentProduct = null;
