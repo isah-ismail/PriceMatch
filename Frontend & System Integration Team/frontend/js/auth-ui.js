@@ -243,7 +243,7 @@
         };
         const blocked = !status.enabled || (isRegister && !status.registrationEnabled);
         const googleAuth = modal.querySelector(".pm-google-auth");
-        if (googleAuth) googleAuth.hidden = isRegister || !status.googleEnabled;
+        if (googleAuth) googleAuth.hidden = false;
         submitButton.disabled = blocked;
         noteBox.textContent = notice || (blocked
             ? t(!status.enabled ? "Sign-in is currently unavailable." : "Registration is currently unavailable.")
@@ -263,7 +263,11 @@
         updateModalText();
         modal.hidden = false;
         if (!modal.open) modal.showModal();
-        if (configuration().googleEnabled && mode === "login") prepareGoogleSignIn();
+        if (configuration().enabled && configuration().googleEnabled) {
+            prepareGoogleSignIn();
+        } else {
+            renderGoogleUnavailable("Google sign-in is not enabled for this deployment yet.");
+        }
         document.body.classList.add("pm-modal-open");
         emailInput.focus();
     }
