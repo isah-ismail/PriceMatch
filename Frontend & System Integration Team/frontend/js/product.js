@@ -469,14 +469,9 @@ async function loadProduct() {
     }
 
     try {
-        const [product, offers, favoriteProducts] = await Promise.all([
-            PriceMatchAPI.product(productId),
-            PriceMatchAPI.offers(productId),
-            PriceMatchAPI.favorites().catch(() => [])
-        ]);
-        window.pmFavoriteIds = new Set(favoriteProducts.map(item => String(item.product_id)));
-        product.offers = offers;
-        product.offer_count = offers.length;
+        const product = await PriceMatchAPI.product(productId);
+        if (!product.offers.length) product.offers = await PriceMatchAPI.offers(productId);
+        product.offer_count = product.offers.length;
         if (!PriceMatchAPI.hasRecordedPrice(product)) {
             showError(window.pmT?.("This product has no recorded price.") || "This product has no recorded price.");
             return;
@@ -495,21 +490,6 @@ offerSort?.addEventListener("change", () => {
 retryButton?.addEventListener("click", loadProduct);
 connectSimilarCarousel();
 loadProduct();
-document.addEventListener("pm:auth-change", async event => {
-    if (!loadedProduct) return;
-    if (!event.detail?.user) {
-        window.pmFavoriteIds = new Set();
-        renderProduct(loadedProduct);
-        return;
-    }
-    try {
-        const favorites = await PriceMatchAPI.favorites();
-        window.pmFavoriteIds = new Set(favorites.map(item => String(item.product_id)));
-    } catch {
-        window.pmFavoriteIds = new Set();
-    }
-    renderProduct(loadedProduct);
-});
 
 document.addEventListener("pm:language-change", () => {
     if (loadedProduct) renderProduct(loadedProduct);

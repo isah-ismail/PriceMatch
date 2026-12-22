@@ -99,7 +99,7 @@ const PriceMatchAPI = (() => {
         return session;
     }
 
-    async function request(path, { method = "GET", params = {}, body, authenticated = false } = {}) {
+    async function request(path, { method = "GET", params = {}, body, authenticated = false, signal } = {}) {
         const url = new URL(baseUrl() + path);
         Object.entries(params).forEach(([key, value]) => {
             if (value !== undefined && value !== null && value !== "") url.searchParams.set(key, value);
@@ -117,9 +117,11 @@ const PriceMatchAPI = (() => {
             response = await fetch(url, {
                 method,
                 headers,
+                signal,
                 ...(body !== undefined ? { body: JSON.stringify(body) } : {})
             });
-        } catch {
+        } catch (error) {
+            if (signal?.aborted) throw error;
             throw makeError("Fiyatto could not reach the API. Check the API address and server connection.", "network_error");
         }
 
@@ -233,12 +235,50 @@ const PriceMatchAPI = (() => {
         ].some(usable);
     }
 
+    // Public responses only. An open tab can reuse recent results across page visits.
+    const publicCacheKey = "fiyatto-public-api-v1";
+    const publicCache = new Map();
+    try {
+        const entries = JSON.parse(sessionStorage.getItem(publicCacheKey) || "[]");
+        for (const [key, entry] of entries) {
+            if (entry.expiresAt > Date.now()) publicCache.set(key, entry);
+        }
+    } catch {
+        // Storage may be blocked or contain an outdated value.
+    }
+
+    function getCachedPublicData(key) {
+        const entry = publicCache.get(key);
+        if (!entry || entry.expiresAt <= Date.now()) return undefined;
+        return entry.data;
+    }
+
+    function cachePublicData(key, data, ttl) {
+        publicCache.delete(key);
+        publicCache.set(key, { data, expiresAt: Date.now() + ttl });
+        if (publicCache.size > 16) publicCache.delete(publicCache.keys().next().value);
+        try {
+            sessionStorage.setItem(publicCacheKey, JSON.stringify([...publicCache]));
+        } catch {
+            // The in-memory cache still works when storage is unavailable.
+        }
+    }
+
+    async function publicCatalog(path) {
+        const key = baseUrl() + path;
+        const cached = getCachedPublicData(key);
+        if (cached !== undefined) return cached;
+        const items = itemsFrom(await get(path));
+        if (items.length) cachePublicData(key, items, 15 * 60 * 1000);
+        return items;
+    }
+
     let categoriesPromise;
     let retailersPromise;
 
     async function categories() {
         if (!categoriesPromise) {
-            categoriesPromise = get("/categories").then(itemsFrom).catch(error => {
+            categoriesPromise = publicCatalog("/categories").catch(error => {
                 categoriesPromise = null;
                 throw error;
             });
@@ -248,7 +288,7 @@ const PriceMatchAPI = (() => {
 
     async function retailers() {
         if (!retailersPromise) {
-            retailersPromise = get("/retailers").then(itemsFrom).catch(error => {
+            retailersPromise = publicCatalog("/retailers").catch(error => {
                 retailersPromise = null;
                 throw error;
             });
@@ -256,12 +296,20 @@ const PriceMatchAPI = (() => {
         return retailersPromise;
     }
 
-    async function search({ query = "", categoryId = "", retailerId = "", brandId, minPrice, maxPrice, limit = 24, offset = 0, sort = "relevance" } = {}) {
+    async function search({ query = "", categoryId = "", retailerId = "", brandId, minPrice, maxPrice, limit = 24, offset = 0, sort = "relevance", signal, reuseRecent = false } = {}) {
         const pageSize = Math.min(100, Math.max(1, Number(limit) || 24));
         const page = Math.floor((Math.max(0, Number(offset) || 0) / pageSize)) + 1;
         const numericCategoryId = /^\d+$/.test(String(categoryId)) ? Number(categoryId) : undefined;
-        const payload = await get("/products", { q: query, category_id: numericCategoryId, retailer_id: retailerId || undefined, brand_id: brandId || undefined, min_price: minPrice || undefined, max_price: maxPrice || undefined, page, page_size: pageSize, sort });
-        return {
+        const params = { q: query, category_id: numericCategoryId, retailer_id: retailerId || undefined,
+            brand_id: brandId || undefined, min_price: minPrice || undefined, max_price: maxPrice || undefined,
+            page, page_size: pageSize, sort };
+        const key = baseUrl() + "/products:" + JSON.stringify(params);
+        if (reuseRecent) {
+            const cached = getCachedPublicData(key);
+            if (cached !== undefined) return cached;
+        }
+        const payload = await request("/products", { params, signal });
+        const result = {
             products: itemsFrom(payload).map(normalizeProduct).filter(hasRecordedPrice),
             total: payload?.meta?.total_items ?? null,
             page: payload?.meta?.page ?? page,
@@ -270,6 +318,8 @@ const PriceMatchAPI = (() => {
             hasNext: typeof payload?.meta?.has_next === "boolean" ? payload.meta.has_next : null,
             hasPrevious: typeof payload?.meta?.has_prev === "boolean" ? payload.meta.has_prev : null
         };
+        if (reuseRecent && !signal?.aborted) cachePublicData(key, result, 2 * 60 * 1000);
+        return result;
     }
 
     async function inflationCatalog({ rawCategory = 12, categoryId } = {}) {
@@ -378,10 +428,18 @@ const PriceMatchAPI = (() => {
 
     async function favorites() {
         const userId = currentUserId();
-        return itemsFrom(await request("/favorites", {
+        const rows = itemsFrom(await request("/favorites", {
             params: { user_id: userId },
             authenticated: true
-        })).map(item => normalizeProduct(item.product || item)).filter(hasRecordedPrice);
+        }));
+        const unique = new Map();
+        for (const row of rows) {
+            const product = normalizeProduct(row.product || row);
+            if (product.product_id == null || !hasRecordedPrice(product)) continue;
+            const id = String(product.product_id);
+            if (!unique.has(id)) unique.set(id, product);
+        }
+        return [...unique.values()];
     }
 
     async function addFavorite(productId) {

@@ -342,7 +342,6 @@
             button.disabled = true;
             try {
                 await PriceMatchAPI.logout();
-                window.pmFavoriteIds = new Set();
                 renderAccountMenu();
                 document.dispatchEvent(new CustomEvent("pm:auth-change", { detail: { user: null } }));
             } catch (error) {

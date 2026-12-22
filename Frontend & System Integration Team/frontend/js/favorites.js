@@ -5,7 +5,24 @@ const favoriteErrorMessage = document.getElementById("errorMessage");
 const favoriteEmpty = document.getElementById("emptyState");
 const favoriteAuth = document.getElementById("favoritesAuthState");
 
+let favoritesGeneration = 0;
+let favoriteProducts = [];
+
+function renderFavorites() {
+    const cards = document.createDocumentFragment();
+    for (const product of favoriteProducts) {
+        if (!favoriteIds.has(String(product.product_id))) continue;
+        const card = createProductCard(product);
+        cards.appendChild(card);
+        pmAttachSavingsBadge(card.querySelector(".shop-photo"), product);
+    }
+    favoriteEmpty.hidden = cards.childElementCount > 0;
+    favoriteGrid.replaceChildren(cards);
+}
+
 async function loadFavorites() {
+    const generation = ++favoritesGeneration;
+    favoriteProducts = [];
     if (!PriceMatchAPI.isAuthenticated()) {
         favoriteLoading.hidden = true;
         favoriteError.hidden = true;
@@ -22,15 +39,13 @@ async function loadFavorites() {
     favoriteGrid.replaceChildren();
     try {
         const products = await PriceMatchAPI.favorites();
-        window.pmFavoriteIds = new Set(products.map(product => String(product.product_id)));
+        if (generation !== favoritesGeneration) return;
+        favoriteProducts = products;
+        setFavoriteProducts(products);
         favoriteLoading.hidden = true;
-        favoriteEmpty.hidden = products.length > 0;
-        products.forEach(product => {
-            const card = createProductCard(product);
-            favoriteGrid.appendChild(card);
-            pmAttachSavingsBadge(card.querySelector(".shop-photo"), product);
-        });
+        renderFavorites();
     } catch (error) {
+        if (generation !== favoritesGeneration) return;
         favoriteLoading.hidden = true;
         if (error.code === "auth_required" || error.code === "auth_unavailable") {
             favoriteAuth.hidden = false;
@@ -46,5 +61,7 @@ document.getElementById("favoritesSignInButton")?.addEventListener("click", () =
 });
 document.getElementById("retryButton")?.addEventListener("click", loadFavorites);
 loadFavorites();
-document.addEventListener("pm:language-change", () => { if (favoriteGrid) loadFavorites(); });
+document.addEventListener("pm:language-change", () => {
+    if (favoriteLoading.hidden && favoriteError.hidden && favoriteAuth.hidden) renderFavorites();
+});
 document.addEventListener("pm:auth-change", loadFavorites);
