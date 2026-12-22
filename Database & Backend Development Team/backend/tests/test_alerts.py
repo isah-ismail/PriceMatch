@@ -37,3 +37,17 @@ def test_alerts_validation(client):
     assert client.post(API, json={"user_key": USER, "product_id": 1}).status_code == 422
     r = client.post(API, json={"user_key": USER, "product_id": 999999, "target_price": "5"})
     assert r.status_code == 404
+
+
+def test_edit_target(client, ids, clean_user_tables):
+    alert = client.post(API, json={"user_key": USER, "product_id": ids["p_multi"], "target_price": "120000"}).json()
+    url = f"{API}/{alert['alert_id']}"
+    change = {"is_active": True, "target_price": "123000"}
+    assert client.patch(url, params={"user_key": "other"}, json=change).status_code == 404
+    result = client.patch(url, params={"user_key": USER}, json=change)
+    assert result.status_code == 200
+    assert result.json()["triggered"] is True
+    invalid = client.patch(url, params={"user_key": USER}, json={**change, "target_price": 0})
+    assert invalid.status_code in (400, 422)
+    saved = client.get(API, params={"user_key": USER}).json()
+    assert len(saved) == 1 and saved[0]["target_price"] == "123000.00"

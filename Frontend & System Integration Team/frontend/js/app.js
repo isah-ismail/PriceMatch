@@ -1,4 +1,3 @@
-const searchForm = document.getElementById("searchForm");
 const searchInput = document.getElementById("searchInput");
 const productGrid = document.getElementById("productGrid");
 const resultsTitle = document.getElementById("resultsTitle");
@@ -9,7 +8,8 @@ const loadingState = document.getElementById("loadingState");
 const errorState = document.getElementById("errorState");
 const errorMessage = document.getElementById("errorMessage");
 const retryButton = document.getElementById("retryButton");
-const sortSelect = document.getElementById("sortSelect");
+const sortButton = document.getElementById("sortButton");
+const filterButton = document.getElementById("filterButton");
 const pagination = document.getElementById("pagination");
 const firstPageButton = document.getElementById("firstPageButton");
 const previousPageButton = document.getElementById("previousPageButton");
@@ -29,10 +29,8 @@ let searchGeneration = 0;
 window.pmFavoriteIds = new Set();
 
 function selectedSort() {
-    if (sortSelect?.value === "low") return "price_asc";
-    if (sortSelect?.value === "high") return "price_desc";
     const requestedSort = new URLSearchParams(window.location.search).get("sort");
-    return ["price_asc", "price_desc"].includes(requestedSort) ? requestedSort : "relevance";
+    return ["price_asc", "price_desc", "savings"].includes(requestedSort) ? requestedSort : "relevance";
 }
 
 
@@ -183,7 +181,7 @@ function updateFinanceEmptyState() {
             "No insurance or banking records were found for this category.";
     } else {
         if (heading) heading.textContent = window.pmT?.("No products found") || "No products found";
-        if (description) description.textContent = window.pmT?.("Try another search term.") || "Try another search term.";
+        if (description) description.textContent = window.pmT?.("Check the spelling or remove a filter.") || "Check the spelling or remove a filter.";
     }
 }
 
@@ -208,13 +206,9 @@ function updateResultsCount() {
     const itemLabel = financial
         ? (window.pmT?.(" financial records") || " financial records")
         : (window.pmT?.(" products") || " products");
-    const shownLabel = financial
-        ? (window.pmT?.(" financial records shown") || " financial records shown")
-        : (window.pmT?.(" products shown") || " products shown");
-    resultsCount.textContent = currentTotal !== null
-        ? currentTotal + itemLabel +
-            (window.pmT?.(" found · showing ") || " found · showing ") + currentProducts.length
-        : currentProducts.length + shownLabel;
+    const total = currentProducts.length ? currentTotal ?? currentProducts.length : 0;
+    resultsCount.textContent = total.toLocaleString(pmLanguage()) + itemLabel;
+    sortButton.disabled = !currentProducts.length;
 }
 
 function displayProducts() {
@@ -225,14 +219,14 @@ function displayProducts() {
     currentProducts.forEach(product => {
         const card = createProductCard(product);
         productGrid.appendChild(card);
-        window.pmAttachSavingsBadge?.(card.querySelector(".product-card-media"), product);
+        window.pmAttachSavingsBadge?.(card.querySelector(".shop-photo"), product);
     });
     emptyState.hidden = currentProducts.length > 0;
     updateResultsCount();
 }
 
 function updatePaginationControls() {
-    const visible = currentTotalPages > 1;
+    const visible = currentTotalPages > 1 && currentProducts.length && errorState.hidden && loadingState.hidden;
     if (pagination) pagination.hidden = !visible;
 
     if (pageJumpInput) {
@@ -278,9 +272,7 @@ async function loadProducts({ requestedPage = null } = {}) {
     const params = new URLSearchParams(window.location.search);
     const query = (params.get("q") || "").trim();
     const categoryId = (params.get("category_id") || "").trim();
-    const categoryName = (params.get("category_name") || "").trim();
     const retailerId = (params.get("retailer_id") || "").trim();
-    const retailerName = (params.get("retailer_name") || "").trim();
     const financialCategoryId = Number(categoryId);
     const financialConfig = FINANCIAL_CATEGORIES.get(financialCategoryId) || null;
     currentFinancialRecords = financialConfig ? [] : null;
@@ -293,20 +285,14 @@ async function loadProducts({ requestedPage = null } = {}) {
     currentProducts = [];
 
     if (searchInput) searchInput.value = query;
-    if (resultsTitle) resultsTitle.textContent = query
-        ? (window.pmT?.("Results for") || "Results for") + ' "' + query + '"'
-        : retailerName
-            ? (window.pmT?.("Products from") || "Products from") + " " + retailerName
-            : categoryName || (window.pmT?.("Products") || "Products");
-
+    renderToolbar();
+    sortButton.disabled = true;
     loadingState.hidden = false;
     errorState.hidden = true;
     emptyState.hidden = true;
     productGrid.replaceChildren();
     if (pagination) pagination.hidden = true;
-    if (resultsCount) resultsCount.textContent = financialConfig
-        ? (window.pmT?.("Loading financial records…") || "Loading financial records…")
-        : (window.pmT?.("Loading products…") || "Loading products…");
+    resultsCount.textContent = "";
 
     try {
         if (financialConfig) {
@@ -337,15 +323,30 @@ async function loadProducts({ requestedPage = null } = {}) {
                 query,
                 categoryId,
                 retailerId,
+                brandId: params.get("brand_id"),
+                minPrice: params.get("min_price"),
+                maxPrice: params.get("max_price"),
                 limit: PAGE_SIZE,
                 offset: (pageToLoad - 1) * PAGE_SIZE,
-                sort
+                sort: sort === "savings" ? "relevance" : sort
             }),
             PriceMatchAPI.favorites().catch(() => [])
         ]);
 
         if (generation !== searchGeneration) return;
 
+        if (sort === "savings") {
+            const savings = new Map();
+            for (let i = 0; i < result.products.length; i += 4) {
+                if (generation !== searchGeneration) return;
+                await Promise.all(result.products.slice(i,i+4).map(async item => {
+                    const value = await pmGetSavings(item);
+                    savings.set(item, value?.currency === "TRY" ? value.amount : 0);
+                }));
+            }
+            if (generation !== searchGeneration) return;
+            result.products.sort((a,b) => savings.get(b) - savings.get(a));
+        }
         currentProducts = result.products;
         currentTotal = result.total;
         currentPage = result.page || pageToLoad;
@@ -367,28 +368,217 @@ async function loadProducts({ requestedPage = null } = {}) {
         if (generation !== searchGeneration) return;
         loadingState.hidden = true;
         errorState.hidden = false;
-        errorMessage.textContent = window.pmT?.("The product service could not be reached.") || error.message;
-        if (resultsCount) resultsCount.textContent = window.pmT?.("Products are temporarily unavailable") || "Products could not be loaded";
+        errorMessage.textContent = pmT("Your search is saved. Please try again in a moment.");
+        resultsCount.textContent = "";
         updatePaginationControls();
     }
 }
 
-if (searchForm) {
-    searchForm.addEventListener("submit", event => {
-        event.preventDefault();
-        const query = searchInput.value.trim();
-        if (!query) return;
-        const destination = new URL(searchForm.action, window.location.href);
-        destination.searchParams.set("q", query);
-        destination.searchParams.delete("page");
-        window.location.href = destination.toString();
-    });
+const filters = ["category", "brand", "retailer"];
+const sheet = document.createElement("dialog");
+sheet.className = "sheet search-sheet";
+sheet.setAttribute("aria-labelledby", "sheetTitle");
+document.body.append(sheet);
+errorState.insertAdjacentHTML("afterbegin", pmIcon("info"));
+emptyState.insertAdjacentHTML("afterbegin", pmIcon("search"));
+let categoryData = [], brandRequest;
+pmCategories.then(items => { categoryData = items; renderToolbar(); });
+
+function navigate(params) {
+    params.delete("page");
+    location.assign("search.html" + (params.size ? "?" + params : ""));
 }
 
-sortSelect?.addEventListener("change", () => {
-    setPageInUrl(1);
-    loadProducts({ requestedPage: 1 });
-});
+function renderToolbar() {
+    const params = new URLSearchParams(location.search);
+    const query = params.get("q");
+    const category = categoryData.find(c => String(c.category_id) === params.get("category_id"));
+    const name = pmCategoryName(category) || params.get("category_name");
+    resultsTitle.textContent = query ? pmT("Results for") + " “" + query + "”" :
+        name || (params.has("retailer_name") ? pmT("Products from") + " " + params.get("retailer_name") : pmT("Products"));
+    const chips = document.getElementById("chips");
+    chips.replaceChildren();
+    function chip(label, keys) {
+        const button = document.createElement("button");
+        button.textContent = label + " ×";
+        button.setAttribute("aria-label", pmT("Remove filter") + " " + label);
+        button.onclick = () => {
+            keys.forEach(key => params.delete(key));
+            navigate(params);
+        };
+        chips.append(button);
+    }
+    for (const type of filters) {
+        const id = params.get(type + "_id");
+        if (id) chip((type === "category" ? name : params.get(type + "_name")) || id, [type + "_id",type + "_name"]);
+    }
+    if (params.has("min_price") || params.has("max_price")) chip((params.get("min_price") || "0") + " – " + (params.get("max_price") || "∞") + " TRY", ["min_price","max_price"]);
+    filterButton.innerHTML = pmIcon("filter") + pmT("Filter") + (chips.childElementCount ? "<b>" + chips.childElementCount + "</b>" : "");
+    sortButton.innerHTML = pmIcon("sort") + pmT("Sort");
+    if (selectedSort() !== "relevance") sortButton.classList.add("active");
+}
+
+function openSheet(title) {
+    sheet.innerHTML = '<div class="sheet-head"><h2 id="sheetTitle"></h2><button class="round" data-close></button></div><form></form>';
+    sheet.querySelector("h2").textContent = pmT(title);
+    const close = sheet.querySelector("button");
+    close.innerHTML = pmIcon("close");
+    close.setAttribute("aria-label", pmT("Close dialog"));
+    sheet.showModal();
+    return sheet.querySelector("form");
+}
+
+sortButton.onclick = () => {
+    const form = openSheet("Sort by");
+    const options = [["relevance","Recommended"],["price_asc","Price: Low to High"],["price_desc","Price: High to Low"]];
+    if (currentFinancialRecords === null) options.push(["savings","Highest savings (this page)"]);
+    options.forEach(([value, label]) => {
+        const row = document.createElement("label");
+        row.innerHTML = '<input type="radio" name="sort" value="' + value + '">';
+        row.firstChild.checked = selectedSort() === value;
+        row.append(pmT(label));
+        form.append(row);
+    });
+    form.insertAdjacentHTML("beforeend", '<button class="primary-link">' + pmT("Show products") + '</button>');
+    form.onsubmit = event => {
+        event.preventDefault();
+        const params = new URLSearchParams(location.search);
+        params.set("sort", form.elements.sort.value);
+        if (form.elements.sort.value === "savings") location.search = params.toString();
+        else navigate(params);
+    };
+};
+
+filterButton.onclick = () => {
+    const form = openSheet("Filters");
+    const params = new URLSearchParams(location.search);
+    const controls = {};
+    const labels = ["Category","Brand","Retailer"];
+    filters.forEach((type,i) => {
+        const label = document.createElement("fieldset");
+        const legend = document.createElement("legend");
+        legend.textContent = pmT(labels[i]);
+        const select = document.createElement("select");
+        select.hidden = true;
+        select.add(new Option(pmT("All"), ""));
+        const id = params.get(type + "_id");
+        if (id) select.add(new Option(params.get(type + "_name") || id,id,true,true));
+        controls[type] = select;
+        label.append(legend,select);
+        form.append(label);
+    });
+    form.insertAdjacentHTML("beforeend", '<fieldset><legend>' + pmT("Price range (TRY)") + '</legend><div class="pair"></div></fieldset>' +
+        '<div class="pair"><button type="button">' + pmT("Clear all") + '</button><button class="primary-link">' + pmT("Apply filters") + '</button></div>');
+    const range = ["min_price","max_price"];
+    range.forEach((key,i) => {
+        const input = document.createElement("input");
+        Object.assign(input, {type:"number", name:key, min:"0", step:"0.01", placeholder:pmT(i ? "Max" : "Min"), value:params.get(key) || ""});
+        input.setAttribute("aria-label", input.placeholder);
+        form.querySelector(".pair").append(input);
+    });
+    const min = form.elements.min_price, max = form.elements.max_price;
+    form.oninput = () => max.setCustomValidity("");
+    function finance() {
+        const special = FINANCIAL_CATEGORIES.has(Number(controls.category.value));
+        controls.brand.parentElement.hidden = controls.retailer.parentElement.hidden = form.querySelector("fieldset:last-of-type").hidden = special;
+        min.disabled = max.disabled = special;
+        return special;
+    }
+    controls.category.onchange = finance;
+    finance();
+    brandRequest ||= PriceMatchAPI.brands().catch(() => { brandRequest = null; return []; });
+    [pmCategories, brandRequest, PriceMatchAPI.retailers().catch(() => [])].forEach((request,i) => {
+        request.then(items => {
+            const type = filters[i], select = controls[type], selected = select.value;
+            const fragment = document.createDocumentFragment();
+            for (const item of items) {
+                const id = item[type + "_id"] ?? item.id ?? item.key;
+                const name = i === 0 ? pmCategoryName(item) : item.name || item[type + "_name"];
+                if (name && id != null && String(id) !== params.get(type + "_id")) fragment.append(new Option(name,id));
+            }
+            select.append(fragment);
+            select.value = selected;
+            const field = select.parentElement;
+            if (select.length === 1) {
+                field.append(pmT("Options unavailable"));
+                return;
+            }
+            const list = document.createElement("div");
+            list.className = "filter-options";
+            // The API accepts one ID per group. Clicking a checked option clears it.
+            const options = Array.from(select.options).slice(1);
+            function drawOptions(term = "") {
+                const matches = options.filter(o => o.text.toLocaleLowerCase(pmLanguage()).includes(term.toLocaleLowerCase(pmLanguage())));
+                list.replaceChildren();
+                let limit = 0;
+                function appendBatch() {
+                    const start = limit;
+                    limit = Math.min(start + 100, matches.length);
+                    matches.slice(start,limit).forEach(appendOption);
+                }
+                list.onscroll = () => {
+                    if (limit < matches.length && list.scrollTop + list.clientHeight >= list.scrollHeight - 48) appendBatch();
+                };
+                appendBatch();
+                function appendOption(option) {
+                    const label = document.createElement("label");
+                    const check = document.createElement("input");
+                    check.type = "checkbox";
+                    check.checked = option.selected;
+                    check.onchange = () => {
+                        list.querySelectorAll("input").forEach(box => { if (box !== check) box.checked = false; });
+                        select.value = check.checked ? option.value : "";
+                        if (type === "category") finance();
+                    };
+                    label.append(check,option.text);
+                    list.append(label);
+                }
+            }
+            if (options.length > 10) {
+                const search = document.createElement("input");
+                search.type = "search";
+                search.placeholder = pmT("Search options");
+                search.setAttribute("aria-label", pmT(labels[i]) + " · " + search.placeholder);
+                search.oninput = () => drawOptions(search.value);
+                field.append(search);
+            }
+            field.append(list);
+            drawOptions();
+        });
+    });
+    form.querySelector("button").onclick = () => {
+        Object.values(controls).forEach(select => select.value = "");
+        form.querySelectorAll('input[type="search"]').forEach(input => { input.value = ""; input.oninput(); });
+        form.querySelectorAll('input[type="checkbox"]').forEach(box => box.checked = false);
+        min.value = max.value = "";
+        max.setCustomValidity("");
+        finance();
+    };
+    form.onsubmit = event => {
+        event.preventDefault();
+        if (!finance() && min.valueAsNumber > max.valueAsNumber) {
+            max.setCustomValidity(pmT("Maximum must be at least the minimum."));
+            max.reportValidity();
+            return;
+        }
+        for (const [key,select] of Object.entries(controls)) {
+            params.delete(key + "_id");
+            params.delete(key + "_name");
+            if (select.value && !select.parentElement.hidden) {
+                params.set(key + "_id",select.value);
+                params.set(key + "_name",select.selectedOptions[0].text);
+            }
+        }
+        for (const key of range) {
+            const input = form.elements[key];
+            params.delete(key);
+            if (!input.disabled && input.value) params.set(key,input.value);
+        }
+        if (finance() && selectedSort() === "savings") params.delete("sort");
+        navigate(params);
+    };
+};
+
 retryButton?.addEventListener("click", () => loadProducts());
 firstPageButton?.addEventListener("click", () => goToPage(1));
 previousPageButton?.addEventListener("click", () => goToPage(currentPage - 1));
@@ -414,11 +604,6 @@ pageJumpForm?.addEventListener("submit", async event => {
 });
 window.addEventListener("popstate", () => loadProducts());
 
-if (sortSelect) {
-    const requestedSort = new URLSearchParams(window.location.search).get("sort");
-    if (requestedSort === "price_asc") sortSelect.value = "low";
-    else if (requestedSort === "price_desc") sortSelect.value = "high";
-}
 if (productGrid) loadProducts();
 
 document.addEventListener("pm:auth-change", async () => {
@@ -433,16 +618,9 @@ document.addEventListener("pm:auth-change", async () => {
 });
 
 document.addEventListener("pm:language-change", () => {
-    if (productGrid && (currentProducts.length || currentFinancialRecords !== null)) {
-        const params = new URLSearchParams(window.location.search);
-        const query = (params.get("q") || "").trim();
-        const categoryName = (params.get("category_name") || "").trim();
-        const retailerName = (params.get("retailer_name") || "").trim();
-        if (resultsTitle) resultsTitle.textContent = query
-            ? (window.pmT?.("Results for") || "Results for") + ' "' + query + '"'
-            : retailerName
-                ? (window.pmT?.("Products from") || "Products from") + " " + retailerName
-                : categoryName || (window.pmT?.("Products") || "Products");
+    renderToolbar();
+    if (!errorState.hidden) errorMessage.textContent = pmT("Your search is saved. Please try again in a moment.");
+    else if (loadingState.hidden) {
         if (currentFinancialRecords !== null) displayFinancialRecords();
         else displayProducts();
     }

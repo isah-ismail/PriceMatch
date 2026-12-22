@@ -37,6 +37,13 @@ function renderAlert(alert) {
 
     const status = makeText("span", "price-alert-status", alert.triggered ? t("Triggered") : alert.is_active ? t("Active") : t("Paused"));
     status.classList.add(alert.triggered ? "is-triggered" : alert.is_active ? "is-active" : "is-paused");
+    if (product.image_url) {
+        const image = new Image(56,64);
+        image.src = product.image_url;
+        image.alt = "";
+        image.onerror = () => image.remove();
+        heading.append(image);
+    }
     heading.append(copy, status);
 
     const prices = document.createElement("div");
@@ -49,7 +56,7 @@ function renderAlert(alert) {
     const observed = document.createElement("div");
     observed.append(
         makeText("span", "price-alert-label", t("Observed price")),
-        makeText("strong", "", window.pmFormatPrice?.(alert.observed_price, alert.currency || "TRY") || t("Price unavailable"))
+        makeText("strong", "", window.pmFormatPrice?.(alert.observed_price ?? product.lowest_price, alert.currency || "TRY") || t("Price unavailable"))
     );
     prices.append(target, observed);
 
@@ -59,7 +66,10 @@ function renderAlert(alert) {
     view.className = "price-alert-view";
     view.href = "product.html?id=" + encodeURIComponent(product.product_id || "");
     view.textContent = t("View product");
-    actions.appendChild(view);
+    if (product.product_id) actions.appendChild(view);
+    const edit = makeText("button", "price-alert-action", t("Edit"));
+    edit.onclick = () => editTarget(alert);
+    actions.append(edit);
 
     const toggle = document.createElement("button");
     toggle.type = "button";
@@ -77,6 +87,34 @@ function renderAlert(alert) {
 
     card.append(heading, prices, actions);
     return card;
+}
+
+function editTarget(alert) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "sheet";
+    dialog.setAttribute("aria-label", t("Target price"));
+    dialog.innerHTML = '<form><label>' + t("Target price") + '<input type="number" required min="0.01" step="0.01"></label>' +
+        '<p role="alert"></p><div class="pair"><button data-close type="button">' + t("Cancel") + '</button><button class="primary-link">' + t("Save changes") + '</button></div></form>';
+    const input = dialog.querySelector("input");
+    input.value = alert.target_price;
+    const submit = dialog.querySelector(".primary-link");
+    dialog.querySelector("form").onsubmit = async e => {
+        e.preventDefault();
+        submit.disabled = true;
+        try {
+            await PriceMatchAPI.updateAlert(alert.alert_id, alert.is_active, input.valueAsNumber.toFixed(2));
+            const saved = (await PriceMatchAPI.alerts()).find(a => a.alert_id === alert.alert_id);
+            if (!saved || Number(saved.target_price) !== input.valueAsNumber) throw Error();
+            dialog.close();
+            await loadAlerts();
+            document.dispatchEvent(new CustomEvent("pm:alerts-updated"));
+        } catch {
+            dialog.querySelector("p").textContent = t("Could not confirm the new target. Check your alerts.");
+        } finally { submit.disabled = false; }
+    };
+    document.body.append(dialog);
+    dialog.onclose = () => dialog.remove();
+    dialog.showModal();
 }
 
 async function loadAlerts() {
@@ -119,6 +157,7 @@ alertList?.addEventListener("click", async event => {
             await PriceMatchAPI.deleteAlert(alertId);
         }
         await loadAlerts();
+        document.dispatchEvent(new CustomEvent("pm:alerts-updated"));
     } catch (error) {
         window.alert(t(error.message));
     } finally {
@@ -132,4 +171,4 @@ document.getElementById("alertSignInButton")?.addEventListener("click", () => {
 document.getElementById("alertRetryButton")?.addEventListener("click", loadAlerts);
 document.addEventListener("pm:auth-change", loadAlerts);
 document.addEventListener("pm:alert-created", loadAlerts);
-document.addEventListener("DOMContentLoaded", loadAlerts);
+document.addEventListener("pm:language-change", loadAlerts);

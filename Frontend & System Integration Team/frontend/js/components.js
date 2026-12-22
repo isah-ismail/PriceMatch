@@ -7,227 +7,86 @@ function formatPrice(price, currency = "TRY") {
     return new Intl.NumberFormat("tr-TR", { style: "currency", currency: currencyCode, maximumFractionDigits: 2 }).format(amount);
 }
 
-function getCategoryPlaceholder(categoryName) {
-    const category = (categoryName || "").toLocaleLowerCase("tr-TR");
-    if (category.includes("elect")) return "▣";
-    if (category.includes("gaming")) return "✧";
-    if (category.includes("fashion")) return "◇";
-    if (category.includes("home")) return "⌂";
-    return "✦";
+function productPhotos(product) {
+    const photos = [product.image_url, ...[product.images, product.image_urls].flatMap(v => Array.isArray(v) ? v : [])];
+    return [...new Set(photos.flatMap(photo => {
+        if (photo?.variant_id != null && String(photo.variant_id) !== String(product.variant_id)) return [];
+        const src = typeof photo === "string" ? photo : photo?.image_url || photo?.url;
+        if (!src?.trim?.()) return [];
+        try {
+            const url = new URL(src, location.href);
+            return /^https?:$/.test(url.protocol) ? [url.href] : [];
+        } catch { return []; }
+    }))];
 }
 
-function renderImageFallback(container, categoryName) {
-    const placeholder = document.createElement("span");
-    placeholder.className = "image-placeholder";
-    placeholder.setAttribute("aria-hidden", "true");
-    placeholder.textContent = getCategoryPlaceholder(categoryName);
-    container.replaceChildren(placeholder);
-}
-
-let productImageViewer = null;
-let productImageViewerOpener = null;
-
-function getProductImageViewer() {
-    if (productImageViewer) return productImageViewer;
-
-    const dialog = document.createElement("dialog");
-    dialog.className = "product-image-lightbox";
-    dialog.setAttribute("aria-label", window.pmT?.("Product image preview") || "Product image preview");
-
-    const close = document.createElement("button");
-    close.className = "product-image-lightbox-close";
-    close.type = "button";
-    close.setAttribute("aria-label", window.pmT?.("Close image preview") || "Close image preview");
-    close.textContent = "×";
-
-    const image = document.createElement("img");
-    image.alt = "";
-    image.decoding = "async";
-
-    dialog.append(close, image);
-    close.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", event => {
-        if (event.target === dialog) dialog.close();
-    });
-    dialog.addEventListener("close", () => {
-        document.body.classList.remove("product-image-viewer-open");
-        if (productImageViewerOpener?.isConnected) productImageViewerOpener.focus();
-        productImageViewerOpener = null;
-    });
-    document.body.appendChild(dialog);
-    productImageViewer = { dialog, image, close };
-    return productImageViewer;
-}
-
-function openProductImageViewer(source, altText, opener) {
-    const viewer = getProductImageViewer();
-    productImageViewerOpener = opener;
-    viewer.image.src = source;
-    viewer.image.alt = altText || window.pmT?.("Product image") || "Product image";
-    viewer.dialog.setAttribute("aria-label", window.pmT?.("Product image preview") || "Product image preview");
-    viewer.close.setAttribute("aria-label", window.pmT?.("Close image preview") || "Close image preview");
-    document.body.classList.add("product-image-viewer-open");
-    if (!viewer.dialog.open) viewer.dialog.showModal();
-    viewer.close.focus({ preventScroll: true });
-}
-
-function clearProductImageZoom(container) {
-    container.classList.remove("product-image-zoomable");
-    container.removeAttribute("role");
-    container.removeAttribute("tabindex");
-    container.removeAttribute("aria-label");
-    container.removeAttribute("title");
-    container.onclick = null;
-    container.onkeydown = null;
-}
-
-function populateProductImage(container, imageUrl, categoryName, altText) {
-    container.replaceChildren();
-    clearProductImageZoom(container);
-    if (imageUrl) {
-        const image = document.createElement("img");
-        image.src = imageUrl;
-        image.alt = altText || window.pmT?.("Product image") || "Product image";
-        image.loading = "lazy";
-        image.decoding = "async";
-        container.classList.add("product-image-zoomable");
-        container.setAttribute("role", "button");
-        container.setAttribute("tabindex", "0");
-        container.setAttribute("aria-label", window.pmT?.("Enlarge product image") || "Enlarge product image");
-        container.setAttribute("title", window.pmT?.("Enlarge product image") || "Enlarge product image");
-        const openViewer = event => {
-            event.preventDefault();
-            openProductImageViewer(image.currentSrc || image.src, image.alt, container);
-        };
-        container.onclick = openViewer;
-        container.onkeydown = event => {
-            if (event.key === "Enter" || event.key === " ") openViewer(event);
-        };
-        image.addEventListener("error", () => {
-            clearProductImageZoom(container);
-            renderImageFallback(container, categoryName);
-        }, { once: true });
-        container.appendChild(image);
-        return;
+function favoriteControl(product) {
+    const key = String(product.product_id);
+    const button = document.createElement("button");
+    button.className = "save-item";
+    button.type = "button";
+    button.dataset.favorite = key;
+    button.innerHTML = pmIcon("heart");
+    function sync(node) {
+        const saved = window.pmFavoriteIds?.has(key) || false;
+        node.setAttribute("aria-pressed", String(saved));
+        node.setAttribute("aria-label", pmT(saved ? "Remove favorite" : "Add to favorites") + " · " + product.name);
     }
-    renderImageFallback(container, categoryName);
+    sync(button);
+    button.onclick = async () => {
+        const controls = [...document.querySelectorAll("[data-favorite]")].filter(el => el.dataset.favorite === key);
+        controls.forEach(el => el.disabled = true);
+        try {
+            const removing = button.getAttribute("aria-pressed") === "true";
+            if (removing) await PriceMatchAPI.removeFavorite(product.product_id);
+            else await PriceMatchAPI.addFavorite(product.product_id);
+            window.pmFavoriteIds ||= new Set();
+            window.pmFavoriteIds[removing ? "delete" : "add"](key);
+            controls.forEach(sync);
+            if (document.body.dataset.favoritesPage === "true" && removing) {
+                button.closest("article")?.remove();
+                if (!document.querySelector("#productGrid").children.length) document.getElementById("emptyState").hidden = false;
+            }
+        } catch (error) {
+            if (["auth_required","auth_unavailable"].includes(error.code)) {
+                document.dispatchEvent(new CustomEvent("pm:auth-required"));
+            } else window.alert(pmT("Favorite could not be updated. Please try again."));
+        } finally { controls.forEach(el => el.disabled = false); }
+    };
+    return button;
 }
 
 function createProductCard(product, productPath = "product.html") {
     const card = document.createElement("article");
-    card.className = "product-card";
-
-    const media = document.createElement("div");
-    media.className = "product-card-media";
-    const image = document.createElement("div");
-    image.className = "product-image";
-    populateProductImage(image, product.image_url, product.category?.name, product.name);
-
-    const favorite = document.createElement("button");
-    favorite.className = "favorite-toggle";
-    favorite.type = "button";
-    favorite.textContent = "♡";
-    favorite.setAttribute("aria-label", window.pmT?.("Add to favorites") || "Add to favorites");
-    favorite.setAttribute("aria-pressed", "false");
-
-    const favoriteKey = String(product.product_id);
-    const isFavorite = window.pmFavoriteIds?.has(favoriteKey) || false;
-    if (isFavorite) {
-        favorite.textContent = "♥";
-        favorite.setAttribute("aria-pressed", "true");
-        favorite.setAttribute("aria-label", window.pmT?.("Remove favorite") || "Remove favorite");
-    }
-
-    favorite.addEventListener("click", async () => {
-        favorite.disabled = true;
-        try {
-            const removing = favorite.getAttribute("aria-pressed") === "true";
-            if (removing) await PriceMatchAPI.removeFavorite(product.product_id);
-            else await PriceMatchAPI.addFavorite(product.product_id);
-
-            favorite.setAttribute("aria-pressed", String(!removing));
-            favorite.textContent = removing ? "♡" : "♥";
-            window.pmFavoriteIds?.[removing ? "delete" : "add"](favoriteKey);
-            favorite.setAttribute("aria-label", window.pmT?.(removing ? "Add to favorites" : "Remove favorite") || (removing ? "Add to favorites" : "Remove favorite"));
-
-            if (document.body.dataset.favoritesPage === "true" && removing) {
-                card.remove();
-                if (!document.querySelector("#productGrid")?.children.length) {
-                    const empty = document.getElementById("emptyState");
-                    if (empty) empty.hidden = false;
-                }
-            }
-        } catch (error) {
-            if (error.code === "auth_required" || error.code === "auth_unavailable") {
-                document.dispatchEvent(new CustomEvent("pm:auth-required", { detail: { reason: error.code } }));
-            } else {
-                window.alert(window.pmT?.(error.message) || window.pmT?.("Favorite could not be updated. Please try again.") || "Favorite could not be updated. Please try again.");
-            }
-        } finally {
-            favorite.disabled = false;
-        }
-    });
-
-    media.append(image, favorite);
-
-    const details = document.createElement("div");
-    details.className = "product-details";
-
-    const category = document.createElement("span");
-    category.className = "product-category api-source-text";
-    category.textContent = product.category?.name || (window.pmT?.("Product") || "Product");
-
-    const name = document.createElement("h3");
-    name.className = "api-source-text";
-    name.textContent = product.name || (window.pmT?.("Unnamed product") || "Unnamed product");
-
-    const brand = document.createElement("p");
-    brand.className = "product-brand api-source-text";
-    brand.textContent = product.brand?.name
-        ? (window.pmT?.("Brand: ") || "Brand: ") + product.brand.name
-        : (window.pmT?.("Brand not specified") || "Brand not specified");
-
-    const attributes = document.createElement("div");
-    attributes.className = "product-attributes product-attributes-compact";
-    [
-        product.model && (window.pmT?.("Model: ") || "Model: ") + product.model,
-        product.variant && (window.pmT?.("Variant: ") || "Variant: ") + product.variant
-    ].filter(Boolean).forEach(value => {
-        const attribute = document.createElement("span");
-        attribute.textContent = value;
-        attributes.appendChild(attribute);
-    });
-
-    const pricePanel = document.createElement("div");
-    pricePanel.className = "product-card-price";
-    const priceLabel = document.createElement("span");
-    priceLabel.className = "product-price-label";
-    priceLabel.textContent = window.pmT?.("Latest recorded price") || "Latest recorded price";
-    const price = document.createElement("strong");
-    price.className = "product-price-value";
-    price.textContent = formatPrice(product.lowest_price, product.currency);
-    pricePanel.append(priceLabel, price);
-
-    const count = document.createElement("div");
-    count.className = "product-card-counts";
-    const offerCount = Number(product.offer_count) || 0;
-    const retailerCount = Number(product.retailer_count) || 0;
-    const offerWord = offerCount === 1 ? " offer" : " offers";
-    const sellerWord = retailerCount === 1 ? " seller" : " sellers";
-    count.textContent = offerCount + (window.pmT?.(offerWord) || offerWord) + (window.pmT?.(" from ") || " from ") +
-        retailerCount + (window.pmT?.(sellerWord) || sellerWord);
-
-    const link = document.createElement("a");
-    link.className = "compare-button";
+    card.className = "shop-card";
+    card.innerHTML = '<div class="shop-photo"></div><div class="shop-info"><span class="shop-category"></span><h3 dir="auto" class="api-source-text"></h3><p class="shop-brand api-source-text"></p></div>' +
+        '<div class="shop-prices"><span></span><strong dir="auto"></strong><div class="shop-saving"></div></div><p class="shop-count"></p><a class="shop-compare"></a>';
+    const media = card.querySelector(".shop-photo");
+    const photos = productPhotos(product);
+    const image = document.createElement("img");
+    image.alt = product.name;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.onerror = () => {
+        if (photos.length) image.src = photos.shift();
+        else media.textContent = pmT("No photo available");
+    };
+    media.append(image);
+    image.onerror();
+    card.append(favoriteControl(product));
+    card.querySelector(".shop-category").textContent = pmCategoryName(product.category) || "";
+    card.querySelector("h3").textContent = product.name || pmT("Unnamed product");
+    card.querySelector(".shop-brand").textContent = product.brand?.name ? pmT("Brand: ") + product.brand.name : pmT("Brand not specified");
+    card.querySelector(".shop-prices span").textContent = pmT("Lowest recorded price");
+    card.querySelector(".shop-prices strong").textContent = formatPrice(product.lowest_price, product.currency);
+    const offers = Number(product.offer_count) || 0, sellers = Number(product.retailer_count) || 0;
+    card.querySelector(".shop-count").textContent = pmT("{offers} offers from {sellers} sellers")
+        .replace("{offers}", offers).replace("{sellers}", sellers)
+        .replace(/\b1 offers\b/, "1 offer").replace(/\b1 sellers\b/, "1 seller");
+    const link = card.querySelector("a");
     link.href = productPath + "?id=" + encodeURIComponent(product.product_id);
-    const linkText = document.createElement("span");
-    linkText.textContent = window.pmT?.("Compare sellers →") || "Compare sellers →";
-    link.append(linkText);
-
-    details.append(category, name, brand);
-    if (attributes.childElementCount) details.appendChild(attributes);
-    details.append(pricePanel, count, link);
-    card.append(media, details);
+    link.textContent = pmT("Compare sellers");
+    link.setAttribute("aria-label", link.textContent + " · " + product.name);
     return card;
 }
 
@@ -366,19 +225,14 @@ window.pmGetSavings = function (product) {
 window.pmLoadSavingsBadge = function (media, product) {
     if (!media || !product) return;
     window.pmGetSavings(product).then(saving => {
-        if (!saving || !media.isConnected || media.querySelector(".home-savings-badge")) return;
-
-        const badge = document.createElement("span");
-        badge.className = "home-savings-badge";
-        const value = window.pmFormatPrice?.(saving.amount, saving.currency) ||
-            saving.amount.toFixed(2) + " " + saving.currency;
-        badge.textContent = (window.pmT?.("SAVE") || "SAVE") + " " +
-            value + " · " + saving.percentage.toFixed(1) + "%";
-        badge.title = (window.pmT?.("Compared with the next-lowest retailer using latest recorded prices.") ||
-            "Compared with the next-lowest retailer using latest recorded prices.") +
-            " " + saving.nextRetailer;
-        badge.setAttribute("aria-label", badge.title + ": " + badge.textContent);
-        media.appendChild(badge);
+        const slot = media.closest(".shop-card")?.querySelector(".shop-saving");
+        if (!slot || !saving || saving.currency !== product.currency) return;
+        const label = document.createElement("span"), amount = document.createElement("strong");
+        label.textContent = pmT("Potential savings") + " (" + saving.percentage.toFixed(1) + "%)";
+        amount.textContent = formatPrice(saving.amount, saving.currency);
+        amount.dir = "auto";
+        slot.title = pmT("Compared with the next-lowest retailer using latest recorded prices.") + " " + saving.nextRetailer;
+        slot.replaceChildren(label, amount);
     });
 };
 
@@ -403,7 +257,7 @@ try {
 
 window.pmAttachSavingsBadge = function (media, product) {
     if (!media || !product || Number(product.retailer_count) < 2) return;
-    if (media.querySelector(".home-savings-badge")) return;
+
 
     if (pmSavingsObserver) {
         pmSavingsTargets.set(media, product);

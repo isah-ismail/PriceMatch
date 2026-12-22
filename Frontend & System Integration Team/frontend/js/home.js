@@ -42,26 +42,8 @@
     let winterAutoplayTimer = null;
     let winterSwipeStartX = null;
     let retailers = [];
-    const HOME_CACHE_KEY = "pricematch-home-cache-v3";
+    const HOME_CACHE_KEY = "pricematch-home-cache-v4";
     const HOME_CACHE_MAX_AGE = 30 * 60 * 1000;
-    const savingsTargets = new WeakMap();
-    let savingsObserver = null;
-
-    try {
-        if ("IntersectionObserver" in window) {
-            savingsObserver = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) return;
-                    savingsObserver.unobserve(entry.target);
-                    const product = savingsTargets.get(entry.target);
-                    if (product) loadSavingsBadge(entry.target, product);
-                });
-            }, { rootMargin:"40px 0px" });
-        }
-    } catch {
-        savingsObserver = null;
-    }
-
     function saveHomeCache() {
         if (!categories.length || !browseProducts.length) return;
         try {
@@ -112,37 +94,6 @@
         }
     }
 
-    const categoryIconMarkup = {
-        101: '<path d="M4 9h16l-1.2 11H5.2L4 9Z"/><path d="M3 9 7 4h10l4 5M9 13v3M15 13v3"/>',
-        100: '<path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3Z"/><path d="M12 13v7M8 21h8"/>',
-        99: '<path d="m8 4 4 2 4-2 5 4-3 4-2-1v10H8V11l-2 1-3-4 5-4Z"/><path d="m8 4 4 4 4-4"/>',
-        98: '<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>',
-        97: '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8H4v-5Z"/><path d="M4 12H2v5h20v-5h-2M6 17v3M18 17v3"/>',
-        96: '<path d="M20.5 8.5c0 5.2-8.5 11-8.5 11s-8.5-5.8-8.5-11A4.5 4.5 0 0 1 12 6.3a4.5 4.5 0 0 1 8.5 2.2Z"/><path d="M3 12h4l2-3 3 6 2-3h7"/>',
-        95: '<path d="M5 17h14l1.5-5.5a2 2 0 0 0-1.9-2.5H5.4a2 2 0 0 0-1.9 2.5L5 17Z"/><path d="M6 17v2M18 17v2M4 13h16M7 9l1-3h8l1 3"/><circle cx="7" cy="15" r=".8"/><circle cx="17" cy="15" r=".8"/>',
-        94: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/>',
-        93: '<path d="M8 4h8l-1 6a3 3 0 0 1-6 0L8 4Z"/><path d="M8 6H5a3 3 0 0 0 3 5M16 6h3a3 3 0 0 1-3 5M12 13v5M8 21h8M9 18h6"/>',
-        92: '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22V5.5ZM21 5.5A2.5 2.5 0 0 0 18.5 3H13v17h5.5A2.5 2.5 0 0 1 21 22V5.5Z"/>',
-        91: '<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c-2 2-3 4-3 7h3"/>',
-        90: '<path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>',
-        89: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 2.6-5 6-5 2 0 3.4.5 4.4 1.6M17 3v6M14 6h6M18 13v7M14.5 16.5h7"/>'
-    };
-
-    function makeCategoryIcon(categoryId) {
-        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        svg.setAttribute("viewBox", "0 0 24 24");
-        svg.setAttribute("width", "22");
-        svg.setAttribute("height", "22");
-        svg.setAttribute("fill", "none");
-        svg.setAttribute("stroke", "currentColor");
-        svg.setAttribute("stroke-width", "1.65");
-        svg.setAttribute("stroke-linecap", "round");
-        svg.setAttribute("stroke-linejoin", "round");
-        svg.setAttribute("aria-hidden", "true");
-        svg.innerHTML = categoryIconMarkup[Number(categoryId)] || '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>';
-        return svg;
-    }
-
     function categoryUrl(category) {
         const url = new URL("pages/search.html", window.location.href);
         url.searchParams.set("category_id", String(category.category_id));
@@ -186,10 +137,10 @@
     }
 
     function getBrowseColumnCount() {
-        if (window.innerWidth <= 620) return 2;
-        if (window.innerWidth <= 900) return 3;
-        if (window.innerWidth <= 1160) return 4;
-        return 5;
+        if (window.innerWidth < 480) return 1;
+        if (window.innerWidth < 768) return 2;
+        if (window.innerWidth < 1080) return 3;
+        return 4;
     }
 
     function getCompleteBrowseSelection() {
@@ -230,18 +181,6 @@
         }
     }
 
-    function renderFooterCategories(items) {
-        const nav = document.getElementById("homeFooterCategories");
-        if (!nav) return;
-        nav.replaceChildren();
-        items.filter(item => item && item.parent_category_id == null).slice(0,8).forEach(category => {
-            const link = document.createElement("a");
-            link.href = categoryUrl(category);
-            link.textContent = window.pmCategoryName?.(category) || category.name;
-            nav.appendChild(link);
-        });
-    }
-
     function retailerSearchUrl(retailer) {
         const id = retailer.retailer_id ?? retailer.id ?? retailer.key;
         if (id === null || id === undefined || String(id).trim() === "") return "pages/search.html";
@@ -251,51 +190,25 @@
         return url.href;
     }
 
-    function renderFooterRetailers(items) {
-        const nav = document.getElementById("homeFooterRetailers");
-        if (!nav) return;
-        nav.replaceChildren();
-        const sorted = Array.from(items || [])
-            .filter(item => item && (item.retailer_id !== undefined || item.id !== undefined || item.key !== undefined))
-            .sort((a, b) => String(a.name || a.retailer_name || "").localeCompare(
-                String(b.name || b.retailer_name || ""),
-                document.documentElement.lang || "en",
-                { sensitivity:"base" }
-            ));
-        const seen = new Set();
-        sorted.forEach(retailer => {
-            const name = String(retailer.name || retailer.retailer_name || "").trim();
-            const id = retailer.retailer_id ?? retailer.id ?? retailer.key;
-            const identity = id === null || id === undefined || id === ""
-                ? "name:" + name.toLocaleLowerCase()
-                : "id:" + String(id);
-            if (!name || seen.has(identity)) return;
-            seen.add(identity);
-            const link = document.createElement("a");
-            link.href = retailerSearchUrl(retailer);
-            link.textContent = name;
-            nav.appendChild(link);
-        });
-    }
-
+    const compact = matchMedia("(max-width: 640px)");
+    compact.addEventListener("change", renderPopularProductLists);
     function renderPopularProductLists() {
         const section = document.getElementById("homePopularSection");
         if (!section || !popularProductGrid) return;
         const title = document.getElementById("homePopularTitle");
-        const description = document.getElementById("homePopularDescription");
         if (title) title.textContent = window.pmT?.("Popular products by category") || "Popular products by category";
-        if (description) description.textContent = window.pmT?.("Explore popular products from each category.") ||
-            "Explore popular products from each category.";
 
         popularProductGrid.replaceChildren();
         popularProductGroups.forEach(group => {
-            if (!group.products.length) return;
-            const article = document.createElement("article");
+
+            const article = document.createElement("details");
+            article.open = !compact.matches;
             article.className = "home-popular-category";
-            const heading = document.createElement("h3");
+            const heading = document.createElement("summary");
             heading.textContent = window.pmCategoryName?.(group.category) || group.category.name || "";
+            heading.insertAdjacentHTML("afterbegin", pmIcon(group.category.category_id));
             const list = document.createElement("ul");
-            group.products.forEach(product => {
+            group.products.slice(0,3).forEach(product => {
                 const item = document.createElement("li");
                 const link = document.createElement("a");
                 const url = new URL("pages/product.html", window.location.href);
@@ -305,7 +218,10 @@
                 item.appendChild(link);
                 list.appendChild(item);
             });
-            article.append(heading, list);
+            const all = document.createElement("a");
+            all.href = categoryUrl(group.category);
+            all.textContent = pmT("View all products");
+            article.append(heading, list, all);
             popularProductGrid.appendChild(article);
         });
         section.hidden = popularProductGrid.children.length === 0;
@@ -317,7 +233,7 @@
             .filter(item => item && item.parent_category_id == null)
             .map(item => [String(item.slug || ""), item]));
 
-        renderFooterCategories(categories);
+
         categoryDefinitions.forEach(definition => {
             const category = roots.get(definition.slug);
             if (!category) return;
@@ -328,7 +244,7 @@
             const symbol = document.createElement("span");
             symbol.className = "category-option-icon home-category-symbol";
             symbol.setAttribute("aria-hidden", "true");
-            symbol.appendChild(makeCategoryIcon(category.category_id));
+            symbol.innerHTML = pmIcon(category.category_id);
 
             const copy = document.createElement("span");
             copy.className = "home-category-copy";
@@ -347,22 +263,6 @@
         });
     }
 
-    function loadSavingsBadge(media, product) {
-        window.pmLoadSavingsBadge?.(media, product);
-    }
-
-    function attachSavingsBadge(card, product) {
-        const media = card.querySelector(".product-card-media");
-        if (!media) return;
-
-        if (savingsObserver) {
-            savingsTargets.set(media, product);
-            savingsObserver.observe(media);
-        } else {
-            loadSavingsBadge(media, product);
-        }
-    }
-
     function renderProductCards(grid, products, extraClass = "") {
         grid.replaceChildren();
         products.forEach(product => {
@@ -370,7 +270,7 @@
             card.classList.add("home-browse-card");
             if (extraClass) card.classList.add(extraClass);
             grid.appendChild(card);
-            attachSavingsBadge(card, product);
+            pmAttachSavingsBadge(card.querySelector(".shop-photo"), product);
         });
     }
 
@@ -410,7 +310,10 @@
         const maxIndex = Math.max(0, cards.length - visible);
         winterCarouselIndex = Math.max(0, Math.min(winterCarouselIndex, maxIndex));
 
-        cards.forEach(card => { card.dir = document.documentElement.dir || "ltr"; });
+        cards.forEach((card,i) => {
+            card.dir = document.documentElement.dir || "ltr";
+            card.inert = i < winterCarouselIndex || i >= winterCarouselIndex + visible;
+        });
         const firstCard = cards[0];
         const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 0;
         const styles = getComputedStyle(winterGrid);
@@ -437,6 +340,7 @@
         if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
         if (document.hidden || winterProducts.length <= winterVisibleCount()) return;
         winterAutoplayTimer = window.setInterval(() => {
+            if (winterViewport.matches(":focus-within,:hover")) return;
             const maxIndex = Math.max(0, winterGrid.children.length - winterVisibleCount());
             winterCarouselIndex = winterCarouselIndex >= maxIndex ? 0 : winterCarouselIndex + 1;
             updateWinterCarousel();
@@ -480,7 +384,7 @@
 
     function renderRetailers(items) {
         retailerRail.replaceChildren();
-        const logoRetailers = items.filter(item => item && (item.logo_url || item.logo));
+        const logoRetailers = items.filter(item => item?.name || item?.retailer_name);
         logoRetailers.forEach(retailer => {
             const name = String(retailer.name || retailer.retailer_name || "Retailer");
             const item = document.createElement("a");
@@ -491,6 +395,7 @@
 
             const url = retailer.logo_url || retailer.logo;
             try {
+                if (!url) throw new Error();
                 const imageUrl = new URL(url, window.location.href);
                 if (!["http:", "https:"].includes(imageUrl.protocol)) throw new Error("Invalid logo URL");
                 const image = document.createElement("img");
@@ -510,34 +415,51 @@
             retailerRail.appendChild(item);
         });
 
-        renderFooterRetailers(items);
+
         retailerStatus.hidden = logoRetailers.length > 0;
         retailerStatus.textContent = logoRetailers.length
             ? ""
             : (window.pmT?.("Retailer logos are not available right now.") || "Retailer logos are not available right now.");
-        requestAnimationFrame(updateRetailerButtons);
-    }
-
-
-    function updateRetailerButtons() {
-        const previous = document.getElementById("homeRetailerPrev");
-        const next = document.getElementById("homeRetailerNext");
-        previous.disabled = retailerViewport.scrollLeft <= 2;
-        next.disabled = retailerViewport.scrollLeft + retailerViewport.clientWidth >= retailerViewport.scrollWidth - 2;
+        document.getElementById("railToggle").hidden = !logoRetailers.length;
     }
 
     function connectRetailerRail() {
-        const previous = document.getElementById("homeRetailerPrev");
-        const next = document.getElementById("homeRetailerNext");
-        const amount = () => Math.max(240, Math.round(retailerViewport.clientWidth * 0.72));
-        previous.addEventListener("click", () => retailerViewport.scrollBy({ left:-amount(), behavior:"smooth" }));
-        next.addEventListener("click", () => retailerViewport.scrollBy({ left:amount(), behavior:"smooth" }));
-        retailerViewport.addEventListener("scroll", updateRetailerButtons, { passive:true });
-        retailerViewport.addEventListener("keydown", event => {
-            if (event.key === "ArrowRight") retailerViewport.scrollBy({ left:amount(), behavior:"smooth" });
-            if (event.key === "ArrowLeft") retailerViewport.scrollBy({ left:-amount(), behavior:"smooth" });
-        });
-        window.addEventListener("resize", updateRetailerButtons);
+        const toggle = document.getElementById("railToggle");
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        let paused = reduced.matches, interacting = false, last = 0, fraction = 0;
+        function refresh() {
+            toggle.innerHTML = pmIcon(paused ? "play" : "pause");
+            toggle.setAttribute("aria-label", pmT(paused ? "Play" : "Pause"));
+        }
+        toggle.onclick = () => { paused = !paused; refresh(); };
+        reduced.onchange = () => { paused = reduced.matches; refresh(); };
+        document.addEventListener("pm:language-change", refresh);
+        retailerViewport.onpointerdown = () => { interacting = true; };
+        retailerViewport.onpointercancel = retailerViewport.onpointerup = retailerViewport.onwheel = () => {
+            interacting = false;
+            paused = true;
+            refresh();
+        };
+        function tick(now) {
+            const elapsed = Math.min(50, now - last);
+            last = now;
+            if (!paused && !interacting && !retailerViewport.matches(":hover,:focus-within") &&
+                retailerViewport.scrollWidth > retailerViewport.clientWidth) {
+                fraction += elapsed * 0.03;
+                const step = Math.floor(fraction);
+                fraction -= step;
+                const first = retailerRail.firstElementChild;
+                if (!first) return requestAnimationFrame(tick);
+                const width = first.offsetWidth + 16;
+                if (retailerViewport.scrollLeft + step >= width) {
+                    retailerRail.append(first);
+                    retailerViewport.scrollLeft -= width - step;
+                } else retailerViewport.scrollLeft += step;
+            }
+            requestAnimationFrame(tick);
+        }
+        refresh();
+        requestAnimationFrame(tick);
     }
 
     async function loadHome() {
@@ -556,7 +478,7 @@
         window.pmFavoriteIds = window.pmFavoriteIds || new Set();
 
         // Revalidate categories in the background when a recent homepage snapshot exists.
-        const categoriesPromise = PriceMatchAPI.categories()
+        const categoriesPromise = window.pmCategories
             .then(value => {
                 categories = value;
                 renderCategories();
@@ -609,22 +531,19 @@
             browseProducts = selectedCategories.flatMap(category => {
                 const result = categoryResults.get(String(category.category_id));
                 if (!result) return [];
-                return uniqueProducts(result.products || [])
-                    .filter(product => {
-                        const id = String(product.product_id);
-                        if (seenProducts.has(id)) return false;
-                        seenProducts.add(id);
-                        return true;
-                    })
+                const selected = uniqueProducts(result.products || [])
+                    .filter(product => !seenProducts.has(String(product.product_id)))
                     .slice(0,3);
+                selected.forEach(product => seenProducts.add(String(product.product_id)));
+                return selected;
             }).slice(0,15);
 
             popularProductGroups = selectedCategories.flatMap(category => {
                 const result = categoryResults.get(String(category.category_id));
                 const products = (result?.products || [])
                     .filter(product => PriceMatchAPI.hasRecordedPrice(product))
-                    .slice(0,8);
-                return products.length ? [{ category, products }] : [];
+                    .slice(0,3);
+                return [{ category, products }];
             });
             renderPopularProductLists();
 

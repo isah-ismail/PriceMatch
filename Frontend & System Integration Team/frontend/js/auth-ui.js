@@ -23,59 +23,31 @@
     }
 
     function renderAccountMenu() {
-        const account = document.querySelector(".account-menu");
-        if (!account) return;
-        const user = PriceMatchAPI.currentUser();
-        const login = account.querySelector('[data-auth-action="login"]');
-        const register = account.querySelector('[data-auth-action="register"]');
-        const logout = account.querySelector('[data-auth-action="logout"]');
-        const userLabel = account.querySelector("[data-account-user]");
-        const status = configuration();
-
-        if (login) login.hidden = Boolean(user);
-        if (register) register.hidden = Boolean(user);
-        if (logout) logout.hidden = !user;
-        if (userLabel) {
-            userLabel.hidden = !user;
-            userLabel.textContent = user ? user.email : "";
-        }
-
-        const loginStatus = account.querySelector('[data-auth-status="login"]');
-        const registerStatus = account.querySelector('[data-auth-status="register"]');
-        if (loginStatus) {
-            loginStatus.textContent = status.enabled ? "" : t(status.reason);
-            loginStatus.hidden = status.enabled;
-        }
-        if (registerStatus) {
-            const message = !status.enabled ? status.reason : (!status.registrationEnabled ? "Registration is not enabled for this deployment yet." : "");
-            registerStatus.textContent = message ? t(message) : "";
-            registerStatus.hidden = !message;
-        }
-        account.querySelectorAll("a").forEach(link => {
-            link.setAttribute("aria-disabled", user ? "false" : "true");
-        });
+        document.dispatchEvent(new CustomEvent("pm:session"));
     }
 
     function buildModal() {
         if (modal) return;
-        modal = document.createElement("div");
+        modal = document.createElement("dialog");
+        modal.addEventListener("cancel", event => { event.preventDefault(); closeModal(); });
         modal.className = "pm-modal-backdrop";
         modal.hidden = true;
         modal.innerHTML = `
             <section class="pm-auth-dialog" role="dialog" aria-modal="true" aria-labelledby="pmAuthTitle">
                 <button class="pm-modal-close" type="button" aria-label="Close dialog">×</button>
-                <span class="pm-modal-eyebrow">${t("FIYATTO ACCOUNT")}</span>
                 <h2 id="pmAuthTitle"></h2>
                 <p class="pm-auth-note" role="status"></p>
                 <form id="pmAuthForm" novalidate>
                     <label class="pm-form-field">
                         <span class="pm-auth-email-label"></span>
-                        <input id="pmAuthEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+                        <input placeholder="name@example.com" id="pmAuthEmail" name="email" type="email" autocomplete="email" required maxlength="254">
                     </label>
                     <label class="pm-form-field">
                         <span class="pm-auth-password-label"></span>
                         <input id="pmAuthPassword" name="password" type="password" autocomplete="current-password" required maxlength="128">
                     </label>
+                    <button type="button" class="password-toggle" aria-pressed="false">Show password</button>
+                    <details class="password-help"><summary>Forgot password?</summary><p>Password reset is currently unavailable.</p></details>
                     <label class="pm-opt-in" hidden>
                         <input id="pmAuthOptIn" type="checkbox">
                         <span class="pm-auth-optin-label"></span>
@@ -89,7 +61,7 @@
                     <p class="pm-google-note" role="status"></p>
                 </div>
                 <p class="pm-auth-switch"><span></span><button type="button"></button></p>
-                <p class="pm-auth-footnote"></p>
+
             </section>`;
         document.body.appendChild(modal);
         form = modal.querySelector("#pmAuthForm");
@@ -244,7 +216,7 @@
     function updateModalText() {
         const status = configuration();
         const isRegister = mode === "register";
-        modal.querySelector("#pmAuthTitle").textContent = t(isRegister ? "Create your Fiyatto account" : "Welcome back");
+        modal.querySelector("#pmAuthTitle").textContent = t(isRegister ? "Create your Fiyatto account" : "Sign in to Fiyatto");
         modal.querySelector(".pm-auth-email-label").textContent = t("Email address");
         modal.querySelector(".pm-auth-password-label").textContent = t("Password");
         modal.querySelector(".pm-auth-optin-label").textContent = t("Email me about product updates");
@@ -254,14 +226,27 @@
         passwordInput.placeholder = isRegister ? t("15–128 characters") : "";
         submitButton.textContent = t(isRegister ? "Register" : "Sign in");
         modal.querySelector(".pm-auth-switch span").textContent = t(isRegister ? "Already have an account?" : "Don't have an account?");
-        switchButton.textContent = t(isRegister ? "Sign in" : "Register");
-        modal.querySelector(".pm-auth-footnote").textContent = t("Email verification and password recovery are not available yet.");
+        switchButton.textContent = t(isRegister ? "Sign in" : "Create an account");
+        const help = modal.querySelector(".password-help");
+        help.hidden = isRegister;
+        help.querySelector("summary").textContent = t("Forgot password?");
+        help.querySelector("p").textContent = t("Password reset is currently unavailable.");
+        passwordInput.type = "password";
+        const toggle = modal.querySelector(".password-toggle");
+        toggle.setAttribute("aria-pressed","false");
+        toggle.textContent = t("Show password");
+        toggle.onclick = () => {
+            const show = passwordInput.type === "password";
+            passwordInput.type = show ? "text" : "password";
+            toggle.setAttribute("aria-pressed",String(show));
+            toggle.textContent = t(show ? "Hide password" : "Show password");
+        };
         const blocked = !status.enabled || (isRegister && !status.registrationEnabled);
         const googleAuth = modal.querySelector(".pm-google-auth");
-        if (googleAuth) googleAuth.hidden = isRegister;
+        if (googleAuth) googleAuth.hidden = isRegister || !status.googleEnabled;
         submitButton.disabled = blocked;
         noteBox.textContent = notice || (blocked
-            ? t(!status.enabled ? status.reason : "Registration is not enabled for this deployment yet.")
+            ? t(!status.enabled ? "Sign-in is currently unavailable." : "Registration is currently unavailable.")
             : "");
         noteBox.hidden = !noteBox.textContent;
         errorBox.hidden = true;
@@ -277,14 +262,17 @@
         optInInput.checked = false;
         updateModalText();
         modal.hidden = false;
-        prepareGoogleSignIn();
+        if (!modal.open) modal.showModal();
+        if (configuration().googleEnabled && mode === "login") prepareGoogleSignIn();
         document.body.classList.add("pm-modal-open");
         emailInput.focus();
     }
 
     function closeModal() {
         if (!modal || modal.hidden) return;
+        modal.close();
         modal.hidden = true;
+        document.dispatchEvent(new CustomEvent("pm:auth-close"));
         document.body.classList.remove("pm-modal-open");
         returnFocus?.focus?.();
     }
@@ -307,7 +295,7 @@
 
         const status = configuration();
         if (!status.enabled || (mode === "register" && !status.registrationEnabled)) {
-            noteBox.textContent = t(!status.enabled ? status.reason : "Registration is not enabled for this deployment yet.");
+            noteBox.textContent = t(!status.enabled ? "Sign-in is currently unavailable." : "Registration is currently unavailable.");
             noteBox.hidden = false;
             return;
         }
@@ -372,6 +360,7 @@
             // Expired or revoked sessions are cleared by the API client.
         }
         renderAccountMenu();
+        if (!PriceMatchAPI.isAuthenticated()) document.dispatchEvent(new CustomEvent("pm:auth-change",{detail:{user:null}}));
     }
 
     window.pmOpenAuth = openAuth;
