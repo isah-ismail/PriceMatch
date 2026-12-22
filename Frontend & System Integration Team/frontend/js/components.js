@@ -20,17 +20,26 @@ function productPhotos(product) {
     }))];
 }
 
+function labelFavorite(node) {
+    const saved = node.getAttribute("aria-pressed") === "true";
+    node.setAttribute("aria-label", pmT(saved ? "Remove from favorites" : "Add to favorites") + " · " + node.dataset.favoriteName);
+}
+document.addEventListener("pm:language-change", () => {
+    document.querySelectorAll("[data-favorite-name]").forEach(labelFavorite);
+});
+
 function favoriteControl(product) {
     const key = String(product.product_id);
     const button = document.createElement("button");
     button.className = "save-item";
     button.type = "button";
     button.dataset.favorite = key;
+    button.dataset.favoriteName = product.name;
     button.innerHTML = pmIcon("heart");
     function sync(node) {
         const saved = window.pmFavoriteIds?.has(key) || false;
         node.setAttribute("aria-pressed", String(saved));
-        node.setAttribute("aria-label", pmT(saved ? "Remove favorite" : "Add to favorites") + " · " + product.name);
+        labelFavorite(node);
     }
     sync(button);
     button.onclick = async () => {
@@ -43,6 +52,12 @@ function favoriteControl(product) {
             window.pmFavoriteIds ||= new Set();
             window.pmFavoriteIds[removing ? "delete" : "add"](key);
             controls.forEach(sync);
+            if (!removing && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                button.querySelector("svg").animate?.(
+                    [{ transform:"scale(1)" }, { transform:"scale(1.15)" }, { transform:"scale(1)" }],
+                    { duration:200, easing:"ease-out" }
+                );
+            }
             if (document.body.dataset.favoritesPage === "true" && removing) {
                 button.closest("article")?.remove();
                 if (!document.querySelector("#productGrid").children.length) document.getElementById("emptyState").hidden = false;

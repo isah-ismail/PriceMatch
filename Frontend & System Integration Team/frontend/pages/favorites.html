@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/assets/fiyatto-favicon-96.png">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/app-icon.svg" sizes="32x32" type="image/svg+xml">
-    <link rel="stylesheet" href="../css/store.css?v=ux2">
+    <link rel="stylesheet" href="../css/store.css?v=ux3">
 </head>
 <body data-favorites-page="true" class="favorites-page">
 <main class="search-page favorites-main">
@@ -15,7 +15,7 @@
     <section class="results-section favorites-results">
         <div class="results-heading results-heading-premium"><div><h1>My favorites</h1><p>Your saved products are linked to your Fiyatto account.</p></div><a href="search.html" class="text-link">Continue exploring ↗</a></div>
         <div id="favoritesAuthState" class="premium-state favorites-auth-state" hidden>
-            <span class="empty-symbol">♡</span>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><use href="../assets/heart.svg#heart"/></svg>
             <h2>Sign in to see your favorites</h2>
             <p>Your saved products are linked to your Fiyatto account.</p>
             <button id="favoritesSignInButton" class="primary-link" type="button">Sign in</button>
@@ -23,11 +23,11 @@
         <div id="loadingState" class="page-state premium-state" role="status"><span class="state-spinner"></span><p>Loading favorites…</p></div>
         <div id="errorState" class="page-state premium-state" role="alert" hidden><span class="state-icon">!</span><h2>Favorites could not be loaded.</h2><p id="errorMessage"></p><button id="retryButton" class="primary-link" type="button">Try again</button></div>
         <div id="productGrid" class="product-grid"></div>
-        <div id="emptyState" class="empty-state premium-empty" hidden><span class="empty-symbol">♡</span><h3>No favorites yet</h3><p>Save products with the heart button and they will appear here.</p><a class="primary-link" href="search.html">Back to shopping</a></div>
+        <div id="emptyState" class="empty-state premium-empty" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><use href="../assets/heart.svg#heart"/></svg><h3>No favorites yet</h3><p>Save products with the heart button and they will appear here.</p><a class="primary-link" href="search.html">Back to shopping</a></div>
     </section>
 </main>
-<script src="../js/deployment-config.js?v=ux1"></script><script src="../js/api.js?v=ux1"></script><script src="../js/i18n.js?v=ux1"></script>
-    <script src="../js/category-dropdown.js?v=ux1"></script>
+<script src="../js/deployment-config.js?v=ux1"></script><script src="../js/api.js?v=ux1"></script><script src="../js/i18n.js?v=ux3"></script>
+    <script src="../js/category-dropdown.js?v=ux3"></script>
 <script src="../js/notifications.js?v=ux1"></script>
-<script src="../js/cookie-consent.js?v=ux1"></script><script src="../js/auth-ui.js?v=ux2"></script><script src="../js/components.js?v=ux1"></script><script src="../js/favorites.js?v=ux1"></script>
+<script src="../js/cookie-consent.js?v=ux1"></script><script src="../js/auth-ui.js?v=ux2"></script><script src="../js/components.js?v=ux3"></script><script src="../js/favorites.js?v=ux1"></script>
 </body></html>
