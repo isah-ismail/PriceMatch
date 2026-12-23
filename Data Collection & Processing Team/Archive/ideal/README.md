@@ -1,3 +1,7 @@
+> **Brought back on 2026-12-23.** ideal.com.tr works again and the inflation study collects İdeal again
+> (daily files up to 2026-12-22), so `ideal_specs.py` is back in `scrapers/` and İdeal is in the price
+> builder. The note below is kept for the record.
+
 # İdeal (left out)
 
 İdeal (ideal.com.tr) was dropped from the grocery stores on 2026-12-07.
