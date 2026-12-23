@@ -1,15 +1,16 @@
 {
   "batch_file": "fiyatto_expansion_99237.csv",
   "listings": 99237,
-  "algorithm_version": "generic-v3",
+  "algorithm_version": "generic-v5",
   "model_version": "ml-week5-v3",
   "status": {
-    "no_match": 97474,
-    "review": 1763
+    "no_match": 97359,
+    "review": 1685,
+    "joins_existing_group": 193
   },
   "review_by_method": {
-    "name": 1526,
-    "barcode": 233,
+    "name": 1523,
+    "barcode": 158,
     "model_code": 4
   }
 }

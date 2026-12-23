@@ -7,7 +7,7 @@ buy it and what it costs.
 
 Tech stores include **Beymen**, **Pozitif**, **Samsung**, **Vatan**, **Xiaomi**, **Huawei**, **D&R**, **Pazarama**, **MediaMarkt** and **Teknosa**.
 Grocery stores: **Marketzade**, **Hakmar**, **Sarıyer**, **HappyCenter**, **A101**, **Migros**,
-**Macrocenter**, **Mopaş**, **Şehzade**, **Başdaş**, **Gürmar** and **Çağrı** (in `data/grocery/`).
+**Macrocenter**, **Mopaş**, **Şehzade**, **Başdaş**, **Gürmar**, **Çağrı** and **İdeal** (in `data/grocery/`).
 Cosmetics stores: **Gratis**, **Watsons**, **Rossmann**, **Eveshop**, **Dermomarket**, **Dermoeczanem**, **Kozmela**,
 **BeymenBeauty**, **Golden Rose**, **Flormar**, **L'Occitane**, **Pazarium** and **Avon** (in `data/cosmetics/`).
 Hardware and DIY stores (yapı market): **Bauhaus**, **Koçtaş**, **Nalburcuk**, **Afeks**, **Yapimaks**, **Nalburtek**,
@@ -24,6 +24,9 @@ same brands, so their products are matched by `barcode`.
 Alcohol and tobacco price lists: 15 newspapers, price trackers and shop lists, e.g. **BirGün**, **TekelList**,
 **KarekodMigros** (in `data/alcohol/`). Bank card fees and insurance premiums: **Akbank**, **DenizBank**,
 **Garanti BBVA**, **DASK**, **Enuygun Sigorta**, **TamamlayiciSaglik** and **Türkiye Finans** (in `data/finance/`).
+Services from the study's daily files: school and university fees (`data/education/`), restaurant and canteen menus
+(`data/restaurants/`), hotels and dormitories (`data/accommodation/`), new cars and motorcycles (`data/vehicles/`),
+hospital, clinic and laboratory prices (`data/health_services/`) and Hepsiemlak rent ads (`data/rent/`).
 
 ## How the data flows
 
@@ -88,6 +91,7 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   basdas_specs.py    grocery: Başdaş's sitemap and product pages (barcode, brand)
   gurmar_specs.py    grocery: Gürmar, same shop software as Hakmar (sitemap and product pages)
   cagri_specs.py     grocery: Çağrı's product API (category, brand, barcode from image names)
+  ideal_specs.py     grocery: İdeal's category pages and product pages (barcode, brand)
   grocery.py         grocery columns, product-page loop, merge-and-save
   cosmetics_specs.py cosmetics: no requests; the 13 cosmetics stores from the study's daily files
   construction_specs.py hardware/DIY: no requests; the 15 yapı market stores, same way as cosmetics
@@ -96,6 +100,7 @@ scrapers/            spec scrapers and their shared code (see scrapers/README.md
   health_specs.py    health: no requests; the 9 lens, pharmacy, medical aid and optician stores, same way
   alcohol_specs.py   alcohol and tobacco: no requests; 15 price lists from the study's daily files, specs and prices
   finance_specs.py   bank card fees and insurance: no requests; the study's daily files, specs and prices
+  services_specs.py  education, restaurants, hotels and dorms, cars and motorcycles, outpatient care, rent: same way
   pet.py             pet: shared code (brand, animal, size, spec file) of the four pet store scrapers
   petlebi_specs.py, petzzshop_specs.py, petchef_specs.py, temizmama_specs.py   pet: no requests; the study's daily files
   pet_barcodes.py, petzzshop_barcodes.py   pet: barcode and image from the product pages of Petlebi and Petzzshop (requests)
@@ -118,7 +123,7 @@ data/                one folder per store category
     raw/             daily price files from the inflation study and local scrapers
     clean/           cleaned spec files, one per store
     prices/          price files: one per store and day, plus `price_history_30d.csv.gz`
-  grocery/           Marketzade, Hakmar, Sarıyer, HappyCenter, A101, Migros, Macrocenter, Mopaş, Şehzade, Başdaş, Gürmar, Çağrı (same three folders)
+  grocery/           Marketzade, Hakmar, Sarıyer, HappyCenter, A101, Migros, Macrocenter, Mopaş, Şehzade, Başdaş, Gürmar, Çağrı, İdeal (same three folders)
   cosmetics/         Gratis, Watsons, Rossmann, Eveshop, Dermomarket, Dermoeczanem, Kozmela, BeymenBeauty, Golden Rose, Flormar, L'Occitane, Pazarium, Avon (same three folders, grocery columns)
   construction/      Bauhaus, Koçtaş, Nalburcuk, Afeks, Yapimaks, Nalburtek, Nalburadam, SanatYapi, LoyaMakina, TasciYapi, Ereyon, HanCivata, Yapıyoz, FiltaşYapı, Hausmart (same three folders, grocery columns)
   homegoods/         Bellona, Chakra, English Home, IKEA, İstikbal, Karaca, LCW Home, Madame Coco, MediaMarkt, OnlineKombi, Tchibo, Vestel, Vivense, Jysk (same three folders, grocery columns)
@@ -178,6 +183,7 @@ python scrapers/sehzade_specs.py            # grocery; ~500 requests + one per n
 python scrapers/basdas_specs.py             # grocery; ~3 requests + one per new product (first run ~6,100, ~2.4 h)
 python scrapers/gurmar_specs.py             # grocery; 1 request + one per new product (first run ~3,300, ~1.2 h)
 python scrapers/cagri_specs.py              # grocery; ~1,100 requests, ~20 min
+python scrapers/ideal_specs.py              # grocery; ~70 requests + one per new product (first run ~2,650, ~1 h)
 python scrapers/cosmetics_specs.py          # cosmetics; no requests; reads every daily file of the 13 stores, copies the latest to data/cosmetics/raw/
 python scrapers/construction_specs.py       # hardware/DIY; no requests; the 15 stores' daily files, copies the latest to data/construction/raw/
 python scrapers/homegoods_specs.py          # home goods; no requests; the 14 stores' daily files, copies the latest to data/homegoods/raw/
@@ -212,7 +218,7 @@ Grocery files go to `data/grocery/raw/` the same way (`01_Food/Marketzade/market
 `Hakmar/hakmar_<date>.csv`, `Sariyer/sariyer_<date>.csv`, `HappyCenter/happycenter_<date>.csv`,
 `A101/a101_<date>.csv`, `Migros/migros_<date>.csv`,
 `Macrocenter/macrocenter_<date>.csv`, `Mopas/mopas_<date>.csv`, `sehzade/sehzade_<date>.csv`,
-`Basdas/basdas_<date>.csv`, `Gurmar/gurmar_prices_<date>.csv`, `Cagri/cagri_<date>.csv`; the older `sariyermarket_`,
+`Basdas/basdas_<date>.csv`, `Gurmar/gurmar_prices_<date>.csv`, `Cagri/cagri_<date>.csv`, `Ideal/ideal_<date>.csv`; the older `sariyermarket_`,
 `a101_kapida_` and `macrocenter_prices_` files stop at 2026-11-02).
 Cosmetics files need no copying: `cosmetics_specs.py` copies each store's latest daily file
 (`13_Personal_Care/Cosmetics/<Store>/<store>_<date>.csv`) to `data/cosmetics/raw/`.

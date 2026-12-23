@@ -14,7 +14,7 @@ import train_model
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT.parent / "Data Collection & Processing Team" / "data"
 OUTPUT = ROOT / "data" / "results" / "generic"
-VERSION = "generic-v3"
+VERSION = "generic-v5"
 
 NAME_SAME = 90          # RapidFuzz token_sort_ratio (0-100) for a confirmed name match
 NAME_REVIEW = 80        # below this a pair is not a candidate at all
@@ -33,10 +33,33 @@ RULE_CATEGORY = {"tech": "phones", "cosmetics": "cosmetics", "health": "cosmetic
 VERSION_COLOUR_GROUPS = {"tech", "construction", "homegoods", "hobby", "health", "pet"}
 
 SAME_WORDS_ONLY = {"alcohol"}      # skips step 3
-NOT_MATCHED = {"finance"}
+# Services: each is sold by one place only (a Bilkent dorm room, a Burger King menu), so never matched.
+NOT_MATCHED = {"finance", "education", "restaurants", "accommodation", "vehicles", "health_services", "rent"}
 
 # Words in a (folded) name that mean the item is not sold new.
-NOT_NEW = re.compile(r"\b(outlet|teshir|yenilenmis|refurbished|ikinci el|2 el)\b")
+# 'Yenilio' is a shop of refurbished devices; 'A/B/C Kalite' is the grade of a used device.
+NOT_NEW = re.compile(r"\b(outlet|teshir|yenilenmis|refurbished|ikinci el|2 el|yenilio|[abc] kalite)\b")
+# Sold with the importer's warranty, not the official Turkish one: a different offer.
+# 'İthalatçı Garantili', 'On İthalat Garantili' (not book titles such as 'İthalat - İhracat').
+IMPORTER = re.compile(r"\bithalatci\b|\bithalat garanti")
+# A camera body or its lens kit: 'Body', 'Gövde', '16-50 mm', '1650MM', '18-135 mm'.
+LENS = re.compile(r"\b(\d{2})\s?-?\s?(\d{2,3})\s?mm\b|\b(body|govde)\b")
+
+
+def condition(name):
+    folded = fold(name)
+    if NOT_NEW.search(folded):
+        return "outlet"
+    return "importer_warranty" if IMPORTER.search(folded) else "new"
+
+
+def lens_conflict(name_a, name_b):
+    """The same camera code with a different lens: 'A6400 Body' / 'A6400 18-135 mm Kit'."""
+    found = [LENS.search(fold(n)) for n in (name_a, name_b)]
+    if not all(found):
+        return False
+    a, b = ("body" if f[3] else f"{f[1]}-{f[2]}" for f in found)
+    return a != b
 
 # A number followed by one of these is a size or count, not a version: '20 w', '128 gb', '3 lu'.
 UNIT_WORDS = {"w", "kw", "gb", "tb", "mb", "mah", "mm", "cm", "m", "mt", "metre", "hz", "ms", "ml",
@@ -96,6 +119,26 @@ def size_key(row):
     except ValueError:
         pass
     return ""
+
+
+# How many items are in the pack: "48'li", "4 adet", "4x14 g", "14 g x4", "4*100 gr".
+PACK_COUNT = re.compile(r"(?<![\d.,])(\d{1,3})\s*(?:['’`]?\s*(?:li|lı|lu|lü|lik|lık|luk|lük)\b|adet\b|[x×*](?=\s*\d))"
+                        r"|[x×*]\s*(\d{1,3})\b(?!\s*(?:g|gr|ml|kg|l|lt)\b)")
+
+
+def same_pack(size_a, size_b, name_a, name_b):
+    """True when two pack sizes are the same pack written in two ways:
+    '153 g' and '3.2 g' when both names say 48 items, '2.97 ml' and '2970 ml', '1000 gb' and '1024 gb'.
+    The count must be in both names: '20x450 g' against '450 g' is a case of 20 against one bag."""
+    (amount_a, unit), (amount_b, _) = size_a.split(), size_b.split()
+    a, b = float(amount_a), float(amount_b)
+    if unit == "gb":                                     # 1 TB is written as 1000, 1024 or 1044 GB
+        return abs(a - b) <= 0.05 * max(a, b)
+    if a * 1000 == b or b * 1000 == a:                   # '2.970' read as 2.97 instead of 2970
+        return True
+    count_a, count_b = ({int(n) for found in PACK_COUNT.findall(name.lower()) for n in found if n}
+                        for name in (name_a, name_b))
+    return any(n > 1 and (abs(a * n - b) <= 0.01 * b or abs(b * n - a) <= 0.01 * a) for n in count_a & count_b)
 
 
 def version_tokens(name):
@@ -159,7 +202,7 @@ def load_listings(only):
     listings["code_key"] = listings["model_code"].str.strip().str.upper().where(
         listings["model_code"].str.strip().str.len() >= 4, "")
     listings["size_key"] = listings.apply(size_key, axis=1)
-    listings["condition"] = listings["name"].map(lambda n: "outlet" if NOT_NEW.search(fold(n)) else "new")
+    listings["condition"] = listings["name"].map(condition)
     return listings, duplicates
 
 
@@ -202,9 +245,13 @@ def match_by_key(results, key, method, conflict_column, conflict_label):
         first, *others = rows.index
         for other in others:
             a, b = listings.loc[first, conflict_column], listings.loc[other, conflict_column]
+            name_a, name_b = listings.loc[first, "name"], listings.loc[other, "name"]
             # only a conflict in the same unit: '25 adet' vs '50 g' is unknown, not a difference
-            if a and b and a != b and a.split()[-1] == b.split()[-1]:
+            if (a and b and a != b and a.split()[-1] == b.split()[-1]
+                    and not same_pack(a, b, name_a, name_b)):
                 results.add(first, other, method, "review", f"same {method}, {conflict_label} differs ({a} / {b})")
+            elif lens_conflict(listings.loc[first, "name"], listings.loc[other, "name"]):
+                results.add(first, other, method, "review", f"same {method}, lens or body differs")
             else:
                 results.add(first, other, method, "same", f"same {method} {value}")
 
@@ -257,6 +304,8 @@ def decide(results, row_a, row_b, score, group, rule_category, ml_category, mode
             conflict = "version conflict"
         elif colour_conflict(name_a, name_b):
             conflict = "colour conflict"
+        elif lens_conflict(name_a, name_b):
+            conflict = "lens conflict"
     if conflict:
         results.counts["name_conflict_different"] += 1
         results.counts[f"name_{conflict.replace(' ', '_')}"] += 1
@@ -398,6 +447,10 @@ def device_keys(column):
             else k for k in keys]
 
 
+# The size or count in a words key ('800g', '3x') or in the name itself ('20 li': the key's sorted words split it).
+SIZE_IN_NAME = re.compile(r"\d(?:g|kg|ml|l)\b|\b\d+ (?:li|lu|lik|luk)\b|\d+x\b")
+
+
 def words_key(folded):
     """The words of a name in alphabetical order, with sizes written one way:
     'Nestle G.25 Gr. Nesquik Bar' and 'Nestle Nesquik Bar 25 G 1 Adet' give the same key."""
@@ -467,6 +520,7 @@ def second_pass(results):
         for mine, other in zip(facts[b], facts[a]):
             mine |= other
         results.add(i, j, method, "same", reason)
+        return True
 
     def blocks(keys):
         found = defaultdict(list)
@@ -507,9 +561,16 @@ def second_pass(results):
         sizes = {column["size_key"][i] for i in members} - {""}
         same_unit = len({s.split()[-1] for s in sizes}) < len(sizes)
         brands = {column["brand_key"][i] for i in members}
+        new_barcode = False
         if len(with_barcode) > 1:
-            results.counts["same_words_several_barcodes"] += 1
-            continue
+            # A maker sometimes gives the same product a new barcode (new packaging, new company).
+            # Allowed only when the name says the size or count, and only one of the listings is
+            # already in a group: lone listings join it, two groups are never merged.
+            groups_with_barcode = [r for r in with_barcode if size[r] > 1]
+            if len(groups_with_barcode) != 1 or not (SIZE_IN_NAME.search(key) or SIZE_IN_NAME.search(folded[members[0]])):
+                results.counts["same_words_several_barcodes"] += 1
+                continue
+            new_barcode = True
         if len(codes) > 1 or (same_unit and not re.search(r"\d(?:g|kg|ml|l)\b", key)):
             results.counts["same_words_code_or_size_differs"] += 1
             continue
@@ -518,10 +579,16 @@ def second_pass(results):
             if not any(len(b) >= 3 and b in name for b in brands):
                 results.counts["same_words_brand_unknown"] += 1
                 continue
-        anchor = next((i for i in members if root(i) in with_barcode), members[0])
+        anchor = next((i for i in members if root(i) in (groups_with_barcode if new_barcode else with_barcode)),
+                      members[0])
         for i in members:
             if root(i) != root(anchor) and facts[root(i)][2] & facts[root(anchor)][2]:
                 results.counts["same_words_same_shop"] += 1
+                continue
+            if new_barcode and root(i) != root(anchor) and root(i) in with_barcode:
+                if join(i, anchor, "same_words", "exactly the same name words and size; the barcode differs "
+                                                 "(the maker's new barcode for the same product)"):
+                    results.counts["same_words_new_barcode"] += 1
                 continue
             join(i, anchor, "same_words", "exactly the same name words")
 
@@ -553,8 +620,8 @@ def display(rows):
     return best, next((images[k] for k in order if images[k].startswith("http")), "")
 
 
-def build_groups(results):
-    """Join "same" pairs into groups (union-find); oversized groups go to review."""
+def join_pairs(pairs):
+    """Union-find over "same" pairs: (root of each row, rows of each root)."""
     parent = {}
 
     def root(x):
@@ -564,12 +631,43 @@ def build_groups(results):
             x = parent[x]
         return x
 
-    same = [p for p in results.pairs if p["decision"] == "same"]
-    for pair in same:
+    for pair in pairs:
         parent[root(pair["row_a"])] = root(pair["row_b"])
     members = defaultdict(list)
-    for row in parent:
+    for row in list(parent):
         members[root(row)].append(row)
+    return root, members
+
+
+def one_listing_per_shop(results, rows):
+    """A group shows one offer per shop. When a shop has two listings in one group (Beymen sells the same
+    phone under two listings), the listing whose name is most like the other shops' listings stays in
+    the group and the others are left out. The group itself stays whole."""
+    shop_of, name_of = results.listings["source_id"], results.listings["name"]
+    by_shop = defaultdict(list)
+    for r in rows:
+        by_shop[shop_of[r]].append(r)
+    kept = []
+    for shop, shop_rows in by_shop.items():
+        others = [name_of[r] for r in rows if shop_of[r] != shop]
+        kept.append(max(shop_rows, key=lambda r: sum(fuzz.token_set_ratio(name_of[r], o) for o in others)))
+    return kept
+
+
+def build_groups(results):
+    """Join "same" pairs into groups (union-find); oversized groups go to review."""
+    same = [p for p in results.pairs if p["decision"] == "same"]
+    root, members = join_pairs(same)
+    left_out = set()
+    for r, member_rows in members.items():
+        if len(member_rows) <= MAX_GROUP:
+            kept = one_listing_per_shop(results, member_rows)
+            left_out.update(set(member_rows) - set(kept))
+    for pair in same:
+        if pair["row_a"] in left_out or pair["row_b"] in left_out:
+            pair["decision"] = "same_shop_duplicate"
+            pair["reason"] += "; the shop already has another listing in this group, so this one is left out"
+    results.counts["same_shop_duplicates_left_out"] = len(left_out)
 
     order = {"barcode": 0, "model_code": 1, "name": 2, "part_number": 3, "phone_spec": 4, "device_spec": 5,
              "same_words": 6}
@@ -599,6 +697,10 @@ def build_groups(results):
             identity = f"name:{first['group']}|{first['brand_key']}|{first['size_key']}|{first['listing_id']}"
         if first["condition"] != "new":
             identity += f"|{first['condition']}"
+        member_rows = [x for x in member_rows if x not in left_out]
+        if len(member_rows) < 2:                 # all from one shop: not a match between shops
+            group_id -= 1
+            continue
         members_table = listings.loc[member_rows]
         shops = members_table["shop"].nunique()
         product_name, product_image = display(members_table)

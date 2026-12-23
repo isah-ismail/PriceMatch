@@ -190,6 +190,10 @@ def merge_and_save(retailer, rows):
         first, last = row["first_seen"] or date, row["last_seen"] or date
         row["first_seen"] = min(old["first_seen"], first) if old else first
         row["last_seen"] = max(old["last_seen"], last) if old else last
+        for field in ("barcode", "model_code"):
+            # A product's barcode never changes: when this run's page lookup missed it, keep the one read before
+            if old and not row[field] and old.get(field):
+                row[field] = old[field]
         if old:
             updated += 1
         else:

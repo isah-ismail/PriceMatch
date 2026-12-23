@@ -21,6 +21,7 @@ PET = TEAM_ROOT / "data/pet"
 LOGS = TEAM_ROOT / "logs"
 
 log = logging.getLogger("build_price_sample")
+BEYMEN_NO_PRICE = 99999
 
 SPEC_COLUMNS = ["listing_id", "retailer_product_id", "name", "brand", "model_code", "barcode", "url",
                 "image_url", "condition", "is_bundle", "quality_status"]
@@ -111,6 +112,9 @@ def beymen_match():
     log.info("Beginning item count: %s", len(beymen_day))
 
     beymen_day = beymen_day[beymen_day["price"] > 0]
+    # 99,999 TL is Beymen's "no price" marker, not a price: products priced 89,999 and 167,999 both jumped
+    # to exactly 99,999 on later days (an iPhone 17 went up to it, an espresso machine down to it).
+    beymen_day = beymen_day[beymen_day["price"] != BEYMEN_NO_PRICE]
     log.info("Valid priced items: %s", len(beymen_day))
 
     beymen_specs = pd.read_csv(SPECS / "beymen_specs.csv", dtype= str, encoding= "utf-8-sig")
@@ -513,6 +517,7 @@ def main():
     grocery_match("Basdas", "basdas")
     grocery_match("Gurmar", "gurmar_prices")
     grocery_match("Cagri", "cagri")
+    grocery_match("Ideal", "ideal")
     cosmetics_match("Gratis", "gratis")
     cosmetics_match("Watsons", "watsons")
     cosmetics_match("Rossmann", "rossmann")
